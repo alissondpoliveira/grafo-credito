@@ -3066,5 +3066,9 @@
  "42276907000128|4|Renúncia de Diretor Presidente": {
   "fase": "operacional",
   "confianca": 0.97
+ },
+ "00194724000113|15|Conversão de Categoria da CESP | Deferim": {
+  "fase": "operacional",
+  "confianca": 0.91
  }
 }
