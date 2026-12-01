@@ -2946,5 +2946,125 @@
  "51137031000120|1|Mattos Filho assessora EPR Litoral Pione": {
   "fase": "operacional",
   "confianca": 0.61
+ },
+ "15385166000140|7|Aumento de capital da subsidiária Aegea": {
+  "fase": "operacional",
+  "confianca": 0.58
+ },
+ "28594234000123|15|Conversão de Categoria da CESP | Deferim": {
+  "fase": "operacional",
+  "confianca": 0.88
+ },
+ "00001180000126|15|Descruzamento de Participações de Transm": {
+  "fase": "operacional",
+  "confianca": 0.77
+ },
+ "42150391000170|15|Braskem comunica sobre decisão proferida": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "47508411000156|15|Potencial Transação Federal": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "60933603000178|7|Conversão de Categoria da CESP | Deferim": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "61856571000117|10|Alteração CFO": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "06981180000116|13|Comunicado ao Mercado - Liquidação das D": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "33042730000104|15|Eleição de Novo CFO e DRO": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "97837181000147|15|Celebração de Contrato de Venda de Ativo": {
+  "fase": "operacional",
+  "confianca": 0.7
+ },
+ "00357038000116|15|Descruzamento de Participações de Transm": {
+  "fase": "operacional",
+  "confianca": 0.89
+ },
+ "05917486000140|15|Solicitação de Convocação de Assembleia ": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "12104241000402|15|Pedido de convocação de AGE": {
+  "fase": "operacional",
+  "confianca": 0.94
+ },
+ "21389501000181|15|Mudança de estrutura organizacional da C": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "08926302000105|9|Cisão parcial da PRIO Forte S.A": {
+  "fase": "operacional",
+  "confianca": 0.88
+ },
+ "61585865000151|15|Aquisição de Ações de Emissão da Própria": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "33453598000123|15|Pré-pagamento de Dívida da Raízen Energi": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "07594978000178|15|distribuição de juros sobre capital próp": {
+  "fase": "operacional",
+  "confianca": 0.92
+ },
+ "43776517000180|15|Validação BAR 2025": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "00194724000113|11|Conversão de Categoria da CESP | Deferim": {
+  "fase": "operacional",
+  "confianca": 0.73
+ },
+ "08807432000110|15|AGE YDUQS": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "08364948000138|15|Descruzamento de Ativos (TNE e STN)": {
+  "fase": "transicao",
+  "confianca": 0.7
+ },
+ "02846056000197|15|Alteração na Diretoria Executiva": {
+  "fase": "operacional",
+  "confianca": 0.77
+ },
+ "08322396000103|15|Ingresso/Saída de Sócio c/ Contrato ou C": {
+  "fase": "operacional",
+  "confianca": 0.74
+ },
+ "07401436000212|2|Eldorado faz 1ª emissão de debênture de ": {
+  "fase": "transicao",
+  "confianca": 0.25
+ },
+ "12091809000155|15|Início da Produção do Poço PPT-53 no Cam": {
+  "fase": "operacional",
+  "confianca": 0.48
+ },
+ "02255187000108|15|Termo de Compromisso e Adesão  à Oferta ": {
+  "fase": "construcao",
+  "confianca": 0.24
+ },
+ "33000167000101|15|Petrobras informa sobre remuneração extr": {
+  "fase": "operacional",
+  "confianca": 0.82
+ },
+ "08070508000178|15|Pré-pagamento de Dívida da Raízen Energi": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "42276907000128|4|Renúncia de Diretor Presidente": {
+  "fase": "operacional",
+  "confianca": 0.97
  }
 }
