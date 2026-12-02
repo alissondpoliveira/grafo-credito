@@ -44,10 +44,10 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .cor{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;margin-right:8px;vertical-align:middle}
 .cor.grande{width:16px;height:16px;margin:3px 0 0}
 .faixa{width:14px;height:10px;border-radius:3px;display:inline-block;opacity:.35}
-.onde{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.onde{display:grid;gap:16px}
 .termo{display:flex;flex-direction:column}
 .termo-cab{display:flex;justify-content:space-between;align-items:baseline}.termo-cab .sub{font-size:.78rem;color:var(--ink-3)}
-.grafico.mapa{height:330px}
+.grafico.mapa{height:440px}
 .termo-leitura{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,transparent)}
 .termo-leitura .nome{font-size:1.1rem;font-weight:600}.termo-leitura .sub{font-size:.8rem;color:var(--ink-3)}
 .mini-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
@@ -57,7 +57,7 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .gauge{height:200px;margin-top:6px}.gauge svg{width:100%;height:100%;display:block}
 .gauge-leitura{text-align:center;margin-top:-6px}.gauge-leitura .v{font-size:2.2rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
 .gauge-leitura .zona{font-size:1rem;font-weight:600;color:var(--ink-2)}
-.diagrama{display:grid;grid-template-columns:auto minmax(0,1fr) 64px minmax(0,1fr) minmax(0,.8fr);gap:8px;align-items:center}
+.diagrama{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:14px 18px;align-items:center}
 .eixo-col{text-align:center;font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
 .eixo-lin{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
 .so{color:var(--ink-3);font-weight:500}
@@ -124,14 +124,94 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .episodios .tabela-wrap{margin-top:12px;max-height:520px;overflow-y:auto}
 .metodo-reg ol,.metodo-reg ul{font-size:.88rem;color:var(--ink-2);padding-left:1.2rem;margin:.4rem 0 0}.metodo-reg li{margin:.4rem 0}
 .metodo-reg li b{color:var(--ink)}.metodo-reg h3{margin-top:1.1rem}
-@media (max-width:900px){.onde{grid-template-columns:1fr}}
+.onde-reg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:4px}
+.onde-info .termo-leitura{margin-top:0}
+.grafico .quad-g{font-size:12px;font-weight:700;font-family:Inter,system-ui,sans-serif}.grafico .quad-g.pq{font-size:9.5px}
+.grafico .hoje-mapa{font-size:13px;font-weight:700;font-family:Inter,system-ui,sans-serif}
+.grafico .rot-mapa{font-size:11px;font-family:Inter,system-ui,sans-serif}
+.sent-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.8fr);gap:28px;align-items:start}
+.sent-conta h4,.ep-atual h4,.bloco h4{font-family:Inter,system-ui,sans-serif;font-size:.95rem;font-weight:600;margin:0 0 .3rem}
+.sent-conta>.nota{margin:0 0 8px}
+.conta-lin{display:grid;grid-template-columns:minmax(0,1.7fr) 72px 96px minmax(0,1.2fr);gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.conta-nome .nome{font-size:.88rem;font-weight:600}.conta-nome .o-que{font-size:.76rem;color:var(--ink-3)}
+.conta-num .rot,.conta-efeito .rot,.passo .rot{font-size:.68rem;color:var(--ink-3)}
+.conta-num .v{font-size:.95rem;font-variant-numeric:tabular-nums}
+.conta-efeito .v{font-size:.95rem;font-weight:600;font-variant-numeric:tabular-nums}
+.conta-efeito .barra-z{width:100%;height:16px;margin:2px 0}
+.conta-efeito .barra-z::before{top:0;bottom:0}.conta-efeito .barra-z span{top:3px}
+.conta-total{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding:10px 12px;background:var(--surface-2);border-radius:12px}
+.passo .v{font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}.op{color:var(--ink-3);font-size:1.1rem}
+.diag-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.diagrama .circ{max-width:230px}
+.ep-atual{border-top:4px solid var(--c)}
+.ep-atual .kicker{margin-bottom:2px}.ep-atual h3{margin:0}.ep-atual .sub{font-size:.8rem;color:var(--ink-3)}
+.ep-atual h4{margin-top:14px}
+.ep-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.ep-nums div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0}
+.ep-nums dt{font-size:.72rem;color:var(--ink-3)}.ep-nums dd{margin:0;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums}
+.destinos{list-style:none;padding:0;margin:6px 0 0}
+.destinos li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.destinos li:last-child{border-bottom:0}.destinos .destino{flex:1}.destinos .v{font-weight:600;font-variant-numeric:tabular-nums}
+.abas-reg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.abas-reg button{font:inherit;font-size:.84rem;display:inline-flex;align-items:center;gap:2px;cursor:pointer;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 12px;min-height:36px}
+.abas-reg button[aria-selected="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface));color:var(--ink);font-weight:600}
+.abas-reg em{font-style:normal;font-size:.68rem;font-weight:600;background:var(--ink);color:var(--surface);border-radius:999px;padding:1px 7px;margin-left:6px}
+.barras{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--sombra)}
+.b-cab,.b-lin{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2.2fr) 64px minmax(0,1fr);gap:4px 14px;align-items:center}
+.b-cab{font-size:.68rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--line-2)}
+.b-cab .b-legenda{text-align:center}
+.b-lin{padding:8px 0;border-bottom:1px solid var(--line)}.b-lin:last-child{border-bottom:0}
+.b-nome{font-size:.88rem}.b-nome .pq{font-size:.7rem;color:var(--ink-3)}
+.b-lin.ref .b-nome{color:var(--ink-3)}
+.b-trilho{position:relative;height:22px}
+.b-zero{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line-2)}
+.b-ref{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--ink-3)}
+.b-val{position:absolute;top:4px;height:14px;border-radius:3px}
+.b-val.pos{background:var(--div-neg-2)}.b-val.neg{background:var(--div-pos-2)}
+.b-lin.ref .b-val{opacity:.45}
+.b-v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;font-size:.9rem}
+.b-cdi{font-size:.78rem;color:var(--ink-2)}
+.fav-tabela{margin-top:12px}.fav-tabela summary{cursor:pointer;font-size:.88rem;color:var(--ink-2)}
+.fav-tabela .tabela-wrap{margin-top:10px}
+.conc-dl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.ficha-grade{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}.ficha-grade.um{grid-template-columns:1fr}
+.bloco{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.bloco>p{font-size:.86rem;color:var(--ink-2);margin:.6rem 0 0}
+.veredito{border-left:4px solid var(--line-2);border-radius:10px;background:var(--surface);padding:10px 12px;margin:8px 0 10px}
+.veredito .v{font-size:1.2rem;font-weight:700}
+.veredito p{font-size:.86rem;color:var(--ink-2);margin:.3rem 0 0}.veredito p.nota{font-size:.76rem;color:var(--ink-3)}
+.veredito.acima{border-left-color:var(--div-pos-2)}.veredito.acima .v{color:var(--div-pos-2)}
+.veredito.abaixo{border-left-color:var(--div-neg-2)}.veredito.abaixo .v{color:var(--div-neg-2)}
+.veredito.linha{border-left-color:var(--ink-3)}
+.debs td{vertical-align:middle}.debs .cod{font-weight:600}.debs .pq{font-size:.68rem;color:var(--ink-3)}
+.trilho-cel{min-width:90px;width:22%}.debs td,.debs th{padding-left:5px;padding-right:5px}
+.sp-trilho{position:relative;height:16px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.sp-seg{position:absolute;top:7px;height:3px;border-radius:2px}
+.sp-seg.acima{background:var(--div-pos-2)}.sp-seg.abaixo{background:var(--div-neg-2)}
+.sp-pt{position:absolute;top:3px;width:10px;height:10px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+.sp-par{position:absolute;top:3px;width:9px;height:9px;border:2px solid var(--ink-2);background:var(--surface);transform:translateX(-50%) rotate(45deg)}
+.legenda-sp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.legenda-sp .mini{position:static;transform:none;display:inline-block}.legenda-sp .sp-par.mini{transform:rotate(45deg)}
+.selo-sp{display:inline-block;font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.selo-sp.acima{background:color-mix(in srgb,var(--div-pos-2) 18%,transparent);color:var(--div-pos-2)}
+.selo-sp.abaixo{background:color-mix(in srgb,var(--div-neg-2) 18%,transparent);color:var(--div-neg-2)}
+.selo-sp.linha{background:var(--surface-2);color:var(--ink-2)}
+.camels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:8px;margin-top:8px}
+.cm{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cm .letra{position:absolute;top:8px;right:10px;font-size:.66rem;font-weight:700;color:var(--ink-3)}
+.cm .rot{font-size:.72rem;color:var(--ink-3);padding-right:14px}.cm .v{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}
+.cm .sub{font-size:.7rem;color:var(--ink-3)}
+.cm .v.ok{color:var(--div-neg-2)}.cm .v.alerta{color:var(--div-pos-2)}
+@media (max-width:900px){.onde-reg,.sent-grid,.diag-wrap,.ficha-grade{grid-template-columns:1fr}}
+
 @media (max-width:700px){
- .diagrama{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 8px}
- .diagrama>div:empty,.diagrama .so,.diagrama .eixo-lin,.diagrama .seta,.diagrama .centro,.diagrama .marg.lin{display:none}
- .circ{padding:10px}.circ .nome{font-size:.72rem}.circ .grande{font-size:1.2rem;margin-top:2px}.circ .linha{font-size:.62rem}.circ .rot{font-size:.58rem}
- .circ .linha{display:none}.circ .mini{gap:8px;margin:4px 0 0}.circ .mini b{font-size:.75rem}
- .classes td{white-space:normal;min-width:78px}.aqui{font-size:.6rem;padding:2px 8px}
- .marg .v{font-size:.95rem}.mini-tiles{grid-template-columns:1fr}
+ .diagrama{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px 8px}
+ .circ{padding:10px}.circ .nome{font-size:.72rem}.circ .grande{font-size:1.25rem;margin-top:2px}.circ .rot{font-size:.58rem}.circ .linha{font-size:.6rem}
+ .aqui{font-size:.6rem;padding:2px 8px}.mini-tiles{grid-template-columns:1fr}.grafico.mapa{height:340px}
+ .circ .linha{display:none}.trilho-cel,.debs th:nth-child(4),.debs td:nth-child(6),.debs th:nth-child(6){display:none}.selo-sp,.debs td,.debs th{white-space:normal}.selo-sp{border-radius:6px}.debs td,.debs th{padding-left:4px;padding-right:4px}
+ .conta-lin{grid-template-columns:1fr 1fr}.conta-nome,.conta-efeito{grid-column:1 / -1}
+ .b-lin,.b-cab{grid-template-columns:minmax(0,1fr) 62px;row-gap:2px}.b-trilho{grid-column:1 / -1;grid-row:2}.b-cdi,.b-cab>div:last-child,.b-cab>div:first-child{display:none}
+ .b-cab .b-legenda{grid-column:1 / -1}
 }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -454,82 +534,151 @@ body.gaveta-aberta .gaveta{transform:none}
 <section aria-labelledby="t-onde">
 <h2 id="t-onde">Onde estamos</h2>
 <div class="onde">
-<div class="painel termo">
+<div class="painel">
 <div class="termo-cab"><h3>Regime macro</h3><span class="sub">01/12/2026</span></div>
+<div class="onde-reg">
 <div class="grafico mapa" id="g-mapa"></div>
+<div class="onde-info">
 <div class="termo-leitura" style="--c:var(--s1)"><span class="cor grande" style="background:var(--s1)"></span><div><div class="nome">Inflação caindo, juros em alta</div><div class="sub">desde 26/10/2026 · 36 dias</div></div></div>
 <dl class="mini-tiles">
-<div><dt>LTN 1 ano − Selic</dt><dd>−0,16 p.p.</dd><dd class="sub">13,59% contra 13,75%. Passa para corte se a LTN cair abaixo de 13,25%.</dd></div>
-<div><dt>IPCA 12 meses − 3 anos</dt><dd>−0,06 p.p.</dd><dd class="sub">4,63% contra 4,69% ao ano, até 10/2026.</dd></div>
+<div><dt>Juros: LTN 1 ano − Selic</dt><dd>−0,16 p.p.</dd><dd class="sub">13,59% contra 13,75%. Passa para corte se a LTN cair abaixo de 13,25%.</dd></div>
+<div><dt>Inflação: IPCA 12 meses − 3 anos</dt><dd>−0,06 p.p.</dd><dd class="sub">4,63% contra 4,69% ao ano, até 10/2026.</dd></div>
 </dl>
-<p class="nota">Cada ponto é uma semana desde 2005, na cor do regime em que ela estava; a linha liga as últimas 52 semanas até o ponto grande, que é hoje. Na faixa cinza (LTN a menos de 0,5 p.p. da Selic), o sinal de juros mantém o estado anterior, por isso um ponto pode estar no lado esquerdo e ainda contar como alta.</p>
+<p class="nota">Como ler: o eixo horizontal é o sinal de juros (à esquerda, o mercado espera cortes; à direita, altas); o vertical, o de inflação (acima, a inflação de 12 meses passa da tendência de 3 anos). Pontos coloridos são semanas desde 2005; a linha preta é o último ano, do círculo vazio até hoje. Na faixa cinza o sinal de juros mantém o estado anterior.</p>
 </div>
-<div class="painel termo">
-<div class="termo-cab"><h3>Sentimento</h3><span class="sub">01/12/2026</span></div>
-<div class="gauge" id="g-gauge" data-v="55.0"></div>
+</div>
+</div>
+<div class="painel sent-painel">
+<div class="termo-cab"><h3>Sentimento das ações</h3><span class="sub">01/12/2026</span></div>
+<div class="sent-grid">
+<div class="sent-gauge"><div class="gauge" id="g-gauge" data-v="55.0"></div>
 <div class="gauge-leitura"><div class="v">55</div><div class="zona">Neutro</div></div>
-<p class="nota">Escala de 0 (pessimismo extremo) a 100 (otimismo extremo), com quatro componentes de preço da B3. O que veio depois dos extremos está na seção de sentimento, mais abaixo.</p>
+<p class="nota">De 0 (pessimismo extremo) a 100 (otimismo extremo). 50 é o comportamento médio dos últimos dois anos.</p></div>
+<div class="sent-conta">
+<h4>Como o índice chega a 55</h4>
+<p class="nota">Cada componente é comparado com a própria média dos últimos dois anos. A distância, em desvios-padrão, é o efeito no índice: positivo puxa para otimismo, negativo para pessimismo.</p>
+<div class="conta-lin"><div class="conta-nome"><div class="nome">Ações abaixo da média de 200 dias</div><div class="o-que">Mais ações abaixo da média puxa para pessimismo.</div></div>
+<div class="conta-num"><div class="rot">Hoje</div><div class="v">61,0 %</div></div>
+<div class="conta-num"><div class="rot">Média de 2 anos</div><div class="v">48,6 %</div></div>
+<div class="conta-efeito"><div class="rot">Efeito no índice</div><div class="barra-z"><span class="neg" style="width:16%"></span></div><div class="v">−0,62</div></div></div><div class="conta-lin"><div class="conta-nome"><div class="nome">Máximas menos mínimas de 52 semanas</div><div class="o-que">Mais ações na máxima de um ano do que na mínima puxa para otimismo.</div></div>
+<div class="conta-num"><div class="rot">Hoje</div><div class="v">1,0 p.p.</div></div>
+<div class="conta-num"><div class="rot">Média de 2 anos</div><div class="v">1,1 p.p.</div></div>
+<div class="conta-efeito"><div class="rot">Efeito no índice</div><div class="barra-z"><span class="neg" style="width:0%"></span></div><div class="v">−0,01</div></div></div><div class="conta-lin"><div class="conta-nome"><div class="nome">Oscilador de volume McClellan</div><div class="o-que">Volume entrando nas ações que sobem puxa para otimismo.</div></div>
+<div class="conta-num"><div class="rot">Hoje</div><div class="v">0,4</div></div>
+<div class="conta-num"><div class="rot">Média de 2 anos</div><div class="v">0,1</div></div>
+<div class="conta-efeito"><div class="rot">Efeito no índice</div><div class="barra-z"><span class="pos" style="width:2%"></span></div><div class="v">+0,06</div></div></div><div class="conta-lin"><div class="conta-nome"><div class="nome">Fator baixo risco em 3 meses</div><div class="o-que">Ações defensivas ganhando do mercado indicam medo e puxam para pessimismo.</div></div>
+<div class="conta-num"><div class="rot">Hoje</div><div class="v">−5,0 p.p.</div></div>
+<div class="conta-num"><div class="rot">Média de 2 anos</div><div class="v">0,7 p.p.</div></div>
+<div class="conta-efeito"><div class="rot">Efeito no índice</div><div class="barra-z"><span class="pos" style="width:34%"></span></div><div class="v">+1,36</div></div></div>
+<div class="conta-total">
+<div class="passo"><div class="rot">Média dos quatro efeitos</div><div class="v">+0,20</div></div><div class="op">→</div>
+<div class="passo"><div class="rot">(média + 2) ÷ 4 × 100</div><div class="v">55</div></div><div class="op">→</div>
+<div class="passo"><div class="rot">Zona</div><div class="v">Neutro</div></div>
+</div>
+</div>
+</div>
 </div>
 </div>
 </section>
 
 <section aria-labelledby="t-diag">
 <h2 id="t-diag">Os quatro regimes</h2>
-<p class="intro">Colunas pelo sinal de juros, linhas pelo de inflação. Em cada círculo, o Ibovespa e o CDI acima do IPCA nos dias daquele regime, de 04/01/2005 até o último IPCA publicado (10/2026). As setas contam quantas vezes um regime virou o vizinho; nas margens, cada sinal sozinho.</p>
+<p class="intro">Colunas pelo sinal de juros, linhas pelo de inflação. Cada círculo resume todos os dias em que aquele regime vigorou de 04/01/2005 até o último IPCA publicado (10/2026), somando os vários episódios, não só o último. O número grande é o retorno do Ibovespa acima da inflação, ao ano, nesses dias. O quadro ao lado é o episódio de hoje.</p>
+<div class="diag-wrap">
 <div class="diagrama">
-<div></div><div class="eixo-col">Juros em corte</div><div></div><div class="eixo-col">Juros em alta</div><div class="eixo-col so">Só a inflação</div>
+<div></div><div class="eixo-col">Juros em corte</div><div class="eixo-col">Juros em alta</div>
 <div class="eixo-lin">Inflação subindo</div><div class="circ" style="--c:var(--s4)"><div class="nome">Inflação subindo, juros em corte</div>
-<div class="grande">+9,3%</div><div class="rot">Ibovespa real ao ano</div>
-<div class="mini"><div><div class="rot">CDI real</div><b>+7,4%</b></div><div><div class="rot">do tempo</div><b>13%</b></div></div>
-<div class="linha">10 episódios</div><div class="linha">duração média 104 dias</div></div><div class="seta h"><span>→ 2</span><span>← 6</span></div><div class="circ" style="--c:var(--s8)"><div class="nome">Inflação subindo, juros em alta</div>
-<div class="grande">−14,8%</div><div class="rot">Ibovespa real ao ano</div>
-<div class="mini"><div><div class="rot">CDI real</div><b>+2,6%</b></div><div><div class="rot">do tempo</div><b>30%</b></div></div>
-<div class="linha">8 episódios</div><div class="linha">duração média 300 dias</div></div><div class="marg lin"><div class="rot">Inflação subindo</div><div class="v">−8,2%</div><div class="rot">Ibovespa real ao ano</div><div class="rot">43%</div></div>
-<div></div><div class="seta v"><span>↓ 8</span><span>↑ 4</span></div><div class="centro">Na diagonal: 0 trocas</div><div class="seta v"><span>↓ 2</span><span>↑ 6</span></div><div></div>
+<div class="grande">+9,3%</div><div class="rot">Ibovespa acima da inflação, ao ano</div>
+<div class="linha">10 episódios · 13% do tempo</div></div><div class="circ" style="--c:var(--s8)"><div class="nome">Inflação subindo, juros em alta</div>
+<div class="grande">−14,8%</div><div class="rot">Ibovespa acima da inflação, ao ano</div>
+<div class="linha">8 episódios · 30% do tempo</div></div>
 <div class="eixo-lin">Inflação caindo</div><div class="circ" style="--c:var(--s3)"><div class="nome">Inflação caindo, juros em corte</div>
-<div class="grande">+16,7%</div><div class="rot">Ibovespa real ao ano</div>
-<div class="mini"><div><div class="rot">CDI real</div><b>+7,1%</b></div><div><div class="rot">do tempo</div><b>36%</b></div></div>
-<div class="linha">10 episódios</div><div class="linha">duração média 285 dias</div></div><div class="seta h"><span>→ 6</span><span>← 2</span></div><div class="circ atual" style="--c:var(--s1)"><div class="aqui">Estamos aqui</div><div class="nome">Inflação caindo, juros em alta</div>
-<div class="grande">+7,6%</div><div class="rot">Ibovespa real ao ano</div>
-<div class="mini"><div><div class="rot">CDI real</div><b>+3,5%</b></div><div><div class="rot">do tempo</div><b>21%</b></div></div>
-<div class="linha">9 episódios</div><div class="linha">duração média 209 dias</div></div><div class="marg lin"><div class="rot">Inflação caindo</div><div class="v">+13,2%</div><div class="rot">Ibovespa real ao ano</div><div class="rot">57%</div></div>
-<div class="eixo-lin so">Só os juros</div><div class="marg"><div class="rot">Juros em corte</div><div class="v">+14,7%</div><div class="rot">Ibovespa real ao ano</div><div class="rot">49%</div></div><div></div><div class="marg"><div class="rot">Juros em alta</div><div class="v">−6,3%</div><div class="rot">Ibovespa real ao ano</div><div class="rot">51%</div></div><div class="marg lin"><div class="rot">Período todo</div><div class="v">+3,4%</div><div class="rot">Ibovespa real ao ano</div><div class="rot">100%</div></div>
+<div class="grande">+16,7%</div><div class="rot">Ibovespa acima da inflação, ao ano</div>
+<div class="linha">10 episódios · 36% do tempo</div></div><div class="circ atual" style="--c:var(--s1)"><div class="aqui">Estamos aqui</div><div class="nome">Inflação caindo, juros em alta</div>
+<div class="grande">+7,6%</div><div class="rot">Ibovespa acima da inflação, ao ano</div>
+<div class="linha">9 episódios · 21% do tempo</div></div>
 </div>
-<p class="nota">Retornos anualizados por 252 dias úteis, sem dividendos no Ibovespa (índice de preço). Os números mudam com poucos episódios.</p>
+<aside class="painel ep-atual" style="--c:var(--s1)">
+<div class="kicker">Episódio atual</div>
+<h3>Inflação caindo, juros em alta</h3>
+<div class="sub">desde 26/10/2026 · 36 dias</div>
+<dl class="ep-nums"><div><dt>Ibovespa no episódio</dt><dd>−1,1%</dd></div><div><dt>CDI no episódio</dt><dd>+1,2%</dd></div></dl>
+<p class="nota">Retornos nominais acumulados desde o início do episódio.</p>
+<h4>Duração</h4><p>Os episódios encerrados deste regime duraram 211 dias corridos na mediana.</p>
+<h4>Para onde este regime foi depois</h4>
+<ul class="destinos"><li><span class="cor" style="background:var(--s8)"></span><div class="destino">Inflação subindo, juros em alta</div><div class="v">6 de 8</div></li><li><span class="cor" style="background:var(--s3)"></span><div class="destino">Inflação caindo, juros em corte</div><div class="v">2 de 8</div></li></ul>
+</aside>
+</div>
+<p class="nota">Retornos anualizados por 252 dias úteis, sem dividendos no Ibovespa (índice de preço). A tabela de todos os episódios está mais abaixo.</p>
 </section>
 
 <section aria-labelledby="t-fav">
 <h2 id="t-fav">A que cada regime foi favorável</h2>
-<p class="intro">Retorno anualizado acima do IPCA de cada classe nos dias em que cada regime vigorou, e em quantos episódios encerrados a classe rendeu mais que o CDI. Azul é ganho real; vermelho, perda real. A coluna marcada é o regime de hoje.</p>
-<div class="tabela-wrap"><table class="classes"><thead><tr><th>Retorno real ao ano</th><th class=""><span class="cor" style="background:var(--s3)"></span>Inflação caindo, juros em corte</th><th class="hoje-col"><span class="cor" style="background:var(--s1)"></span>Inflação caindo, juros em alta</th><th class=""><span class="cor" style="background:var(--s4)"></span>Inflação subindo, juros em corte</th><th class=""><span class="cor" style="background:var(--s8)"></span>Inflação subindo, juros em alta</th></tr></thead><tbody><tr><td>CDI</td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 13%,transparent)"><div class="v">+7,1%</div><div class="pq">referência</div></td><td class="hoje-col" style="background:color-mix(in srgb,var(--div-neg-2) 7%,transparent)"><div class="v">+3,5%</div><div class="pq">referência</div></td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 14%,transparent)"><div class="v">+7,4%</div><div class="pq">referência</div></td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 5%,transparent)"><div class="v">+2,6%</div><div class="pq">referência</div></td></tr><tr><td>Tesouro Prefixado, 2 anos</td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 17%,transparent)"><div class="v">+8,7%</div><div class="pq">4 de 9 acima do CDI</div></td><td class="hoje-col" style="background:color-mix(in srgb,var(--div-neg-2) 7%,transparent)"><div class="v">+3,5%</div><div class="pq">4 de 7 acima do CDI</div></td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 21%,transparent)"><div class="v">+11,1%</div><div class="pq">7 de 10 acima do CDI</div></td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 4%,transparent)"><div class="v">+2,1%</div><div class="pq">5 de 8 acima do CDI</div></td></tr><tr><td>Tesouro IPCA+, 5 anos</td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 15%,transparent)"><div class="v">+8,1%</div><div class="pq">5 de 9 acima do CDI</div></td><td class="hoje-col" style="background:color-mix(in srgb,var(--div-neg-2) 12%,transparent)"><div class="v">+6,1%</div><div class="pq">4 de 7 acima do CDI</div></td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 22%,transparent)"><div class="v">+11,4%</div><div class="pq">5 de 10 acima do CDI</div></td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 5%,transparent)"><div class="v">+2,6%</div><div class="pq">5 de 8 acima do CDI</div></td></tr><tr><td>Ibovespa</td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 32%,transparent)"><div class="v">+16,7%</div><div class="pq">6 de 10 acima do CDI</div></td><td class="hoje-col" style="background:color-mix(in srgb,var(--div-neg-2) 14%,transparent)"><div class="v">+7,6%</div><div class="pq">5 de 8 acima do CDI</div></td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 18%,transparent)"><div class="v">+9,3%</div><div class="pq">7 de 10 acima do CDI</div></td><td class="" style="background:color-mix(in srgb,var(--div-pos-2) 28%,transparent)"><div class="v">−14,8%</div><div class="pq">2 de 8 acima do CDI</div></td></tr><tr><td>Small caps (SMAL11) <small>desde 2008</small></td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 20%,transparent)"><div class="v">+10,6%</div><div class="pq">5 de 9 acima do CDI</div></td><td class="hoje-col" style="background:color-mix(in srgb,var(--div-neg-2) 24%,transparent)"><div class="v">+12,4%</div><div class="pq">4 de 6 acima do CDI</div></td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 24%,transparent)"><div class="v">+12,5%</div><div class="pq">7 de 10 acima do CDI</div></td><td class="" style="background:color-mix(in srgb,var(--div-pos-2) 30%,transparent)"><div class="v">−15,6%</div><div class="pq">2 de 7 acima do CDI</div></td></tr><tr><td>Dólar (PTAX)</td><td class="" style="background:color-mix(in srgb,var(--div-pos-2) 5%,transparent)"><div class="v">−2,5%</div><div class="pq">4 de 10 acima do CDI</div></td><td class="hoje-col" style="background:color-mix(in srgb,var(--div-pos-2) 22%,transparent)"><div class="v">−11,8%</div><div class="pq">1 de 8 acima do CDI</div></td><td class="" style="background:color-mix(in srgb,var(--div-pos-2) 3%,transparent)"><div class="v">−1,4%</div><div class="pq">5 de 10 acima do CDI</div></td><td class="" style="background:color-mix(in srgb,var(--div-neg-2) 11%,transparent)"><div class="v">+5,6%</div><div class="pq">4 de 8 acima do CDI</div></td></tr></tbody></table></div>
-<div class="conclusao" style="--c:var(--s1)">
-<div class="kicker">No regime de hoje</div>
-<h3>Inflação caindo, juros em alta</h3>
-<p><b>O que a lógica econômica espera.</b> O mercado ainda precifica Selic maior: o pós-fixado paga juro real alto, e títulos longos sofrem enquanto a curva abre. A bolsa depende de quanto do aperto já está no preço; a virada para corte costuma vir deste regime.</p>
-<p><b>O que a amostra mostrou</b> nos dias deste regime desde 2005, em 8 episódios encerrados (retorno real ao ano):</p>
-<dl class="conc-dl"><div><dt>Maior retorno</dt><dd>Small caps (SMAL11)</dd><dd class="v">+12,4%</dd></div><div><dt>Segundo maior</dt><dd>Ibovespa</dd><dd class="v">+7,6%</dd></div><div><dt>Menor retorno</dt><dd>Dólar (PTAX)</dd><dd class="v">−11,8%</dd></div></dl>
-<p>Ganharam do CDI na maioria dos episódios:</p><ul class="conc-ul"><li>Tesouro Prefixado, 2 anos</li><li>Tesouro IPCA+, 5 anos</li><li>Ibovespa</li><li>Small caps (SMAL11)</li></ul>
-<p class="nota">Quando a lógica e a amostra divergem, a amostra tem poucos episódios e um deles pode dominar a média. Isto descreve o passado e não é recomendação de alocação.</p>
+<p class="intro">Escolha um regime. As barras mostram quanto cada classe rendeu acima da inflação, por ano, somando todos os dias em que o regime vigorou desde 2005; à direita, em quantos episódios encerrados a classe ganhou do CDI. Azul é ganho real; vermelho, perda real.</p>
+<div class="abas-reg" role="tablist"><button type="button" role="tab" data-reg="R1" aria-selected="false" style="--c:var(--s3)"><span class="cor" style="background:var(--s3)"></span><span>Inflação caindo, juros em corte</span></button><button type="button" role="tab" data-reg="R2" aria-selected="true" style="--c:var(--s1)"><span class="cor" style="background:var(--s1)"></span><span>Inflação caindo, juros em alta</span><em>hoje</em></button><button type="button" role="tab" data-reg="R3" aria-selected="false" style="--c:var(--s4)"><span class="cor" style="background:var(--s4)"></span><span>Inflação subindo, juros em corte</span></button><button type="button" role="tab" data-reg="R4" aria-selected="false" style="--c:var(--s8)"><span class="cor" style="background:var(--s8)"></span><span>Inflação subindo, juros em alta</span></button></div>
+<div class="fav-painel" role="tabpanel" data-reg="R1" hidden>
+<div class="barras"><div class="b-cab"><div></div><div class="b-legenda">Retorno acima da inflação, ao ano</div><div></div><div>Episódios acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Ibovespa</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:71.3%"></span><span class="b-val pos" style="left:50%;width:50.0%"></span></div><div class="b-v">+16,7%</div><div class="b-cdi">6 de 10 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Small caps (SMAL11)</div><div class="pq">desde 2008</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:71.3%"></span><span class="b-val pos" style="left:50%;width:31.8%"></span></div><div class="b-v">+10,6%</div><div class="b-cdi">5 de 9 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Tesouro Prefixado, 2 anos</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:71.3%"></span><span class="b-val pos" style="left:50%;width:26.2%"></span></div><div class="b-v">+8,7%</div><div class="b-cdi">4 de 9 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Tesouro IPCA+, 5 anos</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:71.3%"></span><span class="b-val pos" style="left:50%;width:24.3%"></span></div><div class="b-v">+8,1%</div><div class="b-cdi">5 de 9 acima do CDI</div></div><div class="b-lin ref"><div class="b-nome"><div>CDI</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:71.3%"></span><span class="b-val pos" style="left:50%;width:21.3%"></span></div><div class="b-v">+7,1%</div><div class="b-cdi">referência</div></div><div class="b-lin"><div class="b-nome"><div>Dólar (PTAX)</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:71.3%"></span><span class="b-val neg" style="left:42.5%;width:7.5%"></span></div><div class="b-v">−2,5%</div><div class="b-cdi">4 de 10 acima do CDI</div></div></div>
+<div class="conclusao" style="--c:var(--s3)">
+<p><b>O que a lógica econômica espera.</b> Juros nominais e reais em queda valorizam os ativos de prazo longo: prefixados e IPCA+ ganham com o fechamento da curva, e a bolsa ganha com a taxa de desconto e o custo da dívida das empresas menores.</p>
+<p><b>O que a amostra mostrou</b> em 10 episódios encerrados:</p>
+<dl class="conc-dl"><div><dt>Maior retorno real</dt><dd>Ibovespa</dd></div><div><dt>Menor retorno real</dt><dd>Dólar (PTAX)</dd></div></dl>
+<p>Ganharam do CDI na maioria dos episódios:</p><ul class="conc-ul"><li>Tesouro IPCA+, 5 anos</li><li>Ibovespa</li><li>Small caps (SMAL11)</li></ul>
 </div>
+</div><div class="fav-painel" role="tabpanel" data-reg="R2">
+<div class="barras"><div class="b-cab"><div></div><div class="b-legenda">Retorno acima da inflação, ao ano</div><div></div><div>Episódios acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Small caps (SMAL11)</div><div class="pq">desde 2008</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:60.6%"></span><span class="b-val pos" style="left:50%;width:37.3%"></span></div><div class="b-v">+12,4%</div><div class="b-cdi">4 de 6 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Ibovespa</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:60.6%"></span><span class="b-val pos" style="left:50%;width:22.8%"></span></div><div class="b-v">+7,6%</div><div class="b-cdi">5 de 8 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Tesouro IPCA+, 5 anos</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:60.6%"></span><span class="b-val pos" style="left:50%;width:18.3%"></span></div><div class="b-v">+6,1%</div><div class="b-cdi">4 de 7 acima do CDI</div></div><div class="b-lin ref"><div class="b-nome"><div>CDI</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:60.6%"></span><span class="b-val pos" style="left:50%;width:10.6%"></span></div><div class="b-v">+3,5%</div><div class="b-cdi">referência</div></div><div class="b-lin"><div class="b-nome"><div>Tesouro Prefixado, 2 anos</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:60.6%"></span><span class="b-val pos" style="left:50%;width:10.5%"></span></div><div class="b-v">+3,5%</div><div class="b-cdi">4 de 7 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Dólar (PTAX)</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:60.6%"></span><span class="b-val neg" style="left:14.5%;width:35.5%"></span></div><div class="b-v">−11,8%</div><div class="b-cdi">1 de 8 acima do CDI</div></div></div>
+<div class="conclusao" style="--c:var(--s1)">
+<p><b>O que a lógica econômica espera.</b> O mercado ainda precifica Selic maior: o pós-fixado paga juro real alto, e títulos longos sofrem enquanto a curva abre. A bolsa depende de quanto do aperto já está no preço; a virada para corte costuma vir deste regime.</p>
+<p><b>O que a amostra mostrou</b> em 8 episódios encerrados:</p>
+<dl class="conc-dl"><div><dt>Maior retorno real</dt><dd>Small caps (SMAL11)</dd></div><div><dt>Menor retorno real</dt><dd>Dólar (PTAX)</dd></div></dl>
+<p>Ganharam do CDI na maioria dos episódios:</p><ul class="conc-ul"><li>Tesouro Prefixado, 2 anos</li><li>Tesouro IPCA+, 5 anos</li><li>Ibovespa</li><li>Small caps (SMAL11)</li></ul>
+</div>
+</div><div class="fav-painel" role="tabpanel" data-reg="R3" hidden>
+<div class="barras"><div class="b-cab"><div></div><div class="b-legenda">Retorno acima da inflação, ao ano</div><div></div><div>Episódios acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Small caps (SMAL11)</div><div class="pq">desde 2008</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:72.3%"></span><span class="b-val pos" style="left:50%;width:37.6%"></span></div><div class="b-v">+12,5%</div><div class="b-cdi">7 de 10 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Tesouro IPCA+, 5 anos</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:72.3%"></span><span class="b-val pos" style="left:50%;width:34.3%"></span></div><div class="b-v">+11,4%</div><div class="b-cdi">5 de 10 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Tesouro Prefixado, 2 anos</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:72.3%"></span><span class="b-val pos" style="left:50%;width:33.3%"></span></div><div class="b-v">+11,1%</div><div class="b-cdi">7 de 10 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Ibovespa</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:72.3%"></span><span class="b-val pos" style="left:50%;width:28.1%"></span></div><div class="b-v">+9,3%</div><div class="b-cdi">7 de 10 acima do CDI</div></div><div class="b-lin ref"><div class="b-nome"><div>CDI</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:72.3%"></span><span class="b-val pos" style="left:50%;width:22.3%"></span></div><div class="b-v">+7,4%</div><div class="b-cdi">referência</div></div><div class="b-lin"><div class="b-nome"><div>Dólar (PTAX)</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:72.3%"></span><span class="b-val neg" style="left:45.9%;width:4.1%"></span></div><div class="b-v">−1,4%</div><div class="b-cdi">5 de 10 acima do CDI</div></div></div>
+<div class="conclusao" style="--c:var(--s4)">
+<p><b>O que a lógica econômica espera.</b> O juro real esperado cai com a inflação acima da tendência: títulos atrelados à inflação protegem o poder de compra e a bolsa reage ao afrouxamento, enquanto o prefixado perde se a inflação surpreender.</p>
+<p><b>O que a amostra mostrou</b> em 10 episódios encerrados:</p>
+<dl class="conc-dl"><div><dt>Maior retorno real</dt><dd>Small caps (SMAL11)</dd></div><div><dt>Menor retorno real</dt><dd>Dólar (PTAX)</dd></div></dl>
+<p>Ganharam do CDI na maioria dos episódios:</p><ul class="conc-ul"><li>Tesouro Prefixado, 2 anos</li><li>Ibovespa</li><li>Small caps (SMAL11)</li></ul>
+</div>
+</div><div class="fav-painel" role="tabpanel" data-reg="R4" hidden>
+<div class="barras"><div class="b-cab"><div></div><div class="b-legenda">Retorno acima da inflação, ao ano</div><div></div><div>Episódios acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Dólar (PTAX)</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:57.7%"></span><span class="b-val pos" style="left:50%;width:16.7%"></span></div><div class="b-v">+5,6%</div><div class="b-cdi">4 de 8 acima do CDI</div></div><div class="b-lin ref"><div class="b-nome"><div>CDI</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:57.7%"></span><span class="b-val pos" style="left:50%;width:7.7%"></span></div><div class="b-v">+2,6%</div><div class="b-cdi">referência</div></div><div class="b-lin"><div class="b-nome"><div>Tesouro IPCA+, 5 anos</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:57.7%"></span><span class="b-val pos" style="left:50%;width:7.7%"></span></div><div class="b-v">+2,6%</div><div class="b-cdi">5 de 8 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Tesouro Prefixado, 2 anos</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:57.7%"></span><span class="b-val pos" style="left:50%;width:6.3%"></span></div><div class="b-v">+2,1%</div><div class="b-cdi">5 de 8 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Ibovespa</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:57.7%"></span><span class="b-val neg" style="left:5.6%;width:44.4%"></span></div><div class="b-v">−14,8%</div><div class="b-cdi">2 de 8 acima do CDI</div></div><div class="b-lin"><div class="b-nome"><div>Small caps (SMAL11)</div><div class="pq">desde 2008</div></div>
+<div class="b-trilho"><span class="b-zero"></span><span class="b-ref" style="left:57.7%"></span><span class="b-val neg" style="left:3.0%;width:47.0%"></span></div><div class="b-v">−15,6%</div><div class="b-cdi">2 de 7 acima do CDI</div></div></div>
+<div class="conclusao" style="--c:var(--s8)">
+<p><b>O que a lógica econômica espera.</b> Inflação e juros subindo juntos: o CDI acompanha a Selic e protege; prefixados e bolsa perdem com a taxa de desconto maior, e o dólar tende a funcionar como proteção em choques.</p>
+<p><b>O que a amostra mostrou</b> em 8 episódios encerrados:</p>
+<dl class="conc-dl"><div><dt>Maior retorno real</dt><dd>Dólar (PTAX)</dd></div><div><dt>Menor retorno real</dt><dd>Small caps (SMAL11)</dd></div></dl>
+<p>Ganharam do CDI na maioria dos episódios:</p><ul class="conc-ul"><li>Tesouro Prefixado, 2 anos</li><li>Tesouro IPCA+, 5 anos</li></ul>
+</div>
+</div>
+<p class="nota">A linha tracejada marca o CDI do regime. Isto descreve o passado e não é recomendação de alocação; quando a lógica e a amostra divergem, a amostra tem poucos episódios e um deles pode dominar a média.</p>
+<details class="fav-tabela"><summary>Tabela com os quatro regimes</summary><div class="tabela-wrap"><table class="classes"><thead><tr><th>Retorno real ao ano</th><th class=""><span class="cor" style="background:var(--s3)"></span>Inflação caindo, juros em corte</th><th class="hoje-col"><span class="cor" style="background:var(--s1)"></span>Inflação caindo, juros em alta</th><th class=""><span class="cor" style="background:var(--s4)"></span>Inflação subindo, juros em corte</th><th class=""><span class="cor" style="background:var(--s8)"></span>Inflação subindo, juros em alta</th></tr></thead><tbody><tr><td>CDI</td><td class=""><div class="v">+7,1%</div><div class="pq">referência</div></td><td class="hoje-col"><div class="v">+3,5%</div><div class="pq">referência</div></td><td class=""><div class="v">+7,4%</div><div class="pq">referência</div></td><td class=""><div class="v">+2,6%</div><div class="pq">referência</div></td></tr><tr><td>Tesouro Prefixado, 2 anos</td><td class=""><div class="v">+8,7%</div><div class="pq">4 de 9 acima do CDI</div></td><td class="hoje-col"><div class="v">+3,5%</div><div class="pq">4 de 7 acima do CDI</div></td><td class=""><div class="v">+11,1%</div><div class="pq">7 de 10 acima do CDI</div></td><td class=""><div class="v">+2,1%</div><div class="pq">5 de 8 acima do CDI</div></td></tr><tr><td>Tesouro IPCA+, 5 anos</td><td class=""><div class="v">+8,1%</div><div class="pq">5 de 9 acima do CDI</div></td><td class="hoje-col"><div class="v">+6,1%</div><div class="pq">4 de 7 acima do CDI</div></td><td class=""><div class="v">+11,4%</div><div class="pq">5 de 10 acima do CDI</div></td><td class=""><div class="v">+2,6%</div><div class="pq">5 de 8 acima do CDI</div></td></tr><tr><td>Ibovespa</td><td class=""><div class="v">+16,7%</div><div class="pq">6 de 10 acima do CDI</div></td><td class="hoje-col"><div class="v">+7,6%</div><div class="pq">5 de 8 acima do CDI</div></td><td class=""><div class="v">+9,3%</div><div class="pq">7 de 10 acima do CDI</div></td><td class=""><div class="v">−14,8%</div><div class="pq">2 de 8 acima do CDI</div></td></tr><tr><td>Small caps (SMAL11) <small>desde 2008</small></td><td class=""><div class="v">+10,6%</div><div class="pq">5 de 9 acima do CDI</div></td><td class="hoje-col"><div class="v">+12,4%</div><div class="pq">4 de 6 acima do CDI</div></td><td class=""><div class="v">+12,5%</div><div class="pq">7 de 10 acima do CDI</div></td><td class=""><div class="v">−15,6%</div><div class="pq">2 de 7 acima do CDI</div></td></tr><tr><td>Dólar (PTAX)</td><td class=""><div class="v">−2,5%</div><div class="pq">4 de 10 acima do CDI</div></td><td class="hoje-col"><div class="v">−11,8%</div><div class="pq">1 de 8 acima do CDI</div></td><td class=""><div class="v">−1,4%</div><div class="pq">5 de 10 acima do CDI</div></td><td class=""><div class="v">+5,6%</div><div class="pq">4 de 8 acima do CDI</div></td></tr></tbody></table></div></details>
 </section>
 
 <section aria-labelledby="t-sent">
-<h2 id="t-sent">Sentimento: o que cada componente diz</h2>
-<p class="intro">O índice resume quatro medidas de comportamento das 100 ações mais negociadas de cada data. Cada uma vira um z-score contra os últimos 504 pregões (dois anos); as que sobem quando o mercado está defensivo entram com sinal trocado. A média vai para a escala de 0 a 100, cortada em ±2 desvios. Hoje o z-score médio é +0,20.</p>
-<div class="sinais">
-<article class="painel"><h3>Componentes hoje</h3>
-<div class="tabela-wrap"><table class="comp"><thead><tr><th>Componente</th><th>Valor</th><th>Z-score</th><th>Puxa para</th></tr></thead><tbody><tr><td>Ações abaixo da média de 200 dias <small>(invertido)</small></td><td>61,0 %</td><td>+0,62</td>
-<td class="barra-z"><span class="neg" style="width:16%"></span></td></tr><tr><td>Máximas menos mínimas de 52 semanas</td><td>1,0 p.p.</td><td>−0,01</td>
-<td class="barra-z"><span class="neg" style="width:0%"></span></td></tr><tr><td>Oscilador de volume McClellan</td><td>0,4</td><td>+0,06</td>
-<td class="barra-z"><span class="pos" style="width:2%"></span></td></tr><tr><td>Fator baixo risco em 3 meses <small>(invertido)</small></td><td>−5,0 p.p.</td><td>−1,36</td>
-<td class="barra-z"><span class="pos" style="width:34%"></span></td></tr></tbody></table></div>
-<p class="nota">Barra azul puxa o índice para otimismo; vermelha, para pessimismo.</p>
-<ul class="lista-comp">
-<li><b>Ações abaixo da média de 200 dias.</b> Amplitude da tendência: quanto maior a fatia abaixo da média, mais disseminada a queda. Entra invertido.</li>
-<li><b>Máximas menos mínimas de 52 semanas.</b> Força: fatia de ações no maior preço de um ano menos a fatia no menor.</li>
-<li><b>Oscilador de volume McClellan.</b> Para onde vai o dinheiro: média exponencial de 19 menos a de 39 pregões do saldo entre o volume das ações que subiram e o das que caíram.</li>
-<li><b>Fator baixo risco em 3 meses.</b> Retorno das ações menos voláteis menos o do universo em 63 pregões. Quando as defensivas ganham, o mercado está com medo; entra invertido.</li>
-</ul></article>
+<h2 id="t-sent">Sentimento: histórico e o que veio depois dos extremos</h2>
 <article class="painel"><h3>Índice desde 2006 e o Ibovespa</h3>
 <div class="legenda"><span><span class="cor" style="background:var(--s7)"></span>Índice de sentimento</span><span><span class="cor" style="background:var(--ink)"></span>Ibovespa (escala log, à direita)</span></div>
 <div class="grafico" id="g-sent"></div>
@@ -537,14 +686,13 @@ body.gaveta-aberta .gaveta{transform:none}
 <p><b>Depois de otimismo extremo</b> (entrada acima de 85): 18 vezes; Ibovespa em média +0,8% nos 60 pregões seguintes, positivo em 56% delas.</p>
 <p><b>Referência</b>, qualquer dia: Ibovespa em média +2,6% em 60 pregões, positivo em 59% das vezes.</p>
 </article>
-</div>
 </section>
 
 <section aria-labelledby="t-emp">
-<h2 id="t-emp">Uma empresa: contabilidade e crédito</h2>
-<p class="intro">Escolha uma das 111 companhias abertas que têm debêntures com spread no Grafo de Crédito. A ficha junta os indicadores de qualidade contábil do painel de lucros (balanços de 12 meses até 09/2026) com o spread de cada debênture contra os pares e a variação em 21 pregões. Ferramenta de estudo: a lista está em ordem alfabética e não há ranking.</p>
+<h2 id="t-emp">Uma empresa: crédito e contabilidade</h2>
+<p class="intro">Escolha uma empresa ou um banco. A informação principal é o spread das debêntures contra os pares: acima dos pares, o mercado cobra mais risco do que cobra do grupo comparável; abaixo, menos. Ao lado, a contabilidade: M-Score, accrual e Altman para as 111 companhias não financeiras (balanços de 12 meses até 09/2026); sinais CAMELS para os 16 bancos dos segmentos S1 e S2 (IF.data de 06/2026); e as 4 financeiras com debêntures no Grafo. A lista está em ordem alfabética e não há ranking.</p>
 <div class="painel empresa">
-<label class="campo-emp"><span>Empresa</span><input id="e-busca" list="e-lista" placeholder="Digite o nome ou o código" autocomplete="off"><datalist id="e-lista"></datalist></label>
+<label class="campo-emp"><span>Empresa</span><input id="e-busca" list="e-lista" placeholder="Digite o nome, o código ou o banco" autocomplete="off"><datalist id="e-lista"></datalist></label>
 <div id="e-ficha"></div>
 </div>
 </section>
@@ -604,6 +752,7 @@ body.gaveta-aberta .gaveta{transform:none}
 <h3>Camada 3: empresa</h3>
 <ol>
 <li><b>Contabilidade.</b> M-Score de Beneish (alerta acima de −1,78), accrual ratio e Z-Score de Altman, do painel de qualidade dos lucros (beneish.alissonprata.io).</li>
+<li><b>Bancos.</b> Sinais inspirados no CAMELS do painel de bancos (IF.data do Banco Central), para os conglomerados prudenciais dos segmentos S1 e S2: Basileia, capital principal, ativos problemáticos, inadimplência, cobertura, custo do risco, ROE, resultado não recorrente, liquidez e crédito sobre depósitos, no período contra o mesmo período do ano anterior, com o alerta e os sinais do painel. Bancos não emitem debêntures (captam por letra financeira e CDB), por isso não têm leitura de spread. A Cielo aparece com os indicadores do conglomerado prudencial; Itaúsa, Qualicorp e Wiz, só com o spread.</li>
 <li><b>Crédito.</b> Debêntures da própria empresa (mesma raiz de CNPJ) no Grafo de Crédito: spread sobre a curva, spread justo pelos pares de setor, prazo e indexador, desvio em pontos-base e em desvios-padrão, e variação do spread em 21 pregões. Leitura: desvio de até 1 desvio-padrão é "em linha com os pares"; variação acima de 15 pontos em 21 pregões é abertura, acima de 40 é abertura forte.</li>
 </ol>
 <h3>Limites</h3>
@@ -635,7 +784,7 @@ const TXT = {selic: 'Selic meta', ltn: 'LTN 1 ano', i12: 'IPCA 12 meses', i36: '
   R1: 'Inflação caindo, juros em corte', R2: 'Inflação caindo, juros em alta', R3: 'Inflação subindo, juros em corte', R4: 'Inflação subindo, juros em alta',
   eixoX: 'LTN 1 ano − Selic (p.p.)', eixoY: 'IPCA 12 meses − 3 anos (p.p.)', hoje: 'Hoje', mil: 'mil',
   pessimismo: 'Pessimismo', otimismo: 'Otimismo', neutro: 'Neutro'};
-const VAL = {"Agronegócio": "Agronegócio", "Alimentos": "Alimentos", "Alta": "Alta", "Alto Risco": "Alto Risco", "Atenção": "Atenção", "Baixa": "Baixa", "Cinzenta": "Cinzenta", "Construção": "Construção", "Consumo": "Consumo", "Crítico": "Crítico", "Educação": "Educação", "Energia": "Energia", "Financeiro": "Financeiro", "Flutuante": "Flutuante", "Indústria": "Indústria", "Moderada": "Moderada", "Normal": "Normal", "Outros": "Outros", "Papel & Celulose": "Papel & Celulose", "Quirografária": "Quirografária", "Real": "Real", "Risco": "Risco", "Saúde": "Saúde", "Segura": "Segura", "Siderurgia": "Siderurgia", "Tecnologia": "Tecnologia", "Telecom": "Telecom", "Transporte": "Transporte", "Varejo": "Varejo"};
+const VAL = {"Agronegócio": "Agronegócio", "Alimentos": "Alimentos", "Alta": "Alta", "Alto Risco": "Alto Risco", "Atenção": "Atenção", "Baixa": "Baixa", "Banco": "Banco", "Banco comercial ou múltiplo": "Banco comercial ou múltiplo", "Banco de desenvolvimento": "Banco de desenvolvimento", "Cinzenta": "Cinzenta", "Construção": "Construção", "Consumo": "Consumo", "Crítico": "Crítico", "Educação": "Educação", "Energia": "Energia", "Financeiro": "Financeiro", "Indústria": "Indústria", "Instituição de pagamento": "Instituição de pagamento", "Moderada": "Moderada", "Normal": "Normal", "Não bancária de crédito": "Não bancária de crédito", "Outros": "Outros", "Papel & Celulose": "Papel & Celulose", "Risco": "Risco", "Saúde": "Saúde", "Segura": "Segura", "Siderurgia": "Siderurgia", "Tecnologia": "Tecnologia", "Telecom": "Telecom", "Transporte": "Transporte", "Varejo": "Varejo", "sem carteira de crédito nos dois períodos": "sem carteira de crédito nos dois períodos"};
 const CORES = {R1: '--s3', R2: '--s1', R3: '--s4', R4: '--s8'};
 const NS = 'http://www.w3.org/2000/svg';
 const EN = document.documentElement.lang.startsWith('en');
@@ -708,36 +857,44 @@ function eixoAnos(g, ds, x, H, W) {
 
 function mapa() {
   const box = document.getElementById('g-mapa'); if (!box) return; box.textContent = '';
-  const W = box.clientWidth, H = box.clientHeight, m = {l: 40, r: 10, t: 10, b: 34};
+  const W = box.clientWidth, H = box.clientHeight, m = {l: 46, r: 14, t: 14, b: 42};
   const pts = DADOS.d.map((d, i) => ({d, x: DADOS.ltn[i] == null ? null : DADOS.ltn[i] - DADOS.selic[i], y: DADOS.i12[i] - DADOS.i36[i], r: DADOS.reg[i]})).filter(p => p.x != null);
-  const lim = (a, q) => { const s = a.map(Math.abs).sort((u, v) => u - v); return Math.max(1, s[Math.floor(s.length * q)]) * 1.08; };
-  const lx = lim(pts.map(p => p.x), 0.98), ly = lim(pts.map(p => p.y), 0.98);
+  const lim = (a, q) => { const s = a.map(Math.abs).sort((u, v) => u - v); return Math.max(1.5, s[Math.floor(s.length * q)]) * 1.1; };
+  const lx = lim(pts.map(p => p.x), 0.97), ly = lim(pts.map(p => p.y), 0.97);
   const x = v => m.l + (W - m.l - m.r) * (Math.max(-lx, Math.min(lx, v)) + lx) / (2 * lx);
   const y = v => m.t + (H - m.t - m.b) * (1 - (Math.max(-ly, Math.min(ly, v)) + ly) / (2 * ly));
   const svg = el('svg', {width: W, height: H, role: 'img'});
-  const cw = (W - m.l - m.r) / 2, ch = (H - m.t - m.b) / 2;
+  const cw = (W - m.l - m.r) / 2, ch = (H - m.t - m.b) / 2, pequeno = W < 560;
   [['R3', m.l, m.t], ['R4', m.l + cw, m.t], ['R1', m.l, m.t + ch], ['R2', m.l + cw, m.t + ch]].forEach(([k, x0, y0]) => {
-    svg.appendChild(el('rect', {x: x0, y: y0, width: cw, height: ch, fill: css(CORES[k]), opacity: 0.08}));
+    svg.appendChild(el('rect', {x: x0, y: y0, width: cw, height: ch, fill: css(CORES[k]), opacity: 0.14}));
     const esq = k === 'R3' || k === 'R1', cima = k === 'R3' || k === 'R4';
-    svg.appendChild(texto('text', {x: esq ? x0 + 8 : x0 + cw - 8, y: cima ? y0 + 16 : y0 + ch - 8, 'text-anchor': esq ? 'start' : 'end', class: 'quad', fill: css(CORES[k])}, TXT[k]));
+    const t1 = texto('text', {x: esq ? x0 + 10 : x0 + cw - 10, y: cima ? y0 + 20 : y0 + ch - 24, 'text-anchor': esq ? 'start' : 'end', class: 'quad-g' + (pequeno ? ' pq' : ''), fill: css(CORES[k])}, k === 'R3' || k === 'R4' ? TXT.subindo : TXT.caindo);
+    const t2 = texto('text', {x: esq ? x0 + 10 : x0 + cw - 10, y: cima ? y0 + (pequeno ? 32 : 36) : y0 + ch - 8, 'text-anchor': esq ? 'start' : 'end', class: 'quad-g' + (pequeno ? ' pq' : ''), fill: css(CORES[k])}, esq ? TXT.corte : TXT.alta);
+    svg.append(t1, t2);
   });
-  svg.appendChild(el('rect', {x: x(-0.5), y: m.t, width: x(0.5) - x(-0.5), height: H - m.t - m.b, fill: css('--ink-3'), opacity: 0.1}));
+  svg.appendChild(el('rect', {x: x(-0.5), y: m.t, width: x(0.5) - x(-0.5), height: H - m.t - m.b, fill: css('--ink-3'), opacity: 0.12}));
   const g = el('g', {class: 'eixo'});
-  g.appendChild(el('line', {class: 'grade', x1: x(0), x2: x(0), y1: m.t, y2: H - m.b}));
-  g.appendChild(el('line', {class: 'grade', x1: m.l, x2: W - m.r, y1: y(0), y2: y(0)}));
-  [-Math.floor(lx), 0, Math.floor(lx)].forEach(v => g.appendChild(texto('text', {x: x(v), y: H - m.b + 14, 'text-anchor': 'middle'}, fmt(v, 0, true))));
-  [-Math.floor(ly), 0, Math.floor(ly)].forEach(v => g.appendChild(texto('text', {x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end'}, fmt(v, 0, true))));
-  g.appendChild(texto('text', {x: (m.l + W - m.r) / 2, y: H - 4, 'text-anchor': 'middle'}, TXT.eixoX));
+  g.appendChild(el('line', {x1: x(0), x2: x(0), y1: m.t, y2: H - m.b, stroke: css('--ink-3'), 'stroke-width': 1.2}));
+  g.appendChild(el('line', {x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: css('--ink-3'), 'stroke-width': 1.2}));
+  for (let v = -Math.floor(lx); v <= Math.floor(lx); v++) g.appendChild(texto('text', {x: x(v), y: H - m.b + 16, 'text-anchor': 'middle'}, fmt(v, 0, true)));
+  for (let v = -Math.floor(ly); v <= Math.floor(ly); v++) g.appendChild(texto('text', {x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end'}, fmt(v, 0, true)));
+  g.appendChild(texto('text', {x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle'}, TXT.eixoX));
   g.appendChild(texto('text', {x: 12, y: (m.t + H - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})`}, TXT.eixoY));
   svg.appendChild(g);
-  pts.forEach(p => svg.appendChild(el('circle', {cx: x(p.x), cy: y(p.y), r: 2.2, fill: css(CORES[p.r]), opacity: 0.28})));
+  const hist = pts.slice(0, -52);
+  hist.forEach((p, i) => { if (i % 2 === 0) svg.appendChild(el('circle', {cx: x(p.x), cy: y(p.y), r: pequeno ? 2 : 2.6, fill: css(CORES[p.r]), opacity: 0.45})); });
   const rast = pts.slice(-52);
   let d = ''; rast.forEach((p, i) => d += (i ? 'L' : 'M') + x(p.x).toFixed(1) + ',' + y(p.y).toFixed(1));
-  svg.appendChild(el('path', {d, class: 'linha', stroke: css('--ink'), 'stroke-width': 1.4, opacity: 0.7}));
-  rast.forEach((p, i) => svg.appendChild(el('circle', {cx: x(p.x), cy: y(p.y), r: 2.6, fill: css('--ink'), opacity: 0.25 + 0.6 * i / rast.length})));
+  svg.appendChild(el('path', {d, fill: 'none', stroke: css('--ink'), 'stroke-width': 2.2, 'stroke-linejoin': 'round', opacity: 0.85}));
+  rast.forEach(p => svg.appendChild(el('circle', {cx: x(p.x), cy: y(p.y), r: 3, fill: css('--ink')})));
+  const p0 = rast[0];
+  svg.appendChild(el('circle', {cx: x(p0.x), cy: y(p0.y), r: 5, fill: css('--surface'), stroke: css('--ink'), 'stroke-width': 2}));
+  svg.appendChild(texto('text', {x: x(p0.x), y: y(p0.y) - 10, 'text-anchor': 'middle', class: 'rot-mapa', fill: css('--ink-2')}, dataTxt(p0.d)));
   const h = pts[pts.length - 1];
+  svg.appendChild(el('circle', {cx: x(h.x), cy: y(h.y), r: 17, fill: css(CORES[h.r]), opacity: 0.25}));
   svg.appendChild(el('circle', {cx: x(h.x), cy: y(h.y), r: 9, fill: css(CORES[h.r]), stroke: css('--surface'), 'stroke-width': 3}));
-  svg.appendChild(texto('text', {x: x(h.x), y: y(h.y) - 14, 'text-anchor': 'middle', class: 'quad', fill: css('--ink')}, TXT.hoje));
+  const tx = x(h.x) > W - 120 ? x(h.x) - 22 : x(h.x) + 22;
+  svg.appendChild(texto('text', {x: tx, y: y(h.y) - 14, 'text-anchor': x(h.x) > W - 120 ? 'end' : 'start', class: 'hoje-mapa', fill: css('--ink')}, TXT.hoje));
   box.appendChild(svg);
   const dc = dica(box);
   svg.addEventListener('mousemove', ev => {
@@ -755,7 +912,7 @@ function mapa() {
 function gauge() {
   const box = document.getElementById('g-gauge'); if (!box) return; box.textContent = '';
   const v = +box.dataset.v, W = box.clientWidth, H = box.clientHeight;
-  const cx = W / 2, cy = H - 14, R = Math.min(W / 2 - 16, H - 30), r0 = R * 0.66;
+  const cx = W / 2, cy = H - 14, R = Math.min(W / 2 - 34, H - 30), r0 = R * 0.66;
   const ang = p => Math.PI * (1 - p / 100);
   const pt = (p, rr) => [cx + rr * Math.cos(ang(p)), cy - rr * Math.sin(ang(p))];
   const arco = (a, b, cor, op) => {
@@ -809,61 +966,142 @@ function grafSent() {
 }
 
 const LEIT = {
-  spAcima: 'paga acima dos pares: o mercado cobra um prêmio por um risco que o grupo comparável não tem.',
-  spLinha: 'paga em linha com os pares de setor, prazo e indexador.',
-  spAbaixo: 'paga abaixo dos pares: o mercado vê este crédito como mais seguro que o do grupo comparável.',
+  credTit: 'Crédito: spread contra os pares', contTit: 'Contabilidade', camTit: 'CAMELS: o período atual contra o mesmo período um ano antes',
+  acima: 'Acima dos pares', linha: 'Em linha com os pares', abaixo: 'Abaixo dos pares',
+  spAcima: 'Na mediana das debêntures, a empresa paga mais que os pares de setor, prazo e indexador: o mercado cobra um prêmio por um risco que o grupo comparável não tem.',
+  spLinha: 'Na mediana das debêntures, a empresa paga o mesmo que os pares de setor, prazo e indexador: o mercado vê o risco como o do grupo.',
+  spAbaixo: 'Na mediana das debêntures, a empresa paga menos que os pares de setor, prazo e indexador: o mercado vê este crédito como mais seguro que o do grupo.',
+  regra: 'Acima ou abaixo quando a diferença passa de 1 desvio-padrão dos pares.',
   abreForte: 'O spread abriu mais de 40 pontos em 21 pregões, movimento que costuma acompanhar notícia ou estresse.',
   abre: 'O spread abriu entre 15 e 40 pontos em 21 pregões.',
   fecha: 'O spread fechou mais de 15 pontos em 21 pregões.',
   estavel: 'O spread ficou estável em 21 pregões (menos de 15 pontos).',
   semHist: 'Sem histórico de 21 pregões para medir a variação.',
   semPreco: 'As debêntures desta empresa não têm spread calculado no Grafo de Crédito hoje.',
-  contAlerta: 'A contabilidade acende alerta',
-  contOk: 'A contabilidade não acende alerta',
+  semDeb: 'Bancos não emitem debêntures: captam por letra financeira e CDB, que não estão no Grafo de Crédito. Sem leitura de spread.',
+  semCont: 'Sem indicador contábil nesta página: o M-Score não se aplica a financeiras, e esta empresa não está no IF.data do Banco Central.',
+  contAlerta: 'A contabilidade acende alerta.', contOk: 'A contabilidade não acende alerta.',
   ambosOk: 'Os dois lados contam a mesma história: balanço sem alerta e crédito sem prêmio fora do normal.',
   soCont: 'O alerta está só na contabilidade: o mercado de crédito não cobra prêmio extra. Ou o sinal contábil é ruído (aquisição, mudança de critério), ou o crédito ainda não precificou.',
   soCred: 'O alerta está só no crédito: o balanço não mostra problema, mas o mercado cobra prêmio ou abriu o spread. Vale procurar o que o balanço ainda não mostra (liquidez, evento, governança, notícia).',
   ambos: 'Os dois lados acendem alerta ao mesmo tempo, a combinação que mais pede atenção no estudo.',
-  mscore: 'M-Score', limiar: 'limiar', accrual: 'Accrual ratio', altman: 'Z-Score de Altman', debs: 'Debêntures',
-  codigo: 'Código', indexador: 'Indexador', venc: 'Vencimento', garantia: 'Garantia', spread: 'Spread (bps)', justo: 'Justo pelos pares',
-  desvio: 'Desvio (bps)', dp: 'Em desvios', d21: 'Variação 21 pregões', credito: 'Crédito.', contab: 'Contabilidade.', junto: 'Juntos.',
-  mediana: 'Na mediana das debêntures, a empresa', acimaLim: 'acima do limiar, padrão associado a lucro manipulado', abaixoLim: 'abaixo do limiar',
-  zonaTxt: 'Zona de Altman:', qualTxt: 'Qualidade dos lucros:'};
+  junto: 'Juntos.',
+  mscore: 'M-Score', accrual: 'Accrual ratio', altman: 'Z-Score de Altman',
+  codigo: 'Código', vence: 'vence em', spread: 'Spread', pares: 'Pares', dpSigla: 'desvios', leitura: 'Leitura', d21: '21 pregões', bps: 'bps',
+  acimaLim: 'acima do limiar de Beneish, padrão associado a lucro manipulado', abaixoLim: 'abaixo do limiar de Beneish',
+  zonaTxt: 'Zona de Altman:', qualTxt: 'Qualidade dos lucros:', alertaPainel: 'Alerta do painel:',
+  hoje: 'Período atual', antes: 'Um ano antes', medPares: 'Mediana do tipo:', sinais: 'Sinais acesos', nenhum: 'Nenhum sinal aceso.',
+  motivo: 'Sem avaliação completa no painel de bancos:', segmento: 'Segmento'};
+const SINAL = {ipr: 'Provisão caiu sem queda do risco', ico: 'Cobertura das perdas caiu', iap: 'Ativos problemáticos subindo',
+  icc: 'Carteira crescendo rápido', vrn: 'Lucro mais dependente de resultado não recorrente', ica: 'Capital caindo perto do mínimo',
+  bpm: 'Basileia perto do mínimo', bas: 'Capital abaixo do mínimo'};
+// [campo, rótulo, letra do CAMELS, maior é melhor, formato]
+const CAMELS = [['basileia', 'Índice de Basileia', 'C', 1, 'p'], ['capital_principal', 'Capital principal', 'C', 1, 'p'],
+  ['problematicos', 'Ativos problemáticos / carteira', 'A', -1, 'p'], ['inadimplencia', 'Inadimplência / carteira', 'A', -1, 'p'],
+  ['cobertura', 'Cobertura das perdas', 'A', 1, 'x'], ['custo_risco', 'Custo do risco', 'A', -1, 'p'],
+  ['roe', 'ROE', 'E', 1, 'p'], ['nao_recorrente', 'Não recorrente / receita', 'E', -1, 'p'],
+  ['liquidez', 'Liquidez', 'L', 1, 'p'], ['credito_depositos', 'Crédito / depósitos', 'L', -1, 'x']];
+
+const novo = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const mediana = xs => { const s = xs.filter(v => v != null).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
+
+function blocoCredito(e) {
+  const B = novo('div', 'bloco');
+  B.appendChild(novo('h4', '', LEIT.credTit));
+  if (!e.deb.length) { B.appendChild(novo('p', 'nota', LEIT.semDeb)); return [B, null]; }
+  const med = mediana(e.deb.map(d => d.dp));
+  if (med == null) { B.appendChild(novo('p', 'nota', LEIT.semPreco)); return [B, null]; }
+  const cls = med >= 1 ? 'acima' : med <= -1 ? 'abaixo' : 'linha';
+  const ver = novo('div', 'veredito ' + cls);
+  ver.append(novo('div', 'v', LEIT[cls]), novo('p', '', med >= 1 ? LEIT.spAcima : med <= -1 ? LEIT.spAbaixo : LEIT.spLinha), novo('p', 'nota', LEIT.regra));
+  B.appendChild(ver);
+  const vals = e.deb.flatMap(d => [d.sp, d.j]).filter(v => v != null), lo = Math.min(0, ...vals), hi = Math.max(...vals) * 1.08 || 1;
+  const pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + '%';
+  const w = novo('div', 'tabela-wrap'), t = novo('table', 'debs'), th = t.createTHead().insertRow();
+  [LEIT.codigo, LEIT.spread, LEIT.pares, '', LEIT.leitura, LEIT.d21].forEach(c => th.appendChild(novo('th', '', c)));
+  const tb = t.createTBody();
+  e.deb.forEach(d => {
+    const r = tb.insertRow(), c0 = r.insertCell();
+    c0.append(novo('div', 'cod', d.c), novo('div', 'pq', d.ix + ' · ' + LEIT.vence + ' ' + d.v.slice(0, 4)));
+    r.insertCell().textContent = d.sp == null ? '–' : fmt(d.sp, 0);
+    r.insertCell().textContent = d.j == null ? '–' : fmt(d.j, 0);
+    const cb = r.insertCell(); cb.className = 'trilho-cel';
+    if (d.sp != null && d.j != null) {
+      const tr = novo('div', 'sp-trilho'), a = Math.min(d.sp, d.j), b = Math.max(d.sp, d.j);
+      const seg = novo('span', 'sp-seg ' + (d.sp > d.j ? 'acima' : 'abaixo')); seg.style.left = pos(a); seg.style.width = ((b - a) / (hi - lo) * 100).toFixed(1) + '%';
+      const pj = novo('span', 'sp-par'); pj.style.left = pos(d.j);
+      const ps = novo('span', 'sp-pt'); ps.style.left = pos(d.sp);
+      tr.append(seg, pj, ps); cb.appendChild(tr);
+    }
+    const cl = r.insertCell();
+    if (d.dp != null) { const k = d.dp >= 1 ? 'acima' : d.dp <= -1 ? 'abaixo' : 'linha'; cl.appendChild(novo('span', 'selo-sp ' + k, LEIT[k])); cl.appendChild(novo('div', 'pq', (d.dv == null ? '' : fmt(d.dv, 0, true) + ' ' + LEIT.bps + ' · ') + fmt(d.dp, 1, true) + ' ' + LEIT.dpSigla)); }
+    else cl.textContent = '–';
+    r.insertCell().textContent = d.d21 == null ? '–' : fmt(d.d21, 0, true);
+  });
+  w.appendChild(t); B.appendChild(w);
+  B.appendChild(novo('p', 'nota legenda-sp', ''));
+  const lg = B.lastChild; const l1 = novo('span', 'sp-pt mini'), l2 = novo('span', 'sp-par mini');
+  lg.append(l1, novo('span', '', LEIT.spread + ' · '), l2, novo('span', '', LEIT.pares + ' · ' + LEIT.bps));
+  const d21 = e.deb.map(d => d.d21).filter(v => v != null), maxD = d21.length ? Math.max(...d21) : null, minD = d21.length ? Math.min(...d21) : null;
+  B.appendChild(novo('p', '', maxD == null ? LEIT.semHist : maxD > 40 ? LEIT.abreForte : maxD > 15 ? LEIT.abre : minD < -15 ? LEIT.fecha : LEIT.estavel));
+  return [B, med >= 1 || (maxD != null && maxD > 40)];
+}
+
+function blocoEmpresa(e) {
+  const B = novo('div', 'bloco'); B.appendChild(novo('h4', '', LEIT.contTit));
+  const ind = novo('dl', 'ficha-ind');
+  const alertaM = e.m > EMP.limiar, alertaZ = e.zz && /risco|estresse|distress/i.test(e.zz);
+  const tile = (rot, val, sub, cls) => { const d = novo('div'); d.append(novo('dt', '', rot), novo('dd', cls || '', val), novo('dd', 'sub', sub)); ind.appendChild(d); };
+  tile(LEIT.mscore, fmt(e.m, 2), (alertaM ? LEIT.acimaLim : LEIT.abaixoLim) + ' (' + fmt(EMP.limiar, 2) + ')', alertaM ? 'alerta' : 'ok');
+  tile(LEIT.accrual, e.ac == null ? '–' : fmt(e.ac * 100, 1) + '%', LEIT.qualTxt + ' ' + (VAL[e.q] || e.q || '–'));
+  tile(LEIT.altman, fmt(e.z, 2), LEIT.zonaTxt + ' ' + (VAL[e.zz] || e.zz || '–'), alertaZ ? 'alerta' : '');
+  B.appendChild(ind);
+  if (e.al) B.appendChild(novo('p', 'nota', LEIT.alertaPainel + ' ' + (VAL[e.al] || e.al)));
+  return [B, alertaM || alertaZ];
+}
+
+function blocoCamels(e) {
+  const c = e.cm, B = novo('div', 'bloco');
+  B.appendChild(novo('h4', '', LEIT.camTit));
+  const cab = novo('p', 'nota', (VAL[c.tipo] || c.tipo) + ' · ' + LEIT.segmento + ' ' + c.seg + ' · ' + EMP.data_base);
+  B.appendChild(cab);
+  const al = novo('div', 'veredito ' + (c.al === 'Normal' ? 'linha' : c.al ? 'acima' : ''));
+  if (c.al) {
+    al.appendChild(novo('div', 'v', VAL[c.al] || c.al));
+    al.appendChild(novo('p', '', c.si.length ? LEIT.sinais + ': ' + c.si.map(s => SINAL[s] || s).join('; ') + '.' : LEIT.nenhum));
+    B.appendChild(al);
+  } else if (c.mot) B.appendChild(novo('p', 'nota', LEIT.motivo + ' ' + c.mot));
+  const g = novo('div', 'camels');
+  CAMELS.forEach(([k, rot, letra, dir, f]) => {
+    const v = c.i[k], v1 = c.i1[k]; if (v == null) return;
+    const fx = z => z == null ? '–' : f === 'x' ? fmt(z, 2) + '×' : fmt(z * 100, 1) + '%';
+    const melhor = v1 == null ? 0 : Math.sign((v - v1) * dir);
+    const d = novo('div', 'cm');
+    d.append(novo('div', 'letra', letra), novo('div', 'rot', rot), novo('div', 'v' + (melhor > 0 ? ' ok' : melhor < 0 ? ' alerta' : ''), fx(v)));
+    d.appendChild(novo('div', 'sub', LEIT.antes + ': ' + fx(v1)));
+    if (k === 'basileia' && c.pb != null) d.appendChild(novo('div', 'sub', LEIT.medPares + ' ' + fx(c.pb)));
+    g.appendChild(d);
+  });
+  B.appendChild(g);
+  return [B, c.al ? c.al !== 'Normal' : null];
+}
 
 function ficha(e) {
   const f = document.getElementById('e-ficha'); f.textContent = '';
   if (!e) return;
-  const cab = document.createElement('div'); cab.className = 'ficha-cab';
-  const h = document.createElement('h3'); h.textContent = e.n; const s = document.createElement('span'); s.textContent = e.t + ' · ' + (VAL[e.s] || e.s || '');
-  cab.append(h, s); f.appendChild(cab);
-  const ind = document.createElement('dl'); ind.className = 'ficha-ind';
-  const alertaM = e.m > EMP.limiar, alertaZ = e.zz && /risco|estresse|distress/i.test(e.zz);
-  const tile = (rot, val, sub, cls) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), ds = document.createElement('dd');
-    dt.textContent = rot; dd.textContent = val; if (cls) dd.className = cls; ds.className = 'sub'; ds.textContent = sub; d.append(dt, dd, ds); ind.appendChild(d); };
-  tile(LEIT.mscore, fmt(e.m, 2), (alertaM ? LEIT.acimaLim : LEIT.abaixoLim) + ' (' + fmt(EMP.limiar, 2) + ')' + (e.al ? ' · ' + (VAL[e.al] || e.al) : ''), alertaM ? 'alerta' : 'ok');
-  tile(LEIT.accrual, e.ac == null ? '–' : fmt(e.ac * 100, 1) + '%', LEIT.qualTxt + ' ' + (VAL[e.q] || e.q || '–'), '');
-  tile(LEIT.altman, fmt(e.z, 2), LEIT.zonaTxt + ' ' + (VAL[e.zz] || e.zz || '–'), alertaZ ? 'alerta' : '');
-  f.appendChild(ind);
-  const w = document.createElement('div'); w.className = 'tabela-wrap';
-  const t = document.createElement('table'), th = t.createTHead().insertRow();
-  [LEIT.codigo, LEIT.indexador, LEIT.venc, LEIT.garantia, LEIT.spread, LEIT.justo, LEIT.desvio, LEIT.dp, LEIT.d21].forEach(c => { const x = document.createElement('th'); x.textContent = c; th.appendChild(x); });
-  const tb = t.createTBody();
-  e.deb.forEach(d => { const r = tb.insertRow();
-    [d.c, d.ix, dataTxt(+d.v.replaceAll('-', '')), VAL[d.g] || d.g || '–', fmt(d.sp, 0), fmt(d.j, 0), fmt(d.dv, 0, true), fmt(d.dp, 2, true), d.d21 == null ? '–' : fmt(d.d21, 0, true)]
-      .forEach(v => { r.insertCell().textContent = v; }); });
-  w.appendChild(t); f.appendChild(w);
-  const dps = e.deb.map(d => d.dp).filter(v => v != null).sort((a, b) => a - b), med = dps.length ? dps[Math.floor(dps.length / 2)] : null;
-  const d21 = e.deb.map(d => d.d21).filter(v => v != null), maxD = d21.length ? Math.max(...d21) : null, minD = d21.length ? Math.min(...d21) : null;
-  const cred = med == null ? LEIT.semPreco : LEIT.mediana + ' ' + (med >= 1 ? LEIT.spAcima : med <= -1 ? LEIT.spAbaixo : LEIT.spLinha);
-  const mov = maxD == null ? LEIT.semHist : maxD > 40 ? LEIT.abreForte : maxD > 15 ? LEIT.abre : minD < -15 ? LEIT.fecha : LEIT.estavel;
-  const alCont = alertaM || alertaZ, alCred = (med != null && med >= 1) || (maxD != null && maxD > 40);
-  const junto = alCont && alCred ? LEIT.ambos : alCont ? LEIT.soCont : alCred ? LEIT.soCred : LEIT.ambosOk;
-  const L = document.createElement('div'); L.className = 'leitura-emp';
-  const par = (rot, txt) => { const p = document.createElement('p'), b = document.createElement('b'); b.textContent = rot + ' '; p.append(b, txt); L.appendChild(p); };
-  par(LEIT.credito, cred + ' ' + mov);
-  par(LEIT.contab, (alCont ? LEIT.contAlerta : LEIT.contOk) + ': M-Score ' + fmt(e.m, 2) + ', Altman ' + fmt(e.z, 2) + '.');
-  par(LEIT.junto, junto);
-  f.appendChild(L);
+  const cab = novo('div', 'ficha-cab');
+  cab.append(novo('h3', '', e.n), novo('span', '', [e.t, VAL[e.s] || e.s].filter(Boolean).join(' · ')));
+  f.appendChild(cab);
+  const [bc, alCred] = blocoCredito(e);
+  const [bk, alCont] = e.k === 'emp' ? blocoEmpresa(e) : e.cm ? blocoCamels(e) : [(() => { const B = novo('div', 'bloco'); B.append(novo('h4', '', LEIT.contTit), novo('p', 'nota', LEIT.semCont)); return B; })(), null];
+  const grade = novo('div', 'ficha-grade' + (e.k === 'banco' ? ' um' : ''));
+  if (e.k === 'banco') grade.append(bk, bc); else grade.append(bc, bk);
+  f.appendChild(grade);
+  if (alCred != null && alCont != null) {
+    const L = novo('div', 'leitura-emp'), p = novo('p');
+    p.append(novo('b', '', LEIT.junto + ' '), alCont && alCred ? LEIT.ambos : alCont ? LEIT.soCont : alCred ? LEIT.soCred : LEIT.ambosOk);
+    L.appendChild(p); f.appendChild(L);
+  }
 }
 
 function iniciarEmp() {
@@ -872,12 +1110,22 @@ function iniciarEmp() {
 }
 
 function montarEmp(inp) {
-  const dl = document.getElementById('e-lista'), rot = e => e.n + ' (' + e.t + ')';
+  const dl = document.getElementById('e-lista'), rot = e => e.t ? e.n + ' (' + e.t + ')' : e.n;
   EMP.lista.forEach(e => { const o = document.createElement('option'); o.value = rot(e); dl.appendChild(o); });
-  const achar = () => { const v = inp.value.trim().toLowerCase(); return EMP.lista.find(e => rot(e).toLowerCase() === v) || EMP.lista.find(e => e.t.toLowerCase() === v); };
+  const achar = () => { const v = inp.value.trim().toLowerCase(); return EMP.lista.find(e => rot(e).toLowerCase() === v) || EMP.lista.find(e => e.t && e.t.toLowerCase() === v); };
   inp.addEventListener('change', () => { const e = achar(); if (e) ficha(e); });
   inp.addEventListener('input', () => { const e = achar(); if (e) ficha(e); });
-  inp.value = rot(EMP.lista[0]); ficha(EMP.lista[0]);
+  inp.addEventListener('focus', () => inp.select());
+  const ini = EMP.lista.find(e => e.k === 'emp') || EMP.lista[0];
+  inp.value = rot(ini); ficha(ini);
+}
+
+function abas() {
+  const bs = document.querySelectorAll('.abas-reg button');
+  bs.forEach(b => b.addEventListener('click', () => {
+    bs.forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    document.querySelectorAll('.fav-painel').forEach(p => { p.hidden = p.dataset.reg !== b.dataset.reg; });
+  }));
 }
 
 function tudo() {
@@ -886,7 +1134,7 @@ function tudo() {
   desenhar('g-infl', DADOS, [{k: 'i12', cor: '--ink'}, {k: 'i36', cor: '--s7'}], DADOS.sobe, v => v ? '--s8' : '--s3', false, v => v ? TXT.subindo : TXT.caindo);
   desenhar('g-ibov', DADOS, [{k: 'ibov', cor: '--ink'}], DADOS.reg, v => CORES[v], true, v => TXT[v]);
 }
-tudo(); iniciarEmp();
+tudo(); iniciarEmp(); abas();
 let espera; window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(tudo, 150); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tudo);
 </script>

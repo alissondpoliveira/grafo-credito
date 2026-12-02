@@ -333,7 +333,7 @@ def sentimento(r: dict) -> dict | None:
         return None
     linhas = _csv(arq)
     datas = [_d(x["data"]) for x in linhas]
-    z = {}
+    z, mdp = {}, {}
     for col, sinal, _, _ in COMPONENTES:
         vals = [(i, float(x[col])) for i, x in enumerate(linhas) if x[col]]
         s1 = s2 = 0.0
@@ -350,6 +350,7 @@ def sentimento(r: dict) -> dict | None:
                 m = s1 / JANELA_Z
                 dp = math.sqrt(max(s2 / JANELA_Z - m * m, 1e-12))
                 z.setdefault(i, {})[col] = (v - m) / dp
+                mdp.setdefault(i, {})[col] = m
     serie = []
     for i, d in enumerate(datas):
         zs = z.get(i, {})
@@ -389,7 +390,8 @@ def sentimento(r: dict) -> dict | None:
         bruto = linhas[i][col]
         zz = z.get(i, {}).get(col)
         atual["comp"].append({"nome": nome, "valor": float(bruto) if bruto else None, "unid": unid, "z": zz,
-                              "contrib": None if zz is None else sinal * zz, "invertido": sinal < 0})
+                              "contrib": None if zz is None else sinal * zz, "invertido": sinal < 0,
+                              "media": mdp.get(i, {}).get(col)})
     reg_hoje = r["hoje"]["reg"]
     # semanal para o gráfico
     sem = []
@@ -407,6 +409,16 @@ def sentimento(r: dict) -> dict | None:
 
 # ------------------------------------------------------------------ empresas: qualidade contábil e crédito
 
+# Bancos S1 e S2 do IF.data (decisão do Alisson em 02/12/2026): nomes de exibição dos conglomerados prudenciais
+BANCOS_NOME = {"1000080099": "Itaú Unibanco", "1000080329": "Banco do Brasil", "1000080738": "Caixa Econômica Federal",
+               "1000080075": "Bradesco", "1000080185": "Santander Brasil", "1000081847": "BNDES", "1000080336": "BTG Pactual",
+               "1000084693": "Nubank (Nu Pagamentos)", "1000082475": "XP", "1000080109": "Safra",
+               "1000080745": "Banco Cooperativo Sicredi", "1000080879": "Banco Sicoob", "1000080154": "Banrisul",
+               "1000080192": "Citibank", "1000080484": "Banco Votorantim", "1000081593": "Banco do Nordeste"}
+# financeira do Grafo com conglomerado no IF.data, ligada pelo nome (o código do IF.data não é o CNPJ)
+FIN_IFDATA = {"01027058": "1000084710"}  # Cielo -> CIELO IP - PRUDENCIAL
+
+
 def _spread(linha: dict) -> float | None:
     for c in ("spread_di_bps", "zspread_comparavel_bps"):
         if linha.get(c):
@@ -414,16 +426,25 @@ def _spread(linha: dict) -> float | None:
     return None
 
 
-def empresas() -> dict | None:
-    """Companhias abertas do painel de qualidade (beneish.alissonprata.io) com debênture no Grafo pelo CNPJ."""
+def _baixar_json(url: str):
     import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "alissonprata.io"})
+    return json.load(urllib.request.urlopen(req, timeout=60))
+
+
+def empresas() -> dict | None:
+    """Empresas do painel de qualidade dos lucros com debênture no Grafo, financeiras do Grafo e bancos S1/S2 (CAMELS)."""
     try:
-        req = urllib.request.Request("https://beneish.alissonprata.io/dados.json", headers={"User-Agent": "alissonprata.io"})
-        b = json.load(urllib.request.urlopen(req, timeout=60))
+        b = _baixar_json("https://beneish.alissonprata.io/dados.json")
         g = json.loads((RAIZ / "site" / "public" / "grafo-credito" / "dados.json").read_text(encoding="utf-8"))
     except Exception as e:
         print(f"regimes: painel de empresas indisponível ({e})")
         return None
+    try:
+        bc = _baixar_json("https://beneish.alissonprata.io/bancos.json")
+    except Exception as e:
+        print(f"regimes: painel de bancos indisponível ({e})")
+        bc = None
     arqs = sorted((RAIZ / "dados" / "derivados" / "precificacao").glob("????-??-??.csv"))
     hist = {}
     if len(arqs) > 21:
@@ -433,55 +454,95 @@ def empresas() -> dict | None:
     por_raiz = {}
     for a in g["ativos"].values():
         por_raiz.setdefault(a["cnpj"][:8], []).append(a)
-    lista, valores = [], set()
+
+    def debs(lista):
+        return [{"c": a["codigo"], "ix": a["indexador"], "v": a["vencimento"], "sp": a.get("spread"), "j": a.get("justo_pares"),
+                 "dv": a.get("desvio"), "dp": a.get("dp"), "d21": hist.get(a["codigo"])} for a in sorted(lista, key=lambda a: a["vencimento"])]
+
+    inst = {x["codigo"]: x for x in (bc or {}).get("instituicoes", [])}
+    pares = (bc or {}).get("pares", {})
+
+    def camels(x):
+        return {"al": x.get("alerta"), "si": x.get("sinais", []), "tipo": x["tipo"], "seg": x["segmento"], "i": x["ind"],
+                "i1": x["ind_t1"], "pb": pares.get(x["tipo"], {}).get("basileia"), "mot": x.get("motivo")}
+
+    lista, valores, vistos = [], set(), set()
     for e in b["empresas"]:
-        debs = por_raiz.get(e["cnpj"][:8])
-        if not debs or e.get("erro") or e.get("mscore") is None:
+        ds = por_raiz.get(e["cnpj"][:8])
+        if not ds or e.get("erro") or e.get("mscore") is None:
             continue
-        zs = e.get("zscore") or {}
-        item = {"t": e["ticker"], "n": e["nome"], "s": e.get("setor"), "m": e["mscore"], "al": e.get("alerta"),
-                "ac": e.get("accrual"), "q": e.get("qualidade"), "z": zs.get("z"), "zz": zs.get("zona"),
-                "deb": [{"c": a["codigo"], "ix": a["indexador"], "v": a["vencimento"], "g": a.get("garantia"),
-                         "sp": a.get("spread"), "j": a.get("justo_pares"), "dv": a.get("desvio"), "dp": a.get("dp"),
-                         "d21": hist.get(a["codigo"])} for a in sorted(debs, key=lambda a: a["vencimento"])]}
+        item = {"k": "emp", "t": e["ticker"], "n": e["nome"], "s": e.get("setor"), "deb": debs(ds),
+                "m": e["mscore"], "al": e.get("alerta"), "ac": e.get("accrual"), "q": e.get("qualidade"),
+                "z": (e.get("zscore") or {}).get("z"), "zz": (e.get("zscore") or {}).get("zona")}
         if all(d["sp"] is None for d in item["deb"]):
             continue  # sem preço de mercado não há leitura de crédito
-        valores |= {item["s"], item["al"], item["q"], item["zz"]} | {d["g"] for d in item["deb"]}
+        vistos.add(e["cnpj"][:8])
+        valores |= {item["s"], item["al"], item["q"], item["zz"]}
         lista.append(item)
-    lista.sort(key=lambda x: x["n"])
+    # financeiras do Grafo fora do painel de lucros (o M-Score não se aplica a elas)
+    for raiz, ds in por_raiz.items():
+        if raiz in vistos or ds[0].get("segmento") != "financeiro" or all(a.get("spread") is None for a in ds):
+            continue
+        item = {"k": "fin", "t": ds[0]["codigo"][:4], "n": ds[0]["emissor"], "s": "Financeiro", "deb": debs(ds)}
+        if FIN_IFDATA.get(raiz) in inst:
+            item["cm"] = camels(inst[FIN_IFDATA[raiz]])
+        lista.append(item)
+    # bancos S1 e S2: não emitem debêntures (captam por LF e CDB), só a leitura CAMELS
+    for x in inst.values():
+        if x["segmento"] in ("S1", "S2") and x.get("consolidacao") == "Conglomerado":
+            lista.append({"k": "banco", "t": "", "n": BANCOS_NOME.get(x["codigo"], x["nome"].replace(" - PRUDENCIAL", "").title()),
+                          "s": "Banco", "deb": [], "cm": camels(x)})
+    for item in lista:
+        if item.get("cm"):
+            valores |= {item["cm"]["al"], item["cm"]["tipo"], item["s"], item["cm"]["mot"]}
+    lista.sort(key=lambda x: x["n"].lower())
+    db = str((bc or {}).get("data_base") or "")
     return {"lista": lista, "limiar": b.get("limiar", -1.78), "periodo": b.get("periodo", {}).get("fim"),
-            "valores": sorted(v for v in valores if v), "datas_spread": [arqs[-22].stem, arqs[-1].stem] if hist else None}
+            "valores": sorted(v for v in valores if v), "datas_spread": [arqs[-22].stem, arqs[-1].stem] if hist else None,
+            "data_base": f"{db[4:]}/{db[:4]}" if db else None, "anterior": (bc or {}).get("anterior"),
+            "n_emp": sum(1 for x in lista if x["k"] == "emp"), "n_fin": sum(1 for x in lista if x["k"] == "fin"),
+            "n_banco": sum(1 for x in lista if x["k"] == "banco")}
+
 
 
 # ------------------------------------------------------------------ página
 
 def _diagrama(r: dict) -> str:
-    """Quatro regimes em 2x2 (colunas: juros; linhas: inflação), com as transições entre vizinhos."""
+    """Quatro regimes em 2x2 (colunas: juros; linhas: inflação) e o quadro do episódio atual."""
+    reg_h = r["hoje"]["reg"]
+
     def circ(k):
         a = r["acum"][k]
-        feitos = [e for e in r["eps"] if e["reg"] == k and not e["aberto"]]
-        media = sum(e["corridos"] for e in feitos) / len(feitos) if feitos else 0
         n = sum(1 for e in r["eps"] if e["reg"] == k)
-        atual = k == r["hoje"]["reg"]
+        atual = k == reg_h
         selo = '<div class="aqui">Estamos aqui</div>' if atual else ""
         return f"""<div class="circ{' atual' if atual else ''}" style="--c:var({COR[k]})">{selo}<div class="nome">{NOME[k]}</div>
-<div class="grande">{_pct(a["ibov_real"], 1)}</div><div class="rot">Ibovespa real ao ano</div>
-<div class="mini"><div><div class="rot">CDI real</div><b>{_pct(a["cdi_real"], 1)}</b></div><div><div class="rot">do tempo</div><b>{_pct(a["fracao"], 0, False)}</b></div></div>
-<div class="linha">{n} episódios</div><div class="linha">duração média {media:.0f} dias</div></div>"""
+<div class="grande">{_pct(a["ibov_real"], 1)}</div><div class="rot">Ibovespa acima da inflação, ao ano</div>
+<div class="linha">{n} episódios · {_pct(a["fracao"], 0, False)} do tempo</div></div>"""
 
-    def seta(a, b, simbolo):
-        ida, volta = r["trans"].get((a, b), 0), r["trans"].get((b, a), 0)
-        return f'<div class="seta {simbolo}"><span>{simbolo == "h" and "→" or "↓"} {ida}</span><span>{simbolo == "h" and "←" or "↑"} {volta}</span></div>'
-
-    diag1, diag2 = r["trans"].get(("R1", "R4"), 0) + r["trans"].get(("R4", "R1"), 0), r["trans"].get(("R2", "R3"), 0) + r["trans"].get(("R3", "R2"), 0)
-    m = r["acum"]
-    marg = lambda k, rot, c="": f'<div class="marg{c}"><div class="rot">{rot}</div><div class="v">{_pct(m[k]["ibov_real"], 1)}</div><div class="rot">Ibovespa real ao ano</div><div class="rot">{_pct(m[k]["fracao"], 0, False)}</div></div>'
-    return f"""<div class="diagrama">
-<div></div><div class="eixo-col">Juros em corte</div><div></div><div class="eixo-col">Juros em alta</div><div class="eixo-col so">Só a inflação</div>
-<div class="eixo-lin">Inflação subindo</div>{circ("R3")}{seta("R3", "R4", "h")}{circ("R4")}{marg("ITrue", "Inflação subindo", " lin")}
-<div></div>{seta("R3", "R1", "v")}<div class="centro">Na diagonal: {diag1 + diag2} trocas</div>{seta("R4", "R2", "v")}<div></div>
-<div class="eixo-lin">Inflação caindo</div>{circ("R1")}{seta("R1", "R2", "h")}{circ("R2")}{marg("IFalse", "Inflação caindo", " lin")}
-<div class="eixo-lin so">Só os juros</div>{marg("JTrue", "Juros em corte")}<div></div>{marg("JFalse", "Juros em alta")}{marg("total", "Período todo", " lin")}
+    ep = r["eps"][-1]
+    saidas = sorted(((n, b) for (a, b), n in r["trans"].items() if a == reg_h), reverse=True)
+    total = sum(n for n, _ in saidas)
+    li = "".join(f'<li><span class="cor" style="background:var({COR[b]})"></span><div class="destino">{NOME[b]}</div><div class="v">{n} de {total}</div></li>' for n, b in saidas)
+    feitos = sorted(e["corridos"] for e in r["eps"] if e["reg"] == reg_h and not e["aberto"])
+    med = feitos[len(feitos) // 2] if feitos else None
+    lado = f"""<aside class="painel ep-atual" style="--c:var({COR[reg_h]})">
+<div class="kicker">Episódio atual</div>
+<h3>{NOME[reg_h]}</h3>
+<div class="sub">desde {_br(ep["ini"])} · {ep["corridos"]} dias</div>
+<dl class="ep-nums"><div><dt>Ibovespa no episódio</dt><dd>{_pct(ep["ibov_ac"])}</dd></div><div><dt>CDI no episódio</dt><dd>{_pct(ep["cdi_ac"])}</dd></div></dl>
+<p class="nota">Retornos nominais acumulados desde o início do episódio.</p>
+{f'<h4>Duração</h4><p>Os episódios encerrados deste regime duraram {med} dias corridos na mediana.</p>' if med else ''}
+<h4>Para onde este regime foi depois</h4>
+<ul class="destinos">{li}</ul>
+</aside>"""
+    return f"""<div class="diag-wrap">
+<div class="diagrama">
+<div></div><div class="eixo-col">Juros em corte</div><div class="eixo-col">Juros em alta</div>
+<div class="eixo-lin">Inflação subindo</div>{circ("R3")}{circ("R4")}
+<div class="eixo-lin">Inflação caindo</div>{circ("R1")}{circ("R2")}
+</div>
+{lado}
 </div>"""
 
 
@@ -496,70 +557,103 @@ def _tabela_classes(r: dict, c: dict) -> str:
             if not x:
                 cel += "<td>–</td>"
                 continue
-            intens = max(-1.0, min(1.0, x["real"] / 0.2))
-            fundo = f"color-mix(in srgb,var({'--div-neg-2' if intens > 0 else '--div-pos-2'}) {abs(intens) * 38:.0f}%,transparent)"
             vence = f'<div class="pq">{x["vence"]} de {x["n"]} acima do CDI</div>' if k != "cdi" and x["n"] else '<div class="pq">referência</div>' if k == "cdi" else ""
-            cel += f'<td class="{"hoje-col" if reg == reg_h else ""}" style="background:{fundo}"><div class="v">{_pct(x["real"])}</div>{vence}</td>'
+            cel += f'<td class="{"hoje-col" if reg == reg_h else ""}"><div class="v">{_pct(x["real"])}</div>{vence}</td>'
         desde = "" if c["inicio"][k].year <= 2005 else f' <small>desde {c["inicio"][k].year}</small>'
         lin += f"<tr><td>{nome}{desde}</td>{cel}</tr>"
     return f'<div class="tabela-wrap"><table class="classes"><thead><tr><th>Retorno real ao ano</th>{cab}</tr></thead><tbody>{lin}</tbody></table></div>'
 
 
-def _conclusao(r: dict, c: dict) -> str:
-    reg = r["hoje"]["reg"]
+def _conclusao(r: dict, c: dict, reg: str) -> str:
     t = c["tab"][reg]
     ok = [(k, n, t[k]) for k, n in CLASSES if t[k]]
     ordem = sorted(ok, key=lambda x: -x[2]["real"])
     n_eps = len([e for e in r["eps"] if e["reg"] == reg and not e["aberto"]])
-    melhor, segundo, pior = ordem[0], ordem[1], ordem[-1]
     acima = [n for k, n, x in ok if k != "cdi" and x["n"] and x["vence"] / x["n"] > 0.5]
     acima_li = "".join(f"<li>{n}</li>" for n in acima) or "<li>Nenhuma classe</li>"
-    item = lambda rot, x: f'<div><dt>{rot}</dt><dd>{x[1]}</dd><dd class="v">{_pct(x[2]["real"])}</dd></div>'
     return f"""<div class="conclusao" style="--c:var({COR[reg]})">
-<div class="kicker">No regime de hoje</div>
-<h3>{NOME[reg]}</h3>
 <p><b>O que a lógica econômica espera.</b> {LOGICA[reg]}</p>
-<p><b>O que a amostra mostrou</b> nos dias deste regime desde 2005, em {n_eps} episódios encerrados (retorno real ao ano):</p>
-<dl class="conc-dl">{item("Maior retorno", melhor)}{item("Segundo maior", segundo)}{item("Menor retorno", pior)}</dl>
+<p><b>O que a amostra mostrou</b> em {n_eps} episódios encerrados:</p>
+<dl class="conc-dl"><div><dt>Maior retorno real</dt><dd>{ordem[0][1]}</dd></div><div><dt>Menor retorno real</dt><dd>{ordem[-1][1]}</dd></div></dl>
 <p>Ganharam do CDI na maioria dos episódios:</p><ul class="conc-ul">{acima_li}</ul>
-<p class="nota">Quando a lógica e a amostra divergem, a amostra tem poucos episódios e um deles pode dominar a média. Isto descreve o passado e não é recomendação de alocação.</p>
 </div>"""
 
 
+def _favoravel(r: dict, c: dict) -> str:
+    reg_h = r["hoje"]["reg"]
+    escala = max(abs(x["real"]) for reg in REGIMES for x in c["tab"][reg].values() if x) or 0.1
+    abas = "".join(f'<button type="button" role="tab" data-reg="{k}" aria-selected="{"true" if k == reg_h else "false"}" style="--c:var({COR[k]})">'
+                   f'<span class="cor" style="background:var({COR[k]})"></span><span>{NOME[k]}</span>{"<em>hoje</em>" if k == reg_h else ""}</button>' for k in REGIMES)
+    paineis = ""
+    for reg in REGIMES:
+        t = c["tab"][reg]
+        linhas = ""
+        cdi = t["cdi"]["real"] if t["cdi"] else None
+        ref = f'<span class="b-ref" style="left:{50 + cdi / escala * 50:.1f}%"></span>' if cdi is not None else ""
+        for k, nome in sorted(((k, n) for k, n in CLASSES if t[k]), key=lambda kn: -t[kn[0]]["real"]):
+            x = t[k]
+            w = abs(x["real"]) / escala * 50
+            pos = f"left:50%;width:{w:.1f}%" if x["real"] >= 0 else f"left:{50 - w:.1f}%;width:{w:.1f}%"
+            lado = "pos" if x["real"] >= 0 else "neg"
+            vence = "referência" if k == "cdi" else (f"{x['vence']} de {x['n']} acima do CDI" if x["n"] else "–")
+            desde = f'<div class="pq">desde {c["inicio"][k].year}</div>' if c["inicio"][k].year > 2005 else ""
+            linhas += f"""<div class="b-lin{' ref' if k == 'cdi' else ''}"><div class="b-nome"><div>{nome}</div>{desde}</div>
+<div class="b-trilho"><span class="b-zero"></span>{ref}<span class="b-val {lado}" style="{pos}"></span></div><div class="b-v">{_pct(x["real"])}</div><div class="b-cdi">{vence}</div></div>"""
+        paineis += f"""<div class="fav-painel" role="tabpanel" data-reg="{reg}"{'' if reg == reg_h else ' hidden'}>
+<div class="barras"><div class="b-cab"><div></div><div class="b-legenda">Retorno acima da inflação, ao ano</div><div></div><div>Episódios acima do CDI</div></div>{linhas}</div>
+{_conclusao(r, c, reg)}
+</div>"""
+    return f"""<div class="abas-reg" role="tablist">{abas}</div>
+{paineis}
+<p class="nota">A linha tracejada marca o CDI do regime. Isto descreve o passado e não é recomendação de alocação; quando a lógica e a amostra divergem, a amostra tem poucos episódios e um deles pode dominar a média.</p>
+<details class="fav-tabela"><summary>Tabela com os quatro regimes</summary>{_tabela_classes(r, c)}</details>"""
+
+
+SENT_EXPL = {"abaixo_mm200": "Mais ações abaixo da média puxa para pessimismo.",
+             "max_min_52s": "Mais ações na máxima de um ano do que na mínima puxa para otimismo.",
+             "mcclellan_vol": "Volume entrando nas ações que sobem puxa para otimismo.",
+             "baixo_risco_3m": "Ações defensivas ganhando do mercado indicam medo e puxam para pessimismo."}
+
+
 def _sent_html(s: dict | None) -> tuple[str, str]:
-    """(bloco do velocímetro para o topo, seção de detalhe)."""
+    """(painel do termômetro com a conta, seção de histórico)."""
     if not s:
         return "", ""
     a = s["atual"]
     resumo = lambda x: (f"{x['n']} vezes; Ibovespa em média {_pct(x['media'])} nos 60 pregões seguintes, positivo em {_pct(x['positivos'], 0, False)} delas"
                         if x["n"] else "sem ocorrência na amostra")
-    topo = f"""<div class="painel termo">
-<div class="termo-cab"><h3>Sentimento</h3><span class="sub">{_br(a["data"])}</span></div>
-<div class="gauge" id="g-gauge" data-v="{a["valor"]:.1f}"></div>
+    lin = ""
+    for x, (col, _, _, _) in zip(a["comp"], COMPONENTES):
+        contrib = x["contrib"]
+        u = (" " + x["unid"]) if x["unid"] else ""
+        val = "–" if x["valor"] is None else _n(x["valor"], 1) + u
+        med = "–" if x.get("media") is None else _n(x["media"], 1) + u
+        w = 0 if contrib is None else min(abs(contrib) / 2, 1) * 50
+        lado = "pos" if (contrib or 0) > 0 else "neg"
+        lin += f"""<div class="conta-lin"><div class="conta-nome"><div class="nome">{x["nome"]}</div><div class="o-que">{SENT_EXPL[col]}</div></div>
+<div class="conta-num"><div class="rot">Hoje</div><div class="v">{val}</div></div>
+<div class="conta-num"><div class="rot">Média de 2 anos</div><div class="v">{med}</div></div>
+<div class="conta-efeito"><div class="rot">Efeito no índice</div><div class="barra-z"><span class="{lado}" style="width:{w:.0f}%"></span></div><div class="v">{"–" if contrib is None else _n(contrib, 2, True)}</div></div></div>"""
+    topo = f"""<div class="painel sent-painel">
+<div class="termo-cab"><h3>Sentimento das ações</h3><span class="sub">{_br(a["data"])}</span></div>
+<div class="sent-grid">
+<div class="sent-gauge"><div class="gauge" id="g-gauge" data-v="{a["valor"]:.1f}"></div>
 <div class="gauge-leitura"><div class="v">{_n(a["valor"], 0)}</div><div class="zona">{a["zona"]}</div></div>
-<p class="nota">Escala de 0 (pessimismo extremo) a 100 (otimismo extremo), com quatro componentes de preço da B3. O que veio depois dos extremos está na seção de sentimento, mais abaixo.</p>
+<p class="nota">De 0 (pessimismo extremo) a 100 (otimismo extremo). 50 é o comportamento médio dos últimos dois anos.</p></div>
+<div class="sent-conta">
+<h4>Como o índice chega a {_n(a["valor"], 0)}</h4>
+<p class="nota">Cada componente é comparado com a própria média dos últimos dois anos. A distância, em desvios-padrão, é o efeito no índice: positivo puxa para otimismo, negativo para pessimismo.</p>
+{lin}
+<div class="conta-total">
+<div class="passo"><div class="rot">Média dos quatro efeitos</div><div class="v">{_n(a["z"], 2, True)}</div></div><div class="op">→</div>
+<div class="passo"><div class="rot">(média + 2) ÷ 4 × 100</div><div class="v">{_n(a["valor"], 0)}</div></div><div class="op">→</div>
+<div class="passo"><div class="rot">Zona</div><div class="v">{a["zona"]}</div></div>
+</div>
+</div>
+</div>
 </div>"""
-    comp = ""
-    for x in a["comp"]:
-        contrib = x["contrib"] or 0
-        larg = min(abs(contrib) / 2, 1) * 50
-        lado = "pos" if contrib > 0 else "neg"
-        val = "–" if x["valor"] is None else _n(x["valor"], 1) + (" " + x["unid"] if x["unid"] else "")
-        comp += f"""<tr><td>{x["nome"]}{' <small>(invertido)</small>' if x["invertido"] else ''}</td><td>{val}</td><td>{"–" if x["z"] is None else _n(x["z"], 2, True)}</td>
-<td class="barra-z"><span class="{lado}" style="width:{larg:.0f}%"></span></td></tr>"""
     det = f"""<section aria-labelledby="t-sent">
-<h2 id="t-sent">Sentimento: o que cada componente diz</h2>
-<p class="intro">O índice resume quatro medidas de comportamento das 100 ações mais negociadas de cada data. Cada uma vira um z-score contra os últimos {JANELA_Z} pregões (dois anos); as que sobem quando o mercado está defensivo entram com sinal trocado. A média vai para a escala de 0 a 100, cortada em ±2 desvios. Hoje o z-score médio é {_n(a["z"], 2, True)}.</p>
-<div class="sinais">
-<article class="painel"><h3>Componentes hoje</h3>
-<div class="tabela-wrap"><table class="comp"><thead><tr><th>Componente</th><th>Valor</th><th>Z-score</th><th>Puxa para</th></tr></thead><tbody>{comp}</tbody></table></div>
-<p class="nota">Barra azul puxa o índice para otimismo; vermelha, para pessimismo.</p>
-<ul class="lista-comp">
-<li><b>Ações abaixo da média de 200 dias.</b> Amplitude da tendência: quanto maior a fatia abaixo da média, mais disseminada a queda. Entra invertido.</li>
-<li><b>Máximas menos mínimas de 52 semanas.</b> Força: fatia de ações no maior preço de um ano menos a fatia no menor.</li>
-<li><b>Oscilador de volume McClellan.</b> Para onde vai o dinheiro: média exponencial de 19 menos a de 39 pregões do saldo entre o volume das ações que subiram e o das que caíram.</li>
-<li><b>Fator baixo risco em 3 meses.</b> Retorno das ações menos voláteis menos o do universo em 63 pregões. Quando as defensivas ganham, o mercado está com medo; entra invertido.</li>
-</ul></article>
+<h2 id="t-sent">Sentimento: histórico e o que veio depois dos extremos</h2>
 <article class="painel"><h3>Índice desde {s["inicio"].year} e o Ibovespa</h3>
 <div class="legenda"><span><span class="cor" style="background:var(--s7)"></span>Índice de sentimento</span><span><span class="cor" style="background:var(--ink)"></span>Ibovespa (escala log, à direita)</span></div>
 <div class="grafico" id="g-sent"></div>
@@ -567,7 +661,6 @@ def _sent_html(s: dict | None) -> tuple[str, str]:
 <p><b>Depois de otimismo extremo</b> (entrada acima de 85): {resumo(s["otim"])}.</p>
 <p><b>Referência</b>, qualquer dia: Ibovespa em média {_pct(s["base"]["media"])} em 60 pregões, positivo em {_pct(s["base"]["positivos"], 0, False)} das vezes.</p>
 </article>
-</div>
 </section>"""
     return topo, det
 
@@ -589,15 +682,14 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
         f'<td>{_pct(e["ibov_ac"])}</td><td>{_pct(e["cdi_ac"])}</td></tr>' for e in reversed(r["eps"]))
     classes_html = f"""<section aria-labelledby="t-fav">
 <h2 id="t-fav">A que cada regime foi favorável</h2>
-<p class="intro">Retorno anualizado acima do IPCA de cada classe nos dias em que cada regime vigorou, e em quantos episódios encerrados a classe rendeu mais que o CDI. Azul é ganho real; vermelho, perda real. A coluna marcada é o regime de hoje.</p>
-{_tabela_classes(r, c)}
-{_conclusao(r, c)}
+<p class="intro">Escolha um regime. As barras mostram quanto cada classe rendeu acima da inflação, por ano, somando todos os dias em que o regime vigorou desde 2005; à direita, em quantos episódios encerrados a classe ganhou do CDI. Azul é ganho real; vermelho, perda real.</p>
+{_favoravel(r, c)}
 </section>""" if c else ""
     emp_html = f"""<section aria-labelledby="t-emp">
-<h2 id="t-emp">Uma empresa: contabilidade e crédito</h2>
-<p class="intro">Escolha uma das {len(emp["lista"])} companhias abertas que têm debêntures com spread no Grafo de Crédito. A ficha junta os indicadores de qualidade contábil do painel de lucros (balanços de 12 meses até {emp["periodo"] and date.fromisoformat(emp["periodo"]).strftime("%m/%Y")}) com o spread de cada debênture contra os pares e a variação em 21 pregões. Ferramenta de estudo: a lista está em ordem alfabética e não há ranking.</p>
+<h2 id="t-emp">Uma empresa: crédito e contabilidade</h2>
+<p class="intro">Escolha uma empresa ou um banco. A informação principal é o spread das debêntures contra os pares: acima dos pares, o mercado cobra mais risco do que cobra do grupo comparável; abaixo, menos. Ao lado, a contabilidade: M-Score, accrual e Altman para as {emp["n_emp"]} companhias não financeiras (balanços de 12 meses até {emp["periodo"] and date.fromisoformat(emp["periodo"]).strftime("%m/%Y")}); sinais CAMELS para os {emp["n_banco"]} bancos dos segmentos S1 e S2 (IF.data de {emp["data_base"]}); e as {emp["n_fin"]} financeiras com debêntures no Grafo. A lista está em ordem alfabética e não há ranking.</p>
 <div class="painel empresa">
-<label class="campo-emp"><span>Empresa</span><input id="e-busca" list="e-lista" placeholder="Digite o nome ou o código" autocomplete="off"><datalist id="e-lista"></datalist></label>
+<label class="campo-emp"><span>Empresa</span><input id="e-busca" list="e-lista" placeholder="Digite o nome, o código ou o banco" autocomplete="off"><datalist id="e-lista"></datalist></label>
 <div id="e-ficha"></div>
 </div>
 </section>""" if emp else ""
@@ -611,15 +703,19 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <section aria-labelledby="t-onde">
 <h2 id="t-onde">Onde estamos</h2>
 <div class="onde">
-<div class="painel termo">
+<div class="painel">
 <div class="termo-cab"><h3>Regime macro</h3><span class="sub">{_br(h['d'])}</span></div>
+<div class="onde-reg">
 <div class="grafico mapa" id="g-mapa"></div>
+<div class="onde-info">
 <div class="termo-leitura" style="--c:var({COR[reg]})"><span class="cor grande" style="background:var({COR[reg]})"></span><div><div class="nome">{NOME[reg]}</div><div class="sub">desde {_br(ep_atual['ini'])} · {ep_atual['corridos']} dias</div></div></div>
 <dl class="mini-tiles">
-<div><dt>LTN 1 ano − Selic</dt><dd>{_n(spread, 2, True)} p.p.</dd><dd class="sub">{_n(ref['ltn'], 2)}% contra {_n(ref['selic'], 2)}%. {vira_j}</dd></div>
-<div><dt>IPCA 12 meses − 3 anos</dt><dd>{_n(gap, 2, True)} p.p.</dd><dd class="sub">{_n(h['i12'] * 100, 2)}% contra {_n(h['i36'] * 100, 2)}% ao ano, até {h['mes']:%m/%Y}.</dd></div>
+<div><dt>Juros: LTN 1 ano − Selic</dt><dd>{_n(spread, 2, True)} p.p.</dd><dd class="sub">{_n(ref['ltn'], 2)}% contra {_n(ref['selic'], 2)}%. {vira_j}</dd></div>
+<div><dt>Inflação: IPCA 12 meses − 3 anos</dt><dd>{_n(gap, 2, True)} p.p.</dd><dd class="sub">{_n(h['i12'] * 100, 2)}% contra {_n(h['i36'] * 100, 2)}% ao ano, até {h['mes']:%m/%Y}.</dd></div>
 </dl>
-<p class="nota">Cada ponto é uma semana desde 2005, na cor do regime em que ela estava; a linha liga as últimas 52 semanas até o ponto grande, que é hoje. Na faixa cinza (LTN a menos de 0,5 p.p. da Selic), o sinal de juros mantém o estado anterior, por isso um ponto pode estar no lado esquerdo e ainda contar como alta.</p>
+<p class="nota">Como ler: o eixo horizontal é o sinal de juros (à esquerda, o mercado espera cortes; à direita, altas); o vertical, o de inflação (acima, a inflação de 12 meses passa da tendência de 3 anos). Pontos coloridos são semanas desde 2005; a linha preta é o último ano, do círculo vazio até hoje. Na faixa cinza o sinal de juros mantém o estado anterior.</p>
+</div>
+</div>
 </div>
 {s_topo}
 </div>
@@ -627,9 +723,9 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 
 <section aria-labelledby="t-diag">
 <h2 id="t-diag">Os quatro regimes</h2>
-<p class="intro">Colunas pelo sinal de juros, linhas pelo de inflação. Em cada círculo, o Ibovespa e o CDI acima do IPCA nos dias daquele regime, de {_br(r['primeiro'])} até o último IPCA publicado ({r['ultimo_ipca']:%m/%Y}). As setas contam quantas vezes um regime virou o vizinho; nas margens, cada sinal sozinho.</p>
+<p class="intro">Colunas pelo sinal de juros, linhas pelo de inflação. Cada círculo resume todos os dias em que aquele regime vigorou de {_br(r['primeiro'])} até o último IPCA publicado ({r['ultimo_ipca']:%m/%Y}), somando os vários episódios, não só o último. O número grande é o retorno do Ibovespa acima da inflação, ao ano, nesses dias. O quadro ao lado é o episódio de hoje.</p>
 {_diagrama(r)}
-<p class="nota">Retornos anualizados por 252 dias úteis, sem dividendos no Ibovespa (índice de preço). Os números mudam com poucos episódios.</p>
+<p class="nota">Retornos anualizados por 252 dias úteis, sem dividendos no Ibovespa (índice de preço). A tabela de todos os episódios está mais abaixo.</p>
 </section>
 
 {classes_html}
@@ -693,6 +789,7 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <h3>Camada 3: empresa</h3>
 <ol>
 <li><b>Contabilidade.</b> M-Score de Beneish (alerta acima de {_n(emp["limiar"] if emp else -1.78, 2)}), accrual ratio e Z-Score de Altman, do painel de qualidade dos lucros (beneish.alissonprata.io).</li>
+<li><b>Bancos.</b> Sinais inspirados no CAMELS do painel de bancos (IF.data do Banco Central), para os conglomerados prudenciais dos segmentos S1 e S2: Basileia, capital principal, ativos problemáticos, inadimplência, cobertura, custo do risco, ROE, resultado não recorrente, liquidez e crédito sobre depósitos, no período contra o mesmo período do ano anterior, com o alerta e os sinais do painel. Bancos não emitem debêntures (captam por letra financeira e CDB), por isso não têm leitura de spread. A Cielo aparece com os indicadores do conglomerado prudencial; Itaúsa, Qualicorp e Wiz, só com o spread.</li>
 <li><b>Crédito.</b> Debêntures da própria empresa (mesma raiz de CNPJ) no Grafo de Crédito: spread sobre a curva, spread justo pelos pares de setor, prazo e indexador, desvio em pontos-base e em desvios-padrão, e variação do spread em 21 pregões. Leitura: desvio de até 1 desvio-padrão é "em linha com os pares"; variação acima de 15 pontos em 21 pregões é abertura, acima de 40 é abertura forte.</li>
 </ol>
 <h3>Limites</h3>
@@ -735,10 +832,10 @@ CSS = """
 .cor{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;margin-right:8px;vertical-align:middle}
 .cor.grande{width:16px;height:16px;margin:3px 0 0}
 .faixa{width:14px;height:10px;border-radius:3px;display:inline-block;opacity:.35}
-.onde{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.onde{display:grid;gap:16px}
 .termo{display:flex;flex-direction:column}
 .termo-cab{display:flex;justify-content:space-between;align-items:baseline}.termo-cab .sub{font-size:.78rem;color:var(--ink-3)}
-.grafico.mapa{height:330px}
+.grafico.mapa{height:440px}
 .termo-leitura{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,transparent)}
 .termo-leitura .nome{font-size:1.1rem;font-weight:600}.termo-leitura .sub{font-size:.8rem;color:var(--ink-3)}
 .mini-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
@@ -748,7 +845,7 @@ CSS = """
 .gauge{height:200px;margin-top:6px}.gauge svg{width:100%;height:100%;display:block}
 .gauge-leitura{text-align:center;margin-top:-6px}.gauge-leitura .v{font-size:2.2rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
 .gauge-leitura .zona{font-size:1rem;font-weight:600;color:var(--ink-2)}
-.diagrama{display:grid;grid-template-columns:auto minmax(0,1fr) 64px minmax(0,1fr) minmax(0,.8fr);gap:8px;align-items:center}
+.diagrama{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:14px 18px;align-items:center}
 .eixo-col{text-align:center;font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
 .eixo-lin{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
 .so{color:var(--ink-3);font-weight:500}
@@ -815,14 +912,94 @@ CSS = """
 .episodios .tabela-wrap{margin-top:12px;max-height:520px;overflow-y:auto}
 .metodo-reg ol,.metodo-reg ul{font-size:.88rem;color:var(--ink-2);padding-left:1.2rem;margin:.4rem 0 0}.metodo-reg li{margin:.4rem 0}
 .metodo-reg li b{color:var(--ink)}.metodo-reg h3{margin-top:1.1rem}
-@media (max-width:900px){.onde{grid-template-columns:1fr}}
+.onde-reg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:4px}
+.onde-info .termo-leitura{margin-top:0}
+.grafico .quad-g{font-size:12px;font-weight:700;font-family:Inter,system-ui,sans-serif}.grafico .quad-g.pq{font-size:9.5px}
+.grafico .hoje-mapa{font-size:13px;font-weight:700;font-family:Inter,system-ui,sans-serif}
+.grafico .rot-mapa{font-size:11px;font-family:Inter,system-ui,sans-serif}
+.sent-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.8fr);gap:28px;align-items:start}
+.sent-conta h4,.ep-atual h4,.bloco h4{font-family:Inter,system-ui,sans-serif;font-size:.95rem;font-weight:600;margin:0 0 .3rem}
+.sent-conta>.nota{margin:0 0 8px}
+.conta-lin{display:grid;grid-template-columns:minmax(0,1.7fr) 72px 96px minmax(0,1.2fr);gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.conta-nome .nome{font-size:.88rem;font-weight:600}.conta-nome .o-que{font-size:.76rem;color:var(--ink-3)}
+.conta-num .rot,.conta-efeito .rot,.passo .rot{font-size:.68rem;color:var(--ink-3)}
+.conta-num .v{font-size:.95rem;font-variant-numeric:tabular-nums}
+.conta-efeito .v{font-size:.95rem;font-weight:600;font-variant-numeric:tabular-nums}
+.conta-efeito .barra-z{width:100%;height:16px;margin:2px 0}
+.conta-efeito .barra-z::before{top:0;bottom:0}.conta-efeito .barra-z span{top:3px}
+.conta-total{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding:10px 12px;background:var(--surface-2);border-radius:12px}
+.passo .v{font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}.op{color:var(--ink-3);font-size:1.1rem}
+.diag-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.diagrama .circ{max-width:230px}
+.ep-atual{border-top:4px solid var(--c)}
+.ep-atual .kicker{margin-bottom:2px}.ep-atual h3{margin:0}.ep-atual .sub{font-size:.8rem;color:var(--ink-3)}
+.ep-atual h4{margin-top:14px}
+.ep-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.ep-nums div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0}
+.ep-nums dt{font-size:.72rem;color:var(--ink-3)}.ep-nums dd{margin:0;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums}
+.destinos{list-style:none;padding:0;margin:6px 0 0}
+.destinos li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.destinos li:last-child{border-bottom:0}.destinos .destino{flex:1}.destinos .v{font-weight:600;font-variant-numeric:tabular-nums}
+.abas-reg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.abas-reg button{font:inherit;font-size:.84rem;display:inline-flex;align-items:center;gap:2px;cursor:pointer;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 12px;min-height:36px}
+.abas-reg button[aria-selected="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface));color:var(--ink);font-weight:600}
+.abas-reg em{font-style:normal;font-size:.68rem;font-weight:600;background:var(--ink);color:var(--surface);border-radius:999px;padding:1px 7px;margin-left:6px}
+.barras{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--sombra)}
+.b-cab,.b-lin{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2.2fr) 64px minmax(0,1fr);gap:4px 14px;align-items:center}
+.b-cab{font-size:.68rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--line-2)}
+.b-cab .b-legenda{text-align:center}
+.b-lin{padding:8px 0;border-bottom:1px solid var(--line)}.b-lin:last-child{border-bottom:0}
+.b-nome{font-size:.88rem}.b-nome .pq{font-size:.7rem;color:var(--ink-3)}
+.b-lin.ref .b-nome{color:var(--ink-3)}
+.b-trilho{position:relative;height:22px}
+.b-zero{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line-2)}
+.b-ref{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--ink-3)}
+.b-val{position:absolute;top:4px;height:14px;border-radius:3px}
+.b-val.pos{background:var(--div-neg-2)}.b-val.neg{background:var(--div-pos-2)}
+.b-lin.ref .b-val{opacity:.45}
+.b-v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;font-size:.9rem}
+.b-cdi{font-size:.78rem;color:var(--ink-2)}
+.fav-tabela{margin-top:12px}.fav-tabela summary{cursor:pointer;font-size:.88rem;color:var(--ink-2)}
+.fav-tabela .tabela-wrap{margin-top:10px}
+.conc-dl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.ficha-grade{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}.ficha-grade.um{grid-template-columns:1fr}
+.bloco{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.bloco>p{font-size:.86rem;color:var(--ink-2);margin:.6rem 0 0}
+.veredito{border-left:4px solid var(--line-2);border-radius:10px;background:var(--surface);padding:10px 12px;margin:8px 0 10px}
+.veredito .v{font-size:1.2rem;font-weight:700}
+.veredito p{font-size:.86rem;color:var(--ink-2);margin:.3rem 0 0}.veredito p.nota{font-size:.76rem;color:var(--ink-3)}
+.veredito.acima{border-left-color:var(--div-pos-2)}.veredito.acima .v{color:var(--div-pos-2)}
+.veredito.abaixo{border-left-color:var(--div-neg-2)}.veredito.abaixo .v{color:var(--div-neg-2)}
+.veredito.linha{border-left-color:var(--ink-3)}
+.debs td{vertical-align:middle}.debs .cod{font-weight:600}.debs .pq{font-size:.68rem;color:var(--ink-3)}
+.trilho-cel{min-width:90px;width:22%}.debs td,.debs th{padding-left:5px;padding-right:5px}
+.sp-trilho{position:relative;height:16px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.sp-seg{position:absolute;top:7px;height:3px;border-radius:2px}
+.sp-seg.acima{background:var(--div-pos-2)}.sp-seg.abaixo{background:var(--div-neg-2)}
+.sp-pt{position:absolute;top:3px;width:10px;height:10px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+.sp-par{position:absolute;top:3px;width:9px;height:9px;border:2px solid var(--ink-2);background:var(--surface);transform:translateX(-50%) rotate(45deg)}
+.legenda-sp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.legenda-sp .mini{position:static;transform:none;display:inline-block}.legenda-sp .sp-par.mini{transform:rotate(45deg)}
+.selo-sp{display:inline-block;font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.selo-sp.acima{background:color-mix(in srgb,var(--div-pos-2) 18%,transparent);color:var(--div-pos-2)}
+.selo-sp.abaixo{background:color-mix(in srgb,var(--div-neg-2) 18%,transparent);color:var(--div-neg-2)}
+.selo-sp.linha{background:var(--surface-2);color:var(--ink-2)}
+.camels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:8px;margin-top:8px}
+.cm{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cm .letra{position:absolute;top:8px;right:10px;font-size:.66rem;font-weight:700;color:var(--ink-3)}
+.cm .rot{font-size:.72rem;color:var(--ink-3);padding-right:14px}.cm .v{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}
+.cm .sub{font-size:.7rem;color:var(--ink-3)}
+.cm .v.ok{color:var(--div-neg-2)}.cm .v.alerta{color:var(--div-pos-2)}
+@media (max-width:900px){.onde-reg,.sent-grid,.diag-wrap,.ficha-grade{grid-template-columns:1fr}}
+
 @media (max-width:700px){
- .diagrama{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 8px}
- .diagrama>div:empty,.diagrama .so,.diagrama .eixo-lin,.diagrama .seta,.diagrama .centro,.diagrama .marg.lin{display:none}
- .circ{padding:10px}.circ .nome{font-size:.72rem}.circ .grande{font-size:1.2rem;margin-top:2px}.circ .linha{font-size:.62rem}.circ .rot{font-size:.58rem}
- .circ .linha{display:none}.circ .mini{gap:8px;margin:4px 0 0}.circ .mini b{font-size:.75rem}
- .classes td{white-space:normal;min-width:78px}.aqui{font-size:.6rem;padding:2px 8px}
- .marg .v{font-size:.95rem}.mini-tiles{grid-template-columns:1fr}
+ .diagrama{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px 8px}
+ .circ{padding:10px}.circ .nome{font-size:.72rem}.circ .grande{font-size:1.25rem;margin-top:2px}.circ .rot{font-size:.58rem}.circ .linha{font-size:.6rem}
+ .aqui{font-size:.6rem;padding:2px 8px}.mini-tiles{grid-template-columns:1fr}.grafico.mapa{height:340px}
+ .circ .linha{display:none}.trilho-cel,.debs th:nth-child(4),.debs td:nth-child(6),.debs th:nth-child(6){display:none}.selo-sp,.debs td,.debs th{white-space:normal}.selo-sp{border-radius:6px}.debs td,.debs th{padding-left:4px;padding-right:4px}
+ .conta-lin{grid-template-columns:1fr 1fr}.conta-nome,.conta-efeito{grid-column:1 / -1}
+ .b-lin,.b-cab{grid-template-columns:minmax(0,1fr) 62px;row-gap:2px}.b-trilho{grid-column:1 / -1;grid-row:2}.b-cdi,.b-cab>div:last-child,.b-cab>div:first-child{display:none}
+ .b-cab .b-legenda{grid-column:1 / -1}
 }
 """
 
@@ -908,36 +1085,44 @@ function eixoAnos(g, ds, x, H, W) {
 
 function mapa() {
   const box = document.getElementById('g-mapa'); if (!box) return; box.textContent = '';
-  const W = box.clientWidth, H = box.clientHeight, m = {l: 40, r: 10, t: 10, b: 34};
+  const W = box.clientWidth, H = box.clientHeight, m = {l: 46, r: 14, t: 14, b: 42};
   const pts = DADOS.d.map((d, i) => ({d, x: DADOS.ltn[i] == null ? null : DADOS.ltn[i] - DADOS.selic[i], y: DADOS.i12[i] - DADOS.i36[i], r: DADOS.reg[i]})).filter(p => p.x != null);
-  const lim = (a, q) => { const s = a.map(Math.abs).sort((u, v) => u - v); return Math.max(1, s[Math.floor(s.length * q)]) * 1.08; };
-  const lx = lim(pts.map(p => p.x), 0.98), ly = lim(pts.map(p => p.y), 0.98);
+  const lim = (a, q) => { const s = a.map(Math.abs).sort((u, v) => u - v); return Math.max(1.5, s[Math.floor(s.length * q)]) * 1.1; };
+  const lx = lim(pts.map(p => p.x), 0.97), ly = lim(pts.map(p => p.y), 0.97);
   const x = v => m.l + (W - m.l - m.r) * (Math.max(-lx, Math.min(lx, v)) + lx) / (2 * lx);
   const y = v => m.t + (H - m.t - m.b) * (1 - (Math.max(-ly, Math.min(ly, v)) + ly) / (2 * ly));
   const svg = el('svg', {width: W, height: H, role: 'img'});
-  const cw = (W - m.l - m.r) / 2, ch = (H - m.t - m.b) / 2;
+  const cw = (W - m.l - m.r) / 2, ch = (H - m.t - m.b) / 2, pequeno = W < 560;
   [['R3', m.l, m.t], ['R4', m.l + cw, m.t], ['R1', m.l, m.t + ch], ['R2', m.l + cw, m.t + ch]].forEach(([k, x0, y0]) => {
-    svg.appendChild(el('rect', {x: x0, y: y0, width: cw, height: ch, fill: css(CORES[k]), opacity: 0.08}));
+    svg.appendChild(el('rect', {x: x0, y: y0, width: cw, height: ch, fill: css(CORES[k]), opacity: 0.14}));
     const esq = k === 'R3' || k === 'R1', cima = k === 'R3' || k === 'R4';
-    svg.appendChild(texto('text', {x: esq ? x0 + 8 : x0 + cw - 8, y: cima ? y0 + 16 : y0 + ch - 8, 'text-anchor': esq ? 'start' : 'end', class: 'quad', fill: css(CORES[k])}, TXT[k]));
+    const t1 = texto('text', {x: esq ? x0 + 10 : x0 + cw - 10, y: cima ? y0 + 20 : y0 + ch - 24, 'text-anchor': esq ? 'start' : 'end', class: 'quad-g' + (pequeno ? ' pq' : ''), fill: css(CORES[k])}, k === 'R3' || k === 'R4' ? TXT.subindo : TXT.caindo);
+    const t2 = texto('text', {x: esq ? x0 + 10 : x0 + cw - 10, y: cima ? y0 + (pequeno ? 32 : 36) : y0 + ch - 8, 'text-anchor': esq ? 'start' : 'end', class: 'quad-g' + (pequeno ? ' pq' : ''), fill: css(CORES[k])}, esq ? TXT.corte : TXT.alta);
+    svg.append(t1, t2);
   });
-  svg.appendChild(el('rect', {x: x(-0.5), y: m.t, width: x(0.5) - x(-0.5), height: H - m.t - m.b, fill: css('--ink-3'), opacity: 0.1}));
+  svg.appendChild(el('rect', {x: x(-0.5), y: m.t, width: x(0.5) - x(-0.5), height: H - m.t - m.b, fill: css('--ink-3'), opacity: 0.12}));
   const g = el('g', {class: 'eixo'});
-  g.appendChild(el('line', {class: 'grade', x1: x(0), x2: x(0), y1: m.t, y2: H - m.b}));
-  g.appendChild(el('line', {class: 'grade', x1: m.l, x2: W - m.r, y1: y(0), y2: y(0)}));
-  [-Math.floor(lx), 0, Math.floor(lx)].forEach(v => g.appendChild(texto('text', {x: x(v), y: H - m.b + 14, 'text-anchor': 'middle'}, fmt(v, 0, true))));
-  [-Math.floor(ly), 0, Math.floor(ly)].forEach(v => g.appendChild(texto('text', {x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end'}, fmt(v, 0, true))));
-  g.appendChild(texto('text', {x: (m.l + W - m.r) / 2, y: H - 4, 'text-anchor': 'middle'}, TXT.eixoX));
+  g.appendChild(el('line', {x1: x(0), x2: x(0), y1: m.t, y2: H - m.b, stroke: css('--ink-3'), 'stroke-width': 1.2}));
+  g.appendChild(el('line', {x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: css('--ink-3'), 'stroke-width': 1.2}));
+  for (let v = -Math.floor(lx); v <= Math.floor(lx); v++) g.appendChild(texto('text', {x: x(v), y: H - m.b + 16, 'text-anchor': 'middle'}, fmt(v, 0, true)));
+  for (let v = -Math.floor(ly); v <= Math.floor(ly); v++) g.appendChild(texto('text', {x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end'}, fmt(v, 0, true)));
+  g.appendChild(texto('text', {x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle'}, TXT.eixoX));
   g.appendChild(texto('text', {x: 12, y: (m.t + H - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})`}, TXT.eixoY));
   svg.appendChild(g);
-  pts.forEach(p => svg.appendChild(el('circle', {cx: x(p.x), cy: y(p.y), r: 2.2, fill: css(CORES[p.r]), opacity: 0.28})));
+  const hist = pts.slice(0, -52);
+  hist.forEach((p, i) => { if (i % 2 === 0) svg.appendChild(el('circle', {cx: x(p.x), cy: y(p.y), r: pequeno ? 2 : 2.6, fill: css(CORES[p.r]), opacity: 0.45})); });
   const rast = pts.slice(-52);
   let d = ''; rast.forEach((p, i) => d += (i ? 'L' : 'M') + x(p.x).toFixed(1) + ',' + y(p.y).toFixed(1));
-  svg.appendChild(el('path', {d, class: 'linha', stroke: css('--ink'), 'stroke-width': 1.4, opacity: 0.7}));
-  rast.forEach((p, i) => svg.appendChild(el('circle', {cx: x(p.x), cy: y(p.y), r: 2.6, fill: css('--ink'), opacity: 0.25 + 0.6 * i / rast.length})));
+  svg.appendChild(el('path', {d, fill: 'none', stroke: css('--ink'), 'stroke-width': 2.2, 'stroke-linejoin': 'round', opacity: 0.85}));
+  rast.forEach(p => svg.appendChild(el('circle', {cx: x(p.x), cy: y(p.y), r: 3, fill: css('--ink')})));
+  const p0 = rast[0];
+  svg.appendChild(el('circle', {cx: x(p0.x), cy: y(p0.y), r: 5, fill: css('--surface'), stroke: css('--ink'), 'stroke-width': 2}));
+  svg.appendChild(texto('text', {x: x(p0.x), y: y(p0.y) - 10, 'text-anchor': 'middle', class: 'rot-mapa', fill: css('--ink-2')}, dataTxt(p0.d)));
   const h = pts[pts.length - 1];
+  svg.appendChild(el('circle', {cx: x(h.x), cy: y(h.y), r: 17, fill: css(CORES[h.r]), opacity: 0.25}));
   svg.appendChild(el('circle', {cx: x(h.x), cy: y(h.y), r: 9, fill: css(CORES[h.r]), stroke: css('--surface'), 'stroke-width': 3}));
-  svg.appendChild(texto('text', {x: x(h.x), y: y(h.y) - 14, 'text-anchor': 'middle', class: 'quad', fill: css('--ink')}, TXT.hoje));
+  const tx = x(h.x) > W - 120 ? x(h.x) - 22 : x(h.x) + 22;
+  svg.appendChild(texto('text', {x: tx, y: y(h.y) - 14, 'text-anchor': x(h.x) > W - 120 ? 'end' : 'start', class: 'hoje-mapa', fill: css('--ink')}, TXT.hoje));
   box.appendChild(svg);
   const dc = dica(box);
   svg.addEventListener('mousemove', ev => {
@@ -955,7 +1140,7 @@ function mapa() {
 function gauge() {
   const box = document.getElementById('g-gauge'); if (!box) return; box.textContent = '';
   const v = +box.dataset.v, W = box.clientWidth, H = box.clientHeight;
-  const cx = W / 2, cy = H - 14, R = Math.min(W / 2 - 16, H - 30), r0 = R * 0.66;
+  const cx = W / 2, cy = H - 14, R = Math.min(W / 2 - 34, H - 30), r0 = R * 0.66;
   const ang = p => Math.PI * (1 - p / 100);
   const pt = (p, rr) => [cx + rr * Math.cos(ang(p)), cy - rr * Math.sin(ang(p))];
   const arco = (a, b, cor, op) => {
@@ -1009,61 +1194,142 @@ function grafSent() {
 }
 
 const LEIT = {
-  spAcima: 'paga acima dos pares: o mercado cobra um prêmio por um risco que o grupo comparável não tem.',
-  spLinha: 'paga em linha com os pares de setor, prazo e indexador.',
-  spAbaixo: 'paga abaixo dos pares: o mercado vê este crédito como mais seguro que o do grupo comparável.',
+  credTit: 'Crédito: spread contra os pares', contTit: 'Contabilidade', camTit: 'CAMELS: o período atual contra o mesmo período um ano antes',
+  acima: 'Acima dos pares', linha: 'Em linha com os pares', abaixo: 'Abaixo dos pares',
+  spAcima: 'Na mediana das debêntures, a empresa paga mais que os pares de setor, prazo e indexador: o mercado cobra um prêmio por um risco que o grupo comparável não tem.',
+  spLinha: 'Na mediana das debêntures, a empresa paga o mesmo que os pares de setor, prazo e indexador: o mercado vê o risco como o do grupo.',
+  spAbaixo: 'Na mediana das debêntures, a empresa paga menos que os pares de setor, prazo e indexador: o mercado vê este crédito como mais seguro que o do grupo.',
+  regra: 'Acima ou abaixo quando a diferença passa de 1 desvio-padrão dos pares.',
   abreForte: 'O spread abriu mais de 40 pontos em 21 pregões, movimento que costuma acompanhar notícia ou estresse.',
   abre: 'O spread abriu entre 15 e 40 pontos em 21 pregões.',
   fecha: 'O spread fechou mais de 15 pontos em 21 pregões.',
   estavel: 'O spread ficou estável em 21 pregões (menos de 15 pontos).',
   semHist: 'Sem histórico de 21 pregões para medir a variação.',
   semPreco: 'As debêntures desta empresa não têm spread calculado no Grafo de Crédito hoje.',
-  contAlerta: 'A contabilidade acende alerta',
-  contOk: 'A contabilidade não acende alerta',
+  semDeb: 'Bancos não emitem debêntures: captam por letra financeira e CDB, que não estão no Grafo de Crédito. Sem leitura de spread.',
+  semCont: 'Sem indicador contábil nesta página: o M-Score não se aplica a financeiras, e esta empresa não está no IF.data do Banco Central.',
+  contAlerta: 'A contabilidade acende alerta.', contOk: 'A contabilidade não acende alerta.',
   ambosOk: 'Os dois lados contam a mesma história: balanço sem alerta e crédito sem prêmio fora do normal.',
   soCont: 'O alerta está só na contabilidade: o mercado de crédito não cobra prêmio extra. Ou o sinal contábil é ruído (aquisição, mudança de critério), ou o crédito ainda não precificou.',
   soCred: 'O alerta está só no crédito: o balanço não mostra problema, mas o mercado cobra prêmio ou abriu o spread. Vale procurar o que o balanço ainda não mostra (liquidez, evento, governança, notícia).',
   ambos: 'Os dois lados acendem alerta ao mesmo tempo, a combinação que mais pede atenção no estudo.',
-  mscore: 'M-Score', limiar: 'limiar', accrual: 'Accrual ratio', altman: 'Z-Score de Altman', debs: 'Debêntures',
-  codigo: 'Código', indexador: 'Indexador', venc: 'Vencimento', garantia: 'Garantia', spread: 'Spread (bps)', justo: 'Justo pelos pares',
-  desvio: 'Desvio (bps)', dp: 'Em desvios', d21: 'Variação 21 pregões', credito: 'Crédito.', contab: 'Contabilidade.', junto: 'Juntos.',
-  mediana: 'Na mediana das debêntures, a empresa', acimaLim: 'acima do limiar, padrão associado a lucro manipulado', abaixoLim: 'abaixo do limiar',
-  zonaTxt: 'Zona de Altman:', qualTxt: 'Qualidade dos lucros:'};
+  junto: 'Juntos.',
+  mscore: 'M-Score', accrual: 'Accrual ratio', altman: 'Z-Score de Altman',
+  codigo: 'Código', vence: 'vence em', spread: 'Spread', pares: 'Pares', dpSigla: 'desvios', leitura: 'Leitura', d21: '21 pregões', bps: 'bps',
+  acimaLim: 'acima do limiar de Beneish, padrão associado a lucro manipulado', abaixoLim: 'abaixo do limiar de Beneish',
+  zonaTxt: 'Zona de Altman:', qualTxt: 'Qualidade dos lucros:', alertaPainel: 'Alerta do painel:',
+  hoje: 'Período atual', antes: 'Um ano antes', medPares: 'Mediana do tipo:', sinais: 'Sinais acesos', nenhum: 'Nenhum sinal aceso.',
+  motivo: 'Sem avaliação completa no painel de bancos:', segmento: 'Segmento'};
+const SINAL = {ipr: 'Provisão caiu sem queda do risco', ico: 'Cobertura das perdas caiu', iap: 'Ativos problemáticos subindo',
+  icc: 'Carteira crescendo rápido', vrn: 'Lucro mais dependente de resultado não recorrente', ica: 'Capital caindo perto do mínimo',
+  bpm: 'Basileia perto do mínimo', bas: 'Capital abaixo do mínimo'};
+// [campo, rótulo, letra do CAMELS, maior é melhor, formato]
+const CAMELS = [['basileia', 'Índice de Basileia', 'C', 1, 'p'], ['capital_principal', 'Capital principal', 'C', 1, 'p'],
+  ['problematicos', 'Ativos problemáticos / carteira', 'A', -1, 'p'], ['inadimplencia', 'Inadimplência / carteira', 'A', -1, 'p'],
+  ['cobertura', 'Cobertura das perdas', 'A', 1, 'x'], ['custo_risco', 'Custo do risco', 'A', -1, 'p'],
+  ['roe', 'ROE', 'E', 1, 'p'], ['nao_recorrente', 'Não recorrente / receita', 'E', -1, 'p'],
+  ['liquidez', 'Liquidez', 'L', 1, 'p'], ['credito_depositos', 'Crédito / depósitos', 'L', -1, 'x']];
+
+const novo = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const mediana = xs => { const s = xs.filter(v => v != null).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
+
+function blocoCredito(e) {
+  const B = novo('div', 'bloco');
+  B.appendChild(novo('h4', '', LEIT.credTit));
+  if (!e.deb.length) { B.appendChild(novo('p', 'nota', LEIT.semDeb)); return [B, null]; }
+  const med = mediana(e.deb.map(d => d.dp));
+  if (med == null) { B.appendChild(novo('p', 'nota', LEIT.semPreco)); return [B, null]; }
+  const cls = med >= 1 ? 'acima' : med <= -1 ? 'abaixo' : 'linha';
+  const ver = novo('div', 'veredito ' + cls);
+  ver.append(novo('div', 'v', LEIT[cls]), novo('p', '', med >= 1 ? LEIT.spAcima : med <= -1 ? LEIT.spAbaixo : LEIT.spLinha), novo('p', 'nota', LEIT.regra));
+  B.appendChild(ver);
+  const vals = e.deb.flatMap(d => [d.sp, d.j]).filter(v => v != null), lo = Math.min(0, ...vals), hi = Math.max(...vals) * 1.08 || 1;
+  const pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + '%';
+  const w = novo('div', 'tabela-wrap'), t = novo('table', 'debs'), th = t.createTHead().insertRow();
+  [LEIT.codigo, LEIT.spread, LEIT.pares, '', LEIT.leitura, LEIT.d21].forEach(c => th.appendChild(novo('th', '', c)));
+  const tb = t.createTBody();
+  e.deb.forEach(d => {
+    const r = tb.insertRow(), c0 = r.insertCell();
+    c0.append(novo('div', 'cod', d.c), novo('div', 'pq', d.ix + ' · ' + LEIT.vence + ' ' + d.v.slice(0, 4)));
+    r.insertCell().textContent = d.sp == null ? '–' : fmt(d.sp, 0);
+    r.insertCell().textContent = d.j == null ? '–' : fmt(d.j, 0);
+    const cb = r.insertCell(); cb.className = 'trilho-cel';
+    if (d.sp != null && d.j != null) {
+      const tr = novo('div', 'sp-trilho'), a = Math.min(d.sp, d.j), b = Math.max(d.sp, d.j);
+      const seg = novo('span', 'sp-seg ' + (d.sp > d.j ? 'acima' : 'abaixo')); seg.style.left = pos(a); seg.style.width = ((b - a) / (hi - lo) * 100).toFixed(1) + '%';
+      const pj = novo('span', 'sp-par'); pj.style.left = pos(d.j);
+      const ps = novo('span', 'sp-pt'); ps.style.left = pos(d.sp);
+      tr.append(seg, pj, ps); cb.appendChild(tr);
+    }
+    const cl = r.insertCell();
+    if (d.dp != null) { const k = d.dp >= 1 ? 'acima' : d.dp <= -1 ? 'abaixo' : 'linha'; cl.appendChild(novo('span', 'selo-sp ' + k, LEIT[k])); cl.appendChild(novo('div', 'pq', (d.dv == null ? '' : fmt(d.dv, 0, true) + ' ' + LEIT.bps + ' · ') + fmt(d.dp, 1, true) + ' ' + LEIT.dpSigla)); }
+    else cl.textContent = '–';
+    r.insertCell().textContent = d.d21 == null ? '–' : fmt(d.d21, 0, true);
+  });
+  w.appendChild(t); B.appendChild(w);
+  B.appendChild(novo('p', 'nota legenda-sp', ''));
+  const lg = B.lastChild; const l1 = novo('span', 'sp-pt mini'), l2 = novo('span', 'sp-par mini');
+  lg.append(l1, novo('span', '', LEIT.spread + ' · '), l2, novo('span', '', LEIT.pares + ' · ' + LEIT.bps));
+  const d21 = e.deb.map(d => d.d21).filter(v => v != null), maxD = d21.length ? Math.max(...d21) : null, minD = d21.length ? Math.min(...d21) : null;
+  B.appendChild(novo('p', '', maxD == null ? LEIT.semHist : maxD > 40 ? LEIT.abreForte : maxD > 15 ? LEIT.abre : minD < -15 ? LEIT.fecha : LEIT.estavel));
+  return [B, med >= 1 || (maxD != null && maxD > 40)];
+}
+
+function blocoEmpresa(e) {
+  const B = novo('div', 'bloco'); B.appendChild(novo('h4', '', LEIT.contTit));
+  const ind = novo('dl', 'ficha-ind');
+  const alertaM = e.m > EMP.limiar, alertaZ = e.zz && /risco|estresse|distress/i.test(e.zz);
+  const tile = (rot, val, sub, cls) => { const d = novo('div'); d.append(novo('dt', '', rot), novo('dd', cls || '', val), novo('dd', 'sub', sub)); ind.appendChild(d); };
+  tile(LEIT.mscore, fmt(e.m, 2), (alertaM ? LEIT.acimaLim : LEIT.abaixoLim) + ' (' + fmt(EMP.limiar, 2) + ')', alertaM ? 'alerta' : 'ok');
+  tile(LEIT.accrual, e.ac == null ? '–' : fmt(e.ac * 100, 1) + '%', LEIT.qualTxt + ' ' + (VAL[e.q] || e.q || '–'));
+  tile(LEIT.altman, fmt(e.z, 2), LEIT.zonaTxt + ' ' + (VAL[e.zz] || e.zz || '–'), alertaZ ? 'alerta' : '');
+  B.appendChild(ind);
+  if (e.al) B.appendChild(novo('p', 'nota', LEIT.alertaPainel + ' ' + (VAL[e.al] || e.al)));
+  return [B, alertaM || alertaZ];
+}
+
+function blocoCamels(e) {
+  const c = e.cm, B = novo('div', 'bloco');
+  B.appendChild(novo('h4', '', LEIT.camTit));
+  const cab = novo('p', 'nota', (VAL[c.tipo] || c.tipo) + ' · ' + LEIT.segmento + ' ' + c.seg + ' · ' + EMP.data_base);
+  B.appendChild(cab);
+  const al = novo('div', 'veredito ' + (c.al === 'Normal' ? 'linha' : c.al ? 'acima' : ''));
+  if (c.al) {
+    al.appendChild(novo('div', 'v', VAL[c.al] || c.al));
+    al.appendChild(novo('p', '', c.si.length ? LEIT.sinais + ': ' + c.si.map(s => SINAL[s] || s).join('; ') + '.' : LEIT.nenhum));
+    B.appendChild(al);
+  } else if (c.mot) B.appendChild(novo('p', 'nota', LEIT.motivo + ' ' + c.mot));
+  const g = novo('div', 'camels');
+  CAMELS.forEach(([k, rot, letra, dir, f]) => {
+    const v = c.i[k], v1 = c.i1[k]; if (v == null) return;
+    const fx = z => z == null ? '–' : f === 'x' ? fmt(z, 2) + '×' : fmt(z * 100, 1) + '%';
+    const melhor = v1 == null ? 0 : Math.sign((v - v1) * dir);
+    const d = novo('div', 'cm');
+    d.append(novo('div', 'letra', letra), novo('div', 'rot', rot), novo('div', 'v' + (melhor > 0 ? ' ok' : melhor < 0 ? ' alerta' : ''), fx(v)));
+    d.appendChild(novo('div', 'sub', LEIT.antes + ': ' + fx(v1)));
+    if (k === 'basileia' && c.pb != null) d.appendChild(novo('div', 'sub', LEIT.medPares + ' ' + fx(c.pb)));
+    g.appendChild(d);
+  });
+  B.appendChild(g);
+  return [B, c.al ? c.al !== 'Normal' : null];
+}
 
 function ficha(e) {
   const f = document.getElementById('e-ficha'); f.textContent = '';
   if (!e) return;
-  const cab = document.createElement('div'); cab.className = 'ficha-cab';
-  const h = document.createElement('h3'); h.textContent = e.n; const s = document.createElement('span'); s.textContent = e.t + ' · ' + (VAL[e.s] || e.s || '');
-  cab.append(h, s); f.appendChild(cab);
-  const ind = document.createElement('dl'); ind.className = 'ficha-ind';
-  const alertaM = e.m > EMP.limiar, alertaZ = e.zz && /risco|estresse|distress/i.test(e.zz);
-  const tile = (rot, val, sub, cls) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), ds = document.createElement('dd');
-    dt.textContent = rot; dd.textContent = val; if (cls) dd.className = cls; ds.className = 'sub'; ds.textContent = sub; d.append(dt, dd, ds); ind.appendChild(d); };
-  tile(LEIT.mscore, fmt(e.m, 2), (alertaM ? LEIT.acimaLim : LEIT.abaixoLim) + ' (' + fmt(EMP.limiar, 2) + ')' + (e.al ? ' · ' + (VAL[e.al] || e.al) : ''), alertaM ? 'alerta' : 'ok');
-  tile(LEIT.accrual, e.ac == null ? '–' : fmt(e.ac * 100, 1) + '%', LEIT.qualTxt + ' ' + (VAL[e.q] || e.q || '–'), '');
-  tile(LEIT.altman, fmt(e.z, 2), LEIT.zonaTxt + ' ' + (VAL[e.zz] || e.zz || '–'), alertaZ ? 'alerta' : '');
-  f.appendChild(ind);
-  const w = document.createElement('div'); w.className = 'tabela-wrap';
-  const t = document.createElement('table'), th = t.createTHead().insertRow();
-  [LEIT.codigo, LEIT.indexador, LEIT.venc, LEIT.garantia, LEIT.spread, LEIT.justo, LEIT.desvio, LEIT.dp, LEIT.d21].forEach(c => { const x = document.createElement('th'); x.textContent = c; th.appendChild(x); });
-  const tb = t.createTBody();
-  e.deb.forEach(d => { const r = tb.insertRow();
-    [d.c, d.ix, dataTxt(+d.v.replaceAll('-', '')), VAL[d.g] || d.g || '–', fmt(d.sp, 0), fmt(d.j, 0), fmt(d.dv, 0, true), fmt(d.dp, 2, true), d.d21 == null ? '–' : fmt(d.d21, 0, true)]
-      .forEach(v => { r.insertCell().textContent = v; }); });
-  w.appendChild(t); f.appendChild(w);
-  const dps = e.deb.map(d => d.dp).filter(v => v != null).sort((a, b) => a - b), med = dps.length ? dps[Math.floor(dps.length / 2)] : null;
-  const d21 = e.deb.map(d => d.d21).filter(v => v != null), maxD = d21.length ? Math.max(...d21) : null, minD = d21.length ? Math.min(...d21) : null;
-  const cred = med == null ? LEIT.semPreco : LEIT.mediana + ' ' + (med >= 1 ? LEIT.spAcima : med <= -1 ? LEIT.spAbaixo : LEIT.spLinha);
-  const mov = maxD == null ? LEIT.semHist : maxD > 40 ? LEIT.abreForte : maxD > 15 ? LEIT.abre : minD < -15 ? LEIT.fecha : LEIT.estavel;
-  const alCont = alertaM || alertaZ, alCred = (med != null && med >= 1) || (maxD != null && maxD > 40);
-  const junto = alCont && alCred ? LEIT.ambos : alCont ? LEIT.soCont : alCred ? LEIT.soCred : LEIT.ambosOk;
-  const L = document.createElement('div'); L.className = 'leitura-emp';
-  const par = (rot, txt) => { const p = document.createElement('p'), b = document.createElement('b'); b.textContent = rot + ' '; p.append(b, txt); L.appendChild(p); };
-  par(LEIT.credito, cred + ' ' + mov);
-  par(LEIT.contab, (alCont ? LEIT.contAlerta : LEIT.contOk) + ': M-Score ' + fmt(e.m, 2) + ', Altman ' + fmt(e.z, 2) + '.');
-  par(LEIT.junto, junto);
-  f.appendChild(L);
+  const cab = novo('div', 'ficha-cab');
+  cab.append(novo('h3', '', e.n), novo('span', '', [e.t, VAL[e.s] || e.s].filter(Boolean).join(' · ')));
+  f.appendChild(cab);
+  const [bc, alCred] = blocoCredito(e);
+  const [bk, alCont] = e.k === 'emp' ? blocoEmpresa(e) : e.cm ? blocoCamels(e) : [(() => { const B = novo('div', 'bloco'); B.append(novo('h4', '', LEIT.contTit), novo('p', 'nota', LEIT.semCont)); return B; })(), null];
+  const grade = novo('div', 'ficha-grade' + (e.k === 'banco' ? ' um' : ''));
+  if (e.k === 'banco') grade.append(bk, bc); else grade.append(bc, bk);
+  f.appendChild(grade);
+  if (alCred != null && alCont != null) {
+    const L = novo('div', 'leitura-emp'), p = novo('p');
+    p.append(novo('b', '', LEIT.junto + ' '), alCont && alCred ? LEIT.ambos : alCont ? LEIT.soCont : alCred ? LEIT.soCred : LEIT.ambosOk);
+    L.appendChild(p); f.appendChild(L);
+  }
 }
 
 function iniciarEmp() {
@@ -1072,12 +1338,22 @@ function iniciarEmp() {
 }
 
 function montarEmp(inp) {
-  const dl = document.getElementById('e-lista'), rot = e => e.n + ' (' + e.t + ')';
+  const dl = document.getElementById('e-lista'), rot = e => e.t ? e.n + ' (' + e.t + ')' : e.n;
   EMP.lista.forEach(e => { const o = document.createElement('option'); o.value = rot(e); dl.appendChild(o); });
-  const achar = () => { const v = inp.value.trim().toLowerCase(); return EMP.lista.find(e => rot(e).toLowerCase() === v) || EMP.lista.find(e => e.t.toLowerCase() === v); };
+  const achar = () => { const v = inp.value.trim().toLowerCase(); return EMP.lista.find(e => rot(e).toLowerCase() === v) || EMP.lista.find(e => e.t && e.t.toLowerCase() === v); };
   inp.addEventListener('change', () => { const e = achar(); if (e) ficha(e); });
   inp.addEventListener('input', () => { const e = achar(); if (e) ficha(e); });
-  inp.value = rot(EMP.lista[0]); ficha(EMP.lista[0]);
+  inp.addEventListener('focus', () => inp.select());
+  const ini = EMP.lista.find(e => e.k === 'emp') || EMP.lista[0];
+  inp.value = rot(ini); ficha(ini);
+}
+
+function abas() {
+  const bs = document.querySelectorAll('.abas-reg button');
+  bs.forEach(b => b.addEventListener('click', () => {
+    bs.forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    document.querySelectorAll('.fav-painel').forEach(p => { p.hidden = p.dataset.reg !== b.dataset.reg; });
+  }));
 }
 
 function tudo() {
@@ -1086,7 +1362,7 @@ function tudo() {
   desenhar('g-infl', DADOS, [{k: 'i12', cor: '--ink'}, {k: 'i36', cor: '--s7'}], DADOS.sobe, v => v ? '--s8' : '--s3', false, v => v ? TXT.subindo : TXT.caindo);
   desenhar('g-ibov', DADOS, [{k: 'ibov', cor: '--ink'}], DADOS.reg, v => CORES[v], true, v => TXT[v]);
 }
-tudo(); iniciarEmp();
+tudo(); iniciarEmp(); abas();
 let espera; window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(tudo, 150); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tudo);
 """
@@ -1094,7 +1370,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tudo);
 
 def json_empresas(emp: dict) -> str:
     """Arquivo à parte (regimes/empresas.json): nomes e códigos não passam pela tradução do JavaScript."""
-    return json.dumps({k: emp[k] for k in ("lista", "limiar")}, ensure_ascii=False, separators=(",", ":"))
+    return json.dumps({k: emp[k] for k in ("lista", "limiar", "data_base")}, ensure_ascii=False, separators=(",", ":"))
 
 
 def js(r: dict, s: dict | None = None, emp: dict | None = None) -> str:
