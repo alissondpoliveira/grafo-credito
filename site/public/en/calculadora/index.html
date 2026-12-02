@@ -25,33 +25,59 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .texto a{overflow-wrap:anywhere}
 .origem{margin-top:40px;padding:14px 16px;background:var(--surface-2);border-radius:10px;font-size:.875rem;color:var(--ink-2)}
 
-.calc{max-width:1120px}
+.calc{max-width:1200px}
 .calc nav{flex-wrap:wrap;gap:6px 16px}.calc nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--ink-2);font-weight:400}.calc nav .nav-dir a:last-child{margin-right:0}
-:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
-:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;margin:18px 0}
-.painel h2{font-size:1.2rem;margin:0 0 .7rem}
-.campos{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
-.campos label{display:flex;flex-direction:column;font-size:.8rem;color:var(--ink-3);gap:4px}
-.calc input,.calc select{font:inherit;font-size:.92rem;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:6px 8px;min-height:36px}
-.calc input[type=number]{width:120px}.calc input.valor{width:150px}
-.calc button{font:inherit;font-size:.875rem;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
-.calc button:hover{border-color:var(--accent);color:var(--accent)}
-.aplicacoes{list-style:none;padding:0;margin:0}
-.aplicacoes li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.aplicacoes li:last-child{border-bottom:0}
-.cor{width:12px;height:12px;border-radius:3px;flex:none}
-.aplicacoes .isento{flex-direction:row;align-items:center;font-size:.85rem;color:var(--ink-2);gap:6px;display:flex}
-.aplicacoes .remover{margin-left:auto;padding:4px 10px;min-height:32px}
-.aviso{font-size:.85rem;color:var(--ink-2);margin:.4rem 0 0}
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--sombra:0 1px 2px rgba(16,16,15,.04),0 4px 16px rgba(16,16,15,.05)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}
+.calc-grid section,.calc-grid details{margin:0}
+.calc-topo{margin-bottom:22px}.calc-topo h1{margin-bottom:.4rem}
+.calc-grid{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:24px;align-items:start}
+.calc-lado{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
+.calc-resultados{display:flex;flex-direction:column;gap:16px;min-width:0}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sombra)}
+.painel h2{font-size:1.05rem;margin:0 0 .9rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0}
+.campo{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:500;color:var(--ink-3);margin-bottom:14px}
+.campo .rotulo{display:block}
+.datas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.datas .campo{margin-bottom:0}
+.calc input,.calc select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;min-height:40px;width:100%;transition:border-color .15s,box-shadow .15s}
+.calc input:focus,.calc select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.calc input[type=checkbox]{width:16px;height:16px;min-height:0;accent-color:var(--accent);padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.82rem;font-weight:500;color:var(--ink-2);background:var(--bg);border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:32px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.aplicacoes{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:10px}
+.aplicacoes li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.ap-cab{display:flex;align-items:center;gap:8px}.ap-cab select{flex:1}
+.ap-linha{display:flex;align-items:center;gap:10px;margin-top:8px}.ap-linha input[type=number]{width:96px;flex:none}
+.ap-linha .unid{font-size:.8rem;color:var(--ink-3);flex:1}
+.cor{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.isento{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--ink-2);white-space:nowrap;cursor:pointer}
+.remover{font:inherit;font-size:1.1rem;line-height:1;width:32px;height:32px;flex:none;border:1px solid transparent;background:transparent;color:var(--ink-3);border-radius:8px;cursor:pointer}
+.remover:hover{color:var(--ink);border-color:var(--line-2)}
+.adicionar{font:inherit;font-size:.9rem;font-weight:500;width:100%;min-height:40px;border:1px dashed var(--line-2);background:transparent;color:var(--ink-2);border-radius:12px;cursor:pointer}
+.adicionar::before{content:"+ "}
+.adicionar:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.adicionar:disabled{opacity:.5;cursor:default}
+.aviso{font-size:.82rem;color:var(--ink-3);margin:.2rem 0 0}
+#c-avisos .aviso{background:var(--surface-2);border-radius:10px;padding:8px 12px;color:var(--ink-2);margin:0 0 6px}
+.resumo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px}
+.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:2px}
+.tile.melhor{border-color:var(--accent)}
+.tile-nome{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--ink)}
+.tile-rot{font-size:.72rem;color:var(--ink-3);margin-top:10px}
+.tile-valor{font-size:1.55rem;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2}
+.tile-dados{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.tile-dados div{margin:0}.tile-dados dt{font-size:.68rem;color:var(--ink-3)}.tile-dados dd{margin:0;font-size:.85rem;font-weight:500;font-variant-numeric:tabular-nums}
+.selo{align-self:flex-start;font-size:.68rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:999px;padding:2px 8px;margin-top:10px}
 .tabela-wrap{overflow-x:auto}
-.calc table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
-.calc th{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line-2);white-space:nowrap}
-.calc td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.calc table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+.calc th{font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:right;padding:8px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.calc td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.calc tbody tr:last-child td{border-bottom:0}
 .calc th:first-child,.calc td:first-child{text-align:left}
-.calc td .cor{display:inline-block;margin-right:8px;vertical-align:-1px}
-.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--ink-2);margin:0 0 8px}
+.calc td .cor{margin-right:8px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--ink-2);margin:0 0 10px}
 .legenda span{display:inline-flex;align-items:center;gap:6px}
 .grafico{position:relative}
 .grafico svg{width:100%;height:auto;display:block;overflow:visible}
@@ -60,11 +86,12 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .grafico .linha{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .grafico .rotulo{font-size:11px;fill:var(--ink-2);font-family:Inter,system-ui,sans-serif}
 .grafico .mira{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3}
-.dica{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;font-size:.8rem;box-shadow:0 2px 8px rgba(0,0,0,.08);min-width:180px;z-index:5}
+.dica{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;font-size:.8rem;box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:190px;z-index:5}
 .dica b{display:block;margin-bottom:4px;font-weight:600}
-.dica div{display:flex;align-items:center;gap:6px;justify-content:space-between}.dica div span{display:inline-flex;align-items:center;gap:6px}
-.metodo{font-size:.9rem;color:var(--ink-2)}.metodo li{margin:.35rem 0}
-@media (max-width:640px){.calc input[type=number]{width:96px}.calc input.valor{width:130px}}
+.dica div{display:flex;align-items:center;gap:10px;justify-content:space-between}.dica div span{display:inline-flex;align-items:center;gap:6px}
+.metodo summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style-position:outside}
+.metodo ul{font-size:.88rem;color:var(--ink-2);margin:.8rem 0 0;padding-left:1.1rem}.metodo li{margin:.35rem 0}
+@media (max-width:900px){.calc-grid{grid-template-columns:1fr}.calc-lado{position:static}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
@@ -376,37 +403,43 @@ body.gaveta-aberta .gaveta{transform:none}
 <a class="idioma" data-i18n-skip data-idioma href="/calculadora" hreflang="pt-BR" lang="pt-BR" onclick="document.cookie='lang=pt;path=/;max-age=31536000;SameSite=Lax';this.href=this.getAttribute('href')+location.hash" title="Ver em português">PT</a>
 <main class="calc">
 <nav><a href="/en/">Alisson Prata</a><span class="nav-dir"><a href="/en/artigos">Articles</a><a href="/en/grafo-credito">Credit Graph</a><a href="/en/calculadora">Calculator</a><a href="https://mercado.alissonprata.io/">Markets</a></span></nav>
-<header>
+<header class="calc-topo">
 <div class="kicker">Tool</div>
 <h1>Historical returns calculator</h1>
 <p class="dek">How much an investment would have earned between two dates, using the rates that actually happened: CDI, Selic, IPCA, IGP-M, the dollar and savings accounts, from Central Bank of Brazil series. Compare up to eight investments side by side, gross and net of income tax.</p>
 </header>
+<div class="calc-grid">
+<aside class="calc-lado">
 <section class="painel">
-<h2>Period and amount</h2>
-<div class="campos">
-<label>Amount invested (R$)<input class="valor" id="c-valor" type="number" min="0" step="100" value="10000"></label>
-<label>Start date<input id="c-ini" type="date"></label>
-<label>End date<input id="c-fim" type="date"></label>
+<h2>Simulation</h2>
+<label class="campo">Amount invested (R$)<input id="c-valor" type="number" min="0" step="100" value="10000"></label>
+<div class="campo"><span class="rotulo">Period</span><div class="chips" id="c-periodos"></div></div>
+<div class="datas">
+<label class="campo">Start date<input id="c-ini" type="date"></label>
+<label class="campo">End date<input id="c-fim" type="date"></label>
 </div>
 <p class="aviso" id="c-base"></p>
 </section>
 <section class="painel">
 <h2>Investments</h2>
 <ul class="aplicacoes" id="c-lista"></ul>
-<p><button type="button" id="c-add">Add investment</button></p>
+<button type="button" class="adicionar" id="c-add">Add investment</button>
 </section>
-<section class="painel">
-<h2>Results</h2>
-<div class="tabela-wrap"><table id="c-tabela"><thead><tr><th>Investment</th><th>Gross value</th><th>Gross return</th><th>Per year</th><th>% of CDI</th><th>Income tax</th><th>Net value</th><th>Net return</th></tr></thead><tbody></tbody></table></div>
+</aside>
+<div class="calc-resultados">
+<section class="resumo" id="c-resumo" aria-live="polite"></section>
 <div id="c-avisos"></div>
-</section>
 <section class="painel">
 <h2>Gross value over time</h2>
 <div class="legenda" id="c-legenda"></div>
 <div class="grafico" id="c-grafico"></div>
 </section>
-<section class="painel metodo">
-<h2>How it's calculated</h2>
+<section class="painel">
+<h2>Details</h2>
+<div class="tabela-wrap"><table id="c-tabela"><thead><tr><th>Investment</th><th>Gross value</th><th>Gross return</th><th>Per year</th><th>% of CDI</th><th>Income tax</th><th>Net value</th><th>Net return</th></tr></thead><tbody></tbody></table></div>
+</section>
+<details class="painel metodo">
+<summary>How it's calculated</summary>
 <ul>
 <li>Source: Central Bank of Brazil series (SGS), the same used by its Calculadora do Cidadão: CDI (12), Selic (11), PTAX selling dollar rate (1), IPCA (433), IGP-M (189) and savings accounts (25 and 195). Updated every business day in the evening.</li>
 <li>Business days are the days with a published CDI rate. The investment starts on the first business day from the start date; each day's CDI accrues until the next business day.</li>
@@ -418,7 +451,9 @@ body.gaveta-aberta .gaveta{transform:none}
 <li>Per year: gross return annualized on a 252 business-day basis. % of CDI: the investment's gross gain divided by the CDI gain over the same period.</li>
 <li>Past returns do not guarantee future returns. Educational content, not investment advice.</li>
 </ul>
-</section>
+</details>
+</div>
+</div>
 <footer><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="https://financialsyntax.substack.com/">Subscribe on Substack</a><a href="https://www.linkedin.com/newsletters/financial-syntax-7449592226130874368/">Subscribe on LinkedIn</a></p><p>Study content and personal opinion, with no institutional affiliation. Nothing here is investment advice.</p></footer>
 </main>
 <script>
@@ -435,11 +470,14 @@ const TIPOS = {
   poup: {rot: 'Savings account', taxa: null, padrao: 0}
 };
 const ORDEM = ['pcdi','pre','cdimais','ipca','igpm','dolar','selic','poup'];
+const PERIODOS = [{n: 1, rot: '1 year'}, {n: 2, rot: '2 years'}, {n: 3, rot: '3 years'}, {n: 5, rot: '5 years'},
+  {n: 10, rot: '10 years'}, {n: 15, rot: '15 years'}, {n: 20, rot: '20 years'}];
 const TXT = {remover: 'Remove', isento: 'Tax-exempt', tipo: 'Type',
   base: 'Central Bank data from ', ate: ' to ', ultimoIpca: 'Latest IPCA published: ', ultimoIgpm: 'latest IGP-M: ',
   parouEm: ': calculated through the end of ', semIndice: ' (latest published index). The chosen period goes beyond it.',
   semPeriodo: 'Choose an end date after the start date.', semAniversario: ': the period does not complete a month since the deposit; savings earn nothing.',
-  isentoSim: 'Exempt', poupIsenta: 'Tax-exempt'};
+  isentoSim: 'Exempt', poupIsenta: 'Tax-exempt', melhor: 'Highest net value', liquido: 'Net value',
+  noPeriodo: 'Over the period', aoAno: 'Per year', ir: 'Income tax'};
 const S = window.SERIES, DIAS = S.dias, N = DIAS.length;
 const fmtN = (v, c) => Number(v).toLocaleString(LOC, {minimumFractionDigits: c, maximumFractionDigits: c});
 const fmtR = v => Number(v).toLocaleString(LOC, {style: 'currency', currency: 'BRL'});
@@ -507,21 +545,24 @@ function desenharLista() {
     const sel = el('select', {ariaLabel: TXT.tipo});
     ORDEM.forEach(k => sel.append(el('option', {value: k, textContent: TIPOS[k].rot, selected: k === c.tipo})));
     sel.addEventListener('change', () => { c.tipo = sel.value; c.taxa = TIPOS[c.tipo].padrao; desenharLista(); atualizar(); });
-    const li = el('li', {}, [el('span', {className: 'cor'}), sel]);
-    li.firstChild.style.background = 'var(--s' + c.cor + ')';
+    const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + c.cor + ')';
+    const rm = el('button', {type: 'button', className: 'remover', textContent: '×', ariaLabel: TXT.remover, title: TXT.remover});
+    rm.addEventListener('click', () => { cenarios = cenarios.filter(x => x !== c); desenharLista(); atualizar(); });
+    const li = el('li', {}, [el('div', {className: 'ap-cab'}, [cor, sel, rm])]);
+    const linha = el('div', {className: 'ap-linha'});
     if (TIPOS[c.tipo].taxa) {
-      const inp = el('input', {type: 'number', step: 'any', value: c.taxa, ariaLabel: TIPOS[c.tipo].taxa, title: TIPOS[c.tipo].taxa});
+      const inp = el('input', {type: 'number', step: 'any', value: c.taxa, ariaLabel: TIPOS[c.tipo].taxa});
       inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (!isNaN(v)) { c.taxa = v; atualizar(); } });
-      li.append(inp);
+      linha.append(inp, el('span', {className: 'unid', textContent: TIPOS[c.tipo].taxa}));
+    } else {
+      linha.append(el('span', {className: 'unid'}));
     }
     if (c.tipo !== 'poup') {
       const cb = el('input', {type: 'checkbox', checked: c.isento});
       cb.addEventListener('change', () => { c.isento = cb.checked; atualizar(); });
-      li.append(el('label', {className: 'isento'}, [cb, TXT.isento]));
+      linha.append(el('label', {className: 'isento'}, [cb, TXT.isento]));
     }
-    const rm = el('button', {type: 'button', className: 'remover', textContent: TXT.remover});
-    rm.addEventListener('click', () => { cenarios = cenarios.filter(x => x !== c); desenharLista(); atualizar(); });
-    li.append(rm);
+    li.append(linha);
     ul.append(li);
   });
   document.getElementById('c-add').disabled = cenarios.length >= 8;
@@ -531,7 +572,9 @@ function atualizar() {
   const valor = parseFloat(document.getElementById('c-valor').value) || 0;
   const d0 = intDe(document.getElementById('c-ini').value), d1 = intDe(document.getElementById('c-fim').value);
   const tbody = document.querySelector('#c-tabela tbody'), avisos = document.getElementById('c-avisos');
-  tbody.textContent = ''; avisos.textContent = '';
+  const resumo = document.getElementById('c-resumo');
+  tbody.textContent = ''; avisos.textContent = ''; resumo.textContent = '';
+  marcarPeriodo();
   if (!(d0 && d1) || d1 <= d0) { avisos.append(el('p', {className: 'aviso', textContent: TXT.semPeriodo})); desenharGrafico(null); return; }
   const i0 = idx(d0), i1 = Math.min(idx(d1), N - 1);
   const dc = diasCorridos(d0, d1);
@@ -550,19 +593,35 @@ function atualizar() {
     tbody.append(el('tr', {}, linha.map(x => x instanceof Node ? x : el('td', {textContent: x}))));
     if (r.fim < i1) avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.parouEm + mesTxt(Math.floor(DIAS[r.fim - 1] / 100)) + TXT.semIndice}));
     if (c.tipo === 'poup' && du > 0 && fb === 1 && dc >= 0) avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.semAniversario}));
-    series.push({c, f: r.f});
+    series.push({c, f: r.f, fl, aaLiq: du > 0 ? Math.pow(fl, 252 / du) - 1 : 0,
+      ir: isento ? (c.tipo === 'poup' ? TXT.poupIsenta : TXT.isentoSim) : fb > 1 ? fmtN(aliq * 100, 1) + '%' : '–'});
+  });
+  const melhor = series.length > 1 ? series.reduce((a, b) => b.fl > a.fl ? b : a) : null;
+  series.forEach(s => {
+    const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + s.c.cor + ')';
+    const dado = (rot, v) => el('div', {}, [el('dt', {textContent: rot}), el('dd', {textContent: v})]);
+    const tile = el('article', {className: 'tile'}, [
+      el('div', {className: 'tile-nome'}, [cor, nome(s.c)]),
+      el('div', {className: 'tile-rot', textContent: TXT.liquido}),
+      el('div', {className: 'tile-valor', textContent: fmtR(valor * s.fl)}),
+      el('dl', {className: 'tile-dados'}, [dado(TXT.noPeriodo, fmtP(s.fl - 1)), dado(TXT.aoAno, fmtP(s.aaLiq)), dado(TXT.ir, s.ir)])]);
+    if (s === melhor) { tile.classList.add('melhor'); tile.append(el('span', {className: 'selo', textContent: TXT.melhor})); }
+    resumo.append(tile);
   });
   desenharGrafico({i0, valor, series});
 }
 
+let ultimoG = null;
 function desenharGrafico(g) {
+  ultimoG = g;
   const box = document.getElementById('c-grafico'), leg = document.getElementById('c-legenda');
   box.textContent = ''; leg.textContent = '';
   if (!g || !g.series.length) return;
   g.series.forEach(s => { const sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')'; leg.append(el('span', {}, [sw, nome(s.c)])); });
   const L = Math.max.apply(null, g.series.map(s => s.f.length));
   if (L < 2) return;
-  const W = 960, H = 380, m = {t: 12, r: g.series.length <= 4 ? 150 : 16, b: 28, l: 72};
+  const W = Math.max(300, Math.round(box.clientWidth || 960)), estreito = W < 600, H = estreito ? 260 : 380;
+  const m = {t: 12, r: g.series.length <= 4 && !estreito ? 150 : 16, b: 28, l: estreito ? 62 : 72};
   const passo = Math.max(1, Math.ceil(L / 480));
   let ymin = Infinity, ymax = -Infinity;
   g.series.forEach(s => s.f.forEach(v => { ymin = Math.min(ymin, v * g.valor); ymax = Math.max(ymax, v * g.valor); }));
@@ -581,7 +640,10 @@ function desenharGrafico(g) {
   const anos = [];
   for (let k = 0; k < L; k++) { const d = DIAS[g.i0 + k]; if (d && (k === 0 || Math.floor(d / 10000) !== Math.floor(DIAS[g.i0 + k - 1] / 10000))) anos.push(k); }
   const saltoAno = Math.max(1, Math.ceil(anos.length / 8));
+  let ultX = -1e9;
   (anos.length > 1 ? anos.filter((_, j) => j % saltoAno === 0) : [0, L - 1]).forEach(k => {
+    if (x(k) - ultX < (anos.length > 1 ? 36 : 80)) return;
+    ultX = x(k);
     const t = nsEl('text', {x: x(k), y: H - 6, 'text-anchor': 'middle'}); const d = DIAS[g.i0 + k];
     t.textContent = anos.length > 1 ? String(Math.floor(d / 10000)) : dataTxt(d); eixo.append(t);
   });
@@ -592,7 +654,7 @@ function desenharGrafico(g) {
     const u = s.f.length - 1; p += 'L' + x(u).toFixed(1) + ',' + y(s.f[u] * g.valor).toFixed(1);
     svg.append(nsEl('path', {class: 'linha', d: p, stroke: 'var(--s' + s.c.cor + ')'}));
   });
-  if (g.series.length <= 4) {
+  if (g.series.length <= 4 && !estreito) {
     const fins = g.series.map(s => ({s, yy: y(s.f[s.f.length - 1] * g.valor)})).sort((a, b) => a.yy - b.yy);
     for (let j = 1; j < fins.length; j++) if (fins[j].yy - fins[j - 1].yy < 14) fins[j].yy = fins[j - 1].yy + 14;
     fins.forEach(o => { const t = nsEl('text', {class: 'rotulo', x: x(o.s.f.length - 1) + 8, y: o.yy + 4}); t.textContent = nome(o.s.c); svg.append(t); });
@@ -620,12 +682,24 @@ function desenharGrafico(g) {
 const ini = document.getElementById('c-ini'), fim = document.getElementById('c-fim');
 const ultimo = DIAS[N - 1];
 ini.min = fim.min = isoDe(DIAS[0]); ini.max = fim.max = isoDe(ultimo);
-fim.value = isoDe(ultimo); ini.value = isoDe(ultimo - 50000);
 document.getElementById('c-base').textContent = TXT.base + dataTxt(DIAS[0]) + TXT.ate + dataTxt(ultimo) + '. ' + TXT.ultimoIpca + mesTxt(ultimoMes(IPCA)) + '; ' + TXT.ultimoIgpm + mesTxt(ultimoMes(IGPM)) + '.';
+const anosAtras = n => { let d = ultimo - n * 10000; if (d % 10000 === 229) d -= 1; return Math.max(d, DIAS[0]); };
+function marcarPeriodo() {
+  document.querySelectorAll('#c-periodos .chip').forEach(b => b.setAttribute('aria-pressed',
+    String(intDe(fim.value) === ultimo && intDe(ini.value) === anosAtras(+b.dataset.anos))));
+}
+PERIODOS.forEach(p => {
+  const b = el('button', {type: 'button', className: 'chip', textContent: p.rot});
+  b.dataset.anos = p.n;
+  b.addEventListener('click', () => { fim.value = isoDe(ultimo); ini.value = isoDe(anosAtras(p.n)); atualizar(); });
+  document.getElementById('c-periodos').append(b);
+});
+fim.value = isoDe(ultimo); ini.value = isoDe(anosAtras(5));
 [ini, fim, document.getElementById('c-valor')].forEach(e => e.addEventListener('input', atualizar));
 document.getElementById('c-add').addEventListener('click', () => { adicionar('pcdi', 100); desenharLista(); atualizar(); });
 adicionar('pcdi', 100); adicionar('pre', 12); adicionar('ipca', 6); adicionar('poup');
 desenharLista(); atualizar();
+let espera; window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => desenharGrafico(ultimoG), 150); });
 }
 fetch('/calculadora/series.json', {cache: 'no-cache'}).then(r => r.json()).then(s => { window.SERIES = s; iniciarCalc(); })
   .catch(() => { document.getElementById('c-base').textContent = 'Could not load the data. Try reloading the page.'; });
