@@ -494,6 +494,14 @@ def gerar_home() -> str:
 <p class="meta">DFP e IPE da CVM, IF.data do Banco Central, eventos classificados pelo JEV (TypeSafe) · atualizado toda segunda-feira{datas_b}</p>
 <p class="acoes"><a href="https://beneish.alissonprata.io/">Empresas</a><a href="https://beneish.alissonprata.io/bancos/">Bancos</a><a href="https://github.com/alissondpoliveira/Evaluating-Quality-of-Financial-Reports">Código</a></p></div>
 </article>
+<article class="cartao">
+<div class="kicker">Investimentos</div>
+<h3><a href="/calculadora">Calculadora de retornos</a></h3>
+<p>Quanto teria rendido uma aplicação entre duas datas e quanto o mercado precifica que ela vai render daqui para frente. Prefixado, % do CDI, CDI +, IPCA +, IGP-M +, dólar, Selic e poupança, até oito lado a lado, em valor bruto e líquido de IR, com o histórico desde 1995 e a projeção pela curva de juros da ANBIMA ou pelo Focus.</p>
+<div class="base">
+<p class="meta">Séries do Banco Central, curva de juros da ANBIMA e Focus · atualizado todo dia útil</p>
+<p class="acoes"><a href="/calculadora">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/calculadora.py">Código</a></p></div>
+</article>
 </div>
 </section>
 
