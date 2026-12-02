@@ -12,8 +12,12 @@ pelos dias úteis do mês; o cálculo para no último mês com IPCA publicado.
 
 Decisões do Alisson em 02/12/2026: página descritiva, sem recomendação; metodologia própria e publicada inteira;
 LTN de 1 ano no lugar do swap de 360 dias (descontinuado no SGS em 2019); banda de 0,5 p.p. no sinal de juros.
+Decisões do Alisson em 02/12/2026 (segunda rodada): classes pelos índices de mercado (IMA da ANBIMA, IDIV e IFIX da
+B3, ouro e S&P 500 em reais) com a leitura "enquanto durou" ao lado de janelas de 3, 6 e 12 meses depois da entrada,
+e a tabela por ano civil. IHFA e IDA ficaram de fora: sem fonte acessível pelo coletor.
 """
 
+import bisect
 import csv
 import json
 import math
@@ -219,8 +223,16 @@ def dados_grafico(r: dict) -> dict:
 
 # ------------------------------------------------------------------ classes de ativos por regime
 
-CLASSES = [("cdi", "CDI"), ("prefixado", "Tesouro Prefixado, 2 anos"), ("ipca", "Tesouro IPCA+, 5 anos"),
-           ("ibov", "Ibovespa"), ("smal", "Small caps (SMAL11)"), ("dolar", "Dólar (PTAX)")]
+CLASSES = [("cdi", "CDI"), ("imas", "IMA-S (títulos pós-fixados)"), ("irfm", "IRF-M (prefixados)"),
+           ("imab5", "IMA-B 5 (IPCA+ até 5 anos)"), ("imab", "IMA-B (IPCA+)"), ("imab5p", "IMA-B 5+ (IPCA+ acima de 5 anos)"),
+           ("ibov", "Ibovespa"), ("smal", "Small caps (SMAL11)"), ("idiv", "IDIV (dividendos)"), ("ifix", "IFIX (fundos imobiliários)"),
+           ("dolar", "Dólar (PTAX)"), ("ouro", "Ouro em reais"), ("sp500", "S&amp;P 500 em reais")]
+# grupo de cada classe na tabela por ano (a cor é do grupo; o nome vai escrito em cada célula)
+GRUPO = {"cdi": "caixa", "imas": "caixa", "irfm": "pre", "imab5": "infl", "imab": "infl", "imab5p": "infl",
+         "ibov": "bolsa", "smal": "bolsa", "idiv": "bolsa", "ifix": "bolsa", "dolar": "fora", "ouro": "fora", "sp500": "fora"}
+CURTO = {"cdi": "CDI", "imas": "IMA-S", "irfm": "IRF-M", "imab5": "IMA-B 5", "imab": "IMA-B", "imab5p": "IMA-B 5+", "ibov": "Ibovespa",
+         "smal": "SMAL11", "idiv": "IDIV", "ifix": "IFIX", "dolar": "Dólar", "ouro": "Ouro", "sp500": "S&amp;P 500", "ipca": "IPCA"}
+JANELAS = [(63, "3 meses"), (126, "6 meses"), (252, "12 meses")]
 
 # lógica econômica de cada regime (o que se espera), separada do que a amostra mostrou
 LOGICA = {
@@ -237,7 +249,6 @@ def _serie_csv(caminho: Path, col: str) -> tuple[list, list]:
 
 
 def _no_dia(serie: tuple[list, list], d: date) -> float | None:
-    import bisect
     i = bisect.bisect_right(serie[0], d) - 1
     return serie[1][i] if i >= 0 else None
 
@@ -247,10 +258,15 @@ def classes(r: dict) -> dict | None:
     try:
         cdi_l = [(_d(x["data"]), float(x["valor"])) for x in _csv(BCB / "cdi_diario.csv")]
         ipca_l = {(_d(x["data"]).year, _d(x["data"]).month): float(x["valor"]) / 100 for x in _csv(BCB / "ipca_mensal_calc.csv")}
-        series = {"smal": _serie_csv(RAIZ / "dados" / "mercado" / "smal11.csv", "fechamento"),
-                  "dolar": _serie_csv(BCB / "ptax_venda.csv", "valor"),
-                  "prefixado": _serie_csv(RAIZ / "dados" / "tesouro" / "indices_td.csv", "prefixado"),
-                  "ipca": _serie_csv(RAIZ / "dados" / "tesouro" / "indices_td.csv", "ipca")}
+        merc = RAIZ / "dados" / "mercado"
+        ptax = _serie_csv(BCB / "ptax_venda.csv", "valor")
+        series = {"smal": _serie_csv(merc / "smal11.csv", "fechamento"), "dolar": ptax,
+                  "ouro": _em_reais(_serie_csv(merc / "ouro_usd.csv", "fechamento"), ptax),
+                  "sp500": _em_reais(_serie_csv(merc / "sp500tr_usd.csv", "fechamento"), ptax)}
+        for k, col in (("imas", "IMA-S"), ("irfm", "IRF-M"), ("imab5", "IMA-B 5"), ("imab", "IMA-B"), ("imab5p", "IMA-B 5+")):
+            series[k] = _serie_csv(merc / "ima.csv", col)
+        for k, col in (("idiv", "IDIV"), ("ifix", "IFIX")):
+            series[k] = _serie_csv(merc / "indices_b3.csv", col)
     except FileNotFoundError:
         return None
     # CDI e IPCA como número-índice no início de cada dia útil (o CDI do dia d rende de d ao dia útil seguinte)
@@ -282,8 +298,7 @@ def classes(r: dict) -> dict | None:
         c0, c1 = _no_dia(series["cdi"], x["d"]), _no_dia(series["cdi"], y["d"])
         for k, _ in CLASSES:
             v0, v1 = _no_dia(series[k], x["d"]), _no_dia(series[k], y["d"])
-            if v0 is None or v1 is None or (k == "smal" and x["d"] < series["smal"][0][0]) or \
-                    (k in ("prefixado", "ipca") and x["d"] < series[k][0][0]):
+            if v0 is None or v1 is None or x["d"] < series[k][0][0]:
                 continue
             s = acum.setdefault((x["reg"], k), [0, 0.0, 0.0, 0.0])
             s[0] += du
@@ -308,9 +323,59 @@ def classes(r: dict) -> dict | None:
                     continue
                 n += 1
                 vence += v1 / v0 > c1 / c0
-            out[reg][k] = {"real": aa(s[1] - s[2]), "sobre_cdi": aa(s[1] - s[3]), "vence": vence, "n": n, "du": s[0]}
+            out[reg][k] = {"real": aa(s[1] - s[2]), "sobre_cdi": aa(s[1] - s[3]), "vence": vence, "n": n, "du": s[0],
+                           "jan": _janelas(r, reg, series, series[k], datas)}
     inicio = {k: series[k][0][0] for k, _ in CLASSES}
-    return {"tab": out, "inicio": inicio}
+    return {"tab": out, "inicio": inicio, "anos": _por_ano(r, series, ipca_l)}
+
+
+def _em_reais(usd: tuple[list, list], ptax: tuple[list, list]) -> tuple[list, list]:
+    par = [(d, v * p) for d, v in zip(*usd) if (p := _no_dia(ptax, d))]
+    return [d for d, _ in par], [v for _, v in par]
+
+
+def _janelas(r: dict, reg: str, series: dict, serie: tuple, datas: list) -> dict:
+    """Retorno acima da inflação acumulado 3, 6 e 12 meses depois da entrada no regime, mesmo que ele mude no meio.
+    Só entram episódios com a janela inteira observada (IPCA publicado até o fim)."""
+    out = {}
+    for du, _ in JANELAS:
+        reais, vence = [], 0
+        for e in r["eps"]:
+            i = bisect.bisect_left(datas, e["ini"])
+            if e["reg"] != reg or i + du >= len(datas) or e["ini"] < serie[0][0]:
+                continue
+            fim = datas[i + du]
+            v = [_no_dia(x, d) for x in (serie, series["_ipca"], series["cdi"]) for d in (e["ini"], fim)]
+            if None in v:
+                continue
+            reais.append(v[1] / v[0] / (v[3] / v[2]) - 1)
+            vence += v[1] / v[0] > v[5] / v[4]
+        reais.sort()
+        n = len(reais)
+        out[du] = {"med": (reais[(n - 1) // 2] + reais[n // 2]) / 2 if n else None, "n": n, "vence": vence}
+    return out
+
+
+def _por_ano(r: dict, series: dict, ipca_l: dict) -> list:
+    """Retorno nominal de cada classe por ano civil e o regime em que o ano mais ficou (tabela por ano)."""
+    ult = r["dias"][-1]["d"]
+    out = []
+    for ano in range(2005, ult.year + 1):
+        ini, fim = date(ano - 1, 12, 31), min(date(ano, 12, 31), ult)
+        ret = {}
+        for k, _ in CLASSES:
+            if series[k][0][0] > ini:
+                continue
+            v0, v1 = _no_dia(series[k], ini), _no_dia(series[k], fim)
+            if v0 and v1:
+                ret[k] = v1 / v0 - 1
+        meses = [ipca_l[(ano, m)] for m in range(1, 13) if (ano, m) in ipca_l]
+        ret["ipca"] = math.prod(1 + x for x in meses) - 1 if meses else None
+        regs = [x["reg"] for x in r["dias"] if x["d"].year == ano and x["reg"]]
+        dom = max(REGIMES, key=regs.count) if regs else None
+        out.append({"ano": ano, "ret": ret, "reg": dom, "fr": regs.count(dom) / len(regs) if regs else None,
+                    "parcial": fim < date(ano, 12, 31), "meses_ipca": len(meses), "ate": fim})
+    return out
 
 
 # ------------------------------------------------------------------ índice de sentimento
@@ -579,6 +644,55 @@ def _conclusao(r: dict, c: dict, reg: str) -> str:
 </div>"""
 
 
+GRUPO_NOME = [("caixa", "Caixa e pós-fixado"), ("pre", "Prefixado"), ("infl", "Inflação (IPCA+)"), ("bolsa", "Bolsa"),
+              ("fora", "Dólar, ouro e exterior")]
+
+
+def _ano_a_ano(r: dict, c: dict) -> str:
+    """Tabela por ano civil: classes da maior para a menor rentabilidade nominal, com o regime dominante do ano."""
+    nomes = dict(CLASSES, ipca="IPCA (inflação)")
+    cols = ""
+    for a in c["anos"]:
+        cel = ""
+        for k, v in sorted(((k, v) for k, v in a["ret"].items() if v is not None), key=lambda kv: -kv[1]):
+            grupo = "ipca" if k == "ipca" else GRUPO[k]
+            cel += (f'<li class="pt g-{grupo}" data-k="{k}" title="{nomes[k]}"><div class="pt-n">{CURTO[k]}</div>'
+                    f'<div class="pt-v">{_pct(v)}</div></li>')
+        ano = f'{a["ano"]}*' if a["parcial"] else str(a["ano"])
+        reg = (f'<div class="pt-reg" style="--c:var({COR[a["reg"]]})" title="{NOME[a["reg"]]}, {_pct(a["fr"], 0, False)} do ano">'
+               f'<span class="cor" style="background:var({COR[a["reg"]]})"></span>{_pct(a["fr"], 0, False)}</div>') if a["reg"] else ""
+        cols += f'<div class="pt-col"><div class="pt-ano">{ano}</div>{reg}<ol>{cel}</ol></div>'
+    ult = c["anos"][-1]
+    leg_g = "".join(f'<li><span class="pt-amostra g-{g}"></span>{n}</li>' for g, n in GRUPO_NOME) + \
+        '<li><span class="pt-amostra g-ipca"></span>IPCA (inflação do ano)</li>'
+    leg_r = "".join(f'<li><span class="cor" style="background:var({COR[k]})"></span>{NOME[k]}</li>' for k in REGIMES)
+    parcial = (f'<p class="nota">* {ult["ano"]} até {_br(ult["ate"])}; o IPCA do ano soma os {ult["meses_ipca"]} meses já publicados.</p>'
+               if ult["parcial"] else "")
+    return f"""<div class="pt-legendas"><ul class="pt-leg">{leg_g}</ul><ul class="pt-leg">{leg_r}</ul></div>
+<div class="pt-wrap" id="pt-grade">{cols}</div>
+{parcial}
+<p class="nota">Retorno nominal no ano civil, do último pregão do ano anterior ao último do ano. Abaixo de cada ano, o regime em que ele mais ficou e a fração do ano. Passe o mouse ou toque numa classe para seguir a posição dela nos outros anos. Uma classe só entra a partir do primeiro ano completo da série.</p>"""
+
+
+def _depois(c: dict, reg: str) -> str:
+    t = c["tab"][reg]
+    cab = "".join(f"<th>{nome}</th>" for _, nome in JANELAS)
+    lin = ""
+    for k, nome in CLASSES:
+        if not t[k]:
+            continue
+        cel = ""
+        for du, _ in JANELAS:
+            j = t[k]["jan"][du]
+            if j["med"] is None:
+                cel += "<td>–</td>"
+                continue
+            sub = "referência" if k == "cdi" else f"{j['vence']} de {j['n']} acima do CDI"
+            cel += f'<td><div class="v {"pos" if j["med"] >= 0 else "neg"}">{_pct(j["med"])}</div><div class="pq">{sub}</div></td>'
+        lin += f'<tr class="{"ref" if k == "cdi" else ""}"><td>{nome}</td>{cel}</tr>'
+    return f'<div class="tabela-wrap"><table class="depois"><thead><tr><th>Classe</th>{cab}</tr></thead><tbody>{lin}</tbody></table></div>'
+
+
 def _favoravel(r: dict, c: dict) -> str:
     reg_h = r["hoje"]["reg"]
     escala = max(abs(x["real"]) for reg in REGIMES for x in c["tab"][reg].values() if x) or 0.1
@@ -600,7 +714,11 @@ def _favoravel(r: dict, c: dict) -> str:
             linhas += f"""<div class="b-lin{' ref' if k == 'cdi' else ''}"><div class="b-nome"><div>{nome}</div>{desde}</div>
 <div class="b-trilho"><span class="b-zero"></span>{ref}<span class="b-val {lado}" style="{pos}"></span></div><div class="b-v">{_pct(x["real"])}</div><div class="b-cdi">{vence}</div></div>"""
         paineis += f"""<div class="fav-painel" role="tabpanel" data-reg="{reg}"{'' if reg == reg_h else ' hidden'}>
+<h3 class="fav-h">Enquanto o regime durou</h3>
 <div class="barras"><div class="b-cab"><div></div><div class="b-legenda">Retorno acima da inflação, ao ano</div><div></div><div>Episódios acima do CDI</div></div>{linhas}</div>
+<h3 class="fav-h">Depois de entrar no regime</h3>
+<p class="nota">Retorno acima da inflação acumulado desde o primeiro dia do regime, mesmo que ele tenha mudado no meio da janela. Mediana dos episódios com a janela completa; abaixo, em quantos a classe ganhou do CDI.</p>
+{_depois(c, reg)}
 {_conclusao(r, c, reg)}
 </div>"""
     return f"""<div class="abas-reg" role="tablist">{abas}</div>
@@ -685,6 +803,11 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <p class="intro">Escolha um regime. As barras mostram quanto cada classe rendeu acima da inflação, por ano, somando todos os dias em que o regime vigorou desde 2005; à direita, em quantos episódios encerrados a classe ganhou do CDI. Azul é ganho real; vermelho, perda real.</p>
 {_favoravel(r, c)}
 </section>""" if c else ""
+    anos_html = f"""<section aria-labelledby="t-anos">
+<h2 id="t-anos">Ano a ano: a tabela das classes</h2>
+<p class="intro">Cada coluna é um ano, com as classes da maior para a menor rentabilidade. A cor diz o grupo da classe e o nome vai escrito em cada quadro; o IPCA aparece como referência, então tudo que fica acima dele ganhou da inflação naquele ano.</p>
+{_ano_a_ano(r, c)}
+</section>""" if c else ""
     emp_html = f"""<section aria-labelledby="t-emp">
 <h2 id="t-emp">Uma empresa: crédito e contabilidade</h2>
 <p class="intro">Só entram empresas com ações negociadas na B3 no último mês. Escolha uma empresa ou um banco. A informação principal é o spread das debêntures contra os pares: acima dos pares, o mercado cobra mais risco do que cobra do grupo comparável; abaixo, menos. Ao lado, a contabilidade: M-Score, accrual e Altman para as {emp["n_emp"]} companhias não financeiras (balanços de 12 meses até {emp["periodo"] and date.fromisoformat(emp["periodo"]).strftime("%m/%Y")}); sinais CAMELS para os {emp["n_banco"]} bancos listados dos segmentos S1 e S2 (IF.data de {emp["data_base"]}); e as {emp["n_fin"]} financeiras com debêntures no Grafo. A lista está em ordem alfabética e não há ranking.</p>
@@ -729,6 +852,7 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 </section>
 
 {classes_html}
+{anos_html}
 
 {s_det}
 
@@ -777,7 +901,9 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <li><b>Sinal de inflação.</b> IPCA mensal encadeado em número-índice. Subindo quando a variação de 12 meses supera a de 36 meses anualizada. O mês de referência passa a valer no dia {DIA_IPCA} do mês seguinte.</li>
 <li><b>Regime.</b> A combinação dos dois estados, em quatro quadros. Não há nota nem peso: o regime é uma classificação.</li>
 <li><b>Retorno por regime.</b> O retorno entre dois pregões vai para o regime do pregão anterior, o último conhecido no fechamento. O IPCA de cada mês é distribuído igualmente pelos dias úteis do mês. Anualização por 252 dias úteis sobre a soma dos dias de cada regime. O cálculo para no último mês com IPCA publicado.</li>
-<li><b>Classes.</b> CDI (série 12 do Banco Central); Tesouro Prefixado e Tesouro IPCA+ (sem cupom) como índices de prazo constante, de cerca de 2 e 5 anos, montados com o PU base diário do Tesouro Direto, sempre com o título de vencimento mais próximo do prazo-alvo; Ibovespa; SMAL11 (iShares, reinveste dividendos) desde 2008; dólar pela PTAX de venda.</li>
+<li><b>Classes.</b> CDI (série 12 do Banco Central); IMA-S, IRF-M, IMA-B 5, IMA-B e IMA-B 5+ da ANBIMA; Ibovespa (só preço); SMAL11 (iShares, reinveste dividendos) desde 2008; IDIV desde 2006 e IFIX desde o fim de 2010, da B3, ambos índices de retorno total; dólar pela PTAX de venda; ouro (contrato futuro na Comex, em US$ por onça) e S&amp;P 500 com dividendos, convertidos pela PTAX. Cada classe entra a partir do primeiro dia da sua série.</li>
+<li><b>Depois de entrar no regime.</b> Para cada episódio, o retorno acima do IPCA de 63, 126 e 252 dias úteis a partir do primeiro dia do regime, mesmo que ele mude no meio da janela; mostra a mediana dos episódios com a janela inteira e o IPCA publicado, e em quantos a classe ganhou do CDI na mesma janela.</li>
+<li><b>Ano a ano.</b> Retorno nominal de cada classe no ano civil, do último pregão do ano anterior ao último do ano; o IPCA do ano como referência; o regime do ano é o que vigorou em mais pregões.</li>
 </ol>
 <h3>Camada 2: sentimento</h3>
 <ol>
@@ -804,9 +930,10 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <h3>Fontes</h3>
 <ul>
 <li>Selic meta (série 432), IPCA (433), CDI (12) e PTAX (1): Sistema Gerenciador de Séries do Banco Central.</li>
-<li>LTN, Tesouro Prefixado e Tesouro IPCA+: Preços e taxas dos títulos públicos do Tesouro Direto, Tesouro Transparente.</li>
+<li>LTN: Preços e taxas dos títulos públicos do Tesouro Direto, Tesouro Transparente.</li>
+<li>IMA-S, IRF-M, IMA-B 5, IMA-B e IMA-B 5+: série histórica do IMA, ANBIMA. IDIV e IFIX: estatísticas históricas dos índices, B3.</li>
 <li>Cotações das ações: arquivo de cotações históricas da B3 (COTAHIST).</li>
-<li>Ibovespa e SMAL11: Yahoo Finance, o Ibovespa conferido contra a série 7 do Banco Central de 2002 a 2019 (diferença mediana zero).</li>
+<li>Ibovespa, SMAL11, ouro (GC=F) e S&amp;P 500 com dividendos (^SP500TR): Yahoo Finance, o Ibovespa conferido contra a série 7 do Banco Central de 2002 a 2019 (diferença mediana zero).</li>
 <li>Empresas: painel de qualidade dos lucros (CVM) e Grafo de Crédito (ANBIMA, SND, CVM); ações listadas pelo formulário cadastral da CVM (FCA, valores mobiliários) e pelo COTAHIST.</li>
 </ul>
 <p>A ideia de cruzar o ciclo de juros com o de inflação e de medir o sentimento pelo comportamento das ações aparece em relatórios de estratégia de mercado; as regras, os dados e os números desta página são próprios. Atualizada todo dia útil às 20h. <a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/regimes.py">Código</a></p>
@@ -816,9 +943,9 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 CSS = """
 .reg{max-width:1200px}
 .reg nav{flex-wrap:wrap;gap:6px 16px}.reg nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--ink-2);font-weight:400}.reg nav .nav-dir a:last-child{margin-right:0}
-:root{--s1:#257de0;--s3:#00b894;--s4:#f2a600;--s7:#6a4ce2;--s8:#ec4647;--sombra:0 1px 2px rgba(16,16,15,.04),0 4px 16px rgba(16,16,15,.05)}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s3:#00a888;--s4:#d28e05;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}}
-:root[data-theme="dark"]{--s1:#338ced;--s3:#00a888;--s4:#d28e05;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}
+:root{--s1:#257de0;--s2:#f47230;--s5:#ee7fac;--s6:#008a17;--s3:#00b894;--s4:#f2a600;--s7:#6a4ce2;--s8:#ec4647;--sombra:0 1px 2px rgba(16,16,15,.04),0 4px 16px rgba(16,16,15,.05)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624;--s5:#e24d8b;--s6:#0aac23;--s3:#00a888;--s4:#d28e05;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s5:#e24d8b;--s6:#0aac23;--s3:#00a888;--s4:#d28e05;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}
 .reg section,.reg details{margin:0 0 32px}
 .reg-topo{margin-bottom:22px}.reg-topo h1{margin-bottom:.4rem}
 .aviso-estudo{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:.88rem;color:var(--ink-2);margin-top:14px}
@@ -960,6 +1087,23 @@ CSS = """
 .b-lin.ref .b-val{opacity:.45}
 .b-v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;font-size:.9rem}
 .b-cdi{font-size:.78rem;color:var(--ink-2)}
+.fav-h{font-family:Inter,system-ui,sans-serif;font-size:1rem;font-weight:600;margin:18px 0 8px}
+table.depois td{vertical-align:top}table.depois .v{font-weight:600;font-variant-numeric:tabular-nums}
+table.depois .v.pos{color:var(--div-neg-2)}table.depois .v.neg{color:var(--div-pos-2)}table.depois tr.ref td{color:var(--ink-3)}table.depois .pq{font-size:.7rem;color:var(--ink-3)}
+.pt-legendas{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.pt-leg{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.78rem;color:var(--ink-2)}
+.pt-leg li{display:flex;align-items:center;gap:6px}
+.pt-amostra{width:14px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--gc) 22%,var(--surface));border-left:3px solid var(--gc)}
+.pt-wrap{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+.pt-col{flex:0 0 88px}
+.pt-ano{font-weight:700;text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+.pt-reg{display:flex;align-items:center;justify-content:center;gap:4px;font-size:.68rem;color:var(--ink-3);border-top:3px solid var(--c);margin:3px 0 4px;padding-top:2px}
+.pt-col ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pt{border-radius:4px;padding:4px 6px;font-size:.7rem;line-height:1.25;cursor:pointer;background:color-mix(in srgb,var(--gc) 22%,var(--surface));border-left:3px solid var(--gc)}
+.pt-n{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt-v{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.g-caixa{--gc:var(--ink-3)}.g-pre{--gc:var(--s7)}.g-infl{--gc:var(--s2)}.g-bolsa{--gc:var(--s6)}.g-fora{--gc:var(--s5)}
+.g-ipca{--gc:var(--ink)}.pt.g-ipca,.pt-amostra.g-ipca{background:var(--surface);border:1.5px dashed var(--ink)}
+.pt-wrap.foco .pt{opacity:.25}.pt-wrap.foco .pt.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}
 .fav-tabela{margin-top:12px}.fav-tabela summary{cursor:pointer;font-size:.88rem;color:var(--ink-2)}
 .fav-tabela .tabela-wrap{margin-top:10px}
 .conc-dl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
@@ -1363,7 +1507,15 @@ function tudo() {
   desenhar('g-infl', DADOS, [{k: 'i12', cor: '--ink'}, {k: 'i36', cor: '--s7'}], DADOS.sobe, v => v ? '--s8' : '--s3', false, v => v ? TXT.subindo : TXT.caindo);
   desenhar('g-ibov', DADOS, [{k: 'ibov', cor: '--ink'}], DADOS.reg, v => CORES[v], true, v => TXT[v]);
 }
-tudo(); iniciarEmp(); abas();
+function anos() {
+  const g = document.getElementById('pt-grade'); if (!g) return;
+  g.scrollLeft = g.scrollWidth;  // abre nos anos recentes quando a grade não cabe
+  const foco = ev => { const t = ev.target.closest('.pt'); if (!t) return; g.classList.add('foco');
+    g.querySelectorAll('.pt').forEach(e => e.classList.toggle('on', e.dataset.k === t.dataset.k)); };
+  g.addEventListener('mouseover', foco); g.addEventListener('click', foco);
+  g.addEventListener('mouseleave', () => g.classList.remove('foco'));
+}
+tudo(); iniciarEmp(); abas(); anos();
 let espera; window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(tudo, 150); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tudo);
 """

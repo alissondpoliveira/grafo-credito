@@ -4,8 +4,9 @@ O Banco Central deixou de publicar o Ibovespa (SGS 7) em setembro de 2019; a fon
 (^BVSP). Conferido contra o SGS 7 de 2002 a 2019: diferença mediana zero e menor que 0,11% em 99% dos dias.
 
 O SMAL11 (iShares, reinveste os dividendos) entra na comparação de classes por regime como small caps.
+Ouro (contrato futuro GC=F, US$ por onça) e S&P 500 com dividendos (^SP500TR, em US$) entram convertidos pela PTAX.
 
-Uso: python coletor/ibovespa.py   (grava dados/mercado/ibovespa.csv e smal11.csv; se um falhar, o CSV anterior fica)
+Uso: python coletor/ibovespa.py   (grava dados/mercado/ibovespa.csv, smal11.csv, ouro_usd.csv e sp500tr_usd.csv; se um falhar, o CSV anterior fica)
 """
 
 import csv
@@ -17,7 +18,8 @@ from pathlib import Path
 
 URL = "https://query1.finance.yahoo.com/v8/finance/chart/{ativo}?period1=946684800&period2={fim}&interval=1d"
 PASTA = Path(__file__).resolve().parent.parent / "dados" / "mercado"
-ATIVOS = {"ibovespa": ("%5EBVSP", 6000), "smal11": ("SMAL11.SA", 4000)}  # nome: (código Yahoo, mínimo de dias)
+ATIVOS = {"ibovespa": ("%5EBVSP", 6000), "smal11": ("SMAL11.SA", 4000),
+          "ouro_usd": ("GC%3DF", 6000), "sp500tr_usd": ("%5ESP500TR", 6000)}  # nome: (código Yahoo, mínimo de dias)
 BRT = timezone(timedelta(hours=-3))
 
 

@@ -45,11 +45,15 @@ jobs:
         continue-on-error: true
         run: python coletor/bcb_focus.py
 
-      - name: LTN de 1 ano e índices do Tesouro Direto, Ibovespa e SMAL11 para a página de regimes
+      - name: LTN de 1 ano, Ibovespa, SMAL11, ouro e S&P 500 para a página de regimes
         continue-on-error: true
         run: |
           python coletor/tesouro_ltn.py
           python coletor/ibovespa.py
+
+      - name: Índices IMA da ANBIMA e IFIX/IDIV da B3 para a página de regimes
+        continue-on-error: true
+        run: python coletor/indices_mercado.py
 
       - name: Classificar universo por segmento (energia, saneamento, transporte)
         continue-on-error: true
