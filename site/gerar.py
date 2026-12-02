@@ -18,6 +18,7 @@ import statistics
 from datetime import date, timedelta
 from pathlib import Path
 
+import calculadora
 import i18n
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -2115,7 +2116,7 @@ def _data_br(iso: str) -> str:
 
 def _topo() -> str:
     return ('<nav><a href="/">Alisson Prata</a><span class="nav-dir"><a href="/artigos">Artigos</a>'
-            '<a href="/grafo-credito">Grafo de Crédito</a><a href="https://mercado.alissonprata.io/">Mercado</a></span></nav>')
+            '<a href="/grafo-credito">Grafo de Crédito</a><a href="/calculadora">Calculadora</a><a href="https://mercado.alissonprata.io/">Mercado</a></span></nav>')
 
 
 RODAPE_ARTIGOS = ('<footer><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a>'
@@ -2185,9 +2186,31 @@ def gerar_lista_artigos(artigos: list[dict]) -> str:
     return pagina("Artigos · Alisson Prata", desc, corpo, head, caminho="/artigos")
 
 
+def gerar_calculadora() -> str | None:
+    """Calculadora de retornos históricos (02/12/2026); ver site/calculadora.py. Grava os dados em calculadora/series.json."""
+    dados = calculadora.dados_series()
+    if not dados:
+        return None
+    (PUBLICO / "calculadora").mkdir(parents=True, exist_ok=True)
+    (PUBLICO / "calculadora" / "series.json").write_text(json.dumps(dados, separators=(",", ":")), encoding="utf-8")
+    desc = ("Quanto teria rendido uma aplicação entre duas datas: prefixado, % do CDI, CDI +, IPCA +, IGP-M +, dólar, "
+            "Selic e poupança, com dados históricos do Banco Central, em valor bruto e líquido de IR.")
+    corpo = f"""<main class="calc">
+{_topo()}
+{calculadora.CORPO}
+{RODAPE_ARTIGOS}
+</main>
+<script>{calculadora.JS}</script>"""
+    head = (f'<link rel="canonical" href="{SITE}/calculadora"><meta property="og:type" content="website">'
+            f'<meta property="og:title" content="Calculadora de retornos históricos · Alisson Prata">'
+            f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/calculadora">'
+            f'<style>{CSS_ARTIGOS}{calculadora.CSS}</style>')
+    return pagina("Calculadora de retornos históricos · Alisson Prata", desc, corpo, head, caminho="/calculadora")
+
+
 def gerar_sitemap(artigos: list[dict]) -> str:
     hoje = date.today().isoformat()
-    urls = [(SITE + "/", hoje), (SITE + "/grafo-credito", hoje), (SITE + "/artigos", artigos[0]["publicado"] if artigos else hoje)]
+    urls = [(SITE + "/", hoje), (SITE + "/grafo-credito", hoje), (SITE + "/calculadora", hoje), (SITE + "/artigos", artigos[0]["publicado"] if artigos else hoje)]
     urls += [(f"{SITE}/artigos/{a['slug']}", a["publicado"]) for a in artigos]
     traduzidos = {p.stem for p in (ARTIGOS / "en").glob("*.json")}
     urls += [(_link_en(u), d) for u, d in urls if "/artigos/" not in u or u.rsplit("/", 1)[1] in traduzidos]
@@ -2246,6 +2269,9 @@ def main() -> None:
     (PUBLICO / "grafo-credito" / "index.html").write_text(pt(projeto), encoding="utf-8")
     (PUBLICO / "index.html").write_text(pt(gerar_home()), encoding="utf-8")
     gerar_artigos(pt, PUBLICO)
+    calc = gerar_calculadora()
+    if calc:
+        (PUBLICO / "calculadora" / "index.html").write_text(pt(calc), encoding="utf-8")
 
     # versão em inglês: mesmas páginas, traduzidas pela memória em site/i18n/en.json
     EM_INGLES = True
@@ -2264,6 +2290,9 @@ def main() -> None:
     (EN / "grafo-credito" / "index.html").write_text(i18n.finalizar(projeto, True, mem, _link_en, na_tela), encoding="utf-8")
     (EN / "index.html").write_text(en(gerar_home()), encoding="utf-8")
     gerar_artigos(en, EN)
+    if calc:
+        (EN / "calculadora").mkdir(parents=True, exist_ok=True)
+        (EN / "calculadora" / "index.html").write_text(en(calc), encoding="utf-8")
     EM_INGLES = False
     falta = mem.salvar_pendentes()
     print("site/public gerado" + (f"; {falta} trecho(s) sem tradução em site/i18n/pendentes.json (rode site/traduzir.py)" if falta else ""))

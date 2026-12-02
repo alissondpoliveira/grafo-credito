@@ -37,6 +37,10 @@ jobs:
         continue-on-error: true
         run: python coletor/bcb_ipca.py
 
+      - name: Séries do BCB para a calculadora (CDI, Selic, PTAX, IPCA, IGP-M, poupança)
+        continue-on-error: true
+        run: python coletor/bcb_series.py
+
       - name: Classificar universo por segmento (energia, saneamento, transporte)
         continue-on-error: true
         run: python analises/universo_amplo.py
