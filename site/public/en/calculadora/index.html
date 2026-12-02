@@ -77,6 +77,7 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .tile-sec{margin-top:10px}.tile-sec+.tile-sec{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-2)}
 .tile-sec .tile-rot{margin-top:0;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.66rem}
 .tile-sec .tile-dados{margin-top:8px}
+.tile-datas{font-size:.72rem;color:var(--ink-3);margin:1px 0 4px;font-variant-numeric:tabular-nums}
 .tab-per{font-size:.82rem;font-weight:400;color:var(--ink-3);margin-left:8px}
 .tile-dados{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .tile-dados div{margin:0}.tile-dados dt{font-size:.68rem;color:var(--ink-3)}.tile-dados dd{margin:0;font-size:.85rem;font-weight:500;font-variant-numeric:tabular-nums}
@@ -508,7 +509,7 @@ const TXT = {remover: 'Remove', isento: 'Tax-exempt', tipo: 'Type',
   parouEm: ': calculated through the end of ', semIndice: ' (latest published index). The chosen period goes beyond it.',
   semPeriodo: 'Choose a backtest period, a simulation period or both.', semAniversario: ': the period does not complete a month since the deposit; savings earn nothing.',
   isentoSim: 'Exempt', poupIsenta: 'Tax-exempt', melhor: 'Highest net value', liquido: 'Net value',
-  noPeriodo: 'Over the period', aoAno: 'Per year', aoMes: 'Per month', ir: 'Income tax', backtest: 'Backtest', simulacao: 'Simulation', du: ' business days', liquidoAte: 'net value up to ', naSimulacao: ' in the simulation', hoje: 'Today',
+  noPeriodo: 'Over the period', aoAno: 'Per year', aoMes: 'Per month', ir: 'Income tax', backtest: 'Backtest', simulacao: 'Simulation', du: ' business days', ano1: '1 year', anosN: '# years', mes1: '1 month', mesesN: '# months', diasN: '# days', semSim: 'No simulation for this index.', liquidoAte: 'net value up to ', naSimulacao: ' in the simulation', hoje: 'Today',
   curva: 'Market curve', focus: 'Focus', semProj: ': no projection; calculated up to ',
   projCurva: 'ANBIMA yield curve scenario of ', projFocus: 'Focus scenario of ',
   projCurvaFim: ' (CDI from forward rates, IPCA from implied inflation). Not a forecast: it is what the market prices, premiums included.',
@@ -655,6 +656,15 @@ function desenharLista() {
   document.getElementById('c-add').disabled = cenarios.length >= 8;
 }
 
+// prazo entre duas datas em anos e meses ("5 anos", "6 anos, 8 meses"); abaixo de um mês, em dias
+function prazoTxt(a, b) {
+  const y = d => Math.floor(d / 10000), m = d => Math.floor(d / 100) % 100, dd = d => d % 100;
+  const meses = (y(b) - y(a)) * 12 + m(b) - m(a) - (dd(b) < dd(a) ? 1 : 0), an = Math.floor(meses / 12), me = meses % 12, partes = [];
+  if (an) partes.push(an === 1 ? TXT.ano1 : TXT.anosN.replace('#', an));
+  if (me) partes.push(me === 1 ? TXT.mes1 : TXT.mesesN.replace('#', me));
+  return partes.length ? partes.join(', ') : TXT.diasN.replace('#', diasCorridos(a, b));
+}
+
 // calcula cada aplicação numa janela [dA, dB], tratada como uma aplicação própria (IR pelo prazo da janela)
 function janela(dA, dB) {
   const i0 = idx(dA), i1 = Math.min(idx(dB), LIM), cdi = calcular({tipo: 'pcdi', taxa: 100}, i0, i1, dA, dB).f;
@@ -721,13 +731,16 @@ function atualizar() {
   cenarios.forEach((c, k) => {
     const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + c.cor + ')';
     const dado = (rot, v) => el('div', {}, [el('dt', {textContent: rot}), el('dd', {textContent: v})]);
-    const secao = (rot, x) => el('div', {className: 'tile-sec'}, [
-      el('div', {className: 'tile-rot', textContent: x.parcial ? rot + ' · ' + TXT.liquidoAte + dataTxt(x.fimEf) : rot}),
+    const secao = (rot, x, j) => x.parcial && x.du === 0 ? el('div', {className: 'tile-sec'}, [
+      el('div', {className: 'tile-rot', textContent: rot + ' · ' + prazoTxt(j[0], j[1])}),
+      el('div', {className: 'tile-datas', textContent: TXT.semSim})]) : el('div', {className: 'tile-sec'}, [
+      el('div', {className: 'tile-rot', textContent: rot + ' · ' + prazoTxt(j[0], j[1])}),
+      el('div', {className: 'tile-datas', textContent: dataTxt(j[0]) + ' – ' + dataTxt(j[1]) + (x.parcial ? ' (' + TXT.liquidoAte + dataTxt(x.fimEf) + ')' : '')}),
       el('div', {className: 'tile-valor', textContent: fmtR(valor * x.fl)}),
       el('dl', {className: 'tile-dados'}, [dado(TXT.noPeriodo, fmtP(x.fl - 1)), dado(TXT.aoMes, fmtP(x.amL)), dado(TXT.aoAno, fmtP(x.aaL))])]);
     const tile = el('article', {className: 'tile'}, [el('div', {className: 'tile-nome'}, [cor, nome(c)])]);
-    if (lbt) tile.append(secao(TXT.backtest, lbt[k]));
-    if (lsim) tile.append(secao(TXT.simulacao, lsim[k]));
+    if (lbt) tile.append(secao(TXT.backtest, lbt[k], bt));
+    if (lsim) tile.append(secao(TXT.simulacao, lsim[k], sim));
     if (c === melhor) { tile.classList.add('melhor'); tile.append(el('span', {className: 'selo', textContent: TXT.melhor + (lbt && lsim ? TXT.naSimulacao : '')})); }
     resumo.append(tile);
   });
