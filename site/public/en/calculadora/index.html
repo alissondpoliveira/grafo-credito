@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Historical returns calculator · Alisson Prata</title>
-<meta name="description" content="How much an investment would have earned between two dates: fixed rate, % of CDI, CDI +, IPCA +, IGP-M +, dollar, Selic and savings account, with historical Central Bank of Brazil data, gross and net of income tax.">
+<title>Returns calculator · Alisson Prata</title>
+<meta name="description" content="Backtest and simulation of investments: fixed rate, % of CDI, CDI +, IPCA +, IGP-M +, dollar, Selic and savings account, with Central Bank of Brazil data, ANBIMA&#x27;s yield curve and the Focus survey, gross and net of income tax.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c5cab'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
 <link rel="alternate" hreflang="pt-BR" href="https://www.alissonprata.io/calculadora"><link rel="alternate" hreflang="en" href="https://www.alissonprata.io/en/calculadora"><link rel="alternate" hreflang="x-default" href="https://www.alissonprata.io/calculadora"><meta name="caminho" content="/calculadora">
-<link rel="canonical" href="https://www.alissonprata.io/en/calculadora"><meta property="og:type" content="website"><meta property="og:title" content="Historical returns calculator · Alisson Prata"><meta property="og:description" content="How much an investment would have earned between two dates: fixed rate, % of CDI, CDI +, IPCA +, IGP-M +, dollar, Selic and savings account, with historical Central Bank of Brazil data, gross and net of income tax."><meta property="og:url" content="https://www.alissonprata.io/en/calculadora"><style>
+<link rel="canonical" href="https://www.alissonprata.io/en/calculadora"><meta property="og:type" content="website"><meta property="og:title" content="Returns calculator · Alisson Prata"><meta property="og:description" content="Backtest and simulation of investments: fixed rate, % of CDI, CDI +, IPCA +, IGP-M +, dollar, Selic and savings account, with Central Bank of Brazil data, ANBIMA&#x27;s yield curve and the Focus survey, gross and net of income tax."><meta property="og:url" content="https://www.alissonprata.io/en/calculadora"><style>
 nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--ink-2);font-weight:400}nav .nav-dir a:last-child{margin-right:0}
 .recentes{margin:.1rem 0 .8rem;padding-left:1.1rem;font-size:.92rem}.recentes li{margin:.25rem 0}
 .recentes a{color:var(--ink);text-decoration:none}.recentes a:hover{color:var(--accent)}
@@ -35,6 +35,8 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .calc-grid{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:24px;align-items:start}
 .calc-lado{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
 .calc-resultados{display:flex;flex-direction:column;gap:16px;min-width:0}
+.calc-tabelas{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.calc-tabelas section,.calc-tabelas details{margin:0}
 .painel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sombra)}
 .painel h2{font-size:1.05rem;margin:0 0 .9rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0}
 .campo{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:500;color:var(--ink-3);margin-bottom:14px}
@@ -69,13 +71,17 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .tile-nome{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--ink)}
 .tile-rot{font-size:.72rem;color:var(--ink-3);margin-top:10px}
 .tile-valor{font-size:1.55rem;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2}
+.tile-sec{margin-top:10px}.tile-sec+.tile-sec{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-2)}
+.tile-sec .tile-rot{margin-top:0;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.66rem}
+.tile-sec .tile-dados{margin-top:8px}
+.tab-per{font-size:.82rem;font-weight:400;color:var(--ink-3);margin-left:8px}
 .tile-dados{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .tile-dados div{margin:0}.tile-dados dt{font-size:.68rem;color:var(--ink-3)}.tile-dados dd{margin:0;font-size:.85rem;font-weight:500;font-variant-numeric:tabular-nums}
 .selo{align-self:flex-start;font-size:.68rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:999px;padding:2px 8px;margin-top:10px}
 .tabela-wrap{overflow-x:auto}
 .calc table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
-.calc th{font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:right;padding:8px;border-bottom:1px solid var(--line-2);white-space:nowrap}
-.calc td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.calc th{font-size:.68rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line-2);vertical-align:bottom;line-height:1.3}
+.calc td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 .calc tbody tr:last-child td{border-bottom:0}
 .calc th:first-child,.calc td:first-child{text-align:left}
 .calc td .cor{margin-right:8px}
@@ -410,8 +416,8 @@ body.gaveta-aberta .gaveta{transform:none}
 <nav><a href="/en/">Alisson Prata</a><span class="nav-dir"><a href="/en/artigos">Articles</a><a href="/en/grafo-credito">Credit Graph</a><a href="/en/calculadora">Calculator</a><a href="https://mercado.alissonprata.io/">Markets</a></span></nav>
 <header class="calc-topo">
 <div class="kicker">Tool</div>
-<h1>Historical returns calculator</h1>
-<p class="dek">How much an investment would have earned between two dates, using the rates that actually happened: CDI, Selic, IPCA, IGP-M, the dollar and savings accounts, from Central Bank of Brazil series. Compare up to eight investments side by side, gross and net of income tax. Looking forward, the projection follows what the yield curve prices or what Focus survey economists expect.</p>
+<h1>Returns calculator</h1>
+<p class="dek">How much an investment would have earned between two dates, using the rates that actually happened: CDI, Selic, IPCA, IGP-M, the dollar and savings accounts, from Central Bank of Brazil series. Compare up to eight investments side by side, gross and net of income tax: the backtest shows how each one performed up to today, and the simulation, how it performs from here on with what the yield curve prices or what Focus survey economists expect.</p>
 </header>
 <div class="calc-grid">
 <aside class="calc-lado">
@@ -419,10 +425,10 @@ body.gaveta-aberta .gaveta{transform:none}
 <h2>Simulation</h2>
 <label class="campo">Amount invested (R$)<input id="c-valor" type="number" min="0" step="100" value="10000"></label>
 <div class="campo"><span class="rotulo">Period</span>
-<div class="grupo-chips"><span class="sub">Backward, up to today</span><div class="chips" id="c-periodos"></div></div>
-<div class="grupo-chips" id="c-grupo-futuro"><span class="sub">Forward, from today</span><div class="chips" id="c-futuros"></div></div>
+<div class="grupo-chips"><span class="sub">Backtest: years up to today</span><div class="chips" id="c-periodos"></div></div>
+<div class="grupo-chips" id="c-grupo-futuro"><span class="sub">Simulation: years from today</span><div class="chips" id="c-futuros"></div></div>
 </div>
-<div class="campo" id="c-cenario" hidden><span class="rotulo">Projection scenario</span><div class="chips" id="c-cenarios"></div></div>
+<div class="campo" id="c-cenario" hidden><span class="rotulo">Simulation scenario</span><div class="chips" id="c-cenarios"></div></div>
 <div class="datas">
 <label class="campo">Start date<input id="c-ini" type="date"></label>
 <label class="campo">End date<input id="c-fim" type="date"></label>
@@ -439,13 +445,22 @@ body.gaveta-aberta .gaveta{transform:none}
 <section class="resumo" id="c-resumo" aria-live="polite"></section>
 <div id="c-avisos"></div>
 <section class="painel">
-<h2>Gross value over time</h2>
+<h2>Gross value over time: backtest and simulation</h2>
 <div class="legenda" id="c-legenda"></div>
 <div class="grafico" id="c-grafico"></div>
 </section>
-<section class="painel">
-<h2>Details</h2>
-<div class="tabela-wrap"><table id="c-tabela"><thead><tr><th>Investment</th><th>Gross value</th><th>Gross return</th><th>Per year</th><th>% of CDI</th><th>Income tax</th><th>Net value</th><th>Net return</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+<div class="calc-tabelas">
+<section class="painel" id="c-sec-bt">
+<h2>Backtest<span class="tab-per" id="c-per-bt"></span></h2>
+<div class="tabela-wrap"><table id="c-tab-bt"><thead><tr><th>Investment</th><th>Gross value</th><th>Gross return</th><th>Per month</th><th>Per year</th><th>% of CDI</th><th>Income tax</th><th>Net value</th><th>Net return</th></tr></thead><tbody></tbody></table></div>
+<div id="c-av-bt"></div>
+</section>
+<section class="painel" id="c-sec-sim">
+<h2>Simulation<span class="tab-per" id="c-per-sim"></span></h2>
+<div class="tabela-wrap"><table id="c-tab-sim"><thead><tr><th>Investment</th><th>Gross value</th><th>Gross return</th><th>Per month</th><th>Per year</th><th>% of CDI</th><th>Income tax</th><th>Net value</th><th>Net return</th></tr></thead><tbody></tbody></table></div>
+<div id="c-av-sim"></div>
 </section>
 <details class="painel metodo">
 <summary>How it's calculated</summary>
@@ -457,13 +472,13 @@ body.gaveta-aberta .gaveta{transform:none}
 <li>Dollar +: change in the PTAX selling rate between start and end, plus the annual rate. No foreign exchange IOF tax or conversion cost.</li>
 <li>Savings account: earns on each monthly anniversary date, under the rule in force on the deposit date (old rule up to May 3, 2012, new rule from May 4, 2012). Deposits on days 29, 30 and 31 have their anniversary on day 1. An incomplete month earns nothing.</li>
 <li>Income tax: Brazil's current regressive table on the gain, by calendar days (22.5% up to 180 days, 20% up to 360, 17.5% up to 720 and 15% beyond), applied to any period so results are comparable, although the table only exists since 2005. Investments marked as tax-exempt and savings accounts pay no income tax. IOF on redemptions within 30 days is not included.</li>
-<li>Per year: gross return annualized on a 252 business-day basis. % of CDI: the investment's gross gain divided by the CDI gain over the same period.</li>
-<li>Projection: after the latest realized data point, the chart continues dashed with the chosen scenario. Market curve: CDI and Selic from the forward rates of ANBIMA's fixed-rate yield curve (ETTJ), with flat-forward interpolation between vertices; IPCA from the forward implied inflation of the same curve. Both carry premiums (term and inflation risk), so they tend to sit above what the market actually expects. Focus: annual median expectations for Selic (year-end) and IPCA collected by the Central Bank of Brazil; Selic moves linearly between year-ends and stays flat after the last survey year, and CDI sits 0.10 point below it. Horizon of up to 10 years, the limit of the fixed-rate curve.</li>
-<li>In the projection, the fixed rate keeps the contracted rate; the savings account follows the official rule on the projected Selic (0.5% a month above 8.5% Selic, 70% of Selic below that), with TR held at its latest value. IGP-M and the dollar have no projection: the calculation stops at the latest data point and the page says so. IPCA months not yet published come from the chosen scenario.</li>
+<li>Per year: return annualized on a 252 business-day basis. Per month: the monthly rate equivalent to the annual one, (1 + per year) raised to 1/12, minus 1. % of CDI: the investment's gross gain divided by the CDI gain over the same period.</li>
+<li>Backtest and simulation: the backtest runs from the start date to today, with realized data; the simulation runs from today to the end date, with the chosen scenario. Each table treats its window as a separate investment, with income tax by its own term; the chart joins both, dashed after today. With zero years of backtest or simulation, the page shows only the other window.</li>
+<li>Simulation scenarios. Market curve: CDI and Selic from the forward rates of ANBIMA's fixed-rate yield curve (ETTJ), with flat-forward interpolation between vertices; IPCA from the forward implied inflation of the same curve. Both carry premiums (term and inflation risk), so they tend to sit above what the market actually expects. Focus: annual median expectations for Selic (year-end) and IPCA collected by the Central Bank of Brazil; Selic moves linearly between year-ends and stays flat after the last survey year, and CDI sits 0.10 point below it. Horizon of up to 10 years, the limit of the fixed-rate curve.</li>
+<li>In the simulation, the fixed rate keeps the contracted rate; the savings account follows the official rule on the projected Selic (0.5% a month above 8.5% Selic, 70% of Selic below that), with TR held at its latest value. IGP-M and the dollar have no projection: the calculation stops at the latest data point and the page says so. IPCA months not yet published come from the chosen scenario.</li>
 <li>Past returns do not guarantee future returns. Educational content, not investment advice.</li>
 </ul>
 </details>
-</div>
 </div>
 <footer><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="https://financialsyntax.substack.com/">Subscribe on Substack</a><a href="https://www.linkedin.com/newsletters/financial-syntax-7449592226130874368/">Subscribe on LinkedIn</a></p><p>Study content and personal opinion, with no institutional affiliation. Nothing here is investment advice.</p></footer>
 </main>
@@ -481,21 +496,21 @@ const TIPOS = {
   poup: {rot: 'Savings account', taxa: null, padrao: 0}
 };
 const ORDEM = ['pcdi','pre','cdimais','ipca','igpm','dolar','selic','poup'];
-const PERIODOS = [{n: 1, rot: '1 year'}, {n: 2, rot: '2 years'}, {n: 3, rot: '3 years'}, {n: 5, rot: '5 years'},
+const PERIODOS = [{n: 0, rot: '0'}, {n: 1, rot: '1 year'}, {n: 2, rot: '2 years'}, {n: 3, rot: '3 years'}, {n: 5, rot: '5 years'},
   {n: 10, rot: '10 years'}, {n: 15, rot: '15 years'}, {n: 20, rot: '20 years'}];
-const FUTUROS = [{n: 1, rot: '+1 year'}, {n: 2, rot: '+2 years'}, {n: 3, rot: '+3 years'}, {n: 5, rot: '+5 years'}, {n: 10, rot: '+10 years'}];
+const FUTUROS = [{n: 0, rot: '0'}, {n: 1, rot: '1 year'}, {n: 2, rot: '2 years'}, {n: 3, rot: '3 years'}, {n: 5, rot: '5 years'}, {n: 10, rot: '10 years'}];
 const TXT = {remover: 'Remove', isento: 'Tax-exempt', tipo: 'Type',
   base: 'Central Bank data from ', ate: ' to ', ultimoIpca: 'Latest IPCA published: ', ultimoIgpm: 'latest IGP-M: ',
   parouEm: ': calculated through the end of ', semIndice: ' (latest published index). The chosen period goes beyond it.',
-  semPeriodo: 'Choose an end date after the start date.', semAniversario: ': the period does not complete a month since the deposit; savings earn nothing.',
+  semPeriodo: 'Choose a backtest period, a simulation period or both.', semAniversario: ': the period does not complete a month since the deposit; savings earn nothing.',
   isentoSim: 'Exempt', poupIsenta: 'Tax-exempt', melhor: 'Highest net value', liquido: 'Net value',
-  noPeriodo: 'Over the period', aoAno: 'Per year', ir: 'Income tax', liquidoProj: 'Projected net value', liquidoAte: 'Net value up to ', hoje: 'Today',
+  noPeriodo: 'Over the period', aoAno: 'Per year', aoMes: 'Per month', ir: 'Income tax', backtest: 'Backtest', simulacao: 'Simulation', liquidoAte: 'net value up to ', naSimulacao: ' in the simulation', hoje: 'Today',
   curva: 'Market curve', focus: 'Focus', semProj: ': no projection; calculated up to ',
-  projCurva: 'After today, ANBIMA yield curve scenario of ', projFocus: 'After today, Focus scenario of ',
+  projCurva: 'ANBIMA yield curve scenario of ', projFocus: 'Focus scenario of ',
   projCurvaFim: ' (CDI from forward rates, IPCA from implied inflation). Not a forecast: it is what the market prices, premiums included.',
   projFocusFim: ' (median Selic and IPCA expectations of the economists surveyed by the Central Bank of Brazil).',
   ipcaProj: 'IPCA from ', ipcaProjFim: ' onward, not yet published, from the chosen scenario.',
-  baseProj: ' Projection: ANBIMA curve of ', baseFocus: '; Focus survey of '};
+  baseProj: ' Simulation: ANBIMA curve of ', baseFocus: '; Focus survey of '};
 const S = window.SERIES, DIAS = S.dias, N = DIAS.length;
 const T = DIAS.concat(S.futuro || []), NT = T.length, HOJE = N - 1;
 const fmtN = (v, c) => Number(v).toLocaleString(LOC, {minimumFractionDigits: c, maximumFractionDigits: c});
@@ -636,56 +651,80 @@ function desenharLista() {
   document.getElementById('c-add').disabled = cenarios.length >= 8;
 }
 
+// calcula cada aplicação numa janela [dA, dB], tratada como uma aplicação própria (IR pelo prazo da janela)
+function janela(dA, dB) {
+  const i0 = idx(dA), i1 = Math.min(idx(dB), LIM), cdi = calcular({tipo: 'pcdi', taxa: 100}, i0, i1, dA, dB).f;
+  return cenarios.map(c => {
+    const r = calcular(c, i0, i1, dA, dB), du = r.f.length - 1, fb = r.f[du];
+    const parcial = r.fim < i1, fimEf = parcial ? T[r.fim] : dB, dcEf = diasCorridos(dA, fimEf);
+    const isento = c.isento || c.tipo === 'poup', aliq = isento ? 0 : aliquota(dcEf);
+    const fl = fb > 1 ? 1 + (fb - 1) * (1 - aliq) : fb, anual = f => du > 0 ? Math.pow(f, 252 / du) - 1 : 0;
+    const aa = anual(fb), aaL = anual(fl), ganhoCdi = cdi[du] - 1;
+    return {c, r, du, fb, fl, parcial, fimEf, i1, aa, am: Math.pow(1 + aa, 1 / 12) - 1, aaL, amL: Math.pow(1 + aaL, 1 / 12) - 1,
+      pcdi: ganhoCdi > 0 ? fmtN((fb - 1) / ganhoCdi * 100, 1).replace('-', '−') + '%' : '–',
+      ir: isento ? (c.tipo === 'poup' ? TXT.poupIsenta : TXT.isentoSim) : fb > 1 ? fmtN(aliq * 100, 1) + '%' : '–'};
+  });
+}
+
+function preencher(id, dA, dB, linhas, valor, avisos) {
+  const sec = document.getElementById('c-sec-' + id), tb = document.getElementById('c-tab-' + id).tBodies[0], av = document.getElementById('c-av-' + id);
+  tb.textContent = ''; av.textContent = '';
+  sec.hidden = !linhas;
+  if (!linhas) return;
+  document.getElementById('c-per-' + id).textContent = dataTxt(dA) + ' – ' + dataTxt(dB);
+  linhas.forEach(x => {
+    const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + x.c.cor + ')';
+    const cel = [el('td', {}, [cor, nome(x.c)]), fmtR(valor * x.fb), fmtP(x.fb - 1), fmtP(x.am), fmtP(x.aa), x.pcdi, x.ir, fmtR(valor * x.fl), fmtP(x.fl - 1)];
+    tb.append(el('tr', {}, cel.map(v => v instanceof Node ? v : el('td', {textContent: v}))));
+    if (x.parcial && x.r.motivo === 'semProj') av.append(el('p', {className: 'aviso', textContent: nome(x.c) + TXT.semProj + dataTxt(T[HOJE]) + '.'}));
+    else if (x.parcial) av.append(el('p', {className: 'aviso', textContent: nome(x.c) + TXT.parouEm + mesTxt(Math.floor(T[x.r.fim - 1] / 100)) + TXT.semIndice}));
+    if (x.c.tipo === 'poup' && x.du > 0 && x.fb === 1) av.append(el('p', {className: 'aviso', textContent: nome(x.c) + TXT.semAniversario}));
+  });
+  (avisos || []).forEach(a => av.prepend(el('p', {className: 'aviso', textContent: a})));
+}
+
 function atualizar() {
   const valor = parseFloat(document.getElementById('c-valor').value) || 0;
   const d0 = intDe(document.getElementById('c-ini').value), d1 = intDe(document.getElementById('c-fim').value);
-  const tbody = document.querySelector('#c-tabela tbody'), avisos = document.getElementById('c-avisos');
-  const resumo = document.getElementById('c-resumo');
-  tbody.textContent = ''; avisos.textContent = ''; resumo.textContent = '';
+  const avisos = document.getElementById('c-avisos'), resumo = document.getElementById('c-resumo');
+  avisos.textContent = ''; resumo.textContent = '';
   marcarPeriodo();
-  if (!(d0 && d1) || d1 <= d0) { avisos.append(el('p', {className: 'aviso', textContent: TXT.semPeriodo})); desenharGrafico(null); return; }
-  const i0 = idx(d0), i1 = Math.min(idx(d1), LIM), proj = i1 > HOJE;
-  const dc = diasCorridos(d0, d1);
-  const cdi = calcular({tipo: 'pcdi', taxa: 100}, i0, i1, d0, d1).f;
-  const series = [];
-  cenarios.forEach(c => {
-    const r = calcular(c, i0, i1, d0, d1), du = r.f.length - 1, fb = r.f[du];
-    // aplicação que parou antes do fim (sem índice ou sem projeção): IR e rótulo pelo período que de fato cobriu
-    const parcial = r.fim < i1, fimEf = parcial ? T[r.fim] : d1, dcEf = diasCorridos(d0, fimEf);
-    const ganhoCdi = cdi[du] - 1;
-    const isento = c.isento || c.tipo === 'poup', aliq = isento ? 0 : aliquota(dcEf);
-    const fl = fb > 1 ? 1 + (fb - 1) * (1 - aliq) : fb;
-    const aa = du > 0 ? Math.pow(fb, 252 / du) - 1 : 0;
-    const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + c.cor + ')';
-    const linha = [el('td', {}, [cor, nome(c)]), fmtR(valor * fb), fmtP(fb - 1), fmtP(aa),
-      ganhoCdi > 0 ? fmtN((fb - 1) / ganhoCdi * 100, 1).replace('-', '−') + '%' : '–',
-      isento ? (c.tipo === 'poup' ? TXT.poupIsenta : TXT.isentoSim) : fb > 1 ? fmtN(aliq * 100, 1) + '%' : '–', fmtR(valor * fl), fmtP(fl - 1)];
-    tbody.append(el('tr', {}, linha.map(x => x instanceof Node ? x : el('td', {textContent: x}))));
-    if (r.fim < i1 && r.motivo === 'semProj') avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.semProj + dataTxt(T[HOJE]) + '.'}));
-    else if (r.fim < i1) avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.parouEm + mesTxt(Math.floor(T[r.fim - 1] / 100)) + TXT.semIndice}));
-    if (c.tipo === 'poup' && du > 0 && fb === 1 && dc >= 0) avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.semAniversario}));
-    series.push({c, f: r.f, fl, parcial, fimEf, aaLiq: du > 0 ? Math.pow(fl, 252 / du) - 1 : 0,
-      ir: isento ? (c.tipo === 'poup' ? TXT.poupIsenta : TXT.isentoSim) : fb > 1 ? fmtN(aliq * 100, 1) + '%' : '–'});
-  });
+  const hoje = T[HOJE];
+  if (!(d0 && d1) || d1 <= d0) {
+    avisos.append(el('p', {className: 'aviso', textContent: TXT.semPeriodo}));
+    preencher('bt', 0, 0, null, valor); preencher('sim', 0, 0, null, valor); desenharGrafico(null); return;
+  }
+  const bt = d0 < hoje ? [d0, Math.min(d1, hoje)] : null, sim = d1 > hoje && P() ? [Math.max(d0, hoje), d1] : null;
+  const lbt = bt ? janela(bt[0], bt[1]) : null, lsim = sim ? janela(sim[0], sim[1]) : null;
   const primeiroSemIpca = somaMes(ultimoMes(IPCA) * 100 + 1, 1);
-  const ipcaProj = P() && cenarios.some(c => c.tipo === 'ipca') && T[i1] >= primeiroSemIpca && T[i0] < somaMes(primeiroSemIpca, 1);
-  document.getElementById('c-cenario').hidden = !(P() && (proj || ipcaProj));
-  if (proj) avisos.prepend(el('p', {className: 'aviso', textContent: (CEN === 'curva' ? TXT.projCurva : TXT.projFocus) + dataTxt(P().data) + (CEN === 'curva' ? TXT.projCurvaFim : TXT.projFocusFim)}));
-  if (ipcaProj) avisos.append(el('p', {className: 'aviso', textContent: TXT.ipcaProj + mesTxt(Math.floor(primeiroSemIpca / 100)) + TXT.ipcaProjFim}));
-  const completas = series.filter(s => !s.parcial);
-  const melhor = completas.length > 1 ? completas.reduce((a, b) => b.fl > a.fl ? b : a) : null;
-  series.forEach(s => {
-    const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + s.c.cor + ')';
+  const ipcaNoBt = bt && P() && cenarios.some(c => c.tipo === 'ipca') && bt[1] >= primeiroSemIpca;
+  document.getElementById('c-cenario').hidden = !(sim || ipcaNoBt);
+  preencher('bt', bt && bt[0], bt && bt[1], lbt, valor,
+    ipcaNoBt ? [TXT.ipcaProj + mesTxt(Math.floor(primeiroSemIpca / 100)) + TXT.ipcaProjFim] : []);
+  preencher('sim', sim && sim[0], sim && sim[1], lsim, valor,
+    sim ? [(CEN === 'curva' ? TXT.projCurva : TXT.projFocus) + dataTxt(P().data) + (CEN === 'curva' ? TXT.projCurvaFim : TXT.projFocusFim)] : []);
+
+  // cartões: uma seção por janela; selo na aplicação de maior valor líquido da última janela (simulação, se houver)
+  const ultima = lsim || lbt, completas = ultima.filter(x => !x.parcial);
+  const melhor = completas.length > 1 ? completas.reduce((a, b) => b.fl > a.fl ? b : a).c : null;
+  cenarios.forEach((c, k) => {
+    const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + c.cor + ')';
     const dado = (rot, v) => el('div', {}, [el('dt', {textContent: rot}), el('dd', {textContent: v})]);
-    const tile = el('article', {className: 'tile'}, [
-      el('div', {className: 'tile-nome'}, [cor, nome(s.c)]),
-      el('div', {className: 'tile-rot', textContent: s.parcial ? TXT.liquidoAte + dataTxt(s.fimEf) : proj ? TXT.liquidoProj : TXT.liquido}),
-      el('div', {className: 'tile-valor', textContent: fmtR(valor * s.fl)}),
-      el('dl', {className: 'tile-dados'}, [dado(TXT.noPeriodo, fmtP(s.fl - 1)), dado(TXT.aoAno, fmtP(s.aaLiq)), dado(TXT.ir, s.ir)])]);
-    if (s === melhor) { tile.classList.add('melhor'); tile.append(el('span', {className: 'selo', textContent: TXT.melhor})); }
+    const secao = (rot, x) => el('div', {className: 'tile-sec'}, [
+      el('div', {className: 'tile-rot', textContent: x.parcial ? rot + ' · ' + TXT.liquidoAte + dataTxt(x.fimEf) : rot}),
+      el('div', {className: 'tile-valor', textContent: fmtR(valor * x.fl)}),
+      el('dl', {className: 'tile-dados'}, [dado(TXT.noPeriodo, fmtP(x.fl - 1)), dado(TXT.aoMes, fmtP(x.amL)), dado(TXT.aoAno, fmtP(x.aaL))])]);
+    const tile = el('article', {className: 'tile'}, [el('div', {className: 'tile-nome'}, [cor, nome(c)])]);
+    if (lbt) tile.append(secao(TXT.backtest, lbt[k]));
+    if (lsim) tile.append(secao(TXT.simulacao, lsim[k]));
+    if (c === melhor) { tile.classList.add('melhor'); tile.append(el('span', {className: 'selo', textContent: TXT.melhor + (lbt && lsim ? TXT.naSimulacao : '')})); }
     resumo.append(tile);
   });
-  desenharGrafico({i0, valor, series, kHoje: proj ? HOJE - i0 : null});
+
+  // gráfico: período inteiro emendado, tracejado depois de hoje
+  const i0 = idx(d0), i1 = Math.min(idx(d1), LIM);
+  const series = cenarios.map(c => ({c, f: calcular(c, i0, i1, d0, d1).f}));
+  desenharGrafico({i0, valor, series, kHoje: d1 > hoje ? HOJE - i0 : null});
 }
 
 let ultimoG = null;
@@ -764,23 +803,23 @@ function desenharGrafico(g) {
 
 const ini = document.getElementById('c-ini'), fim = document.getElementById('c-fim');
 const ultimo = DIAS[N - 1];
-ini.min = fim.min = isoDe(DIAS[0]); ini.max = fim.max = isoDe(T[LIM]);
+ini.min = fim.min = isoDe(DIAS[0]); ini.max = isoDe(ultimo); fim.max = isoDe(T[LIM]);
 document.getElementById('c-base').textContent = TXT.base + dataTxt(DIAS[0]) + TXT.ate + dataTxt(ultimo) + '. ' + TXT.ultimoIpca + mesTxt(ultimoMes(IPCA)) + '; ' + TXT.ultimoIgpm + mesTxt(ultimoMes(IGPM)) + '.'
   + (PROJ.curva ? TXT.baseProj + dataTxt(PROJ.curva.data) : '') + (PROJ.focus ? TXT.baseFocus + dataTxt(PROJ.focus.data) + '.' : '');
-const anosAtras = n => { let d = ultimo - n * 10000; if (d % 10000 === 229) d -= 1; return Math.max(d, DIAS[0]); };
-const anosFrente = n => { let d = ultimo + n * 10000; if (d % 10000 === 229) d -= 1; return Math.min(d, T[LIM]); };
+const anosAtras = n => { if (!n) return ultimo; let d = ultimo - n * 10000; if (d % 10000 === 229) d -= 1; return Math.max(d, DIAS[0]); };
+const anosFrente = n => { if (!n) return ultimo; let d = ultimo + n * 10000; if (d % 10000 === 229) d -= 1; return Math.min(d, T[LIM]); };
 function marcarPeriodo() {
   document.querySelectorAll('#c-periodos .chip').forEach(b => b.setAttribute('aria-pressed',
-    String(intDe(fim.value) === ultimo && intDe(ini.value) === anosAtras(+b.dataset.anos))));
+    String(intDe(fim.value) >= ultimo && intDe(ini.value) === anosAtras(+b.dataset.anos))));
   document.querySelectorAll('#c-futuros .chip').forEach(b => b.setAttribute('aria-pressed',
-    String(intDe(ini.value) === ultimo && intDe(fim.value) === anosFrente(+b.dataset.anos))));
+    String(intDe(ini.value) <= ultimo && intDe(fim.value) === anosFrente(+b.dataset.anos))));
   document.querySelectorAll('#c-cenarios .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cen === CEN)));
 }
 if (CEN) {
   FUTUROS.forEach(p => {
     const b = el('button', {type: 'button', className: 'chip', textContent: p.rot});
     b.dataset.anos = p.n;
-    b.addEventListener('click', () => { ini.value = isoDe(ultimo); fim.value = isoDe(anosFrente(p.n)); atualizar(); });
+    b.addEventListener('click', () => { fim.value = isoDe(anosFrente(p.n)); if (intDe(ini.value) > ultimo) ini.value = isoDe(ultimo); atualizar(); });
     document.getElementById('c-futuros').append(b);
   });
   ['curva', 'focus'].filter(k => PROJ[k]).forEach(k => {
@@ -795,10 +834,10 @@ if (CEN) {
 PERIODOS.forEach(p => {
   const b = el('button', {type: 'button', className: 'chip', textContent: p.rot});
   b.dataset.anos = p.n;
-  b.addEventListener('click', () => { fim.value = isoDe(ultimo); ini.value = isoDe(anosAtras(p.n)); atualizar(); });
+  b.addEventListener('click', () => { ini.value = isoDe(anosAtras(p.n)); if (intDe(fim.value) < ultimo) fim.value = isoDe(ultimo); atualizar(); });
   document.getElementById('c-periodos').append(b);
 });
-fim.value = isoDe(ultimo); ini.value = isoDe(anosAtras(5));
+ini.value = isoDe(anosAtras(5)); fim.value = isoDe(CEN ? anosFrente(1) : ultimo);
 [ini, fim, document.getElementById('c-valor')].forEach(e => e.addEventListener('input', atualizar));
 document.getElementById('c-add').addEventListener('click', () => { adicionar('pcdi', 100); desenharLista(); atualizar(); });
 adicionar('pcdi', 100); adicionar('pre', 12); adicionar('ipca', 6); adicionar('poup');
