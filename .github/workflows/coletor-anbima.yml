@@ -45,6 +45,12 @@ jobs:
         continue-on-error: true
         run: python coletor/bcb_focus.py
 
+      - name: LTN de 1 ano (Tesouro Direto) e Ibovespa para a página de regimes
+        continue-on-error: true
+        run: |
+          python coletor/tesouro_ltn.py
+          python coletor/ibovespa.py
+
       - name: Classificar universo por segmento (energia, saneamento, transporte)
         continue-on-error: true
         run: python analises/universo_amplo.py
