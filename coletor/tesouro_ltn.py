@@ -9,7 +9,12 @@ Taxa usada: "Taxa Venda Manhã", a taxa de recompra pelo Tesouro, publicada para
 entre a LTN que vence antes de 360 dias e a que vence depois; sem LTN antes de 360 dias, usa a mais curta acima.
 Conferido contra o swap de 2005 a 2019: a LTN fica 0,11 p.p. acima na mediana.
 
-Uso: python coletor/tesouro_ltn.py   (grava dados/tesouro/ltn_1ano.csv; se falhar, o CSV anterior fica)
+Também grava dados/tesouro/indices_td.csv, com dois índices de retorno de prazo constante para a comparação de
+classes por regime: Tesouro Prefixado de cerca de 2 anos e Tesouro IPCA+ (sem cupom) de cerca de 5 anos. Em cada
+pregão, o retorno é a variação do PU base da manhã do título com vencimento mais próximo do prazo-alvo no pregão
+anterior, entre os que têm preço nos dois dias.
+
+Uso: python coletor/tesouro_ltn.py   (grava dados/tesouro/ltn_1ano.csv e indices_td.csv; se falhar, ficam os anteriores)
 """
 
 import csv
@@ -24,6 +29,7 @@ URL = ("https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8
        "796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv")
 DESTINO = Path(__file__).resolve().parent.parent / "dados" / "tesouro" / "ltn_1ano.csv"
 PRAZO = 360
+INDICES = {"prefixado": ("Tesouro Prefixado", 730), "ipca": ("Tesouro IPCA+", 1826)}
 
 
 def _baixar() -> str:
@@ -55,12 +61,31 @@ def taxa_1ano(titulos: list[tuple[int, float]]) -> tuple[float, str] | None:
     return None
 
 
+def indices(pus: dict) -> list[list]:
+    """pus: {nome: {data: {vencimento: PU}}}. Índices base 100 de prazo constante."""
+    datas = sorted(set.intersection(*(set(v) for v in pus.values())))
+    nivel = {k: 100.0 for k in pus}
+    linhas = [[datas[0].isoformat()] + [100.0] * len(pus)]
+    for a, b in zip(datas, datas[1:]):
+        for k, (_, alvo) in INDICES.items():
+            comuns = [v for v in pus[k][a] if v in pus[k][b] and pus[k][a][v] > 0]
+            if comuns:
+                v = min(comuns, key=lambda x: abs((x - a).days - alvo))
+                nivel[k] *= pus[k][b][v] / pus[k][a][v]
+        linhas.append([b.isoformat()] + [round(nivel[k], 6) for k in INDICES])
+    return linhas
+
+
 def main() -> None:
     por_data = defaultdict(list)
+    pus = {k: defaultdict(dict) for k in INDICES}
     for r in csv.DictReader(io.StringIO(_baixar()), delimiter=";"):
+        base = _data(r["Data Base"])
+        for k, (tipo, _) in INDICES.items():
+            if r["Tipo Titulo"] == tipo:
+                pus[k][base][_data(r["Data Vencimento"])] = float(r["PU Base Manha"].replace(",", "."))
         if r["Tipo Titulo"] != "Tesouro Prefixado":
             continue
-        base = _data(r["Data Base"])
         por_data[base].append(((_data(r["Data Vencimento"]) - base).days, float(r["Taxa Venda Manha"].replace(",", "."))))
     linhas = []
     for dia in sorted(por_data):
@@ -75,6 +100,12 @@ def main() -> None:
         w.writerow(["data", "taxa", "metodo"])
         w.writerows(linhas)
     print(f"LTN 1 ano: {len(linhas)} datas, de {linhas[0][0]} a {linhas[-1][0]}")
+    idx = indices(pus)
+    with (DESTINO.parent / "indices_td.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["data"] + list(INDICES))
+        w.writerows(idx)
+    print(f"índices do Tesouro Direto: {len(idx)} datas, último {idx[-1]}")
 
 
 if __name__ == "__main__":
