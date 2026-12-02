@@ -502,9 +502,9 @@ const TIPOS = {
   poup: {rot: 'Savings account', taxa: null, padrao: 0}
 };
 const ORDEM = ['pcdi','pre','cdimais','ipca','igpm','dolar','selic','poup'];
-const PERIODOS = [{n: 0, rot: '0'}, {n: 1, rot: '1 year'}, {n: 2, rot: '2 years'}, {n: 3, rot: '3 years'}, {n: 5, rot: '5 years'},
+const PERIODOS = [{n: 0, rot: '0'}, {n: 0.5, rot: '6 months'}, {n: 1, rot: '1 year'}, {n: 2, rot: '2 years'}, {n: 3, rot: '3 years'}, {n: 5, rot: '5 years'},
   {n: 10, rot: '10 years'}, {n: 15, rot: '15 years'}, {n: 20, rot: '20 years'}];
-const FUTUROS = [{n: 0, rot: '0'}, {n: 1, rot: '1 year'}, {n: 2, rot: '2 years'}, {n: 3, rot: '3 years'}, {n: 5, rot: '5 years'}, {n: 10, rot: '10 years'}];
+const FUTUROS = [{n: 0, rot: '0'}, {n: 0.5, rot: '6 months'}, {n: 1, rot: '1 year'}, {n: 2, rot: '2 years'}, {n: 3, rot: '3 years'}, {n: 5, rot: '5 years'}, {n: 10, rot: '10 years'}];
 const TXT = {remover: 'Remove', isento: 'Tax-exempt', tipo: 'Type',
   base: 'Central Bank data from ', ate: ' to ', ultimoIpca: 'Latest IPCA published: ', ultimoIgpm: 'latest IGP-M: ',
   parouEm: ': calculated through the end of ', semIndice: ' (latest published index). The chosen period goes beyond it.',
@@ -833,8 +833,11 @@ const ultimo = DIAS[N - 1];
 ini.min = fim.min = isoDe(DIAS[0]); ini.max = isoDe(ultimo); fim.max = isoDe(T[LIM]);
 document.getElementById('c-base').textContent = TXT.base + dataTxt(DIAS[0]) + TXT.ate + dataTxt(ultimo) + '. ' + TXT.ultimoIpca + mesTxt(ultimoMes(IPCA)) + '; ' + TXT.ultimoIgpm + mesTxt(ultimoMes(IGPM)) + '.'
   + (PROJ.curva ? TXT.baseProj + dataTxt(PROJ.curva.data) : '') + (PROJ.focus ? TXT.baseFocus + dataTxt(PROJ.focus.data) + '.' : '');
-const anosAtras = n => { if (!n) return ultimo; let d = ultimo - n * 10000; if (d % 10000 === 229) d -= 1; return Math.max(d, DIAS[0]); };
-const anosFrente = n => { if (!n) return ultimo; let d = ultimo + n * 10000; if (d % 10000 === 229) d -= 1; return Math.min(d, T[LIM]); };
+// desloca k meses a partir de d (k negativo volta); dia além do fim do mês cai no último dia (31/08 - 6 meses = 28/02)
+const deslocaMes = (d, k) => { const t = Math.floor(d / 10000) * 12 + Math.floor(d / 100) % 100 - 1 + k, a = Math.floor(t / 12), m = t - a * 12 + 1;
+  return a * 10000 + m * 100 + Math.min(d % 100, new Date(a, m, 0).getDate()); };
+const anosAtras = n => !n ? ultimo : Math.max(deslocaMes(ultimo, -Math.round(n * 12)), DIAS[0]);
+const anosFrente = n => !n ? ultimo : Math.min(deslocaMes(ultimo, Math.round(n * 12)), T[LIM]);
 function marcarPeriodo() {
   document.querySelectorAll('#c-periodos .chip').forEach(b => b.setAttribute('aria-pressed',
     String(intDe(fim.value) >= ultimo && intDe(ini.value) === anosAtras(+b.dataset.anos))));
