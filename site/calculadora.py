@@ -133,6 +133,9 @@ CSS = """
 .campo .rotulo{display:block}
 .grupo-chips{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.grupo-chips .sub{font-size:.72rem;color:var(--ink-3)}
 #c-cenario[hidden]{display:none}
+.intervalo{background:var(--surface-2);border-radius:10px;padding:8px 12px;margin:0 0 14px;display:flex;flex-direction:column;gap:4px;font-size:.82rem}
+.intervalo[hidden]{display:none}.intervalo div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.intervalo b{font-weight:600;color:var(--ink)}.intervalo span{color:var(--ink-2);font-variant-numeric:tabular-nums}
 .datas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.datas .campo{margin-bottom:0}
 .calc input,.calc select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;min-height:40px;width:100%;transition:border-color .15s,box-shadow .15s}
 .calc input:focus,.calc select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
@@ -164,6 +167,7 @@ CSS = """
 .tile-sec{margin-top:10px}.tile-sec+.tile-sec{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-2)}
 .tile-sec .tile-rot{margin-top:0;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.66rem}
 .tile-sec .tile-dados{margin-top:8px}
+.tile-datas{font-size:.72rem;color:var(--ink-3);margin:1px 0 4px;font-variant-numeric:tabular-nums}
 .tab-per{font-size:.82rem;font-weight:400;color:var(--ink-3);margin-left:8px}
 .tile-dados{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .tile-dados div{margin:0}.tile-dados dt{font-size:.68rem;color:var(--ink-3)}.tile-dados dd{margin:0;font-size:.85rem;font-weight:500;font-variant-numeric:tabular-nums}
@@ -209,6 +213,7 @@ CORPO = """<header class="calc-topo">
 <div class="grupo-chips"><span class="sub">Backtest: anos até hoje</span><div class="chips" id="c-periodos"></div></div>
 <div class="grupo-chips" id="c-grupo-futuro"><span class="sub">Simulação: anos a partir de hoje</span><div class="chips" id="c-futuros"></div></div>
 </div>
+<div class="intervalo" id="c-intervalo" aria-live="polite" hidden></div>
 <div class="campo" id="c-cenario" hidden><span class="rotulo">Cenário da simulação</span><div class="chips" id="c-cenarios"></div></div>
 <div class="datas">
 <label class="campo">Data inicial<input id="c-ini" type="date"></label>
@@ -284,7 +289,7 @@ const TXT = {remover: 'Remover', isento: 'Isento de IR', tipo: 'Tipo',
   parouEm: ': calculado até o fim de ', semIndice: ' (último índice publicado). O período escolhido vai além.',
   semPeriodo: 'Escolha um período de backtest, de simulação ou os dois.', semAniversario: ': o período não completa um mês desde o depósito; a poupança não rende.',
   isentoSim: 'Isento', poupIsenta: 'Isenta', melhor: 'Maior valor líquido', liquido: 'Valor líquido',
-  noPeriodo: 'No período', aoAno: 'Ao ano', aoMes: 'Ao mês', ir: 'IR', backtest: 'Backtest', simulacao: 'Simulação', liquidoAte: 'valor líquido até ', naSimulacao: ' na simulação', hoje: 'Hoje',
+  noPeriodo: 'No período', aoAno: 'Ao ano', aoMes: 'Ao mês', ir: 'IR', backtest: 'Backtest', simulacao: 'Simulação', du: ' dias úteis', ano1: '1 ano', anosN: '# anos', mes1: '1 mês', mesesN: '# meses', diasN: '# dias', semSim: 'Sem simulação para este indexador.', liquidoAte: 'valor líquido até ', naSimulacao: ' na simulação', hoje: 'Hoje',
   curva: 'Curva de mercado', focus: 'Focus', semProj: ': sem projeção; calculado até ',
   projCurva: 'Cenário da curva de juros da ANBIMA de ', projFocus: 'Cenário Focus de ',
   projCurvaFim: ' (CDI pelas taxas a termo, IPCA pela inflação implícita). Não é previsão: é o que o mercado precifica, com prêmios.',
@@ -431,6 +436,15 @@ function desenharLista() {
   document.getElementById('c-add').disabled = cenarios.length >= 8;
 }
 
+// prazo entre duas datas em anos e meses ("5 anos", "6 anos, 8 meses"); abaixo de um mês, em dias
+function prazoTxt(a, b) {
+  const y = d => Math.floor(d / 10000), m = d => Math.floor(d / 100) % 100, dd = d => d % 100;
+  const meses = (y(b) - y(a)) * 12 + m(b) - m(a) - (dd(b) < dd(a) ? 1 : 0), an = Math.floor(meses / 12), me = meses % 12, partes = [];
+  if (an) partes.push(an === 1 ? TXT.ano1 : TXT.anosN.replace('#', an));
+  if (me) partes.push(me === 1 ? TXT.mes1 : TXT.mesesN.replace('#', me));
+  return partes.length ? partes.join(', ') : TXT.diasN.replace('#', diasCorridos(a, b));
+}
+
 // calcula cada aplicação numa janela [dA, dB], tratada como uma aplicação própria (IR pelo prazo da janela)
 function janela(dA, dB) {
   const i0 = idx(dA), i1 = Math.min(idx(dB), LIM), cdi = calcular({tipo: 'pcdi', taxa: 100}, i0, i1, dA, dB).f;
@@ -469,13 +483,20 @@ function atualizar() {
   const avisos = document.getElementById('c-avisos'), resumo = document.getElementById('c-resumo');
   avisos.textContent = ''; resumo.textContent = '';
   marcarPeriodo();
-  const hoje = T[HOJE];
+  const hoje = T[HOJE], iv = document.getElementById('c-intervalo');
+  iv.textContent = ''; iv.hidden = true;
   if (!(d0 && d1) || d1 <= d0) {
     avisos.append(el('p', {className: 'aviso', textContent: TXT.semPeriodo}));
     preencher('bt', 0, 0, null, valor); preencher('sim', 0, 0, null, valor); desenharGrafico(null); return;
   }
   const bt = d0 < hoje ? [d0, Math.min(d1, hoje)] : null, sim = d1 > hoje && P() ? [Math.max(d0, hoje), d1] : null;
   const lbt = bt ? janela(bt[0], bt[1]) : null, lsim = sim ? janela(sim[0], sim[1]) : null;
+  // intervalo escolhido, em datas e dias úteis, para quem usou os botões saber o período exato
+  const linhaIv = (rot, a, b) => iv.append(el('div', {}, [el('b', {textContent: rot}),
+    el('span', {textContent: dataTxt(a) + ' – ' + dataTxt(b) + ' · ' + fmtN(Math.min(idx(b), LIM) - idx(a), 0) + TXT.du})]));
+  if (bt) linhaIv(TXT.backtest, bt[0], bt[1]);
+  if (sim) linhaIv(TXT.simulacao, sim[0], sim[1]);
+  iv.hidden = !(bt || sim);
   const primeiroSemIpca = somaMes(ultimoMes(IPCA) * 100 + 1, 1);
   const ipcaNoBt = bt && P() && cenarios.some(c => c.tipo === 'ipca') && bt[1] >= primeiroSemIpca;
   document.getElementById('c-cenario').hidden = !(sim || ipcaNoBt);
@@ -490,13 +511,16 @@ function atualizar() {
   cenarios.forEach((c, k) => {
     const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + c.cor + ')';
     const dado = (rot, v) => el('div', {}, [el('dt', {textContent: rot}), el('dd', {textContent: v})]);
-    const secao = (rot, x) => el('div', {className: 'tile-sec'}, [
-      el('div', {className: 'tile-rot', textContent: x.parcial ? rot + ' · ' + TXT.liquidoAte + dataTxt(x.fimEf) : rot}),
+    const secao = (rot, x, j) => x.parcial && x.du === 0 ? el('div', {className: 'tile-sec'}, [
+      el('div', {className: 'tile-rot', textContent: rot + ' · ' + prazoTxt(j[0], j[1])}),
+      el('div', {className: 'tile-datas', textContent: TXT.semSim})]) : el('div', {className: 'tile-sec'}, [
+      el('div', {className: 'tile-rot', textContent: rot + ' · ' + prazoTxt(j[0], j[1])}),
+      el('div', {className: 'tile-datas', textContent: dataTxt(j[0]) + ' – ' + dataTxt(j[1]) + (x.parcial ? ' (' + TXT.liquidoAte + dataTxt(x.fimEf) + ')' : '')}),
       el('div', {className: 'tile-valor', textContent: fmtR(valor * x.fl)}),
       el('dl', {className: 'tile-dados'}, [dado(TXT.noPeriodo, fmtP(x.fl - 1)), dado(TXT.aoMes, fmtP(x.amL)), dado(TXT.aoAno, fmtP(x.aaL))])]);
     const tile = el('article', {className: 'tile'}, [el('div', {className: 'tile-nome'}, [cor, nome(c)])]);
-    if (lbt) tile.append(secao(TXT.backtest, lbt[k]));
-    if (lsim) tile.append(secao(TXT.simulacao, lsim[k]));
+    if (lbt) tile.append(secao(TXT.backtest, lbt[k], bt));
+    if (lsim) tile.append(secao(TXT.simulacao, lsim[k], sim));
     if (c === melhor) { tile.classList.add('melhor'); tile.append(el('span', {className: 'selo', textContent: TXT.melhor + (lbt && lsim ? TXT.naSimulacao : '')})); }
     resumo.append(tile);
   });
