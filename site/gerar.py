@@ -506,7 +506,7 @@ def gerar_home() -> str:
 <article class="cartao">
 <div class="kicker">Macro · linha de estudo</div>
 <h3><a href="/regimes">Regimes de juros e inflação</a></h3>
-<p>Cada dia útil desde 2005 em um de quatro regimes, cruzando dois sinais públicos: a taxa prefixada de 1 ano contra a Selic e a inflação de 12 meses contra a tendência de 3 anos. O regime de hoje, o que cada sinal diz, como Ibovespa e CDI se comportaram em cada combinação e a metodologia inteira. Estudo, não recomendação.</p>
+<p>Modelo em camadas com regras fixas: o regime de juros e inflação de hoje num mapa, o termômetro de sentimento das ações da B3, a que classes de ativos cada regime foi favorável desde 2005 e a ficha de uma empresa que cruza qualidade contábil com o spread das suas debêntures. Metodologia inteira publicada. Estudo, não recomendação.</p>
 <div class="base">
 <p class="meta">Banco Central, Tesouro Direto e Ibovespa · atualizado todo dia útil</p>
 <p class="acoes"><a href="/regimes">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/regimes.py">Código</a></p></div>
@@ -2230,14 +2230,18 @@ def gerar_regimes() -> str | None:
     r = regimes.calcular()
     if not r:
         return None
-    desc = ("Regimes de juros e inflação desde 2005: a taxa prefixada de 1 ano contra a Selic e o IPCA de 12 meses contra o de 3 anos, "
-            "com o retorno do Ibovespa e do CDI em cada regime e a metodologia completa. Estudo, não recomendação.")
+    c, s, emp = regimes.classes(r), regimes.sentimento(r), regimes.empresas()
+    if emp:
+        (PUBLICO / "regimes").mkdir(parents=True, exist_ok=True)
+        (PUBLICO / "regimes" / "empresas.json").write_text(regimes.json_empresas(emp), encoding="utf-8")
+    desc = ("Regimes de juros e inflação desde 2005, índice de sentimento das ações da B3, classes de ativos por regime e a ficha "
+            "contábil e de crédito de uma empresa, com a metodologia completa. Estudo, não recomendação.")
     corpo = f"""<main class="reg">
 {_topo()}
-{regimes.corpo(r)}
+{regimes.corpo(r, c, s, emp)}
 {RODAPE_ARTIGOS}
 </main>
-<script>{regimes.js(r)}</script>"""
+<script>{regimes.js(r, s, emp)}</script>"""
     head = (f'<link rel="canonical" href="{SITE}/regimes"><meta property="og:type" content="website">'
             f'<meta property="og:title" content="Regimes de juros e inflação · Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/regimes">'

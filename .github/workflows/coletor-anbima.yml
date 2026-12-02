@@ -45,7 +45,7 @@ jobs:
         continue-on-error: true
         run: python coletor/bcb_focus.py
 
-      - name: LTN de 1 ano (Tesouro Direto) e Ibovespa para a página de regimes
+      - name: LTN de 1 ano e índices do Tesouro Direto, Ibovespa e SMAL11 para a página de regimes
         continue-on-error: true
         run: |
           python coletor/tesouro_ltn.py
@@ -104,6 +104,10 @@ jobs:
         run: |
           python analises/atributos_emissor.py
           python analises/pares.py
+
+      - name: Componentes do índice de sentimento (COTAHIST da B3) para a página de regimes
+        continue-on-error: true
+        run: python coletor/b3_sentimento.py
 
       - name: Gerar site
         run: python site/gerar.py
