@@ -990,5 +990,6 @@
  "⟦0⟧Backtest: anos até hoje⟦1⟧": "⟦0⟧Backtest: years up to today⟦1⟧",
  "⟦0⟧Cenário da simulação⟦1⟧": "⟦0⟧Simulation scenario⟦1⟧",
  "⟦0⟧Simulação: anos a partir de hoje⟦1⟧": "⟦0⟧Simulation: years from today⟦1⟧",
- "Simulação: curva ANBIMA de": "Simulation: ANBIMA curve of"
+ "Simulação: curva ANBIMA de": "Simulation: ANBIMA curve of",
+ "dias úteis": "business days"
 }
