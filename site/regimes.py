@@ -284,7 +284,7 @@ def classes(r: dict) -> dict | None:
         b = b * (1 + ipca_l[k]) ** (1 / du_mes[k]) if k in ipca_l and b is not None else None
     series["cdi"] = (datas, n_cdi)
     series["_ipca"] = (datas, n_ipca)
-    series["ibov"] = ([x["d"] for x in r["dias"]], [x["ibov"] for x in r["dias"]])
+    series["ibov"] = _serie_csv(RAIZ / "dados" / "mercado" / "ibovespa.csv", "fechamento")
     pos_cdi = {d: i for i, d in enumerate(datas)}
 
     acum = {}  # (regime, classe) -> [du, log classe, log ipca, log cdi]
@@ -1141,7 +1141,7 @@ table.depois .v.pos{color:var(--div-neg-2)}table.depois .v.neg{color:var(--div-p
  .diagrama{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px 8px}
  .circ{padding:10px}.circ .nome{font-size:.72rem}.circ .grande{font-size:1.25rem;margin-top:2px}.circ .rot{font-size:.58rem}.circ .linha{font-size:.6rem}
  .aqui{font-size:.6rem;padding:2px 8px}.mini-tiles{grid-template-columns:1fr}.grafico.mapa{height:340px}
- .circ .linha{display:none}.trilho-cel,.debs th:nth-child(4),.debs td:nth-child(6),.debs th:nth-child(6){display:none}.selo-sp,.debs td,.debs th{white-space:normal}.selo-sp{border-radius:6px}.debs td,.debs th{padding-left:4px;padding-right:4px}
+ .circ .linha{display:none}.trilho-cel,.debs th:nth-child(4),.debs td:nth-child(6),.debs th:nth-child(6){display:none}.selo-sp,.debs td,.debs th{white-space:normal}table.depois td,table.depois th{white-space:normal;padding:6px 4px}table.depois{font-size:.76rem}.selo-sp{border-radius:6px}.debs td,.debs th{padding-left:4px;padding-right:4px}
  .conta-lin{grid-template-columns:1fr 1fr}.conta-nome,.conta-efeito{grid-column:1 / -1}
  .b-lin,.b-cab{grid-template-columns:minmax(0,1fr) 62px;row-gap:2px}.b-trilho{grid-column:1 / -1;grid-row:2}.b-cdi,.b-cab>div:last-child,.b-cab>div:first-child{display:none}
  .b-cab .b-legenda{grid-column:1 / -1}
