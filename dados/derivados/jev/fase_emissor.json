@@ -3070,5 +3070,9 @@
  "00194724000113|15|Conversão de Categoria da CESP | Deferim": {
   "fase": "operacional",
   "confianca": 0.91
+ },
+ "08322396000103|13|Ingresso/Saída de Sócio c/ Contrato ou C": {
+  "fase": "operacional",
+  "confianca": 0.76
  }
 }
