@@ -177768,5 +177768,97 @@
   "tokens": 903,
   "impacto": "neutro",
   "status": "a_revisar"
+ },
+ "16590234000176|noticia|2026-11-11|Azzas 2154 tem lucro recorrente de R$ 190,6 milhões, queda d": {
+  "evento": "resultado",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 1.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 0.47,
+  "impacto_confianca": 0.29,
+  "relevante": 0.97,
+  "modelo": "jev-1.14.0",
+  "tokens": 913,
+  "impacto": "negativo",
+  "status": "automatico"
+ },
+ "04423567000121|noticia|2024-10-25|Eneva (ENEV3) compra ações e debêntures do FI-Infra BDIV11 d": {
+  "evento": "aquisicao_venda",
+  "evento_confianca": 0.98,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.02,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.98,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 0.88,
+  "impacto_confianca": 0.17,
+  "relevante": 0.86,
+  "modelo": "jev-1.14.0",
+  "tokens": 905,
+  "impacto": "neutro",
+  "status": "automatico"
+ },
+ "07415333000120|noticia|2023-03-09|Análise (Crédito): Simpar S.A.": {
+  "evento": "analise_credito",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 1.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.04,
+  "impacto_confianca": 0.85,
+  "relevante": 0.93,
+  "modelo": "jev-1.14.0",
+  "tokens": 889,
+  "impacto": "neutro",
+  "status": "automatico"
+ },
+ "53113791000122|noticia|2025-06-20|Petrobras, Bradesco, Totvs, Direcional e mais ações para aco": {
+  "evento": "outro",
+  "evento_confianca": 0.68,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.27,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.01,
+   "societario_governanca": 0.0,
+   "resultado": 0.01,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.71
+  },
+  "impacto_score": 0.98,
+  "impacto_confianca": 0.94,
+  "relevante": 0.1,
+  "modelo": "jev-1.14.0",
+  "tokens": 892,
+  "impacto": "neutro",
+  "status": "a_revisar"
  }
 }
