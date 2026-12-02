@@ -41,6 +41,10 @@ jobs:
         continue-on-error: true
         run: python coletor/bcb_series.py
 
+      - name: Expectativas do Focus para a projeção da calculadora
+        continue-on-error: true
+        run: python coletor/bcb_focus.py
+
       - name: Classificar universo por segmento (energia, saneamento, transporte)
         continue-on-error: true
         run: python analises/universo_amplo.py

@@ -25,33 +25,61 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .texto a{overflow-wrap:anywhere}
 .origem{margin-top:40px;padding:14px 16px;background:var(--surface-2);border-radius:10px;font-size:.875rem;color:var(--ink-2)}
 
-.calc{max-width:1120px}
+.calc{max-width:1200px}
 .calc nav{flex-wrap:wrap;gap:6px 16px}.calc nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--ink-2);font-weight:400}.calc nav .nav-dir a:last-child{margin-right:0}
-:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
-:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;margin:18px 0}
-.painel h2{font-size:1.2rem;margin:0 0 .7rem}
-.campos{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
-.campos label{display:flex;flex-direction:column;font-size:.8rem;color:var(--ink-3);gap:4px}
-.calc input,.calc select{font:inherit;font-size:.92rem;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:6px 8px;min-height:36px}
-.calc input[type=number]{width:120px}.calc input.valor{width:150px}
-.calc button{font:inherit;font-size:.875rem;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
-.calc button:hover{border-color:var(--accent);color:var(--accent)}
-.aplicacoes{list-style:none;padding:0;margin:0}
-.aplicacoes li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.aplicacoes li:last-child{border-bottom:0}
-.cor{width:12px;height:12px;border-radius:3px;flex:none}
-.aplicacoes .isento{flex-direction:row;align-items:center;font-size:.85rem;color:var(--ink-2);gap:6px;display:flex}
-.aplicacoes .remover{margin-left:auto;padding:4px 10px;min-height:32px}
-.aviso{font-size:.85rem;color:var(--ink-2);margin:.4rem 0 0}
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--sombra:0 1px 2px rgba(16,16,15,.04),0 4px 16px rgba(16,16,15,.05)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}
+.calc-grid section,.calc-grid details{margin:0}
+.calc-topo{margin-bottom:22px}.calc-topo h1{margin-bottom:.4rem}
+.calc-grid{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:24px;align-items:start}
+.calc-lado{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
+.calc-resultados{display:flex;flex-direction:column;gap:16px;min-width:0}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sombra)}
+.painel h2{font-size:1.05rem;margin:0 0 .9rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0}
+.campo{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:500;color:var(--ink-3);margin-bottom:14px}
+.campo .rotulo{display:block}
+.grupo-chips{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.grupo-chips .sub{font-size:.72rem;color:var(--ink-3)}
+#c-cenario[hidden]{display:none}
+.datas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.datas .campo{margin-bottom:0}
+.calc input,.calc select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;min-height:40px;width:100%;transition:border-color .15s,box-shadow .15s}
+.calc input:focus,.calc select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.calc input[type=checkbox]{width:16px;height:16px;min-height:0;accent-color:var(--accent);padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.82rem;font-weight:500;color:var(--ink-2);background:var(--bg);border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:32px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.aplicacoes{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:10px}
+.aplicacoes li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.ap-cab{display:flex;align-items:center;gap:8px}.ap-cab select{flex:1}
+.ap-linha{display:flex;align-items:center;gap:10px;margin-top:8px}.ap-linha input[type=number]{width:96px;flex:none}
+.ap-linha .unid{font-size:.8rem;color:var(--ink-3);flex:1}
+.cor{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.isento{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--ink-2);white-space:nowrap;cursor:pointer}
+.remover{font:inherit;font-size:1.1rem;line-height:1;width:32px;height:32px;flex:none;border:1px solid transparent;background:transparent;color:var(--ink-3);border-radius:8px;cursor:pointer}
+.remover:hover{color:var(--ink);border-color:var(--line-2)}
+.adicionar{font:inherit;font-size:.9rem;font-weight:500;width:100%;min-height:40px;border:1px dashed var(--line-2);background:transparent;color:var(--ink-2);border-radius:12px;cursor:pointer}
+.adicionar::before{content:"+ "}
+.adicionar:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.adicionar:disabled{opacity:.5;cursor:default}
+.aviso{font-size:.82rem;color:var(--ink-3);margin:.2rem 0 0}
+#c-avisos .aviso{background:var(--surface-2);border-radius:10px;padding:8px 12px;color:var(--ink-2);margin:0 0 6px}
+.resumo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px}
+.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:2px}
+.tile.melhor{border-color:var(--accent)}
+.tile-nome{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--ink)}
+.tile-rot{font-size:.72rem;color:var(--ink-3);margin-top:10px}
+.tile-valor{font-size:1.55rem;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2}
+.tile-dados{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.tile-dados div{margin:0}.tile-dados dt{font-size:.68rem;color:var(--ink-3)}.tile-dados dd{margin:0;font-size:.85rem;font-weight:500;font-variant-numeric:tabular-nums}
+.selo{align-self:flex-start;font-size:.68rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:999px;padding:2px 8px;margin-top:10px}
 .tabela-wrap{overflow-x:auto}
-.calc table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
-.calc th{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line-2);white-space:nowrap}
-.calc td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.calc table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+.calc th{font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:right;padding:8px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.calc td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.calc tbody tr:last-child td{border-bottom:0}
 .calc th:first-child,.calc td:first-child{text-align:left}
-.calc td .cor{display:inline-block;margin-right:8px;vertical-align:-1px}
-.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--ink-2);margin:0 0 8px}
+.calc td .cor{margin-right:8px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--ink-2);margin:0 0 10px}
 .legenda span{display:inline-flex;align-items:center;gap:6px}
 .grafico{position:relative}
 .grafico svg{width:100%;height:auto;display:block;overflow:visible}
@@ -59,12 +87,16 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .grafico .grade{stroke:var(--line);stroke-width:1}
 .grafico .linha{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .grafico .rotulo{font-size:11px;fill:var(--ink-2);font-family:Inter,system-ui,sans-serif}
+.grafico .linha.proj{stroke-dasharray:5 4}
+.grafico .hoje{stroke:var(--ink-2);stroke-width:1}
+.grafico .hoje-rot{font-size:11px;fill:var(--ink-2);font-family:Inter,system-ui,sans-serif;font-weight:600}
 .grafico .mira{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3}
-.dica{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;font-size:.8rem;box-shadow:0 2px 8px rgba(0,0,0,.08);min-width:180px;z-index:5}
+.dica{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;font-size:.8rem;box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:190px;z-index:5}
 .dica b{display:block;margin-bottom:4px;font-weight:600}
-.dica div{display:flex;align-items:center;gap:6px;justify-content:space-between}.dica div span{display:inline-flex;align-items:center;gap:6px}
-.metodo{font-size:.9rem;color:var(--ink-2)}.metodo li{margin:.35rem 0}
-@media (max-width:640px){.calc input[type=number]{width:96px}.calc input.valor{width:130px}}
+.dica div{display:flex;align-items:center;gap:10px;justify-content:space-between}.dica div span{display:inline-flex;align-items:center;gap:6px}
+.metodo summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style-position:outside}
+.metodo ul{font-size:.88rem;color:var(--ink-2);margin:.8rem 0 0;padding-left:1.1rem}.metodo li{margin:.35rem 0}
+@media (max-width:900px){.calc-grid{grid-template-columns:1fr}.calc-lado{position:static}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
@@ -376,37 +408,47 @@ body.gaveta-aberta .gaveta{transform:none}
 <a class="idioma" data-i18n-skip data-idioma href="/en/calculadora" hreflang="en" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax';this.href=this.getAttribute('href')+location.hash" title="View in English">EN</a>
 <main class="calc">
 <nav><a href="/">Alisson Prata</a><span class="nav-dir"><a href="/artigos">Artigos</a><a href="/grafo-credito">Grafo de Crédito</a><a href="/calculadora">Calculadora</a><a href="https://mercado.alissonprata.io/">Mercado</a></span></nav>
-<header>
+<header class="calc-topo">
 <div class="kicker">Ferramenta</div>
 <h1>Calculadora de retornos históricos</h1>
-<p class="dek">Quanto teria rendido uma aplicação entre duas datas, com os índices que de fato aconteceram: CDI, Selic, IPCA, IGP-M, dólar e poupança, a partir das séries do Banco Central. Compare até oito aplicações lado a lado, em valor bruto e líquido de IR.</p>
+<p class="dek">Quanto teria rendido uma aplicação entre duas datas, com os índices que de fato aconteceram: CDI, Selic, IPCA, IGP-M, dólar e poupança, a partir das séries do Banco Central. Compare até oito aplicações lado a lado, em valor bruto e líquido de IR. Para frente, a projeção segue o que a curva de juros precifica ou o que os economistas do Focus esperam.</p>
 </header>
+<div class="calc-grid">
+<aside class="calc-lado">
 <section class="painel">
-<h2>Período e valor</h2>
-<div class="campos">
-<label>Valor aplicado (R$)<input class="valor" id="c-valor" type="number" min="0" step="100" value="10000"></label>
-<label>Data inicial<input id="c-ini" type="date"></label>
-<label>Data final<input id="c-fim" type="date"></label>
+<h2>Simulação</h2>
+<label class="campo">Valor aplicado (R$)<input id="c-valor" type="number" min="0" step="100" value="10000"></label>
+<div class="campo"><span class="rotulo">Período</span>
+<div class="grupo-chips"><span class="sub">Para trás, até hoje</span><div class="chips" id="c-periodos"></div></div>
+<div class="grupo-chips" id="c-grupo-futuro"><span class="sub">Para frente, a partir de hoje</span><div class="chips" id="c-futuros"></div></div>
+</div>
+<div class="campo" id="c-cenario" hidden><span class="rotulo">Cenário da projeção</span><div class="chips" id="c-cenarios"></div></div>
+<div class="datas">
+<label class="campo">Data inicial<input id="c-ini" type="date"></label>
+<label class="campo">Data final<input id="c-fim" type="date"></label>
 </div>
 <p class="aviso" id="c-base"></p>
 </section>
 <section class="painel">
 <h2>Aplicações</h2>
 <ul class="aplicacoes" id="c-lista"></ul>
-<p><button type="button" id="c-add">Adicionar aplicação</button></p>
+<button type="button" class="adicionar" id="c-add">Adicionar aplicação</button>
 </section>
-<section class="painel">
-<h2>Resultado</h2>
-<div class="tabela-wrap"><table id="c-tabela"><thead><tr><th>Aplicação</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao ano</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
+</aside>
+<div class="calc-resultados">
+<section class="resumo" id="c-resumo" aria-live="polite"></section>
 <div id="c-avisos"></div>
-</section>
 <section class="painel">
 <h2>Evolução do valor bruto</h2>
 <div class="legenda" id="c-legenda"></div>
 <div class="grafico" id="c-grafico"></div>
 </section>
-<section class="painel metodo">
-<h2>Como é calculado</h2>
+<section class="painel">
+<h2>Detalhes</h2>
+<div class="tabela-wrap"><table id="c-tabela"><thead><tr><th>Aplicação</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao ano</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
+</section>
+<details class="painel metodo">
+<summary>Como é calculado</summary>
 <ul>
 <li>Fonte: séries do Banco Central (SGS), as mesmas da Calculadora do Cidadão: CDI (12), Selic (11), dólar PTAX de venda (1), IPCA (433), IGP-M (189) e poupança (25 e 195). Atualizadas todo dia útil à noite.</li>
 <li>Dias úteis são os dias com CDI publicado. A aplicação começa no primeiro dia útil a partir da data inicial; o CDI de cada dia rende até o dia útil seguinte.</li>
@@ -416,9 +458,13 @@ body.gaveta-aberta .gaveta{transform:none}
 <li>Poupança: rende na data de aniversário, mês a mês, pela regra da data do depósito (antiga até 03/05/2012, nova a partir de 04/05/2012). Depósitos nos dias 29, 30 e 31 fazem aniversário no dia 1. O que não completa o mês não rende.</li>
 <li>IR: tabela regressiva atual sobre o ganho, pelos dias corridos (22,5% até 180 dias, 20% até 360, 17,5% até 720 e 15% acima), aplicada a qualquer período para os resultados serem comparáveis, embora a tabela só exista desde 2005. Aplicações marcadas como isentas e a poupança não pagam IR. IOF de resgates com menos de 30 dias fica de fora.</li>
 <li>Ao ano: rentabilidade bruta anualizada pela base de 252 dias úteis. % do CDI: ganho bruto da aplicação dividido pelo ganho do CDI no mesmo período.</li>
+<li>Projeção: depois do último dado realizado, o gráfico segue tracejado com o cenário escolhido. Curva de mercado: CDI e Selic pelas taxas a termo da curva prefixada da ANBIMA (ETTJ), interpolada a termo constante entre os vértices; IPCA pela inflação implícita a termo da mesma curva. As duas embutem prêmios (de prazo e de risco de inflação), então tendem a ficar acima do que o mercado de fato espera. Focus: medianas anuais das expectativas de Selic (fim de ano) e IPCA coletadas pelo Banco Central; a Selic varia em linha reta entre os fins de ano e fica constante depois do último ano da pesquisa, e o CDI fica 0,10 ponto abaixo dela. Horizonte de até 10 anos, o limite da curva prefixada.</li>
+<li>Na projeção, o prefixado segue a taxa contratada; a poupança segue a regra oficial sobre a Selic projetada (0,5% ao mês acima de 8,5% de Selic, 70% da Selic abaixo disso), com a TR constante no último valor. IGP-M e dólar não têm projeção: o cálculo para no último dado e a página avisa. Meses de IPCA ainda não publicados entram pelo cenário escolhido.</li>
 <li>Rentabilidade passada não garante rentabilidade futura. Conteúdo educacional, sem recomendação de investimento.</li>
 </ul>
-</section>
+</details>
+</div>
+</div>
 <footer><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="https://alissonoliveiracfp.substack.com/">Assinar no Substack</a><a href="https://www.linkedin.com/newsletters/financial-syntax-7449592226130874368/">Assinar no LinkedIn</a></p><p>Conteúdo de estudo e opinião pessoal, sem vínculo institucional. Nada aqui é recomendação de investimento.</p></footer>
 </main>
 <script>
@@ -435,12 +481,23 @@ const TIPOS = {
   poup: {rot: 'Poupança', taxa: null, padrao: 0}
 };
 const ORDEM = ['pcdi','pre','cdimais','ipca','igpm','dolar','selic','poup'];
+const PERIODOS = [{n: 1, rot: '1 ano'}, {n: 2, rot: '2 anos'}, {n: 3, rot: '3 anos'}, {n: 5, rot: '5 anos'},
+  {n: 10, rot: '10 anos'}, {n: 15, rot: '15 anos'}, {n: 20, rot: '20 anos'}];
+const FUTUROS = [{n: 1, rot: '+1 ano'}, {n: 2, rot: '+2 anos'}, {n: 3, rot: '+3 anos'}, {n: 5, rot: '+5 anos'}, {n: 10, rot: '+10 anos'}];
 const TXT = {remover: 'Remover', isento: 'Isento de IR', tipo: 'Tipo',
   base: 'Dados do Banco Central de ', ate: ' até ', ultimoIpca: 'Último IPCA publicado: ', ultimoIgpm: 'último IGP-M: ',
   parouEm: ': calculado até o fim de ', semIndice: ' (último índice publicado). O período escolhido vai além.',
   semPeriodo: 'Escolha uma data final depois da inicial.', semAniversario: ': o período não completa um mês desde o depósito; a poupança não rende.',
-  isentoSim: 'Isento', poupIsenta: 'Isenta'};
+  isentoSim: 'Isento', poupIsenta: 'Isenta', melhor: 'Maior valor líquido', liquido: 'Valor líquido',
+  noPeriodo: 'No período', aoAno: 'Ao ano', ir: 'IR', liquidoProj: 'Valor líquido projetado', liquidoAte: 'Valor líquido até ', hoje: 'Hoje',
+  curva: 'Curva de mercado', focus: 'Focus', semProj: ': sem projeção; calculado até ',
+  projCurva: 'Depois de hoje, cenário da curva de juros da ANBIMA de ', projFocus: 'Depois de hoje, cenário Focus de ',
+  projCurvaFim: ' (CDI pelas taxas a termo, IPCA pela inflação implícita). Não é previsão: é o que o mercado precifica, com prêmios.',
+  projFocusFim: ' (medianas das expectativas de Selic e IPCA dos economistas consultados pelo Banco Central).',
+  ipcaProj: 'IPCA de ', ipcaProjFim: ' em diante, ainda não publicado, pelo cenário escolhido.',
+  baseProj: ' Projeção: curva ANBIMA de ', baseFocus: '; Focus de '};
 const S = window.SERIES, DIAS = S.dias, N = DIAS.length;
+const T = DIAS.concat(S.futuro || []), NT = T.length, HOJE = N - 1;
 const fmtN = (v, c) => Number(v).toLocaleString(LOC, {minimumFractionDigits: c, maximumFractionDigits: c});
 const fmtR = v => Number(v).toLocaleString(LOC, {style: 'currency', currency: 'BRL'});
 const fmtP = v => (v > 0 ? '+' : '') + fmtN(v * 100, 2).replace('-', '−') + '%';
@@ -448,7 +505,7 @@ const isoDe = n => String(n).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3');
 const intDe = s => parseInt(String(s).replace(/-/g, ''), 10);
 const dataTxt = n => new Date(isoDe(n) + 'T12:00:00').toLocaleDateString(LOC);
 const mesTxt = m => new Date(Math.floor(m / 100) + '-' + String(m % 100).padStart(2, '0') + '-15T12:00:00').toLocaleDateString(LOC, {month: 'long', year: 'numeric'});
-const idx = d => { let a = 0, b = N; while (a < b) { const m = (a + b) >> 1; if (DIAS[m] < d) a = m + 1; else b = m; } return a; };
+const idx = d => { let a = 0, b = NT; while (a < b) { const m = (a + b) >> 1; if (T[m] < d) a = m + 1; else b = m; } return a; };
 const diasCorridos = (a, b) => Math.round((new Date(isoDe(b) + 'T12:00:00') - new Date(isoDe(a) + 'T12:00:00')) / 864e5);
 
 // séries mensais: índice por yyyymm; dias úteis de cada mês
@@ -459,34 +516,83 @@ const ultimoMes = mp => Math.max.apply(null, Object.keys(mp).map(Number));
 const DU_MES = {}; DIAS.forEach(d => { const m = Math.floor(d / 100); DU_MES[m] = (DU_MES[m] || 0) + 1; });
 const POUP = {antiga: new Map(S.poup_antiga.d.map((d, i) => [d, S.poup_antiga.v[i]])), nova: new Map(S.poup_nova.d.map((d, i) => [d, S.poup_nova.v[i]]))};
 
+// ---------- projeção: curva ANBIMA (ETTJ) e Focus; cada uma devolve cdi(i) em % ao dia, inf(i) e meta(i) ----------
+const metaHoje = (Math.pow(1 + S.selic[HOJE] / 100, 252) - 1) * 100 + 0.10;
+const VPN = S.poup_nova.v, ULT_POUP = S.poup_nova.d[S.poup_nova.d.length - 1];
+const TR = (1 + VPN[VPN.length - 1] / 100) / 1.005 - 1;
+function montarCurva(e) {
+  const iRef = idx(e.data);
+  const acum = tx => [[0, 0]].concat(e.du.map((d, k) => [d, d / 252 * Math.log(1 + tx[k] / 100)]));
+  const G = (pts, t) => { let k = 1; while (k < pts.length - 1 && pts[k][0] < t) k++;
+    const a = pts[k - 1], b = pts[k]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); };
+  const pre = acum(e.pre), inf = acum(e.impl);
+  const diaria = (pts, i) => { const t = Math.max(0, i - iRef); return Math.exp(G(pts, t + 1) - G(pts, t)) - 1; };
+  const cdi = i => diaria(pre, i) * 100;
+  return {data: e.data, cdi, inf: i => diaria(inf, i), meta: i => i <= HOJE ? metaHoje : (Math.pow(1 + cdi(i) / 100, 252) - 1) * 100 + 0.10};
+}
+function montarFocus(f) {
+  const anos = Object.keys(f.selic).map(Number).sort((a, b) => a - b), anosI = Object.keys(f.ipca).map(Number).sort((a, b) => a - b);
+  const fimDoAno = a => idx(a * 10000 + 1232) - 1;
+  const pts = [[HOJE, metaHoje]].concat(anos.filter(a => fimDoAno(a) > HOJE).map(a => [fimDoAno(a), f.selic[a]]));
+  const meta = i => { if (i <= pts[0][0]) return pts[0][1]; for (let k = 1; k < pts.length; k++) if (i <= pts[k][0])
+    return pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * (i - pts[k - 1][0]) / (pts[k][0] - pts[k - 1][0]); return pts[pts.length - 1][1]; };
+  const porAno = {};
+  const taxaAno = a => {
+    if (porAno[a] !== undefined) return porAno[a];
+    const A = f.ipca[a] !== undefined ? f.ipca[a] : f.ipca[a > anosI[anosI.length - 1] ? anosI[anosI.length - 1] : anosI[0]];
+    let ytd = 1, du = 0;
+    for (let m = 1; m <= 12; m++) { const mm = a * 100 + m; if (IPCA[mm] !== undefined) ytd *= 1 + IPCA[mm] / 100; }
+    for (let i = fimDoAno(a - 1) + 1; i <= fimDoAno(a); i++) if (IPCA[Math.floor(T[i] / 100)] === undefined) du++;
+    return (porAno[a] = du > 0 ? Math.pow((1 + A / 100) / ytd, 1 / du) - 1 : 0);
+  };
+  return {data: f.data, cdi: i => (Math.pow(1 + (meta(i) - 0.10) / 100, 1 / 252) - 1) * 100, inf: i => taxaAno(Math.floor(T[i] / 10000)), meta};
+}
+const PROJ = {curva: S.ettj ? montarCurva(S.ettj) : null, focus: S.focus ? montarFocus(S.focus) : null};
+let CEN = PROJ.curva ? 'curva' : PROJ.focus ? 'focus' : null;
+const LIM = CEN ? Math.min(NT - 1, HOJE + 2520) : HOJE;
+const P = () => CEN ? PROJ[CEN] : null;
+const cdiDia = i => i < N ? S.cdi[i] : P().cdi(i);
+const selicDia = i => i < N ? S.selic[i] : P().cdi(i);
+
 const somaMes = (d, k) => { let y = Math.floor(d / 10000), m = Math.floor(d / 100) % 100 + k; y += Math.floor((m - 1) / 12); m = (m - 1) % 12 + 1; return y * 10000 + m * 100 + d % 100; };
 
 // fatores acumulados por dia útil, do início (i0) ao fim (i1, exclusivo no rendimento). Devolve {f, fim}.
 function calcular(c, i0, i1, d0, d1) {
   const t = c.taxa / 100, f = [1];
-  let fim = i1;
+  let fim = i1, motivo = '';
   if (c.tipo === 'pre') { for (let k = 1; k <= i1 - i0; k++) f.push(Math.pow(1 + t, k / 252)); }
-  else if (c.tipo === 'pcdi') { for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + t * S.cdi[i] / 100)); }
-  else if (c.tipo === 'cdimais') { const s = Math.pow(1 + t, 1 / 252); for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + S.cdi[i] / 100) * s); }
-  else if (c.tipo === 'selic') { for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + S.selic[i] / 100)); }
-  else if (c.tipo === 'dolar') { for (let k = 1; k <= i1 - i0; k++) f.push(S.ptax[i0 + k] / S.ptax[i0] * Math.pow(1 + t, k / 252)); }
+  else if (c.tipo === 'pcdi') { for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + t * cdiDia(i) / 100)); }
+  else if (c.tipo === 'cdimais') { const s = Math.pow(1 + t, 1 / 252); for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + cdiDia(i) / 100) * s); }
+  else if (c.tipo === 'selic') { for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + selicDia(i) / 100)); }
+  else if (c.tipo === 'dolar') { const ate = Math.min(i1, HOJE); if (ate < i1) { fim = ate; motivo = 'semProj'; }
+    for (let k = 1; k <= ate - i0; k++) f.push(S.ptax[i0 + k] / S.ptax[i0] * Math.pow(1 + t, k / 252)); }
   else if (c.tipo === 'ipca' || c.tipo === 'igpm') {
     const mp = c.tipo === 'ipca' ? IPCA : IGPM, s = Math.pow(1 + t, 1 / 252);
     for (let i = i0; i < i1; i++) {
-      const m = Math.floor(DIAS[i] / 100);
-      if (mp[m] === undefined) { fim = i; break; }
-      f.push(f[f.length - 1] * Math.pow(1 + mp[m] / 100, 1 / DU_MES[m]) * s);
+      const m = Math.floor(T[i] / 100);
+      let fat;
+      if (mp[m] !== undefined) fat = Math.pow(1 + mp[m] / 100, 1 / DU_MES[m]);
+      else if (c.tipo === 'ipca' && P()) fat = 1 + P().inf(i);
+      else { fim = i; motivo = 'indice'; break; }
+      f.push(f[f.length - 1] * fat * s);
     }
   } else if (c.tipo === 'poup') {
     const serie = d0 < 20120504 ? POUP.antiga : POUP.nova;
     let a = d0 % 100 > 28 ? somaMes(d0 - d0 % 100 + 1, 1) : d0, fator = 1, prox = somaMes(a, 1);
     for (let i = i0 + 1; i <= i1; i++) {
-      const hoje = i < i1 ? DIAS[i] : d1;
-      while (prox <= hoje && serie.has(a)) { fator *= 1 + serie.get(a) / 100; a = prox; prox = somaMes(a, 1); }
+      const hoje = i < i1 ? T[i] : d1;
+      while (prox <= hoje) {
+        let r;
+        if (serie.has(a)) r = serie.get(a) / 100;
+        else if (P() && a > ULT_POUP) { const meta = P().meta(Math.min(idx(a), NT - 1));
+          r = serie === POUP.antiga || meta > 8.5 ? 1.005 * (1 + TR) - 1 : Math.pow(1 + 0.7 * meta / 100, 1 / 12) * (1 + TR) - 1; }
+        else break;
+        fator *= 1 + r; a = prox; prox = somaMes(a, 1);
+      }
       f.push(fator);
     }
   }
-  return {f, fim};
+  return {f, fim, motivo};
 }
 
 const aliquota = dc => dc <= 180 ? 0.225 : dc <= 360 ? 0.2 : dc <= 720 ? 0.175 : 0.15;
@@ -507,21 +613,24 @@ function desenharLista() {
     const sel = el('select', {ariaLabel: TXT.tipo});
     ORDEM.forEach(k => sel.append(el('option', {value: k, textContent: TIPOS[k].rot, selected: k === c.tipo})));
     sel.addEventListener('change', () => { c.tipo = sel.value; c.taxa = TIPOS[c.tipo].padrao; desenharLista(); atualizar(); });
-    const li = el('li', {}, [el('span', {className: 'cor'}), sel]);
-    li.firstChild.style.background = 'var(--s' + c.cor + ')';
+    const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + c.cor + ')';
+    const rm = el('button', {type: 'button', className: 'remover', textContent: '×', ariaLabel: TXT.remover, title: TXT.remover});
+    rm.addEventListener('click', () => { cenarios = cenarios.filter(x => x !== c); desenharLista(); atualizar(); });
+    const li = el('li', {}, [el('div', {className: 'ap-cab'}, [cor, sel, rm])]);
+    const linha = el('div', {className: 'ap-linha'});
     if (TIPOS[c.tipo].taxa) {
-      const inp = el('input', {type: 'number', step: 'any', value: c.taxa, ariaLabel: TIPOS[c.tipo].taxa, title: TIPOS[c.tipo].taxa});
+      const inp = el('input', {type: 'number', step: 'any', value: c.taxa, ariaLabel: TIPOS[c.tipo].taxa});
       inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (!isNaN(v)) { c.taxa = v; atualizar(); } });
-      li.append(inp);
+      linha.append(inp, el('span', {className: 'unid', textContent: TIPOS[c.tipo].taxa}));
+    } else {
+      linha.append(el('span', {className: 'unid'}));
     }
     if (c.tipo !== 'poup') {
       const cb = el('input', {type: 'checkbox', checked: c.isento});
       cb.addEventListener('change', () => { c.isento = cb.checked; atualizar(); });
-      li.append(el('label', {className: 'isento'}, [cb, TXT.isento]));
+      linha.append(el('label', {className: 'isento'}, [cb, TXT.isento]));
     }
-    const rm = el('button', {type: 'button', className: 'remover', textContent: TXT.remover});
-    rm.addEventListener('click', () => { cenarios = cenarios.filter(x => x !== c); desenharLista(); atualizar(); });
-    li.append(rm);
+    li.append(linha);
     ul.append(li);
   });
   document.getElementById('c-add').disabled = cenarios.length >= 8;
@@ -531,16 +640,20 @@ function atualizar() {
   const valor = parseFloat(document.getElementById('c-valor').value) || 0;
   const d0 = intDe(document.getElementById('c-ini').value), d1 = intDe(document.getElementById('c-fim').value);
   const tbody = document.querySelector('#c-tabela tbody'), avisos = document.getElementById('c-avisos');
-  tbody.textContent = ''; avisos.textContent = '';
+  const resumo = document.getElementById('c-resumo');
+  tbody.textContent = ''; avisos.textContent = ''; resumo.textContent = '';
+  marcarPeriodo();
   if (!(d0 && d1) || d1 <= d0) { avisos.append(el('p', {className: 'aviso', textContent: TXT.semPeriodo})); desenharGrafico(null); return; }
-  const i0 = idx(d0), i1 = Math.min(idx(d1), N - 1);
+  const i0 = idx(d0), i1 = Math.min(idx(d1), LIM), proj = i1 > HOJE;
   const dc = diasCorridos(d0, d1);
   const cdi = calcular({tipo: 'pcdi', taxa: 100}, i0, i1, d0, d1).f;
   const series = [];
   cenarios.forEach(c => {
     const r = calcular(c, i0, i1, d0, d1), du = r.f.length - 1, fb = r.f[du];
+    // aplicação que parou antes do fim (sem índice ou sem projeção): IR e rótulo pelo período que de fato cobriu
+    const parcial = r.fim < i1, fimEf = parcial ? T[r.fim] : d1, dcEf = diasCorridos(d0, fimEf);
     const ganhoCdi = cdi[du] - 1;
-    const isento = c.isento || c.tipo === 'poup', aliq = isento ? 0 : aliquota(dc);
+    const isento = c.isento || c.tipo === 'poup', aliq = isento ? 0 : aliquota(dcEf);
     const fl = fb > 1 ? 1 + (fb - 1) * (1 - aliq) : fb;
     const aa = du > 0 ? Math.pow(fb, 252 / du) - 1 : 0;
     const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + c.cor + ')';
@@ -548,21 +661,44 @@ function atualizar() {
       ganhoCdi > 0 ? fmtN((fb - 1) / ganhoCdi * 100, 1).replace('-', '−') + '%' : '–',
       isento ? (c.tipo === 'poup' ? TXT.poupIsenta : TXT.isentoSim) : fb > 1 ? fmtN(aliq * 100, 1) + '%' : '–', fmtR(valor * fl), fmtP(fl - 1)];
     tbody.append(el('tr', {}, linha.map(x => x instanceof Node ? x : el('td', {textContent: x}))));
-    if (r.fim < i1) avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.parouEm + mesTxt(Math.floor(DIAS[r.fim - 1] / 100)) + TXT.semIndice}));
+    if (r.fim < i1 && r.motivo === 'semProj') avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.semProj + dataTxt(T[HOJE]) + '.'}));
+    else if (r.fim < i1) avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.parouEm + mesTxt(Math.floor(T[r.fim - 1] / 100)) + TXT.semIndice}));
     if (c.tipo === 'poup' && du > 0 && fb === 1 && dc >= 0) avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.semAniversario}));
-    series.push({c, f: r.f});
+    series.push({c, f: r.f, fl, parcial, fimEf, aaLiq: du > 0 ? Math.pow(fl, 252 / du) - 1 : 0,
+      ir: isento ? (c.tipo === 'poup' ? TXT.poupIsenta : TXT.isentoSim) : fb > 1 ? fmtN(aliq * 100, 1) + '%' : '–'});
   });
-  desenharGrafico({i0, valor, series});
+  const primeiroSemIpca = somaMes(ultimoMes(IPCA) * 100 + 1, 1);
+  const ipcaProj = P() && cenarios.some(c => c.tipo === 'ipca') && T[i1] >= primeiroSemIpca && T[i0] < somaMes(primeiroSemIpca, 1);
+  document.getElementById('c-cenario').hidden = !(P() && (proj || ipcaProj));
+  if (proj) avisos.prepend(el('p', {className: 'aviso', textContent: (CEN === 'curva' ? TXT.projCurva : TXT.projFocus) + dataTxt(P().data) + (CEN === 'curva' ? TXT.projCurvaFim : TXT.projFocusFim)}));
+  if (ipcaProj) avisos.append(el('p', {className: 'aviso', textContent: TXT.ipcaProj + mesTxt(Math.floor(primeiroSemIpca / 100)) + TXT.ipcaProjFim}));
+  const completas = series.filter(s => !s.parcial);
+  const melhor = completas.length > 1 ? completas.reduce((a, b) => b.fl > a.fl ? b : a) : null;
+  series.forEach(s => {
+    const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + s.c.cor + ')';
+    const dado = (rot, v) => el('div', {}, [el('dt', {textContent: rot}), el('dd', {textContent: v})]);
+    const tile = el('article', {className: 'tile'}, [
+      el('div', {className: 'tile-nome'}, [cor, nome(s.c)]),
+      el('div', {className: 'tile-rot', textContent: s.parcial ? TXT.liquidoAte + dataTxt(s.fimEf) : proj ? TXT.liquidoProj : TXT.liquido}),
+      el('div', {className: 'tile-valor', textContent: fmtR(valor * s.fl)}),
+      el('dl', {className: 'tile-dados'}, [dado(TXT.noPeriodo, fmtP(s.fl - 1)), dado(TXT.aoAno, fmtP(s.aaLiq)), dado(TXT.ir, s.ir)])]);
+    if (s === melhor) { tile.classList.add('melhor'); tile.append(el('span', {className: 'selo', textContent: TXT.melhor})); }
+    resumo.append(tile);
+  });
+  desenharGrafico({i0, valor, series, kHoje: proj ? HOJE - i0 : null});
 }
 
+let ultimoG = null;
 function desenharGrafico(g) {
+  ultimoG = g;
   const box = document.getElementById('c-grafico'), leg = document.getElementById('c-legenda');
   box.textContent = ''; leg.textContent = '';
   if (!g || !g.series.length) return;
   g.series.forEach(s => { const sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')'; leg.append(el('span', {}, [sw, nome(s.c)])); });
   const L = Math.max.apply(null, g.series.map(s => s.f.length));
   if (L < 2) return;
-  const W = 960, H = 380, m = {t: 12, r: g.series.length <= 4 ? 150 : 16, b: 28, l: 72};
+  const W = Math.max(300, Math.round(box.clientWidth || 960)), estreito = W < 600, H = estreito ? 260 : 380;
+  const m = {t: 12, r: g.series.length <= 4 && !estreito ? 150 : 16, b: 28, l: estreito ? 62 : 72};
   const passo = Math.max(1, Math.ceil(L / 480));
   let ymin = Infinity, ymax = -Infinity;
   g.series.forEach(s => s.f.forEach(v => { ymin = Math.min(ymin, v * g.valor); ymax = Math.max(ymax, v * g.valor); }));
@@ -579,20 +715,29 @@ function desenharGrafico(g) {
     const t = nsEl('text', {x: m.l - 8, y: yy + 4, 'text-anchor': 'end'}); t.textContent = fmtR(v).replace(/,\d{2}$|\.\d{2}$/, ''); eixo.append(t);
   }
   const anos = [];
-  for (let k = 0; k < L; k++) { const d = DIAS[g.i0 + k]; if (d && (k === 0 || Math.floor(d / 10000) !== Math.floor(DIAS[g.i0 + k - 1] / 10000))) anos.push(k); }
+  for (let k = 0; k < L; k++) { const d = T[g.i0 + k]; if (d && (k === 0 || Math.floor(d / 10000) !== Math.floor(T[g.i0 + k - 1] / 10000))) anos.push(k); }
   const saltoAno = Math.max(1, Math.ceil(anos.length / 8));
+  let ultX = -1e9;
   (anos.length > 1 ? anos.filter((_, j) => j % saltoAno === 0) : [0, L - 1]).forEach(k => {
-    const t = nsEl('text', {x: x(k), y: H - 6, 'text-anchor': 'middle'}); const d = DIAS[g.i0 + k];
+    if (x(k) - ultX < (anos.length > 1 ? 36 : 80)) return;
+    ultX = x(k);
+    const t = nsEl('text', {x: x(k), y: H - 6, 'text-anchor': 'middle'}); const d = T[g.i0 + k];
     t.textContent = anos.length > 1 ? String(Math.floor(d / 10000)) : dataTxt(d); eixo.append(t);
   });
   svg.append(eixo);
+  const trecho = (s, a, b) => { let p = '';
+    for (let k = a; k < b; k += passo) p += (p ? 'L' : 'M') + x(k).toFixed(1) + ',' + y(s.f[k] * g.valor).toFixed(1);
+    return p + (p ? 'L' : 'M') + x(b).toFixed(1) + ',' + y(s.f[b] * g.valor).toFixed(1); };
+  if (g.kHoje != null && g.kHoje >= 0) {
+    svg.append(nsEl('line', {class: 'hoje', x1: x(g.kHoje), x2: x(g.kHoje), y1: m.t, y2: H - m.b}));
+    const th = nsEl('text', {class: 'hoje-rot', x: x(g.kHoje) + 4, y: m.t + 10}); th.textContent = TXT.hoje; svg.append(th);
+  }
   g.series.forEach(s => {
-    let p = '';
-    for (let k = 0; k < s.f.length; k += passo) p += (p ? 'L' : 'M') + x(k).toFixed(1) + ',' + y(s.f[k] * g.valor).toFixed(1);
-    const u = s.f.length - 1; p += 'L' + x(u).toFixed(1) + ',' + y(s.f[u] * g.valor).toFixed(1);
-    svg.append(nsEl('path', {class: 'linha', d: p, stroke: 'var(--s' + s.c.cor + ')'}));
+    const u = s.f.length - 1, kh = g.kHoje == null ? u : Math.max(0, Math.min(g.kHoje, u));
+    if (kh > 0) svg.append(nsEl('path', {class: 'linha', d: trecho(s, 0, kh), stroke: 'var(--s' + s.c.cor + ')'}));
+    if (u > kh) { const pp = nsEl('path', {class: 'linha', d: trecho(s, kh, u), stroke: 'var(--s' + s.c.cor + ')'}); pp.classList.add('proj'); svg.append(pp); }
   });
-  if (g.series.length <= 4) {
+  if (g.series.length <= 4 && !estreito) {
     const fins = g.series.map(s => ({s, yy: y(s.f[s.f.length - 1] * g.valor)})).sort((a, b) => a.yy - b.yy);
     for (let j = 1; j < fins.length; j++) if (fins[j].yy - fins[j - 1].yy < 14) fins[j].yy = fins[j - 1].yy + 14;
     fins.forEach(o => { const t = nsEl('text', {class: 'rotulo', x: x(o.s.f.length - 1) + 8, y: o.yy + 4}); t.textContent = nome(o.s.c); svg.append(t); });
@@ -605,7 +750,7 @@ function desenharGrafico(g) {
     const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
     const k = Math.max(0, Math.min(L - 1, Math.round((px - m.l) / (W - m.l - m.r) * (L - 1))));
     mira.setAttribute('x1', x(k)); mira.setAttribute('x2', x(k)); mira.setAttribute('visibility', 'visible');
-    dica.textContent = ''; dica.append(el('b', {textContent: dataTxt(DIAS[g.i0 + k])}));
+    dica.textContent = ''; dica.append(el('b', {textContent: dataTxt(T[g.i0 + k])}));
     g.series.forEach(s => { const v = s.f[Math.min(k, s.f.length - 1)] * g.valor, sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')';
       dica.append(el('div', {}, [el('span', {}, [sw, nome(s.c)]), fmtR(v)])); });
     dica.hidden = false;
@@ -619,13 +764,46 @@ function desenharGrafico(g) {
 
 const ini = document.getElementById('c-ini'), fim = document.getElementById('c-fim');
 const ultimo = DIAS[N - 1];
-ini.min = fim.min = isoDe(DIAS[0]); ini.max = fim.max = isoDe(ultimo);
-fim.value = isoDe(ultimo); ini.value = isoDe(ultimo - 50000);
-document.getElementById('c-base').textContent = TXT.base + dataTxt(DIAS[0]) + TXT.ate + dataTxt(ultimo) + '. ' + TXT.ultimoIpca + mesTxt(ultimoMes(IPCA)) + '; ' + TXT.ultimoIgpm + mesTxt(ultimoMes(IGPM)) + '.';
+ini.min = fim.min = isoDe(DIAS[0]); ini.max = fim.max = isoDe(T[LIM]);
+document.getElementById('c-base').textContent = TXT.base + dataTxt(DIAS[0]) + TXT.ate + dataTxt(ultimo) + '. ' + TXT.ultimoIpca + mesTxt(ultimoMes(IPCA)) + '; ' + TXT.ultimoIgpm + mesTxt(ultimoMes(IGPM)) + '.'
+  + (PROJ.curva ? TXT.baseProj + dataTxt(PROJ.curva.data) : '') + (PROJ.focus ? TXT.baseFocus + dataTxt(PROJ.focus.data) + '.' : '');
+const anosAtras = n => { let d = ultimo - n * 10000; if (d % 10000 === 229) d -= 1; return Math.max(d, DIAS[0]); };
+const anosFrente = n => { let d = ultimo + n * 10000; if (d % 10000 === 229) d -= 1; return Math.min(d, T[LIM]); };
+function marcarPeriodo() {
+  document.querySelectorAll('#c-periodos .chip').forEach(b => b.setAttribute('aria-pressed',
+    String(intDe(fim.value) === ultimo && intDe(ini.value) === anosAtras(+b.dataset.anos))));
+  document.querySelectorAll('#c-futuros .chip').forEach(b => b.setAttribute('aria-pressed',
+    String(intDe(ini.value) === ultimo && intDe(fim.value) === anosFrente(+b.dataset.anos))));
+  document.querySelectorAll('#c-cenarios .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cen === CEN)));
+}
+if (CEN) {
+  FUTUROS.forEach(p => {
+    const b = el('button', {type: 'button', className: 'chip', textContent: p.rot});
+    b.dataset.anos = p.n;
+    b.addEventListener('click', () => { ini.value = isoDe(ultimo); fim.value = isoDe(anosFrente(p.n)); atualizar(); });
+    document.getElementById('c-futuros').append(b);
+  });
+  ['curva', 'focus'].filter(k => PROJ[k]).forEach(k => {
+    const b = el('button', {type: 'button', className: 'chip', textContent: TXT[k]});
+    b.dataset.cen = k;
+    b.addEventListener('click', () => { CEN = k; atualizar(); });
+    document.getElementById('c-cenarios').append(b);
+  });
+} else {
+  document.getElementById('c-grupo-futuro').hidden = true;
+}
+PERIODOS.forEach(p => {
+  const b = el('button', {type: 'button', className: 'chip', textContent: p.rot});
+  b.dataset.anos = p.n;
+  b.addEventListener('click', () => { fim.value = isoDe(ultimo); ini.value = isoDe(anosAtras(p.n)); atualizar(); });
+  document.getElementById('c-periodos').append(b);
+});
+fim.value = isoDe(ultimo); ini.value = isoDe(anosAtras(5));
 [ini, fim, document.getElementById('c-valor')].forEach(e => e.addEventListener('input', atualizar));
 document.getElementById('c-add').addEventListener('click', () => { adicionar('pcdi', 100); desenharLista(); atualizar(); });
 adicionar('pcdi', 100); adicionar('pre', 12); adicionar('ipca', 6); adicionar('poup');
 desenharLista(); atualizar();
+let espera; window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => desenharGrafico(ultimoG), 150); });
 }
 fetch('/calculadora/series.json', {cache: 'no-cache'}).then(r => r.json()).then(s => { window.SERIES = s; iniciarCalc(); })
   .catch(() => { document.getElementById('c-base').textContent = 'Não foi possível carregar os dados. Tente recarregar a página.'; });
