@@ -409,14 +409,11 @@ def sentimento(r: dict) -> dict | None:
 
 # ------------------------------------------------------------------ empresas: qualidade contábil e crédito
 
-# Bancos S1 e S2 do IF.data (decisão do Alisson em 02/12/2026): nomes de exibição dos conglomerados prudenciais
-BANCOS_NOME = {"1000080099": "Itaú Unibanco", "1000080329": "Banco do Brasil", "1000080738": "Caixa Econômica Federal",
-               "1000080075": "Bradesco", "1000080185": "Santander Brasil", "1000081847": "BNDES", "1000080336": "BTG Pactual",
-               "1000084693": "Nubank (Nu Pagamentos)", "1000082475": "XP", "1000080109": "Safra",
-               "1000080745": "Banco Cooperativo Sicredi", "1000080879": "Banco Sicoob", "1000080154": "Banrisul",
-               "1000080192": "Citibank", "1000080484": "Banco Votorantim", "1000081593": "Banco do Nordeste"}
-# financeira do Grafo com conglomerado no IF.data, ligada pelo nome (o código do IF.data não é o CNPJ)
-FIN_IFDATA = {"01027058": "1000084710"}  # Cielo -> CIELO IP - PRUDENCIAL
+# bancos S1/S2 com ações na B3 (decisão do Alisson em 02/12/2026): código do conglomerado no IF.data -> (nome, raiz do CNPJ da companhia listada)
+BANCOS_LISTADOS = {"1000080099": ("Itaú Unibanco", "60872504"), "1000080329": ("Banco do Brasil", "00000000"),
+                   "1000080075": ("Bradesco", "60746948"), "1000080185": ("Santander Brasil", "90400888"),
+                   "1000080336": ("BTG Pactual", "30306294"), "1000080154": ("Banrisul", "92702067"),
+                   "1000081593": ("Banco do Nordeste", "07237373")}
 
 
 def _spread(linha: dict) -> float | None:
@@ -451,6 +448,11 @@ def empresas() -> dict | None:
         ant = {x["codigo"]: _spread(x) for x in _csv(arqs[-22])}
         hoje = {x["codigo"]: _spread(x) for x in _csv(arqs[-1])}
         hist = {c: hoje[c] - ant[c] for c in hoje if hoje[c] is not None and ant.get(c) is not None}
+    # só empresas com ações negociadas na B3 no último mês (coletor/b3_sentimento.py, FCA da CVM x COTAHIST)
+    tickers = {}
+    for x in _csv(RAIZ / "dados" / "b3" / "empresas_listadas.csv"):
+        tickers.setdefault(x["cnpj"][:8], []).append(x["ticker"])
+    tk = lambda raiz: " / ".join(sorted(tickers[raiz]))
     por_raiz = {}
     for a in g["ativos"].values():
         por_raiz.setdefault(a["cnpj"][:8], []).append(a)
@@ -469,9 +471,9 @@ def empresas() -> dict | None:
     lista, valores, vistos = [], set(), set()
     for e in b["empresas"]:
         ds = por_raiz.get(e["cnpj"][:8])
-        if not ds or e.get("erro") or e.get("mscore") is None:
+        if not ds or e.get("erro") or e.get("mscore") is None or e["cnpj"][:8] not in tickers:
             continue
-        item = {"k": "emp", "t": e["ticker"], "n": e["nome"], "s": e.get("setor"), "deb": debs(ds),
+        item = {"k": "emp", "t": tk(e["cnpj"][:8]), "n": e["nome"], "s": e.get("setor"), "deb": debs(ds),
                 "m": e["mscore"], "al": e.get("alerta"), "ac": e.get("accrual"), "q": e.get("qualidade"),
                 "z": (e.get("zscore") or {}).get("z"), "zz": (e.get("zscore") or {}).get("zona")}
         if all(d["sp"] is None for d in item["deb"]):
@@ -481,17 +483,15 @@ def empresas() -> dict | None:
         lista.append(item)
     # financeiras do Grafo fora do painel de lucros (o M-Score não se aplica a elas)
     for raiz, ds in por_raiz.items():
-        if raiz in vistos or ds[0].get("segmento") != "financeiro" or all(a.get("spread") is None for a in ds):
+        if raiz in vistos or raiz not in tickers or ds[0].get("segmento") != "financeiro" or all(a.get("spread") is None for a in ds):
             continue
-        item = {"k": "fin", "t": ds[0]["codigo"][:4], "n": ds[0]["emissor"], "s": "Financeiro", "deb": debs(ds)}
-        if FIN_IFDATA.get(raiz) in inst:
-            item["cm"] = camels(inst[FIN_IFDATA[raiz]])
+        item = {"k": "fin", "t": tk(raiz), "n": ds[0]["emissor"], "s": "Financeiro", "deb": debs(ds)}
         lista.append(item)
-    # bancos S1 e S2: não emitem debêntures (captam por LF e CDB), só a leitura CAMELS
+    # bancos S1 e S2 listados: não emitem debêntures (captam por LF e CDB), só a leitura CAMELS
     for x in inst.values():
-        if x["segmento"] in ("S1", "S2") and x.get("consolidacao") == "Conglomerado":
-            lista.append({"k": "banco", "t": "", "n": BANCOS_NOME.get(x["codigo"], x["nome"].replace(" - PRUDENCIAL", "").title()),
-                          "s": "Banco", "deb": [], "cm": camels(x)})
+        nome, raiz = BANCOS_LISTADOS.get(x["codigo"], (None, None))
+        if raiz in tickers and x["segmento"] in ("S1", "S2") and x.get("consolidacao") == "Conglomerado":
+            lista.append({"k": "banco", "t": tk(raiz), "n": nome, "s": "Banco", "deb": [], "cm": camels(x)})
     for item in lista:
         if item.get("cm"):
             valores |= {item["cm"]["al"], item["cm"]["tipo"], item["s"], item["cm"]["mot"]}
@@ -687,7 +687,7 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 </section>""" if c else ""
     emp_html = f"""<section aria-labelledby="t-emp">
 <h2 id="t-emp">Uma empresa: crédito e contabilidade</h2>
-<p class="intro">Escolha uma empresa ou um banco. A informação principal é o spread das debêntures contra os pares: acima dos pares, o mercado cobra mais risco do que cobra do grupo comparável; abaixo, menos. Ao lado, a contabilidade: M-Score, accrual e Altman para as {emp["n_emp"]} companhias não financeiras (balanços de 12 meses até {emp["periodo"] and date.fromisoformat(emp["periodo"]).strftime("%m/%Y")}); sinais CAMELS para os {emp["n_banco"]} bancos dos segmentos S1 e S2 (IF.data de {emp["data_base"]}); e as {emp["n_fin"]} financeiras com debêntures no Grafo. A lista está em ordem alfabética e não há ranking.</p>
+<p class="intro">Só entram empresas com ações negociadas na B3 no último mês. Escolha uma empresa ou um banco. A informação principal é o spread das debêntures contra os pares: acima dos pares, o mercado cobra mais risco do que cobra do grupo comparável; abaixo, menos. Ao lado, a contabilidade: M-Score, accrual e Altman para as {emp["n_emp"]} companhias não financeiras (balanços de 12 meses até {emp["periodo"] and date.fromisoformat(emp["periodo"]).strftime("%m/%Y")}); sinais CAMELS para os {emp["n_banco"]} bancos listados dos segmentos S1 e S2 (IF.data de {emp["data_base"]}); e as {emp["n_fin"]} financeiras com debêntures no Grafo. A lista está em ordem alfabética e não há ranking.</p>
 <div class="painel empresa">
 <label class="campo-emp"><span>Empresa</span><input id="e-busca" list="e-lista" placeholder="Digite o nome, o código ou o banco" autocomplete="off"><datalist id="e-lista"></datalist></label>
 <div id="e-ficha"></div>
@@ -788,8 +788,9 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 </ol>
 <h3>Camada 3: empresa</h3>
 <ol>
+<li><b>Universo.</b> Só empresas com ações negociadas na B3: o CNPJ é ligado ao código de negociação pelo formulário cadastral da CVM (FCA), e a ação precisa ter negócio no COTAHIST nos últimos 21 pregões. Emissores de debêntures sem ações em bolsa, como subsidiárias e companhias fechadas, ficam de fora.</li>
 <li><b>Contabilidade.</b> M-Score de Beneish (alerta acima de {_n(emp["limiar"] if emp else -1.78, 2)}), accrual ratio e Z-Score de Altman, do painel de qualidade dos lucros (beneish.alissonprata.io).</li>
-<li><b>Bancos.</b> Sinais inspirados no CAMELS do painel de bancos (IF.data do Banco Central), para os conglomerados prudenciais dos segmentos S1 e S2: Basileia, capital principal, ativos problemáticos, inadimplência, cobertura, custo do risco, ROE, resultado não recorrente, liquidez e crédito sobre depósitos, no período contra o mesmo período do ano anterior, com o alerta e os sinais do painel. Bancos não emitem debêntures (captam por letra financeira e CDB), por isso não têm leitura de spread. A Cielo aparece com os indicadores do conglomerado prudencial; Itaúsa, Qualicorp e Wiz, só com o spread.</li>
+<li><b>Bancos.</b> Sinais inspirados no CAMELS do painel de bancos (IF.data do Banco Central), para os conglomerados prudenciais dos segmentos S1 e S2: Basileia, capital principal, ativos problemáticos, inadimplência, cobertura, custo do risco, ROE, resultado não recorrente, liquidez e crédito sobre depósitos, no período contra o mesmo período do ano anterior, com o alerta e os sinais do painel. Bancos não emitem debêntures (captam por letra financeira e CDB), por isso não têm leitura de spread. Entram só os bancos com ações na B3; bancos públicos sem ações, cooperativas e bancos fechados ficam de fora. As financeiras com debêntures no Grafo que não são bancos aparecem só com o spread.</li>
 <li><b>Crédito.</b> Debêntures da própria empresa (mesma raiz de CNPJ) no Grafo de Crédito: spread sobre a curva, spread justo pelos pares de setor, prazo e indexador, desvio em pontos-base e em desvios-padrão, e variação do spread em 21 pregões. Leitura: desvio de até 1 desvio-padrão é "em linha com os pares"; variação acima de 15 pontos em 21 pregões é abertura, acima de 40 é abertura forte.</li>
 </ol>
 <h3>Limites</h3>
@@ -806,7 +807,7 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <li>LTN, Tesouro Prefixado e Tesouro IPCA+: Preços e taxas dos títulos públicos do Tesouro Direto, Tesouro Transparente.</li>
 <li>Cotações das ações: arquivo de cotações históricas da B3 (COTAHIST).</li>
 <li>Ibovespa e SMAL11: Yahoo Finance, o Ibovespa conferido contra a série 7 do Banco Central de 2002 a 2019 (diferença mediana zero).</li>
-<li>Empresas: painel de qualidade dos lucros (CVM) e Grafo de Crédito (ANBIMA, SND, CVM).</li>
+<li>Empresas: painel de qualidade dos lucros (CVM) e Grafo de Crédito (ANBIMA, SND, CVM); ações listadas pelo formulário cadastral da CVM (FCA, valores mobiliários) e pelo COTAHIST.</li>
 </ul>
 <p>A ideia de cruzar o ciclo de juros com o de inflação e de medir o sentimento pelo comportamento das ações aparece em relatórios de estratégia de mercado; as regras, os dados e os números desta página são próprios. Atualizada todo dia útil às 20h. <a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/regimes.py">Código</a></p>
 </section>"""

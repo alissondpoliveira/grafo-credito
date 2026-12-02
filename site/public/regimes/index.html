@@ -690,7 +690,7 @@ body.gaveta-aberta .gaveta{transform:none}
 
 <section aria-labelledby="t-emp">
 <h2 id="t-emp">Uma empresa: crédito e contabilidade</h2>
-<p class="intro">Escolha uma empresa ou um banco. A informação principal é o spread das debêntures contra os pares: acima dos pares, o mercado cobra mais risco do que cobra do grupo comparável; abaixo, menos. Ao lado, a contabilidade: M-Score, accrual e Altman para as 111 companhias não financeiras (balanços de 12 meses até 09/2026); sinais CAMELS para os 16 bancos dos segmentos S1 e S2 (IF.data de 06/2026); e as 4 financeiras com debêntures no Grafo. A lista está em ordem alfabética e não há ranking.</p>
+<p class="intro">Só entram empresas com ações negociadas na B3 no último mês. Escolha uma empresa ou um banco. A informação principal é o spread das debêntures contra os pares: acima dos pares, o mercado cobra mais risco do que cobra do grupo comparável; abaixo, menos. Ao lado, a contabilidade: M-Score, accrual e Altman para as 83 companhias não financeiras (balanços de 12 meses até 09/2026); sinais CAMELS para os 7 bancos listados dos segmentos S1 e S2 (IF.data de 06/2026); e as 3 financeiras com debêntures no Grafo. A lista está em ordem alfabética e não há ranking.</p>
 <div class="painel empresa">
 <label class="campo-emp"><span>Empresa</span><input id="e-busca" list="e-lista" placeholder="Digite o nome, o código ou o banco" autocomplete="off"><datalist id="e-lista"></datalist></label>
 <div id="e-ficha"></div>
@@ -751,8 +751,9 @@ body.gaveta-aberta .gaveta{transform:none}
 </ol>
 <h3>Camada 3: empresa</h3>
 <ol>
+<li><b>Universo.</b> Só empresas com ações negociadas na B3: o CNPJ é ligado ao código de negociação pelo formulário cadastral da CVM (FCA), e a ação precisa ter negócio no COTAHIST nos últimos 21 pregões. Emissores de debêntures sem ações em bolsa, como subsidiárias e companhias fechadas, ficam de fora.</li>
 <li><b>Contabilidade.</b> M-Score de Beneish (alerta acima de −1,78), accrual ratio e Z-Score de Altman, do painel de qualidade dos lucros (beneish.alissonprata.io).</li>
-<li><b>Bancos.</b> Sinais inspirados no CAMELS do painel de bancos (IF.data do Banco Central), para os conglomerados prudenciais dos segmentos S1 e S2: Basileia, capital principal, ativos problemáticos, inadimplência, cobertura, custo do risco, ROE, resultado não recorrente, liquidez e crédito sobre depósitos, no período contra o mesmo período do ano anterior, com o alerta e os sinais do painel. Bancos não emitem debêntures (captam por letra financeira e CDB), por isso não têm leitura de spread. A Cielo aparece com os indicadores do conglomerado prudencial; Itaúsa, Qualicorp e Wiz, só com o spread.</li>
+<li><b>Bancos.</b> Sinais inspirados no CAMELS do painel de bancos (IF.data do Banco Central), para os conglomerados prudenciais dos segmentos S1 e S2: Basileia, capital principal, ativos problemáticos, inadimplência, cobertura, custo do risco, ROE, resultado não recorrente, liquidez e crédito sobre depósitos, no período contra o mesmo período do ano anterior, com o alerta e os sinais do painel. Bancos não emitem debêntures (captam por letra financeira e CDB), por isso não têm leitura de spread. Entram só os bancos com ações na B3; bancos públicos sem ações, cooperativas e bancos fechados ficam de fora. As financeiras com debêntures no Grafo que não são bancos aparecem só com o spread.</li>
 <li><b>Crédito.</b> Debêntures da própria empresa (mesma raiz de CNPJ) no Grafo de Crédito: spread sobre a curva, spread justo pelos pares de setor, prazo e indexador, desvio em pontos-base e em desvios-padrão, e variação do spread em 21 pregões. Leitura: desvio de até 1 desvio-padrão é "em linha com os pares"; variação acima de 15 pontos em 21 pregões é abertura, acima de 40 é abertura forte.</li>
 </ol>
 <h3>Limites</h3>
@@ -769,7 +770,7 @@ body.gaveta-aberta .gaveta{transform:none}
 <li>LTN, Tesouro Prefixado e Tesouro IPCA+: Preços e taxas dos títulos públicos do Tesouro Direto, Tesouro Transparente.</li>
 <li>Cotações das ações: arquivo de cotações históricas da B3 (COTAHIST).</li>
 <li>Ibovespa e SMAL11: Yahoo Finance, o Ibovespa conferido contra a série 7 do Banco Central de 2002 a 2019 (diferença mediana zero).</li>
-<li>Empresas: painel de qualidade dos lucros (CVM) e Grafo de Crédito (ANBIMA, SND, CVM).</li>
+<li>Empresas: painel de qualidade dos lucros (CVM) e Grafo de Crédito (ANBIMA, SND, CVM); ações listadas pelo formulário cadastral da CVM (FCA, valores mobiliários) e pelo COTAHIST.</li>
 </ul>
 <p>A ideia de cruzar o ciclo de juros com o de inflação e de medir o sentimento pelo comportamento das ações aparece em relatórios de estratégia de mercado; as regras, os dados e os números desta página são próprios. Atualizada todo dia útil às 20h. <a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/regimes.py">Código</a></p>
 </section>
@@ -784,7 +785,7 @@ const TXT = {selic: 'Selic meta', ltn: 'LTN 1 ano', i12: 'IPCA 12 meses', i36: '
   R1: 'Inflação caindo, juros em corte', R2: 'Inflação caindo, juros em alta', R3: 'Inflação subindo, juros em corte', R4: 'Inflação subindo, juros em alta',
   eixoX: 'LTN 1 ano − Selic (p.p.)', eixoY: 'IPCA 12 meses − 3 anos (p.p.)', hoje: 'Hoje', mil: 'mil',
   pessimismo: 'Pessimismo', otimismo: 'Otimismo', neutro: 'Neutro'};
-const VAL = {"Agronegócio": "Agronegócio", "Alimentos": "Alimentos", "Alta": "Alta", "Alto Risco": "Alto Risco", "Atenção": "Atenção", "Baixa": "Baixa", "Banco": "Banco", "Banco comercial ou múltiplo": "Banco comercial ou múltiplo", "Banco de desenvolvimento": "Banco de desenvolvimento", "Cinzenta": "Cinzenta", "Construção": "Construção", "Consumo": "Consumo", "Crítico": "Crítico", "Educação": "Educação", "Energia": "Energia", "Financeiro": "Financeiro", "Indústria": "Indústria", "Instituição de pagamento": "Instituição de pagamento", "Moderada": "Moderada", "Normal": "Normal", "Não bancária de crédito": "Não bancária de crédito", "Outros": "Outros", "Papel & Celulose": "Papel & Celulose", "Risco": "Risco", "Saúde": "Saúde", "Segura": "Segura", "Siderurgia": "Siderurgia", "Tecnologia": "Tecnologia", "Telecom": "Telecom", "Transporte": "Transporte", "Varejo": "Varejo", "sem carteira de crédito nos dois períodos": "sem carteira de crédito nos dois períodos"};
+const VAL = {"Agronegócio": "Agronegócio", "Alimentos": "Alimentos", "Alta": "Alta", "Alto Risco": "Alto Risco", "Atenção": "Atenção", "Baixa": "Baixa", "Banco": "Banco", "Banco comercial ou múltiplo": "Banco comercial ou múltiplo", "Cinzenta": "Cinzenta", "Construção": "Construção", "Consumo": "Consumo", "Crítico": "Crítico", "Educação": "Educação", "Energia": "Energia", "Financeiro": "Financeiro", "Indústria": "Indústria", "Moderada": "Moderada", "Normal": "Normal", "Outros": "Outros", "Papel & Celulose": "Papel & Celulose", "Risco": "Risco", "Saúde": "Saúde", "Segura": "Segura", "Siderurgia": "Siderurgia", "Tecnologia": "Tecnologia", "Telecom": "Telecom", "Transporte": "Transporte", "Varejo": "Varejo"};
 const CORES = {R1: '--s3', R2: '--s1', R3: '--s4', R4: '--s8'};
 const NS = 'http://www.w3.org/2000/svg';
 const EN = document.documentElement.lang.startsWith('en');

@@ -690,7 +690,7 @@ body.gaveta-aberta .gaveta{transform:none}
 
 <section aria-labelledby="t-emp">
 <h2 id="t-emp">One company: credit and accounting</h2>
-<p class="intro">Pick a company or a bank. The key information is the debenture spread against peers: above peers, the market charges more for risk than it charges the comparable group; below, less. Alongside, the accounting: M-Score, accruals and Altman for the 111 non-financial companies (12-month statements through 09/2026); CAMELS signals for the 16 banks in segments S1 and S2 (IF.data for 06/2026); and the 4 financial issuers with debentures in the Graph. The list is alphabetical and there is no ranking.</p>
+<p class="intro">Only companies whose shares traded on B3 in the last month are included. Pick a company or a bank. The key information is the debenture spread against peers: above peers, the market charges more for risk than it charges the comparable group; below, less. Alongside, the accounting: M-Score, accruals and Altman for the 83 non-financial companies (12-month statements through 09/2026); CAMELS signals for the 7 listed banks in segments S1 and S2 (IF.data for 06/2026); and the 3 financial issuers with debentures in the Graph. The list is alphabetical and there is no ranking.</p>
 <div class="painel empresa">
 <label class="campo-emp"><span>Company</span><input id="e-busca" list="e-lista" placeholder="Type the name, the ticker or the bank" autocomplete="off"><datalist id="e-lista"></datalist></label>
 <div id="e-ficha"></div>
@@ -751,8 +751,9 @@ body.gaveta-aberta .gaveta{transform:none}
 </ol>
 <h3>Layer 3: company</h3>
 <ol>
+<li><b>Universe.</b> Only companies with shares traded on B3: the CNPJ is linked to the ticker through the CVM registration form (FCA), and the share must have trades in COTAHIST over the last 21 sessions. Debenture issuers without listed shares, such as subsidiaries and privately held companies, are left out.</li>
 <li><b>Accounts.</b> Beneish M-Score (flag above −1.78), accrual ratio and Altman Z-Score, from the earnings quality dashboard (beneish.alissonprata.io).</li>
-<li><b>Banks.</b> CAMELS-inspired signals from the bank dashboard (Central Bank IF.data), for the prudential conglomerates in segments S1 and S2: Basel ratio, CET1, problem assets, delinquency, coverage, cost of risk, ROE, non-recurring results, liquidity and loans to deposits, for the period against the same period a year earlier, with the dashboard flag and signals. Banks do not issue debentures (they fund through financial bills and CDBs), so they have no spread reading. Cielo appears with its prudential conglomerate indicators; Itaúsa, Qualicorp and Wiz, with the spread only.</li>
+<li><b>Banks.</b> CAMELS-inspired signals from the bank dashboard (Central Bank IF.data), for the prudential conglomerates in segments S1 and S2: Basel ratio, CET1, problem assets, delinquency, coverage, cost of risk, ROE, non-recurring results, liquidity and loans to deposits, for the period against the same period a year earlier, with the dashboard flag and signals. Banks do not issue debentures (they fund through financial bills and CDBs), so they have no spread reading. Only banks with shares on B3 are included; state banks without shares, cooperatives and privately held banks are left out. Non-bank financial issuers with debentures in the Graph show the spread only.</li>
 <li><b>Credit.</b> The company's own debentures (same CNPJ root) in the Credit Graph: spread over the curve, fair spread from sector, maturity and index peers, deviation in basis points and in standard deviations, and the spread change over 21 sessions. Reading: a deviation of up to 1 standard deviation is "in line with peers"; a change above 15 bps in 21 sessions is widening, above 40 is strong widening.</li>
 </ol>
 <h3>Limits</h3>
@@ -769,7 +770,7 @@ body.gaveta-aberta .gaveta{transform:none}
 <li>LTN, Tesouro Prefixado and Tesouro IPCA+: Tesouro Direto bond prices and rates, Tesouro Transparente.</li>
 <li>Stock prices: B3 historical quotes file (COTAHIST).</li>
 <li>Ibovespa and SMAL11: Yahoo Finance, the Ibovespa checked against Central Bank series 7 from 2002 to 2019 (zero median difference).</li>
-<li>Companies: earnings quality dashboard (CVM) and Credit Graph (ANBIMA, SND, CVM).</li>
+<li>Companies: earnings quality dashboard (CVM) and Credit Graph (ANBIMA, SND, CVM); listed shares from the CVM registration form (FCA, securities) and COTAHIST.</li>
 </ul>
 <p>The idea of crossing the rate cycle with the inflation cycle, and of measuring sentiment through stock behavior, appears in market strategy reports; the rules, data and numbers on this page are my own. Updated every business day at 20:00. <a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/regimes.py">Code</a></p>
 </section>
@@ -784,7 +785,7 @@ const TXT = {selic: 'Selic target', ltn: '1-year LTN', i12: 'IPCA 12 months', i3
   R1: 'Inflation falling, rates being cut', R2: 'Inflation falling, rates rising', R3: 'Inflation rising, rates being cut', R4: 'Inflation rising, rates rising',
   eixoX: '1-year LTN − Selic (p.p.)', eixoY: 'IPCA 12 months − 3 years (p.p.)', hoje: 'Today', mil: 'mil',
   pessimismo: 'Pessimism', otimismo: 'Optimism', neutro: 'Neutral'};
-const VAL = {"Agronegócio": "Agribusiness", "Alimentos": "Food", "Alta": "High", "Alto Risco": "High Risk", "Atenção": "Watch", "Baixa": "Low", "Banco": "Bank", "Banco comercial ou múltiplo": "Commercial or multiple bank", "Banco de desenvolvimento": "Development bank", "Cinzenta": "Grey", "Construção": "Construction", "Consumo": "Consumer", "Crítico": "Critical", "Educação": "Education", "Energia": "Energy", "Financeiro": "Financial", "Indústria": "Industry", "Instituição de pagamento": "Payment institution", "Moderada": "Moderate", "Normal": "Normal", "Não bancária de crédito": "Non-bank lender", "Outros": "Other", "Papel & Celulose": "Pulp & Paper", "Risco": "Distress", "Saúde": "Healthcare", "Segura": "Safe", "Siderurgia": "Steel", "Tecnologia": "Technology", "Telecom": "Telecom", "Transporte": "Transportation", "Varejo": "Retail", "sem carteira de crédito nos dois períodos": "no loan book in either period"};
+const VAL = {"Agronegócio": "Agribusiness", "Alimentos": "Food", "Alta": "High", "Alto Risco": "High Risk", "Atenção": "Watch", "Baixa": "Low", "Banco": "Bank", "Banco comercial ou múltiplo": "Commercial or multiple bank", "Cinzenta": "Grey", "Construção": "Construction", "Consumo": "Consumer", "Crítico": "Critical", "Educação": "Education", "Energia": "Energy", "Financeiro": "Financial", "Indústria": "Industry", "Moderada": "Moderate", "Normal": "Normal", "Outros": "Other", "Papel & Celulose": "Pulp & Paper", "Risco": "Distress", "Saúde": "Healthcare", "Segura": "Safe", "Siderurgia": "Steel", "Tecnologia": "Technology", "Telecom": "Telecom", "Transporte": "Transportation", "Varejo": "Retail"};
 const CORES = {R1: '--s3', R2: '--s1', R3: '--s4', R4: '--s8'};
 const NS = 'http://www.w3.org/2000/svg';
 const EN = document.documentElement.lang.startsWith('en');
