@@ -168,6 +168,7 @@ CSS = """
 .tile-sec .tile-rot{margin-top:0;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.66rem}
 .tile-sec .tile-dados{margin-top:8px}
 .tile-datas{font-size:.72rem;color:var(--ink-3);margin:1px 0 4px;font-variant-numeric:tabular-nums}
+.tile-ir{font-size:.72rem;color:var(--ink-2);margin-top:1px}
 .tab-per{font-size:.82rem;font-weight:400;color:var(--ink-3);margin-left:8px}
 .tile-dados{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .tile-dados div{margin:0}.tile-dados dt{font-size:.68rem;color:var(--ink-3)}.tile-dados dd{margin:0;font-size:.85rem;font-weight:500;font-variant-numeric:tabular-nums}
@@ -240,12 +241,12 @@ CORPO = """<header class="calc-topo">
 <div class="calc-tabelas">
 <section class="painel" id="c-sec-bt">
 <h2>Backtest<span class="tab-per" id="c-per-bt"></span></h2>
-<div class="tabela-wrap"><table id="c-tab-bt"><thead><tr><th>Aplicação</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao mês</th><th>Ao ano</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
+<div class="tabela-wrap"><table id="c-tab-bt"><thead><tr><th>Aplicação</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao mês (bruto)</th><th>Ao ano (bruto)</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
 <div id="c-av-bt"></div>
 </section>
 <section class="painel" id="c-sec-sim">
 <h2>Simulação<span class="tab-per" id="c-per-sim"></span></h2>
-<div class="tabela-wrap"><table id="c-tab-sim"><thead><tr><th>Aplicação</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao mês</th><th>Ao ano</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
+<div class="tabela-wrap"><table id="c-tab-sim"><thead><tr><th>Aplicação</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao mês (bruto)</th><th>Ao ano (bruto)</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
 <div id="c-av-sim"></div>
 </section>
 <details class="painel metodo">
@@ -289,7 +290,8 @@ const TXT = {remover: 'Remover', isento: 'Isento de IR', tipo: 'Tipo',
   parouEm: ': calculado até o fim de ', semIndice: ' (último índice publicado). O período escolhido vai além.',
   semPeriodo: 'Escolha um período de backtest, de simulação ou os dois.', semAniversario: ': o período não completa um mês desde o depósito; a poupança não rende.',
   isentoSim: 'Isento', poupIsenta: 'Isenta', melhor: 'Maior valor líquido', liquido: 'Valor líquido',
-  noPeriodo: 'No período', aoAno: 'Ao ano', aoMes: 'Ao mês', ir: 'IR', backtest: 'Backtest', simulacao: 'Simulação', du: ' dias úteis', ano1: '1 ano', anosN: '# anos', mes1: '1 mês', mesesN: '# meses', diasN: '# dias', semSim: 'Sem simulação para este indexador.', liquidoAte: 'valor líquido até ', naSimulacao: ' na simulação', hoje: 'Hoje',
+  noPeriodo: 'No período', aoAno: 'Ao ano', aoMes: 'Ao mês', ir: 'IR', backtest: 'Backtest', simulacao: 'Simulação', du: ' dias úteis', ano1: '1 ano', anosN: '# anos', mes1: '1 mês', mesesN: '# meses', diasN: '# dias', semSim: 'Sem simulação para este indexador.', irIsento: 'Isento de IR', irLiq: 'Líquido de IR, alíquota ',
+  irSemGanho: 'Sem IR: não houve ganho', liquidoAte: 'valor líquido até ', naSimulacao: ' na simulação', hoje: 'Hoje',
   curva: 'Curva de mercado', focus: 'Focus', semProj: ': sem projeção; calculado até ',
   projCurva: 'Cenário da curva de juros da ANBIMA de ', projFocus: 'Cenário Focus de ',
   projCurvaFim: ' (CDI pelas taxas a termo, IPCA pela inflação implícita). Não é previsão: é o que o mercado precifica, com prêmios.',
@@ -454,7 +456,7 @@ function janela(dA, dB) {
     const isento = c.isento || c.tipo === 'poup', aliq = isento ? 0 : aliquota(dcEf);
     const fl = fb > 1 ? 1 + (fb - 1) * (1 - aliq) : fb, anual = f => du > 0 ? Math.pow(f, 252 / du) - 1 : 0;
     const aa = anual(fb), aaL = anual(fl), ganhoCdi = cdi[du] - 1;
-    return {c, r, du, fb, fl, parcial, fimEf, i1, aa, am: Math.pow(1 + aa, 1 / 12) - 1, aaL, amL: Math.pow(1 + aaL, 1 / 12) - 1,
+    return {c, r, du, fb, fl, parcial, fimEf, i1, aa, isento, aliq, am: Math.pow(1 + aa, 1 / 12) - 1, aaL, amL: Math.pow(1 + aaL, 1 / 12) - 1,
       pcdi: ganhoCdi > 0 ? fmtN((fb - 1) / ganhoCdi * 100, 1).replace('-', '−') + '%' : '–',
       ir: isento ? (c.tipo === 'poup' ? TXT.poupIsenta : TXT.isentoSim) : fb > 1 ? fmtN(aliq * 100, 1) + '%' : '–'};
   });
@@ -517,6 +519,7 @@ function atualizar() {
       el('div', {className: 'tile-rot', textContent: rot + ' · ' + prazoTxt(j[0], j[1])}),
       el('div', {className: 'tile-datas', textContent: dataTxt(j[0]) + ' – ' + dataTxt(j[1]) + (x.parcial ? ' (' + TXT.liquidoAte + dataTxt(x.fimEf) + ')' : '')}),
       el('div', {className: 'tile-valor', textContent: fmtR(valor * x.fl)}),
+      el('div', {className: 'tile-ir', textContent: x.isento ? TXT.irIsento : x.fb > 1 ? TXT.irLiq + fmtN(x.aliq * 100, 1) + '%' : TXT.irSemGanho}),
       el('dl', {className: 'tile-dados'}, [dado(TXT.noPeriodo, fmtP(x.fl - 1)), dado(TXT.aoMes, fmtP(x.amL)), dado(TXT.aoAno, fmtP(x.aaL))])]);
     const tile = el('article', {className: 'tile'}, [el('div', {className: 'tile-nome'}, [cor, nome(c)])]);
     if (lbt) tile.append(secao(TXT.backtest, lbt[k], bt));

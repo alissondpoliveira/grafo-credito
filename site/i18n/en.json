@@ -996,5 +996,9 @@
  "⟨0⟩ mês": "⟨0⟩ month",
  "# meses": "# months",
  "# dias": "# days",
- "Sem simulação para este indexador.": "No simulation for this index."
+ "Sem simulação para este indexador.": "No simulation for this index.",
+ "Ao mês (bruto)": "Per month (gross)",
+ "Ao ano (bruto)": "Per year (gross)",
+ "Líquido de IR, alíquota": "Net of income tax, rate",
+ "Sem IR: não houve ganho": "No income tax: no gain"
 }
