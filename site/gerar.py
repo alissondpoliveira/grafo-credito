@@ -2201,8 +2201,8 @@ def gerar_calculadora() -> str | None:
         return None
     (PUBLICO / "calculadora").mkdir(parents=True, exist_ok=True)
     (PUBLICO / "calculadora" / "series.json").write_text(json.dumps(dados, separators=(",", ":")), encoding="utf-8")
-    desc = ("Quanto teria rendido uma aplicação entre duas datas: prefixado, % do CDI, CDI +, IPCA +, IGP-M +, dólar, "
-            "Selic e poupança, com dados históricos do Banco Central, em valor bruto e líquido de IR.")
+    desc = ("Backtest e simulação de aplicações: prefixado, % do CDI, CDI +, IPCA +, IGP-M +, dólar, Selic e poupança, "
+            "com dados do Banco Central, a curva de juros da ANBIMA e o Focus, em valor bruto e líquido de IR.")
     corpo = f"""<main class="calc">
 {_topo()}
 {calculadora.CORPO}
@@ -2210,10 +2210,10 @@ def gerar_calculadora() -> str | None:
 </main>
 <script>{calculadora.JS}</script>"""
     head = (f'<link rel="canonical" href="{SITE}/calculadora"><meta property="og:type" content="website">'
-            f'<meta property="og:title" content="Calculadora de retornos históricos · Alisson Prata">'
+            f'<meta property="og:title" content="Calculadora de retornos · Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/calculadora">'
             f'<style>{CSS_ARTIGOS}{calculadora.CSS}</style>')
-    return pagina("Calculadora de retornos históricos · Alisson Prata", desc, corpo, head, caminho="/calculadora")
+    return pagina("Calculadora de retornos · Alisson Prata", desc, corpo, head, caminho="/calculadora")
 
 
 def gerar_sitemap(artigos: list[dict]) -> str:
