@@ -39,6 +39,8 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .painel h2{font-size:1.05rem;margin:0 0 .9rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0}
 .campo{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:500;color:var(--ink-3);margin-bottom:14px}
 .campo .rotulo{display:block}
+.grupo-chips{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.grupo-chips .sub{font-size:.72rem;color:var(--ink-3)}
+#c-cenario[hidden]{display:none}
 .datas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.datas .campo{margin-bottom:0}
 .calc input,.calc select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;min-height:40px;width:100%;transition:border-color .15s,box-shadow .15s}
 .calc input:focus,.calc select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
@@ -85,6 +87,9 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .grafico .grade{stroke:var(--line);stroke-width:1}
 .grafico .linha{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .grafico .rotulo{font-size:11px;fill:var(--ink-2);font-family:Inter,system-ui,sans-serif}
+.grafico .linha.proj{stroke-dasharray:5 4}
+.grafico .hoje{stroke:var(--ink-2);stroke-width:1}
+.grafico .hoje-rot{font-size:11px;fill:var(--ink-2);font-family:Inter,system-ui,sans-serif;font-weight:600}
 .grafico .mira{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3}
 .dica{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;font-size:.8rem;box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:190px;z-index:5}
 .dica b{display:block;margin-bottom:4px;font-weight:600}
@@ -406,14 +411,18 @@ body.gaveta-aberta .gaveta{transform:none}
 <header class="calc-topo">
 <div class="kicker">Tool</div>
 <h1>Historical returns calculator</h1>
-<p class="dek">How much an investment would have earned between two dates, using the rates that actually happened: CDI, Selic, IPCA, IGP-M, the dollar and savings accounts, from Central Bank of Brazil series. Compare up to eight investments side by side, gross and net of income tax.</p>
+<p class="dek">How much an investment would have earned between two dates, using the rates that actually happened: CDI, Selic, IPCA, IGP-M, the dollar and savings accounts, from Central Bank of Brazil series. Compare up to eight investments side by side, gross and net of income tax. Looking forward, the projection follows what the yield curve prices or what Focus survey economists expect.</p>
 </header>
 <div class="calc-grid">
 <aside class="calc-lado">
 <section class="painel">
 <h2>Simulation</h2>
 <label class="campo">Amount invested (R$)<input id="c-valor" type="number" min="0" step="100" value="10000"></label>
-<div class="campo"><span class="rotulo">Period</span><div class="chips" id="c-periodos"></div></div>
+<div class="campo"><span class="rotulo">Period</span>
+<div class="grupo-chips"><span class="sub">Backward, up to today</span><div class="chips" id="c-periodos"></div></div>
+<div class="grupo-chips" id="c-grupo-futuro"><span class="sub">Forward, from today</span><div class="chips" id="c-futuros"></div></div>
+</div>
+<div class="campo" id="c-cenario" hidden><span class="rotulo">Projection scenario</span><div class="chips" id="c-cenarios"></div></div>
 <div class="datas">
 <label class="campo">Start date<input id="c-ini" type="date"></label>
 <label class="campo">End date<input id="c-fim" type="date"></label>
@@ -449,6 +458,8 @@ body.gaveta-aberta .gaveta{transform:none}
 <li>Savings account: earns on each monthly anniversary date, under the rule in force on the deposit date (old rule up to May 3, 2012, new rule from May 4, 2012). Deposits on days 29, 30 and 31 have their anniversary on day 1. An incomplete month earns nothing.</li>
 <li>Income tax: Brazil's current regressive table on the gain, by calendar days (22.5% up to 180 days, 20% up to 360, 17.5% up to 720 and 15% beyond), applied to any period so results are comparable, although the table only exists since 2005. Investments marked as tax-exempt and savings accounts pay no income tax. IOF on redemptions within 30 days is not included.</li>
 <li>Per year: gross return annualized on a 252 business-day basis. % of CDI: the investment's gross gain divided by the CDI gain over the same period.</li>
+<li>Projection: after the latest realized data point, the chart continues dashed with the chosen scenario. Market curve: CDI and Selic from the forward rates of ANBIMA's fixed-rate yield curve (ETTJ), with flat-forward interpolation between vertices; IPCA from the forward implied inflation of the same curve. Both carry premiums (term and inflation risk), so they tend to sit above what the market actually expects. Focus: annual median expectations for Selic (year-end) and IPCA collected by the Central Bank of Brazil; Selic moves linearly between year-ends and stays flat after the last survey year, and CDI sits 0.10 point below it. Horizon of up to 10 years, the limit of the fixed-rate curve.</li>
+<li>In the projection, the fixed rate keeps the contracted rate; the savings account follows the official rule on the projected Selic (0.5% a month above 8.5% Selic, 70% of Selic below that), with TR held at its latest value. IGP-M and the dollar have no projection: the calculation stops at the latest data point and the page says so. IPCA months not yet published come from the chosen scenario.</li>
 <li>Past returns do not guarantee future returns. Educational content, not investment advice.</li>
 </ul>
 </details>
@@ -472,13 +483,21 @@ const TIPOS = {
 const ORDEM = ['pcdi','pre','cdimais','ipca','igpm','dolar','selic','poup'];
 const PERIODOS = [{n: 1, rot: '1 year'}, {n: 2, rot: '2 years'}, {n: 3, rot: '3 years'}, {n: 5, rot: '5 years'},
   {n: 10, rot: '10 years'}, {n: 15, rot: '15 years'}, {n: 20, rot: '20 years'}];
+const FUTUROS = [{n: 1, rot: '+1 year'}, {n: 2, rot: '+2 years'}, {n: 3, rot: '+3 years'}, {n: 5, rot: '+5 years'}, {n: 10, rot: '+10 years'}];
 const TXT = {remover: 'Remove', isento: 'Tax-exempt', tipo: 'Type',
   base: 'Central Bank data from ', ate: ' to ', ultimoIpca: 'Latest IPCA published: ', ultimoIgpm: 'latest IGP-M: ',
   parouEm: ': calculated through the end of ', semIndice: ' (latest published index). The chosen period goes beyond it.',
   semPeriodo: 'Choose an end date after the start date.', semAniversario: ': the period does not complete a month since the deposit; savings earn nothing.',
   isentoSim: 'Exempt', poupIsenta: 'Tax-exempt', melhor: 'Highest net value', liquido: 'Net value',
-  noPeriodo: 'Over the period', aoAno: 'Per year', ir: 'Income tax'};
+  noPeriodo: 'Over the period', aoAno: 'Per year', ir: 'Income tax', liquidoProj: 'Projected net value', liquidoAte: 'Net value up to ', hoje: 'Today',
+  curva: 'Market curve', focus: 'Focus', semProj: ': no projection; calculated up to ',
+  projCurva: 'After today, ANBIMA yield curve scenario of ', projFocus: 'After today, Focus scenario of ',
+  projCurvaFim: ' (CDI from forward rates, IPCA from implied inflation). Not a forecast: it is what the market prices, premiums included.',
+  projFocusFim: ' (median Selic and IPCA expectations of the economists surveyed by the Central Bank of Brazil).',
+  ipcaProj: 'IPCA from ', ipcaProjFim: ' onward, not yet published, from the chosen scenario.',
+  baseProj: ' Projection: ANBIMA curve of ', baseFocus: '; Focus survey of '};
 const S = window.SERIES, DIAS = S.dias, N = DIAS.length;
+const T = DIAS.concat(S.futuro || []), NT = T.length, HOJE = N - 1;
 const fmtN = (v, c) => Number(v).toLocaleString(LOC, {minimumFractionDigits: c, maximumFractionDigits: c});
 const fmtR = v => Number(v).toLocaleString(LOC, {style: 'currency', currency: 'BRL'});
 const fmtP = v => (v > 0 ? '+' : '') + fmtN(v * 100, 2).replace('-', '−') + '%';
@@ -486,7 +505,7 @@ const isoDe = n => String(n).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3');
 const intDe = s => parseInt(String(s).replace(/-/g, ''), 10);
 const dataTxt = n => new Date(isoDe(n) + 'T12:00:00').toLocaleDateString(LOC);
 const mesTxt = m => new Date(Math.floor(m / 100) + '-' + String(m % 100).padStart(2, '0') + '-15T12:00:00').toLocaleDateString(LOC, {month: 'long', year: 'numeric'});
-const idx = d => { let a = 0, b = N; while (a < b) { const m = (a + b) >> 1; if (DIAS[m] < d) a = m + 1; else b = m; } return a; };
+const idx = d => { let a = 0, b = NT; while (a < b) { const m = (a + b) >> 1; if (T[m] < d) a = m + 1; else b = m; } return a; };
 const diasCorridos = (a, b) => Math.round((new Date(isoDe(b) + 'T12:00:00') - new Date(isoDe(a) + 'T12:00:00')) / 864e5);
 
 // séries mensais: índice por yyyymm; dias úteis de cada mês
@@ -497,34 +516,83 @@ const ultimoMes = mp => Math.max.apply(null, Object.keys(mp).map(Number));
 const DU_MES = {}; DIAS.forEach(d => { const m = Math.floor(d / 100); DU_MES[m] = (DU_MES[m] || 0) + 1; });
 const POUP = {antiga: new Map(S.poup_antiga.d.map((d, i) => [d, S.poup_antiga.v[i]])), nova: new Map(S.poup_nova.d.map((d, i) => [d, S.poup_nova.v[i]]))};
 
+// ---------- projeção: curva ANBIMA (ETTJ) e Focus; cada uma devolve cdi(i) em % ao dia, inf(i) e meta(i) ----------
+const metaHoje = (Math.pow(1 + S.selic[HOJE] / 100, 252) - 1) * 100 + 0.10;
+const VPN = S.poup_nova.v, ULT_POUP = S.poup_nova.d[S.poup_nova.d.length - 1];
+const TR = (1 + VPN[VPN.length - 1] / 100) / 1.005 - 1;
+function montarCurva(e) {
+  const iRef = idx(e.data);
+  const acum = tx => [[0, 0]].concat(e.du.map((d, k) => [d, d / 252 * Math.log(1 + tx[k] / 100)]));
+  const G = (pts, t) => { let k = 1; while (k < pts.length - 1 && pts[k][0] < t) k++;
+    const a = pts[k - 1], b = pts[k]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); };
+  const pre = acum(e.pre), inf = acum(e.impl);
+  const diaria = (pts, i) => { const t = Math.max(0, i - iRef); return Math.exp(G(pts, t + 1) - G(pts, t)) - 1; };
+  const cdi = i => diaria(pre, i) * 100;
+  return {data: e.data, cdi, inf: i => diaria(inf, i), meta: i => i <= HOJE ? metaHoje : (Math.pow(1 + cdi(i) / 100, 252) - 1) * 100 + 0.10};
+}
+function montarFocus(f) {
+  const anos = Object.keys(f.selic).map(Number).sort((a, b) => a - b), anosI = Object.keys(f.ipca).map(Number).sort((a, b) => a - b);
+  const fimDoAno = a => idx(a * 10000 + 1232) - 1;
+  const pts = [[HOJE, metaHoje]].concat(anos.filter(a => fimDoAno(a) > HOJE).map(a => [fimDoAno(a), f.selic[a]]));
+  const meta = i => { if (i <= pts[0][0]) return pts[0][1]; for (let k = 1; k < pts.length; k++) if (i <= pts[k][0])
+    return pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * (i - pts[k - 1][0]) / (pts[k][0] - pts[k - 1][0]); return pts[pts.length - 1][1]; };
+  const porAno = {};
+  const taxaAno = a => {
+    if (porAno[a] !== undefined) return porAno[a];
+    const A = f.ipca[a] !== undefined ? f.ipca[a] : f.ipca[a > anosI[anosI.length - 1] ? anosI[anosI.length - 1] : anosI[0]];
+    let ytd = 1, du = 0;
+    for (let m = 1; m <= 12; m++) { const mm = a * 100 + m; if (IPCA[mm] !== undefined) ytd *= 1 + IPCA[mm] / 100; }
+    for (let i = fimDoAno(a - 1) + 1; i <= fimDoAno(a); i++) if (IPCA[Math.floor(T[i] / 100)] === undefined) du++;
+    return (porAno[a] = du > 0 ? Math.pow((1 + A / 100) / ytd, 1 / du) - 1 : 0);
+  };
+  return {data: f.data, cdi: i => (Math.pow(1 + (meta(i) - 0.10) / 100, 1 / 252) - 1) * 100, inf: i => taxaAno(Math.floor(T[i] / 10000)), meta};
+}
+const PROJ = {curva: S.ettj ? montarCurva(S.ettj) : null, focus: S.focus ? montarFocus(S.focus) : null};
+let CEN = PROJ.curva ? 'curva' : PROJ.focus ? 'focus' : null;
+const LIM = CEN ? Math.min(NT - 1, HOJE + 2520) : HOJE;
+const P = () => CEN ? PROJ[CEN] : null;
+const cdiDia = i => i < N ? S.cdi[i] : P().cdi(i);
+const selicDia = i => i < N ? S.selic[i] : P().cdi(i);
+
 const somaMes = (d, k) => { let y = Math.floor(d / 10000), m = Math.floor(d / 100) % 100 + k; y += Math.floor((m - 1) / 12); m = (m - 1) % 12 + 1; return y * 10000 + m * 100 + d % 100; };
 
 // fatores acumulados por dia útil, do início (i0) ao fim (i1, exclusivo no rendimento). Devolve {f, fim}.
 function calcular(c, i0, i1, d0, d1) {
   const t = c.taxa / 100, f = [1];
-  let fim = i1;
+  let fim = i1, motivo = '';
   if (c.tipo === 'pre') { for (let k = 1; k <= i1 - i0; k++) f.push(Math.pow(1 + t, k / 252)); }
-  else if (c.tipo === 'pcdi') { for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + t * S.cdi[i] / 100)); }
-  else if (c.tipo === 'cdimais') { const s = Math.pow(1 + t, 1 / 252); for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + S.cdi[i] / 100) * s); }
-  else if (c.tipo === 'selic') { for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + S.selic[i] / 100)); }
-  else if (c.tipo === 'dolar') { for (let k = 1; k <= i1 - i0; k++) f.push(S.ptax[i0 + k] / S.ptax[i0] * Math.pow(1 + t, k / 252)); }
+  else if (c.tipo === 'pcdi') { for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + t * cdiDia(i) / 100)); }
+  else if (c.tipo === 'cdimais') { const s = Math.pow(1 + t, 1 / 252); for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + cdiDia(i) / 100) * s); }
+  else if (c.tipo === 'selic') { for (let i = i0; i < i1; i++) f.push(f[f.length - 1] * (1 + selicDia(i) / 100)); }
+  else if (c.tipo === 'dolar') { const ate = Math.min(i1, HOJE); if (ate < i1) { fim = ate; motivo = 'semProj'; }
+    for (let k = 1; k <= ate - i0; k++) f.push(S.ptax[i0 + k] / S.ptax[i0] * Math.pow(1 + t, k / 252)); }
   else if (c.tipo === 'ipca' || c.tipo === 'igpm') {
     const mp = c.tipo === 'ipca' ? IPCA : IGPM, s = Math.pow(1 + t, 1 / 252);
     for (let i = i0; i < i1; i++) {
-      const m = Math.floor(DIAS[i] / 100);
-      if (mp[m] === undefined) { fim = i; break; }
-      f.push(f[f.length - 1] * Math.pow(1 + mp[m] / 100, 1 / DU_MES[m]) * s);
+      const m = Math.floor(T[i] / 100);
+      let fat;
+      if (mp[m] !== undefined) fat = Math.pow(1 + mp[m] / 100, 1 / DU_MES[m]);
+      else if (c.tipo === 'ipca' && P()) fat = 1 + P().inf(i);
+      else { fim = i; motivo = 'indice'; break; }
+      f.push(f[f.length - 1] * fat * s);
     }
   } else if (c.tipo === 'poup') {
     const serie = d0 < 20120504 ? POUP.antiga : POUP.nova;
     let a = d0 % 100 > 28 ? somaMes(d0 - d0 % 100 + 1, 1) : d0, fator = 1, prox = somaMes(a, 1);
     for (let i = i0 + 1; i <= i1; i++) {
-      const hoje = i < i1 ? DIAS[i] : d1;
-      while (prox <= hoje && serie.has(a)) { fator *= 1 + serie.get(a) / 100; a = prox; prox = somaMes(a, 1); }
+      const hoje = i < i1 ? T[i] : d1;
+      while (prox <= hoje) {
+        let r;
+        if (serie.has(a)) r = serie.get(a) / 100;
+        else if (P() && a > ULT_POUP) { const meta = P().meta(Math.min(idx(a), NT - 1));
+          r = serie === POUP.antiga || meta > 8.5 ? 1.005 * (1 + TR) - 1 : Math.pow(1 + 0.7 * meta / 100, 1 / 12) * (1 + TR) - 1; }
+        else break;
+        fator *= 1 + r; a = prox; prox = somaMes(a, 1);
+      }
       f.push(fator);
     }
   }
-  return {f, fim};
+  return {f, fim, motivo};
 }
 
 const aliquota = dc => dc <= 180 ? 0.225 : dc <= 360 ? 0.2 : dc <= 720 ? 0.175 : 0.15;
@@ -576,14 +644,16 @@ function atualizar() {
   tbody.textContent = ''; avisos.textContent = ''; resumo.textContent = '';
   marcarPeriodo();
   if (!(d0 && d1) || d1 <= d0) { avisos.append(el('p', {className: 'aviso', textContent: TXT.semPeriodo})); desenharGrafico(null); return; }
-  const i0 = idx(d0), i1 = Math.min(idx(d1), N - 1);
+  const i0 = idx(d0), i1 = Math.min(idx(d1), LIM), proj = i1 > HOJE;
   const dc = diasCorridos(d0, d1);
   const cdi = calcular({tipo: 'pcdi', taxa: 100}, i0, i1, d0, d1).f;
   const series = [];
   cenarios.forEach(c => {
     const r = calcular(c, i0, i1, d0, d1), du = r.f.length - 1, fb = r.f[du];
+    // aplicação que parou antes do fim (sem índice ou sem projeção): IR e rótulo pelo período que de fato cobriu
+    const parcial = r.fim < i1, fimEf = parcial ? T[r.fim] : d1, dcEf = diasCorridos(d0, fimEf);
     const ganhoCdi = cdi[du] - 1;
-    const isento = c.isento || c.tipo === 'poup', aliq = isento ? 0 : aliquota(dc);
+    const isento = c.isento || c.tipo === 'poup', aliq = isento ? 0 : aliquota(dcEf);
     const fl = fb > 1 ? 1 + (fb - 1) * (1 - aliq) : fb;
     const aa = du > 0 ? Math.pow(fb, 252 / du) - 1 : 0;
     const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + c.cor + ')';
@@ -591,24 +661,31 @@ function atualizar() {
       ganhoCdi > 0 ? fmtN((fb - 1) / ganhoCdi * 100, 1).replace('-', '−') + '%' : '–',
       isento ? (c.tipo === 'poup' ? TXT.poupIsenta : TXT.isentoSim) : fb > 1 ? fmtN(aliq * 100, 1) + '%' : '–', fmtR(valor * fl), fmtP(fl - 1)];
     tbody.append(el('tr', {}, linha.map(x => x instanceof Node ? x : el('td', {textContent: x}))));
-    if (r.fim < i1) avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.parouEm + mesTxt(Math.floor(DIAS[r.fim - 1] / 100)) + TXT.semIndice}));
+    if (r.fim < i1 && r.motivo === 'semProj') avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.semProj + dataTxt(T[HOJE]) + '.'}));
+    else if (r.fim < i1) avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.parouEm + mesTxt(Math.floor(T[r.fim - 1] / 100)) + TXT.semIndice}));
     if (c.tipo === 'poup' && du > 0 && fb === 1 && dc >= 0) avisos.append(el('p', {className: 'aviso', textContent: nome(c) + TXT.semAniversario}));
-    series.push({c, f: r.f, fl, aaLiq: du > 0 ? Math.pow(fl, 252 / du) - 1 : 0,
+    series.push({c, f: r.f, fl, parcial, fimEf, aaLiq: du > 0 ? Math.pow(fl, 252 / du) - 1 : 0,
       ir: isento ? (c.tipo === 'poup' ? TXT.poupIsenta : TXT.isentoSim) : fb > 1 ? fmtN(aliq * 100, 1) + '%' : '–'});
   });
-  const melhor = series.length > 1 ? series.reduce((a, b) => b.fl > a.fl ? b : a) : null;
+  const primeiroSemIpca = somaMes(ultimoMes(IPCA) * 100 + 1, 1);
+  const ipcaProj = P() && cenarios.some(c => c.tipo === 'ipca') && T[i1] >= primeiroSemIpca && T[i0] < somaMes(primeiroSemIpca, 1);
+  document.getElementById('c-cenario').hidden = !(P() && (proj || ipcaProj));
+  if (proj) avisos.prepend(el('p', {className: 'aviso', textContent: (CEN === 'curva' ? TXT.projCurva : TXT.projFocus) + dataTxt(P().data) + (CEN === 'curva' ? TXT.projCurvaFim : TXT.projFocusFim)}));
+  if (ipcaProj) avisos.append(el('p', {className: 'aviso', textContent: TXT.ipcaProj + mesTxt(Math.floor(primeiroSemIpca / 100)) + TXT.ipcaProjFim}));
+  const completas = series.filter(s => !s.parcial);
+  const melhor = completas.length > 1 ? completas.reduce((a, b) => b.fl > a.fl ? b : a) : null;
   series.forEach(s => {
     const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + s.c.cor + ')';
     const dado = (rot, v) => el('div', {}, [el('dt', {textContent: rot}), el('dd', {textContent: v})]);
     const tile = el('article', {className: 'tile'}, [
       el('div', {className: 'tile-nome'}, [cor, nome(s.c)]),
-      el('div', {className: 'tile-rot', textContent: TXT.liquido}),
+      el('div', {className: 'tile-rot', textContent: s.parcial ? TXT.liquidoAte + dataTxt(s.fimEf) : proj ? TXT.liquidoProj : TXT.liquido}),
       el('div', {className: 'tile-valor', textContent: fmtR(valor * s.fl)}),
       el('dl', {className: 'tile-dados'}, [dado(TXT.noPeriodo, fmtP(s.fl - 1)), dado(TXT.aoAno, fmtP(s.aaLiq)), dado(TXT.ir, s.ir)])]);
     if (s === melhor) { tile.classList.add('melhor'); tile.append(el('span', {className: 'selo', textContent: TXT.melhor})); }
     resumo.append(tile);
   });
-  desenharGrafico({i0, valor, series});
+  desenharGrafico({i0, valor, series, kHoje: proj ? HOJE - i0 : null});
 }
 
 let ultimoG = null;
@@ -638,21 +715,27 @@ function desenharGrafico(g) {
     const t = nsEl('text', {x: m.l - 8, y: yy + 4, 'text-anchor': 'end'}); t.textContent = fmtR(v).replace(/,\d{2}$|\.\d{2}$/, ''); eixo.append(t);
   }
   const anos = [];
-  for (let k = 0; k < L; k++) { const d = DIAS[g.i0 + k]; if (d && (k === 0 || Math.floor(d / 10000) !== Math.floor(DIAS[g.i0 + k - 1] / 10000))) anos.push(k); }
+  for (let k = 0; k < L; k++) { const d = T[g.i0 + k]; if (d && (k === 0 || Math.floor(d / 10000) !== Math.floor(T[g.i0 + k - 1] / 10000))) anos.push(k); }
   const saltoAno = Math.max(1, Math.ceil(anos.length / 8));
   let ultX = -1e9;
   (anos.length > 1 ? anos.filter((_, j) => j % saltoAno === 0) : [0, L - 1]).forEach(k => {
     if (x(k) - ultX < (anos.length > 1 ? 36 : 80)) return;
     ultX = x(k);
-    const t = nsEl('text', {x: x(k), y: H - 6, 'text-anchor': 'middle'}); const d = DIAS[g.i0 + k];
+    const t = nsEl('text', {x: x(k), y: H - 6, 'text-anchor': 'middle'}); const d = T[g.i0 + k];
     t.textContent = anos.length > 1 ? String(Math.floor(d / 10000)) : dataTxt(d); eixo.append(t);
   });
   svg.append(eixo);
+  const trecho = (s, a, b) => { let p = '';
+    for (let k = a; k < b; k += passo) p += (p ? 'L' : 'M') + x(k).toFixed(1) + ',' + y(s.f[k] * g.valor).toFixed(1);
+    return p + (p ? 'L' : 'M') + x(b).toFixed(1) + ',' + y(s.f[b] * g.valor).toFixed(1); };
+  if (g.kHoje != null && g.kHoje >= 0) {
+    svg.append(nsEl('line', {class: 'hoje', x1: x(g.kHoje), x2: x(g.kHoje), y1: m.t, y2: H - m.b}));
+    const th = nsEl('text', {class: 'hoje-rot', x: x(g.kHoje) + 4, y: m.t + 10}); th.textContent = TXT.hoje; svg.append(th);
+  }
   g.series.forEach(s => {
-    let p = '';
-    for (let k = 0; k < s.f.length; k += passo) p += (p ? 'L' : 'M') + x(k).toFixed(1) + ',' + y(s.f[k] * g.valor).toFixed(1);
-    const u = s.f.length - 1; p += 'L' + x(u).toFixed(1) + ',' + y(s.f[u] * g.valor).toFixed(1);
-    svg.append(nsEl('path', {class: 'linha', d: p, stroke: 'var(--s' + s.c.cor + ')'}));
+    const u = s.f.length - 1, kh = g.kHoje == null ? u : Math.max(0, Math.min(g.kHoje, u));
+    if (kh > 0) svg.append(nsEl('path', {class: 'linha', d: trecho(s, 0, kh), stroke: 'var(--s' + s.c.cor + ')'}));
+    if (u > kh) { const pp = nsEl('path', {class: 'linha', d: trecho(s, kh, u), stroke: 'var(--s' + s.c.cor + ')'}); pp.classList.add('proj'); svg.append(pp); }
   });
   if (g.series.length <= 4 && !estreito) {
     const fins = g.series.map(s => ({s, yy: y(s.f[s.f.length - 1] * g.valor)})).sort((a, b) => a.yy - b.yy);
@@ -667,7 +750,7 @@ function desenharGrafico(g) {
     const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
     const k = Math.max(0, Math.min(L - 1, Math.round((px - m.l) / (W - m.l - m.r) * (L - 1))));
     mira.setAttribute('x1', x(k)); mira.setAttribute('x2', x(k)); mira.setAttribute('visibility', 'visible');
-    dica.textContent = ''; dica.append(el('b', {textContent: dataTxt(DIAS[g.i0 + k])}));
+    dica.textContent = ''; dica.append(el('b', {textContent: dataTxt(T[g.i0 + k])}));
     g.series.forEach(s => { const v = s.f[Math.min(k, s.f.length - 1)] * g.valor, sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')';
       dica.append(el('div', {}, [el('span', {}, [sw, nome(s.c)]), fmtR(v)])); });
     dica.hidden = false;
@@ -681,12 +764,33 @@ function desenharGrafico(g) {
 
 const ini = document.getElementById('c-ini'), fim = document.getElementById('c-fim');
 const ultimo = DIAS[N - 1];
-ini.min = fim.min = isoDe(DIAS[0]); ini.max = fim.max = isoDe(ultimo);
-document.getElementById('c-base').textContent = TXT.base + dataTxt(DIAS[0]) + TXT.ate + dataTxt(ultimo) + '. ' + TXT.ultimoIpca + mesTxt(ultimoMes(IPCA)) + '; ' + TXT.ultimoIgpm + mesTxt(ultimoMes(IGPM)) + '.';
+ini.min = fim.min = isoDe(DIAS[0]); ini.max = fim.max = isoDe(T[LIM]);
+document.getElementById('c-base').textContent = TXT.base + dataTxt(DIAS[0]) + TXT.ate + dataTxt(ultimo) + '. ' + TXT.ultimoIpca + mesTxt(ultimoMes(IPCA)) + '; ' + TXT.ultimoIgpm + mesTxt(ultimoMes(IGPM)) + '.'
+  + (PROJ.curva ? TXT.baseProj + dataTxt(PROJ.curva.data) : '') + (PROJ.focus ? TXT.baseFocus + dataTxt(PROJ.focus.data) + '.' : '');
 const anosAtras = n => { let d = ultimo - n * 10000; if (d % 10000 === 229) d -= 1; return Math.max(d, DIAS[0]); };
+const anosFrente = n => { let d = ultimo + n * 10000; if (d % 10000 === 229) d -= 1; return Math.min(d, T[LIM]); };
 function marcarPeriodo() {
   document.querySelectorAll('#c-periodos .chip').forEach(b => b.setAttribute('aria-pressed',
     String(intDe(fim.value) === ultimo && intDe(ini.value) === anosAtras(+b.dataset.anos))));
+  document.querySelectorAll('#c-futuros .chip').forEach(b => b.setAttribute('aria-pressed',
+    String(intDe(ini.value) === ultimo && intDe(fim.value) === anosFrente(+b.dataset.anos))));
+  document.querySelectorAll('#c-cenarios .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cen === CEN)));
+}
+if (CEN) {
+  FUTUROS.forEach(p => {
+    const b = el('button', {type: 'button', className: 'chip', textContent: p.rot});
+    b.dataset.anos = p.n;
+    b.addEventListener('click', () => { ini.value = isoDe(ultimo); fim.value = isoDe(anosFrente(p.n)); atualizar(); });
+    document.getElementById('c-futuros').append(b);
+  });
+  ['curva', 'focus'].filter(k => PROJ[k]).forEach(k => {
+    const b = el('button', {type: 'button', className: 'chip', textContent: TXT[k]});
+    b.dataset.cen = k;
+    b.addEventListener('click', () => { CEN = k; atualizar(); });
+    document.getElementById('c-cenarios').append(b);
+  });
+} else {
+  document.getElementById('c-grupo-futuro').hidden = true;
 }
 PERIODOS.forEach(p => {
   const b = el('button', {type: 'button', className: 'chip', textContent: p.rot});
