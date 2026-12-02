@@ -35,6 +35,10 @@ from pathlib import Path
 
 URL = "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A{ano}.ZIP"
 DESTINO = Path(__file__).resolve().parent.parent / "dados" / "b3" / "sentimento_componentes.csv"
+LISTADAS = DESTINO.parent / "empresas_listadas.csv"
+# raiz do CNPJ -> código de negociação, quando o FCA traz código inválido (conferido no FCA de 2026)
+CODIGO_FCA = {"30306294": "BPAC", "33042730": "CSNA", "08902291": "CMIN", "03853896": "MBRF"}
+FCA = "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FCA/DADOS/fca_cia_aberta_{ano}.zip"
 N_UNIVERSO = 100
 RAZOES = [2, 3, 4, 5, 6, 8, 10]
 COLUNAS = ["data", "universo", "abaixo_mm200", "max_min_52s", "mcclellan_vol", "baixo_risco_3m"]
@@ -204,6 +208,46 @@ def main() -> None:
             dados[t].update(s)
         print(f"COTAHIST {ano}: lido")
     gravar(componentes(dados), so)
+    gravar_negociadas(dados)
+
+
+def _fca(ano: int) -> list[dict]:
+    req = urllib.request.Request(FCA.format(ano=ano), headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=120) as r, zipfile.ZipFile(io.BytesIO(r.read())) as z:
+        with z.open(f"fca_cia_aberta_valor_mobiliario_{ano}.csv") as f:
+            return list(csv.DictReader(io.TextIOWrapper(f, encoding="latin-1"), delimiter=";"))
+
+
+def gravar_negociadas(dados: dict, pregoes: int = 21) -> None:
+    """Ações de companhias abertas (CNPJ pelo FCA da CVM) com negócio na B3 nos últimos pregões.
+    A página de regimes só lista empresas com ações negociadas em bolsa."""
+    datas = sorted({d for s in dados.values() for d in s})[-pregoes:]
+    ult = {t: max(s) for t, s in dados.items() if max(s) >= datas[0]}
+    linhas = set()
+    for ano in (date.today().year - 1, date.today().year):
+        try:
+            fca = _fca(ano)
+        except Exception as e:
+            print(f"FCA {ano}: {e}")
+            continue
+        for r in fca:
+            if r["Mercado"] != "Bolsa" or not r["Valor_Mobiliario"].startswith(("Ações", "Units")):
+                continue
+            cnpj = "".join(c for c in r["CNPJ_Companhia"] if c.isdigit())
+            t = r["Codigo_Negociacao"].strip().upper()
+            # o FCA às vezes traz só a raiz (LMED) ou um código inválido (BTG Pactual: 000000)
+            raiz = t if len(t) == 4 and t.isalpha() else CODIGO_FCA.get(cnpj[:8])
+            for u in ([x for x in ult if x[:4] == raiz and x[4:].isdigit()] if raiz else [t]):
+                if u in ult:
+                    linhas.add((cnpj, u, ult[u].isoformat()))
+    if not linhas:
+        print("FCA indisponível: empresas_listadas.csv mantido")
+        return
+    with LISTADAS.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["cnpj", "ticker", "ultimo_pregao"])
+        w.writerows(sorted(linhas))
+    print(f"empresas listadas com negócio desde {datas[0]}: {len({c for c, _, _ in linhas})}")
 
 
 if __name__ == "__main__":
