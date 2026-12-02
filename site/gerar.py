@@ -20,6 +20,7 @@ from pathlib import Path
 
 import calculadora
 import i18n
+import regimes
 
 RAIZ = Path(__file__).resolve().parent.parent
 PUBLICO = RAIZ / "site" / "public"
@@ -501,6 +502,14 @@ def gerar_home() -> str:
 <div class="base">
 <p class="meta">Séries do Banco Central, curva de juros da ANBIMA e Focus · atualizado todo dia útil</p>
 <p class="acoes"><a href="/calculadora">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/calculadora.py">Código</a></p></div>
+</article>
+<article class="cartao">
+<div class="kicker">Macro · linha de estudo</div>
+<h3><a href="/regimes">Regimes de juros e inflação</a></h3>
+<p>Cada dia útil desde 2005 em um de quatro regimes, cruzando dois sinais públicos: a taxa prefixada de 1 ano contra a Selic e a inflação de 12 meses contra a tendência de 3 anos. O regime de hoje, o que cada sinal diz, como Ibovespa e CDI se comportaram em cada combinação e a metodologia inteira. Estudo, não recomendação.</p>
+<div class="base">
+<p class="meta">Banco Central, Tesouro Direto e Ibovespa · atualizado todo dia útil</p>
+<p class="acoes"><a href="/regimes">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/regimes.py">Código</a></p></div>
 </article>
 </div>
 </section>
@@ -2124,7 +2133,7 @@ def _data_br(iso: str) -> str:
 
 def _topo() -> str:
     return ('<nav><a href="/">Alisson Prata</a><span class="nav-dir"><a href="/artigos">Artigos</a>'
-            '<a href="/grafo-credito">Grafo de Crédito</a><a href="/calculadora">Calculadora</a><a href="https://mercado.alissonprata.io/">Mercado</a></span></nav>')
+            '<a href="/grafo-credito">Grafo de Crédito</a><a href="/calculadora">Calculadora</a><a href="/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Mercado</a></span></nav>')
 
 
 RODAPE_ARTIGOS = ('<footer><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a>'
@@ -2216,9 +2225,29 @@ def gerar_calculadora() -> str | None:
     return pagina("Calculadora de retornos · Alisson Prata", desc, corpo, head, caminho="/calculadora")
 
 
+def gerar_regimes() -> str | None:
+    """Regimes de juros e inflação (02/12/2026); ver site/regimes.py."""
+    r = regimes.calcular()
+    if not r:
+        return None
+    desc = ("Regimes de juros e inflação desde 2005: a taxa prefixada de 1 ano contra a Selic e o IPCA de 12 meses contra o de 3 anos, "
+            "com o retorno do Ibovespa e do CDI em cada regime e a metodologia completa. Estudo, não recomendação.")
+    corpo = f"""<main class="reg">
+{_topo()}
+{regimes.corpo(r)}
+{RODAPE_ARTIGOS}
+</main>
+<script>{regimes.js(r)}</script>"""
+    head = (f'<link rel="canonical" href="{SITE}/regimes"><meta property="og:type" content="website">'
+            f'<meta property="og:title" content="Regimes de juros e inflação · Alisson Prata">'
+            f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/regimes">'
+            f'<style>{CSS_ARTIGOS}{regimes.CSS}</style>')
+    return pagina("Regimes de juros e inflação · Alisson Prata", desc, corpo, head, caminho="/regimes")
+
+
 def gerar_sitemap(artigos: list[dict]) -> str:
     hoje = date.today().isoformat()
-    urls = [(SITE + "/", hoje), (SITE + "/grafo-credito", hoje), (SITE + "/calculadora", hoje), (SITE + "/artigos", artigos[0]["publicado"] if artigos else hoje)]
+    urls = [(SITE + "/", hoje), (SITE + "/grafo-credito", hoje), (SITE + "/calculadora", hoje), (SITE + "/regimes", hoje), (SITE + "/artigos", artigos[0]["publicado"] if artigos else hoje)]
     urls += [(f"{SITE}/artigos/{a['slug']}", a["publicado"]) for a in artigos]
     traduzidos = {p.stem for p in (ARTIGOS / "en").glob("*.json")}
     urls += [(_link_en(u), d) for u, d in urls if "/artigos/" not in u or u.rsplit("/", 1)[1] in traduzidos]
@@ -2280,6 +2309,10 @@ def main() -> None:
     calc = gerar_calculadora()
     if calc:
         (PUBLICO / "calculadora" / "index.html").write_text(pt(calc), encoding="utf-8")
+    reg = gerar_regimes()
+    if reg:
+        (PUBLICO / "regimes").mkdir(parents=True, exist_ok=True)
+        (PUBLICO / "regimes" / "index.html").write_text(pt(reg), encoding="utf-8")
 
     # versão em inglês: mesmas páginas, traduzidas pela memória em site/i18n/en.json
     EM_INGLES = True
@@ -2301,6 +2334,9 @@ def main() -> None:
     if calc:
         (EN / "calculadora").mkdir(parents=True, exist_ok=True)
         (EN / "calculadora" / "index.html").write_text(en(calc), encoding="utf-8")
+    if reg:
+        (EN / "regimes").mkdir(parents=True, exist_ok=True)
+        (EN / "regimes" / "index.html").write_text(en(reg), encoding="utf-8")
     EM_INGLES = False
     falta = mem.salvar_pendentes()
     print("site/public gerado" + (f"; {falta} trecho(s) sem tradução em site/i18n/pendentes.json (rode site/traduzir.py)" if falta else ""))

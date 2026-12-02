@@ -2,7 +2,8 @@
 
 CDI (12) e Selic (11) em % ao dia; dólar PTAX venda (1); IPCA (433) e IGP-M (189) em % ao mês; poupança pela
 regra antiga (25, depósitos até 03/05/2012) e pela nova (195, depósitos a partir de 04/05/2012), em % no mês que
-começa na data de aniversário. Um CSV por série em dados/bcb/. A API devolve no máximo 10 anos por consulta nas
+começa na data de aniversário; Selic meta (432), em % ao ano, para o sinal de juros da página de regimes
+(site/regimes.py). Um CSV por série em dados/bcb/. A API devolve no máximo 10 anos por consulta nas
 séries diárias, então a coleta vai em blocos de 5 anos. Se uma série falhar, o CSV anterior fica como está.
 
 Uso: python coletor/bcb_series.py
@@ -23,6 +24,7 @@ SERIES = {
     "igpm_mensal": 189,
     "poupanca_antiga": 25,
     "poupanca_nova": 195,
+    "selic_meta": 432,
 }
 INICIO = 1995
 URL = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.%d/dados?formato=json&dataInicial=01/01/%d&dataFinal=31/12/%d"
