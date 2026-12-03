@@ -3086,5 +3086,9 @@
  "50376938000189|2|Trajetória diferenciada de Norberto Bell": {
   "fase": "operacional",
   "confianca": 1.0
+ },
+ "04973790000142|2|CPFL Energia e CPFL Geração anunciam reo": {
+  "fase": "operacional",
+  "confianca": 0.92
  }
 }
