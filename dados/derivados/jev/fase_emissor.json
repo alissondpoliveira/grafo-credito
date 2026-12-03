@@ -3078,5 +3078,13 @@
  "89086144001198|4|Petrobras (PETR4) nega acordo com BP, Us": {
   "fase": "operacional",
   "confianca": 0.98
+ },
+ "42353180000135|7|Procedimento arbitral": {
+  "fase": "operacional",
+  "confianca": 0.2
+ },
+ "50376938000189|2|Trajetória diferenciada de Norberto Bell": {
+  "fase": "operacional",
+  "confianca": 1.0
  }
 }
