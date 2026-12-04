@@ -3090,5 +3090,13 @@
  "04973790000142|2|CPFL Energia e CPFL Geração anunciam reo": {
   "fase": "operacional",
   "confianca": 0.92
+ },
+ "33050196000188|10|Renovação da Concessão": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "89086144001198|3|Petrobras (PETR4) nega acordo com BP, Us": {
+  "fase": "operacional",
+  "confianca": 0.98
  }
 }
