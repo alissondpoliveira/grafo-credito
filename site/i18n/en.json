@@ -1437,5 +1437,8 @@
  "Inflação caindo, juros em corte, ⟨0⟩% do ano": "Inflation falling, rates being cut, ⟨0⟩% of the year",
  "Inflação caindo, juros em alta, ⟨0⟩% do ano": "Inflation falling, rates rising, ⟨0⟩% of the year",
  "Inflação subindo, juros em corte, ⟨0⟩% do ano": "Inflation rising, rates being cut, ⟨0⟩% of the year",
- "Inflação subindo, juros em alta, ⟨0⟩% do ano": "Inflation rising, rates rising, ⟨0⟩% of the year"
+ "Inflação subindo, juros em alta, ⟨0⟩% do ano": "Inflation rising, rates rising, ⟨0⟩% of the year",
+ "Bruto": "Gross",
+ "Líquido": "Net",
+ "Valor bruto:": "Gross value:"
 }
