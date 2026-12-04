@@ -68,20 +68,19 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .adicionar:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.adicionar:disabled{opacity:.5;cursor:default}
 .aviso{font-size:.82rem;color:var(--ink-3);margin:.2rem 0 0}
 #c-avisos .aviso{background:var(--surface-2);border-radius:10px;padding:8px 12px;color:var(--ink-2);margin:0 0 6px}
-.resumo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px}
+.resumo{display:flex;flex-direction:column;gap:20px}
+.resumo-tit{font-size:1.05rem;margin:0 0 10px;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0}
+.resumo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
 .tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:2px}
 .tile.melhor{border-color:var(--accent)}
 .tile-nome{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--ink)}
-.tile-rot{font-size:.72rem;color:var(--ink-3);margin-top:10px}
-.tile-valor{font-size:1.55rem;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2}
-.tile-sec{margin-top:10px}.tile-sec+.tile-sec{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-2)}
-.tile-sec .tile-rot{margin-top:0;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.66rem}
-.tile-sec .tile-dados{margin-top:8px}
-.tile-datas{font-size:.72rem;color:var(--ink-3);margin:1px 0 4px;font-variant-numeric:tabular-nums}
-.tile-ir{font-size:.72rem;color:var(--ink-2);margin-top:1px}
+.tile-valor{font-size:1.55rem;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:10px}
+.tile-datas{font-size:.72rem;color:var(--ink-3);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.tile-ir,.tile-bruto{font-size:.72rem;color:var(--ink-2);margin-top:1px;font-variant-numeric:tabular-nums}
 .tab-per{font-size:.82rem;font-weight:400;color:var(--ink-3);margin-left:8px}
-.tile-dados{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
-.tile-dados div{margin:0}.tile-dados dt{font-size:.68rem;color:var(--ink-3)}.tile-dados dd{margin:0;font-size:.85rem;font-weight:500;font-variant-numeric:tabular-nums}
+.tile-dados{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px 8px;align-items:baseline;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tile-dados .cab{font-size:.68rem;color:var(--ink-3);text-align:right}.tile-dados .lin{font-size:.72rem;font-weight:600;color:var(--ink-3)}
+.tile-dados .v{font-size:.82rem;font-weight:500;text-align:right;white-space:nowrap}
 .selo{align-self:flex-start;font-size:.68rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:999px;padding:2px 8px;margin-top:10px}
 .tabela-wrap{overflow-x:auto}
 .calc table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
@@ -511,7 +510,7 @@ const TXT = {remover: 'Remover', isento: 'Isento de IR', tipo: 'Tipo',
   semPeriodo: 'Escolha um período de backtest, de simulação ou os dois.', semAniversario: ': o período não completa um mês desde o depósito; a poupança não rende.',
   isentoSim: 'Isento', poupIsenta: 'Isenta', melhor: 'Maior valor líquido', liquido: 'Valor líquido',
   noPeriodo: 'No período', aoAno: 'Ao ano', aoMes: 'Ao mês', ir: 'IR', backtest: 'Backtest', simulacao: 'Simulação', du: ' dias úteis', ano1: '1 ano', anosN: '# anos', mes1: '1 mês', mesesN: '# meses', diasN: '# dias', semSim: 'Sem simulação para este indexador.', irIsento: 'Isento de IR', irLiq: 'Líquido de IR, alíquota ',
-  irSemGanho: 'Sem IR: não houve ganho', liquidoAte: 'valor líquido até ', naSimulacao: ' na simulação', hoje: 'Hoje',
+  irSemGanho: 'Sem IR: não houve ganho', liquidoAte: 'valor líquido até ', hoje: 'Hoje', bruto: 'Bruto', liquidoCurto: 'Líquido', valorBruto: 'Valor bruto: ',
   curva: 'Curva de mercado', focus: 'Focus', semProj: ': sem projeção; calculado até ',
   projCurva: 'Cenário da curva de juros da ANBIMA de ', projFocus: 'Cenário Focus de ',
   projCurvaFim: ' (CDI pelas taxas a termo, IPCA pela inflação implícita). Não é previsão: é o que o mercado precifica, com prêmios.',
@@ -727,26 +726,33 @@ function atualizar() {
   preencher('sim', sim && sim[0], sim && sim[1], lsim, valor,
     sim ? [(CEN === 'curva' ? TXT.projCurva : TXT.projFocus) + dataTxt(P().data) + (CEN === 'curva' ? TXT.projCurvaFim : TXT.projFocusFim)] : []);
 
-  // cartões: uma seção por janela; selo na aplicação de maior valor líquido da última janela (simulação, se houver)
-  const ultima = lsim || lbt, completas = ultima.filter(x => !x.parcial);
-  const melhor = completas.length > 1 ? completas.reduce((a, b) => b.fl > a.fl ? b : a).c : null;
-  cenarios.forEach((c, k) => {
-    const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + c.cor + ')';
-    const dado = (rot, v) => el('div', {}, [el('dt', {textContent: rot}), el('dd', {textContent: v})]);
-    const secao = (rot, x, j) => x.parcial && x.du === 0 ? el('div', {className: 'tile-sec'}, [
-      el('div', {className: 'tile-rot', textContent: rot + ' · ' + prazoTxt(j[0], j[1])}),
-      el('div', {className: 'tile-datas', textContent: TXT.semSim})]) : el('div', {className: 'tile-sec'}, [
-      el('div', {className: 'tile-rot', textContent: rot + ' · ' + prazoTxt(j[0], j[1])}),
-      el('div', {className: 'tile-datas', textContent: dataTxt(j[0]) + ' – ' + dataTxt(j[1]) + (x.parcial ? ' (' + TXT.liquidoAte + dataTxt(x.fimEf) + ')' : '')}),
-      el('div', {className: 'tile-valor', textContent: fmtR(valor * x.fl)}),
-      el('div', {className: 'tile-ir', textContent: x.isento ? TXT.irIsento : x.fb > 1 ? TXT.irLiq + fmtN(x.aliq * 100, 1) + '%' : TXT.irSemGanho}),
-      el('dl', {className: 'tile-dados'}, [dado(TXT.noPeriodo, fmtP(x.fl - 1)), dado(TXT.aoMes, fmtP(x.amL)), dado(TXT.aoAno, fmtP(x.aaL))])]);
-    const tile = el('article', {className: 'tile'}, [el('div', {className: 'tile-nome'}, [cor, nome(c)])]);
-    if (lbt) tile.append(secao(TXT.backtest, lbt[k], bt));
-    if (lsim) tile.append(secao(TXT.simulacao, lsim[k], sim));
-    if (c === melhor) { tile.classList.add('melhor'); tile.append(el('span', {className: 'selo', textContent: TXT.melhor + (lbt && lsim ? TXT.naSimulacao : '')})); }
-    resumo.append(tile);
-  });
+  // cartões: um grupo por janela (backtest, depois simulação), com bruto e líquido; selo no maior valor líquido de cada grupo
+  const grupo = (rot, linhas, j) => {
+    if (!linhas) return;
+    const completas = linhas.filter(x => !x.parcial), cards = el('div', {className: 'resumo-cards'});
+    const melhor = completas.length > 1 ? completas.reduce((a, b) => b.fl > a.fl ? b : a) : null;
+    const celula = (cls, v) => el('div', {className: cls, textContent: v});
+    linhas.forEach(x => {
+      const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + x.c.cor + ')';
+      const tile = el('article', {className: 'tile'}, [el('div', {className: 'tile-nome'}, [cor, nome(x.c)])]);
+      if (x.parcial && x.du === 0) tile.append(el('div', {className: 'tile-datas', textContent: TXT.semSim}));
+      else {
+        if (x.parcial) tile.append(el('div', {className: 'tile-datas', textContent: '(' + TXT.liquidoAte + dataTxt(x.fimEf) + ')'}));
+        tile.append(el('div', {className: 'tile-valor', textContent: fmtR(valor * x.fl)}),
+          el('div', {className: 'tile-ir', textContent: x.isento ? TXT.irIsento : x.fb > 1 ? TXT.irLiq + fmtN(x.aliq * 100, 1) + '%' : TXT.irSemGanho}),
+          el('div', {className: 'tile-bruto', textContent: TXT.valorBruto + fmtR(valor * x.fb)}),
+          el('div', {className: 'tile-dados'}, [el('span'), celula('cab', TXT.noPeriodo), celula('cab', TXT.aoMes), celula('cab', TXT.aoAno),
+            celula('lin', TXT.bruto), celula('v', fmtP(x.fb - 1)), celula('v', fmtP(x.am)), celula('v', fmtP(x.aa)),
+            celula('lin', TXT.liquidoCurto), celula('v', fmtP(x.fl - 1)), celula('v', fmtP(x.amL)), celula('v', fmtP(x.aaL))]));
+      }
+      if (x === melhor) { tile.classList.add('melhor'); tile.append(el('span', {className: 'selo', textContent: TXT.melhor})); }
+      cards.append(tile);
+    });
+    resumo.append(el('div', {className: 'resumo-grupo'}, [el('h2', {className: 'resumo-tit'}, [rot,
+      el('span', {className: 'tab-per', textContent: prazoTxt(j[0], j[1]) + ' · ' + dataTxt(j[0]) + ' – ' + dataTxt(j[1])})]), cards]));
+  };
+  grupo(TXT.backtest, lbt, bt);
+  grupo(TXT.simulacao, lsim, sim);
 
   // gráfico: período inteiro emendado, tracejado depois de hoje
   const i0 = idx(d0), i1 = Math.min(idx(d1), LIM);
