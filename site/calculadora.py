@@ -160,17 +160,21 @@ CSS = """
 #c-avisos .aviso{background:var(--surface-2);border-radius:10px;padding:8px 12px;color:var(--ink-2);margin:0 0 6px}
 .resumo{display:flex;flex-direction:column;gap:20px}
 .resumo-tit{font-size:1.05rem;margin:0 0 10px;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0}
-.resumo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
-.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:2px}
+.resumo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:16px}
+.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:2px}
 .tile.melhor{border-color:var(--accent)}
 .tile-nome{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--ink)}
-.tile-valor{font-size:1.55rem;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:10px}
+.tile-rot{font-size:.66rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-top:14px}
+.tile-valor{font-size:1.6rem;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
 .tile-datas{font-size:.72rem;color:var(--ink-3);margin:6px 0 0;font-variant-numeric:tabular-nums}
-.tile-ir,.tile-bruto{font-size:.72rem;color:var(--ink-2);margin-top:1px;font-variant-numeric:tabular-nums}
+.tile-ir{font-size:.72rem;color:var(--ink-2);margin-top:2px}
+.tile-linhas{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem}
+.tile-linhas div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.tile-linhas .tl-rot{color:var(--ink-3)}
+.tile-linhas .tl-v{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 .tab-per{font-size:.82rem;font-weight:400;color:var(--ink-3);margin-left:8px}
-.tile-dados{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px 8px;align-items:baseline;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-.tile-dados .cab{font-size:.68rem;color:var(--ink-3);text-align:right}.tile-dados .lin{font-size:.72rem;font-weight:600;color:var(--ink-3)}
-.tile-dados .v{font-size:.82rem;font-weight:500;text-align:right;white-space:nowrap}
+.tile-dados{display:grid;grid-template-columns:minmax(52px,auto) repeat(3,1fr);gap:8px 6px;align-items:center;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tile-dados .td-cab{font-size:.68rem;color:var(--ink-3);text-align:center}.tile-dados .td-lin{font-size:.72rem;font-weight:600;color:var(--ink-3)}
+.tile-dados .td-v{font-size:.85rem;font-weight:500;text-align:center;white-space:nowrap}
 .selo{align-self:flex-start;font-size:.68rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:999px;padding:2px 8px;margin-top:10px}
 .tabela-wrap{overflow-x:auto}
 .calc table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
@@ -208,7 +212,7 @@ CORPO = """<header class="calc-topo">
 <aside class="calc-lado">
 <section class="painel">
 <h2>Simulação</h2>
-<label class="campo">Valor aplicado (R$)<input id="c-valor" type="number" min="0" step="100" value="10000"></label>
+<label class="campo">Valor aplicado<input id="c-valor" type="text" inputmode="numeric" autocomplete="off" value="R$ 10.000,00"></label>
 <div class="campo"><span class="rotulo">Período</span>
 <div class="grupo-chips"><span class="sub">Backtest: anos até hoje</span><div class="chips" id="c-periodos"></div></div>
 <div class="grupo-chips" id="c-grupo-futuro"><span class="sub">Simulação: anos a partir de hoje</span><div class="chips" id="c-futuros"></div></div>
@@ -240,12 +244,12 @@ CORPO = """<header class="calc-topo">
 <div class="calc-tabelas">
 <section class="painel" id="c-sec-bt">
 <h2>Backtest<span class="tab-per" id="c-per-bt"></span></h2>
-<div class="tabela-wrap"><table id="c-tab-bt"><thead><tr><th>Aplicação</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao mês (bruto)</th><th>Ao ano (bruto)</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
+<div class="tabela-wrap"><table id="c-tab-bt"><thead><tr><th>Aplicação</th><th>Valor aplicado</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao mês (bruto)</th><th>Ao ano (bruto)</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
 <div id="c-av-bt"></div>
 </section>
 <section class="painel" id="c-sec-sim">
 <h2>Simulação<span class="tab-per" id="c-per-sim"></span></h2>
-<div class="tabela-wrap"><table id="c-tab-sim"><thead><tr><th>Aplicação</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao mês (bruto)</th><th>Ao ano (bruto)</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
+<div class="tabela-wrap"><table id="c-tab-sim"><thead><tr><th>Aplicação</th><th>Valor aplicado</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao mês (bruto)</th><th>Ao ano (bruto)</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
 <div id="c-av-sim"></div>
 </section>
 <details class="painel metodo">
@@ -290,7 +294,7 @@ const TXT = {remover: 'Remover', isento: 'Isento de IR', tipo: 'Tipo',
   semPeriodo: 'Escolha um período de backtest, de simulação ou os dois.', semAniversario: ': o período não completa um mês desde o depósito; a poupança não rende.',
   isentoSim: 'Isento', poupIsenta: 'Isenta', melhor: 'Maior valor líquido', liquido: 'Valor líquido',
   noPeriodo: 'No período', aoAno: 'Ao ano', aoMes: 'Ao mês', ir: 'IR', backtest: 'Backtest', simulacao: 'Simulação', du: ' dias úteis', ano1: '1 ano', anosN: '# anos', mes1: '1 mês', mesesN: '# meses', diasN: '# dias', semSim: 'Sem simulação para este indexador.', irIsento: 'Isento de IR', irLiq: 'Líquido de IR, alíquota ',
-  irSemGanho: 'Sem IR: não houve ganho', liquidoAte: 'valor líquido até ', hoje: 'Hoje', bruto: 'Bruto', liquidoCurto: 'Líquido', valorBruto: 'Valor bruto: ',
+  irSemGanho: 'Sem IR: não houve ganho', liquidoAte: 'valor líquido até ', hoje: 'Hoje', bruto: 'Bruto', liquidoCurto: 'Líquido', valorBruto: 'Valor bruto', valorAplicado: 'Valor aplicado',
   curva: 'Curva de mercado', focus: 'Focus', semProj: ': sem projeção; calculado até ',
   projCurva: 'Cenário da curva de juros da ANBIMA de ', projFocus: 'Cenário Focus de ',
   projCurvaFim: ' (CDI pelas taxas a termo, IPCA pela inflação implícita). Não é previsão: é o que o mercado precifica, com prêmios.',
@@ -398,7 +402,7 @@ function calcular(c, i0, i1, d0, d1) {
 
 const aliquota = dc => dc <= 180 ? 0.225 : dc <= 360 ? 0.2 : dc <= 720 ? 0.175 : 0.15;
 
-let cenarios = [], prox = 1;
+let cenarios = [], prox = 1, valorAplicado = 10000;
 function corLivre() { const usadas = new Set(cenarios.map(c => c.cor)); for (let k = 1; k <= 8; k++) if (!usadas.has(k)) return k; return 0; }
 function adicionar(tipo, taxa) { if (cenarios.length >= 8) return; cenarios.push({id: prox++, tipo, taxa: taxa != null ? taxa : TIPOS[tipo].padrao, isento: false, cor: corLivre()}); }
 function nome(c) {
@@ -469,7 +473,7 @@ function preencher(id, dA, dB, linhas, valor, avisos) {
   document.getElementById('c-per-' + id).textContent = dataTxt(dA) + ' – ' + dataTxt(dB);
   linhas.forEach(x => {
     const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + x.c.cor + ')';
-    const cel = [el('td', {}, [cor, nome(x.c)]), fmtR(valor * x.fb), fmtP(x.fb - 1), fmtP(x.am), fmtP(x.aa), x.pcdi, x.ir, fmtR(valor * x.fl), fmtP(x.fl - 1)];
+    const cel = [el('td', {}, [cor, nome(x.c)]), fmtR(valor), fmtR(valor * x.fb), fmtP(x.fb - 1), fmtP(x.am), fmtP(x.aa), x.pcdi, x.ir, fmtR(valor * x.fl), fmtP(x.fl - 1)];
     tb.append(el('tr', {}, cel.map(v => v instanceof Node ? v : el('td', {textContent: v}))));
     if (x.parcial && x.r.motivo === 'semProj') av.append(el('p', {className: 'aviso', textContent: nome(x.c) + TXT.semProj + dataTxt(T[HOJE]) + '.'}));
     else if (x.parcial) av.append(el('p', {className: 'aviso', textContent: nome(x.c) + TXT.parouEm + mesTxt(Math.floor(T[x.r.fim - 1] / 100)) + TXT.semIndice}));
@@ -479,7 +483,7 @@ function preencher(id, dA, dB, linhas, valor, avisos) {
 }
 
 function atualizar() {
-  const valor = parseFloat(document.getElementById('c-valor').value) || 0;
+  const valor = valorAplicado;
   const d0 = intDe(document.getElementById('c-ini').value), d1 = intDe(document.getElementById('c-fim').value);
   const avisos = document.getElementById('c-avisos'), resumo = document.getElementById('c-resumo');
   avisos.textContent = ''; resumo.textContent = '';
@@ -518,12 +522,14 @@ function atualizar() {
       if (x.parcial && x.du === 0) tile.append(el('div', {className: 'tile-datas', textContent: TXT.semSim}));
       else {
         if (x.parcial) tile.append(el('div', {className: 'tile-datas', textContent: '(' + TXT.liquidoAte + dataTxt(x.fimEf) + ')'}));
-        tile.append(el('div', {className: 'tile-valor', textContent: fmtR(valor * x.fl)}),
+        const linha = (rot, v) => el('div', {}, [el('span', {className: 'tl-rot', textContent: rot}), el('span', {className: 'tl-v', textContent: v})]);
+        tile.append(el('div', {className: 'tile-rot', textContent: TXT.liquido}),
+          el('div', {className: 'tile-valor', textContent: fmtR(valor * x.fl)}),
           el('div', {className: 'tile-ir', textContent: x.isento ? TXT.irIsento : x.fb > 1 ? TXT.irLiq + fmtN(x.aliq * 100, 1) + '%' : TXT.irSemGanho}),
-          el('div', {className: 'tile-bruto', textContent: TXT.valorBruto + fmtR(valor * x.fb)}),
-          el('div', {className: 'tile-dados'}, [el('span'), celula('cab', TXT.noPeriodo), celula('cab', TXT.aoMes), celula('cab', TXT.aoAno),
-            celula('lin', TXT.bruto), celula('v', fmtP(x.fb - 1)), celula('v', fmtP(x.am)), celula('v', fmtP(x.aa)),
-            celula('lin', TXT.liquidoCurto), celula('v', fmtP(x.fl - 1)), celula('v', fmtP(x.amL)), celula('v', fmtP(x.aaL))]));
+          el('div', {className: 'tile-linhas'}, [linha(TXT.valorAplicado, fmtR(valor)), linha(TXT.valorBruto, fmtR(valor * x.fb))]),
+          el('div', {className: 'tile-dados'}, [el('span'), celula('td-cab', TXT.noPeriodo), celula('td-cab', TXT.aoMes), celula('td-cab', TXT.aoAno),
+            celula('td-lin', TXT.bruto), celula('td-v', fmtP(x.fb - 1)), celula('td-v', fmtP(x.am)), celula('td-v', fmtP(x.aa)),
+            celula('td-lin', TXT.liquidoCurto), celula('td-v', fmtP(x.fl - 1)), celula('td-v', fmtP(x.amL)), celula('td-v', fmtP(x.aaL))]));
       }
       if (x === melhor) { tile.classList.add('melhor'); tile.append(el('span', {className: 'selo', textContent: TXT.melhor})); }
       cards.append(tile);
@@ -654,7 +660,11 @@ PERIODOS.forEach(p => {
   document.getElementById('c-periodos').append(b);
 });
 ini.value = isoDe(anosAtras(5)); fim.value = isoDe(CEN ? anosFrente(1) : ultimo);
-[ini, fim, document.getElementById('c-valor')].forEach(e => e.addEventListener('input', atualizar));
+[ini, fim].forEach(e => e.addEventListener('input', atualizar));
+// valor aplicado com máscara em reais: os dígitos digitados são centavos (1 → R$ 0,01; 1000000 → R$ 10.000,00)
+const vInp = document.getElementById('c-valor');
+vInp.value = fmtR(valorAplicado);
+vInp.addEventListener('input', () => { valorAplicado = parseInt(vInp.value.replace(/\D/g, '') || '0', 10) / 100; vInp.value = fmtR(valorAplicado); atualizar(); });
 document.getElementById('c-add').addEventListener('click', () => { adicionar('pcdi', 100); desenharLista(); atualizar(); });
 adicionar('pcdi', 100); adicionar('pre', 12); adicionar('ipca', 6); adicionar('poup');
 desenharLista(); atualizar();
