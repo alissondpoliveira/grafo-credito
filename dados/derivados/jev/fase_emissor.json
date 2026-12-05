@@ -3102,5 +3102,9 @@
  "38286323000166|1|Assuruá 4 e 5 reduz prejuízo a R$ 5,7 mi": {
   "fase": "operacional",
   "confianca": 0.6
+ },
+ "42310775000103|8|Fato Relevante DFs": {
+  "fase": "operacional",
+  "confianca": 0.46
  }
 }
