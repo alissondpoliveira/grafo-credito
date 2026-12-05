@@ -3098,5 +3098,9 @@
  "89086144001198|3|Petrobras (PETR4) nega acordo com BP, Us": {
   "fase": "operacional",
   "confianca": 0.98
+ },
+ "38286323000166|1|Assuruá 4 e 5 reduz prejuízo a R$ 5,7 mi": {
+  "fase": "operacional",
+  "confianca": 0.6
  }
 }
