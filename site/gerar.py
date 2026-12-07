@@ -2212,16 +2212,25 @@ def gerar_calculadora() -> str | None:
     (PUBLICO / "calculadora" / "series.json").write_text(json.dumps(dados, separators=(",", ":")), encoding="utf-8")
     desc = ("Backtest e simulação de aplicações: prefixado, % do CDI, CDI +, IPCA +, IGP-M +, dólar, Selic e poupança, "
             "com dados do Banco Central, a curva de juros da ANBIMA e o Focus, em valor bruto e líquido de IR.")
+    # tabela por ano: a mesma da página de Regimes (pedido do Alisson em 07/12/2026)
+    r = regimes.calcular()
+    c = regimes.classes(r) if r else None
+    anos = (f"""<section class="painel" id="c-sec-anos">
+<h2>Ano a ano: a tabela das classes</h2>
+<p class="intro-sec">Cada coluna é um ano, com as classes da maior para a menor rentabilidade. A cor diz o grupo da classe e o nome vai escrito em cada quadro; o IPCA aparece como referência, então tudo que fica acima dele ganhou da inflação naquele ano.</p>
+<p class="intro-sec">Abaixo de cada ano, o regime de juros e inflação em que ele mais ficou. Os regimes estão explicados na página <a href="/regimes">Regimes</a>.</p>
+{regimes._ano_a_ano(r, c)}
+</section>""" if c else "")
     corpo = f"""<main class="calc">
 {_topo()}
-{calculadora.CORPO}
+{calculadora.CORPO.replace("<!--TABELA_ANOS-->", anos)}
 {RODAPE_ARTIGOS}
 </main>
-<script>{calculadora.JS}</script>"""
+<script>{calculadora.JS}{regimes.JS_ANOS if c else ""}{"anos();" if c else ""}</script>"""
     head = (f'<link rel="canonical" href="{SITE}/calculadora"><meta property="og:type" content="website">'
             f'<meta property="og:title" content="Calculadora de retornos · Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/calculadora">'
-            f'<style>{CSS_ARTIGOS}{calculadora.CSS}</style>')
+            f'<style>{CSS_ARTIGOS}{calculadora.CSS}{regimes.CSS_ANOS}</style>')
     return pagina("Calculadora de retornos · Alisson Prata", desc, corpo, head, caminho="/calculadora")
 
 

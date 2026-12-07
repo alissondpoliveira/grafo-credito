@@ -1440,5 +1440,22 @@
  "Inflação subindo, juros em alta, ⟨0⟩% do ano": "Inflation rising, rates rising, ⟨0⟩% of the year",
  "Bruto": "Gross",
  "Líquido": "Net",
- "Valor aplicado": "Amount invested"
+ "Valor aplicado": "Amount invested",
+ "Abaixo de cada ano, o regime de juros e inflação em que ele mais ficou. Os regimes estão explicados na página ⟦0⟧Regimes⟦1⟧.": "Below each year, the interest rate and inflation regime it spent most of its time in. The regimes are explained on the ⟦0⟧Regimes⟦1⟧ page.",
+ "Acumulado": "Cumulative",
+ "Escolha o tamanho da janela e arraste o destaque no gráfico, ou use a barra abaixo dele. Cada linha é o retorno bruto ao ano da janela que termina naquela data; depois de hoje, pelo cenário da simulação.": "Choose the window length and drag the highlight on the chart, or use the slider below it. Each line is the gross annualized return of the window ending on that date; after today, under the simulation scenario.",
+ "Fim da janela": "Window end",
+ "Histórico de janelas de": "History of windows of",
+ "Janela móvel: arraste ou use as setas": "Rolling window: drag or use the arrow keys",
+ "Janela:": "Window:",
+ "Janelas móveis": "Rolling windows",
+ "Janelas móveis: para cada data, o retorno bruto da janela de tamanho fixo (em dias úteis: ⟨0⟩ para ⟨1⟩ meses, ⟨2⟩ por ano) que termina nela, anualizado pela base de ⟨3⟩ dias úteis. Depois de hoje, as janelas usam o cenário da simulação. A pior e a melhor janela consideram só janelas inteiras no histórico. Na poupança, a janela que começa antes de ⟨4⟩ segue a regra antiga e a que começa depois, a nova; os créditos seguem o aniversário do primeiro dia da série, uma aproximação que pode deslocar um crédito mensal em janelas curtas.": "Rolling windows: for each date, the gross return of the fixed-length window (in business days: ⟨0⟩ for ⟨1⟩ months, ⟨2⟩ per year) ending on it, annualized on a ⟨3⟩ business-day basis. After today, windows use the simulation scenario. The worst and best windows count only complete windows in the history. For the savings account, a window starting before ⟨4⟩ follows the old rule and one starting after it, the new rule; credits follow the anniversary of the series' first day, an approximation that can shift one monthly credit in short windows.",
+ "Retorno bruto ao ano em janelas móveis": "Gross annualized return in rolling windows",
+ "Sem dado nesta janela.": "No data in this window.",
+ "ao ano": "per year",
+ "melhor": "best",
+ "pior": "worst",
+ "· parte em simulação, cenário": "· partly simulated, scenario",
+ "Ano a ano: a mesma tabela da página de Regimes, com índices de mercado (ANBIMA, B3 e Yahoo Finance) que não entram como aplicação na calculadora.": "Year by year: the same table as on the Regimes page, with market indices (ANBIMA, B3 and Yahoo Finance) that are not available as investments in the calculator.",
+ "· em simulação, cenário": "· simulated, scenario"
 }

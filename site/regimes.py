@@ -940,6 +940,35 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 </section>"""
 
 
+# CSS e JS da tabela por ano, compartilhados com a calculadora (site/calculadora.py, 07/12/2026)
+CSS_ANOS = """
+.pt-legendas{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.pt-leg{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.78rem;color:var(--ink-2)}
+.pt-leg li{display:flex;align-items:center;gap:6px}
+.pt-amostra{width:14px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--gc) 22%,var(--surface));border-left:3px solid var(--gc)}
+.pt-wrap{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+.pt-col{flex:0 0 88px}
+.pt-ano{font-weight:700;text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+.pt-reg{display:flex;align-items:center;justify-content:center;gap:4px;font-size:.68rem;color:var(--ink-3);border-top:3px solid var(--c);margin:3px 0 4px;padding-top:2px}
+.pt-col ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pt{border-radius:4px;padding:4px 6px;font-size:.7rem;line-height:1.25;cursor:pointer;background:color-mix(in srgb,var(--gc) 22%,var(--surface));border-left:3px solid var(--gc)}
+.pt-n{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt-v{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.g-caixa{--gc:var(--ink-3)}.g-pre{--gc:var(--s7)}.g-infl{--gc:var(--s2)}.g-bolsa{--gc:var(--s6)}.g-fora{--gc:var(--s5)}
+.g-ipca{--gc:var(--ink)}.pt.g-ipca,.pt-amostra.g-ipca{background:var(--surface);border:1.5px dashed var(--ink)}
+.pt-wrap.foco .pt{opacity:.25}.pt-wrap.foco .pt.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+"""
+
+JS_ANOS = r"""
+function anos() {
+  const g = document.getElementById('pt-grade'); if (!g) return;
+  g.scrollLeft = g.scrollWidth;  // abre nos anos recentes quando a grade não cabe
+  const foco = ev => { const t = ev.target.closest('.pt'); if (!t) return; g.classList.add('foco');
+    g.querySelectorAll('.pt').forEach(e => e.classList.toggle('on', e.dataset.k === t.dataset.k)); };
+  g.addEventListener('mouseover', foco); g.addEventListener('click', foco);
+  g.addEventListener('mouseleave', () => g.classList.remove('foco'));
+}
+"""
+
 CSS = """
 .reg{max-width:1200px}
 .reg nav{flex-wrap:wrap;gap:6px 16px}.reg nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--ink-2);font-weight:400}.reg nav .nav-dir a:last-child{margin-right:0}
@@ -1090,20 +1119,7 @@ CSS = """
 .fav-h{font-family:Inter,system-ui,sans-serif;font-size:1rem;font-weight:600;margin:18px 0 8px}
 table.depois td{vertical-align:top}table.depois .v{font-weight:600;font-variant-numeric:tabular-nums}
 table.depois .v.pos{color:var(--div-neg-2)}table.depois .v.neg{color:var(--div-pos-2)}table.depois tr.ref td{color:var(--ink-3)}table.depois .pq{font-size:.7rem;color:var(--ink-3)}
-.pt-legendas{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
-.pt-leg{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.78rem;color:var(--ink-2)}
-.pt-leg li{display:flex;align-items:center;gap:6px}
-.pt-amostra{width:14px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--gc) 22%,var(--surface));border-left:3px solid var(--gc)}
-.pt-wrap{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
-.pt-col{flex:0 0 88px}
-.pt-ano{font-weight:700;text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums}
-.pt-reg{display:flex;align-items:center;justify-content:center;gap:4px;font-size:.68rem;color:var(--ink-3);border-top:3px solid var(--c);margin:3px 0 4px;padding-top:2px}
-.pt-col ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.pt{border-radius:4px;padding:4px 6px;font-size:.7rem;line-height:1.25;cursor:pointer;background:color-mix(in srgb,var(--gc) 22%,var(--surface));border-left:3px solid var(--gc)}
-.pt-n{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt-v{font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.g-caixa{--gc:var(--ink-3)}.g-pre{--gc:var(--s7)}.g-infl{--gc:var(--s2)}.g-bolsa{--gc:var(--s6)}.g-fora{--gc:var(--s5)}
-.g-ipca{--gc:var(--ink)}.pt.g-ipca,.pt-amostra.g-ipca{background:var(--surface);border:1.5px dashed var(--ink)}
-.pt-wrap.foco .pt{opacity:.25}.pt-wrap.foco .pt.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+__ANOS_CSS__
 .fav-tabela{margin-top:12px}.fav-tabela summary{cursor:pointer;font-size:.88rem;color:var(--ink-2)}
 .fav-tabela .tabela-wrap{margin-top:10px}
 .conc-dl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
@@ -1147,6 +1163,7 @@ table.depois .v.pos{color:var(--div-neg-2)}table.depois .v.neg{color:var(--div-p
  .b-cab .b-legenda{grid-column:1 / -1}
 }
 """
+CSS = CSS.replace("__ANOS_CSS__", CSS_ANOS.strip("\n"))
 
 JS = r"""
 const DADOS = __DADOS__;
@@ -1507,18 +1524,12 @@ function tudo() {
   desenhar('g-infl', DADOS, [{k: 'i12', cor: '--ink'}, {k: 'i36', cor: '--s7'}], DADOS.sobe, v => v ? '--s8' : '--s3', false, v => v ? TXT.subindo : TXT.caindo);
   desenhar('g-ibov', DADOS, [{k: 'ibov', cor: '--ink'}], DADOS.reg, v => CORES[v], true, v => TXT[v]);
 }
-function anos() {
-  const g = document.getElementById('pt-grade'); if (!g) return;
-  g.scrollLeft = g.scrollWidth;  // abre nos anos recentes quando a grade não cabe
-  const foco = ev => { const t = ev.target.closest('.pt'); if (!t) return; g.classList.add('foco');
-    g.querySelectorAll('.pt').forEach(e => e.classList.toggle('on', e.dataset.k === t.dataset.k)); };
-  g.addEventListener('mouseover', foco); g.addEventListener('click', foco);
-  g.addEventListener('mouseleave', () => g.classList.remove('foco'));
-}
+__ANOS_JS__
 tudo(); iniciarEmp(); abas(); anos();
 let espera; window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(tudo, 150); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tudo);
 """
+JS = JS.replace("__ANOS_JS__", JS_ANOS.strip("\n"))
 
 
 def json_empresas(emp: dict) -> str:
