@@ -943,7 +943,8 @@ function desenharJanelas() {
   const linhas = janSeries.map(s => amostra.map(e => { const v = anualJan(s.ret(e - janTam, e)); if (v != null) { ymin = Math.min(ymin, v); ymax = Math.max(ymax, v); } return v; }));
   if (ymax === ymin) ymax = ymin + 0.01;
   const pad = (ymax - ymin) * 0.06; ymin -= pad; ymax += pad;
-  const x = k => m.l + k / LIM * (W - m.l - m.r), y = v => m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b);
+  // o eixo vai do fim da primeira janela completa (janTam) até LIM: antes disso não há janela inteira para desenhar
+  const x = k => m.l + (k - janTam) / (LIM - janTam || 1) * (W - m.l - m.r), y = v => m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b);
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
   const nsEl = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Retorno bruto ao ano em janelas móveis');
@@ -954,8 +955,8 @@ function desenharJanelas() {
     const t = nsEl('text', {x: m.l - 8, y: yy + 4, 'text-anchor': 'end'}); t.textContent = fmtN(v * 100, 0) + '%'; eixo.append(t);
   }
   if (ymin < 0 && ymax > 0) svg.append(nsEl('line', {class: 'zero', x1: m.l, x2: W - m.r, y1: y(0), y2: y(0)}));
-  const anoDe = k => Math.floor(T[k] / 10000), salto = Math.max(1, Math.ceil((anoDe(LIM) - anoDe(0)) / (estreito ? 5 : 10)));
-  for (let k = 1; k <= LIM; k++) if (anoDe(k) !== anoDe(k - 1) && anoDe(k) % salto === 0) {
+  const anoDe = k => Math.floor(T[k] / 10000), salto = Math.max(1, Math.ceil((anoDe(LIM) - anoDe(janTam)) / (estreito ? 5 : 10)));
+  for (let k = janTam + 1; k <= LIM; k++) if (anoDe(k) !== anoDe(k - 1) && anoDe(k) % salto === 0) {
     const t = nsEl('text', {x: x(k), y: H - 6, 'text-anchor': 'middle'}); t.textContent = String(anoDe(k)); eixo.append(t);
   }
   svg.append(eixo);
@@ -984,7 +985,7 @@ function desenharJanelas() {
   janG = {x, y, rect, pontos, W, m, svg};
   // arrastar: dentro do destaque, mantém a distância até a borda direita; fora dele, centraliza no ponteiro
   let arraste = null;
-  const kDe = ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W; return (px - m.l) / (W - m.l - m.r) * LIM; };
+  const kDe = ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W; return janTam + (px - m.l) / (W - m.l - m.r) * (LIM - janTam); };
   svg.addEventListener('pointerdown', ev => {
     const k = kDe(ev), dentro = k >= janFim - janTam && k <= janFim;
     arraste = dentro ? janFim - k : janTam / 2;
@@ -1005,7 +1006,8 @@ function moverJanela(fimNovo) {
   document.getElementById('c-jan-pos').value = janFim;
   const ini = janFim - janTam;
   if (janG) {
-    janG.rect.setAttribute('x', janG.x(ini)); janG.rect.setAttribute('width', Math.max(2, janG.x(janFim) - janG.x(ini)));
+    const x0 = Math.max(janG.x(ini), janG.m.l);
+    janG.rect.setAttribute('x', x0); janG.rect.setAttribute('width', Math.max(2, janG.x(janFim) - x0));
     janSeries.forEach((s, j) => { const v = anualJan(s.ret(ini, janFim)), p = janG.pontos[j];
       p.setAttribute('visibility', v == null ? 'hidden' : 'visible'); if (v != null) { p.setAttribute('cx', janG.x(janFim)); p.setAttribute('cy', janG.y(v)); } });
   }
