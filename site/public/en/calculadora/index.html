@@ -121,11 +121,23 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 #c-jan-pos{min-height:0;margin:8px 0 2px;box-shadow:none}
 #c-jan-pos::-webkit-slider-runnable-track{background:var(--line-2)}#c-jan-pos::-moz-range-track{background:var(--line-2)}
 .jan-per{font-size:.85rem;color:var(--ink-2);margin:2px 0 12px;font-variant-numeric:tabular-nums}
-.jan-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:10px}
-.jan-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
-.jan-num{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:8px}
-.jan-num .jn-rot{font-size:.68rem;color:var(--ink-3)}.jan-num .jn-v{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}
-.jan-hist{font-size:.72rem;color:var(--ink-3);margin-top:8px;font-variant-numeric:tabular-nums}
+.jr-cab,.jr-linha{display:grid;grid-template-columns:28px minmax(200px,1.6fr) 1.4fr 84px 84px;gap:10px;align-items:center}
+.jr-cab{font-size:.68rem;color:var(--ink-3);padding:0 11px 6px}.jr-cab span:nth-child(n+4){text-align:right}
+.jr-lista{list-style:none;margin:0;padding:0;position:relative}
+.jr-linha{position:absolute;left:0;right:0;top:0;height:46px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);transition:transform .35s ease,border-color .2s}
+.jr-linha.lider{border-color:var(--accent)}
+.jr-pos{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:center}
+.jr-nome{display:flex;flex-direction:column;min-width:0}.jr-nome .tile-nome{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jr-hist{font-size:.66rem;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.jr-trilho{position:relative;height:14px;background:var(--surface-2);border-radius:4px}
+.jr-zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink-3)}
+.jr-barra{position:absolute;top:0;bottom:0;border-radius:4px;transition:left .25s ease,width .25s ease}
+.jr-v{text-align:right;font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:500;white-space:nowrap}.jr-aa{font-weight:700}
+@media (max-width:600px){.jr-cab,.jr-linha{grid-template-columns:24px 1fr 66px 66px;column-gap:8px}.jr-cab span:nth-child(3){display:none}
+.jr-linha{grid-template-areas:"pos nome nome nome" "pos trilho ac aa";height:58px;row-gap:4px;align-content:center}
+.jr-pos{grid-area:pos}.jr-nome{grid-area:nome}.jr-trilho{grid-area:trilho;height:8px}.jr-ac{grid-area:ac}.jr-aa{grid-area:aa}
+.jr-hist{display:none}.jr-v{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){.jr-linha,.jr-barra{transition:none}}
 @media (max-width:900px){.calc-grid{grid-template-columns:1fr}.calc-lado{position:static}}
 
 .pt-legendas{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
@@ -491,13 +503,13 @@ body.gaveta-aberta .gaveta{transform:none}
 </section>
 <section class="painel" id="c-sec-jan">
 <h2>Rolling windows</h2>
-<p class="intro-sec">Choose the window length and drag the highlight on the chart, or use the slider below it. Each line is the gross annualized return of the window ending on that date; after today, under the simulation scenario.</p>
+<p class="intro-sec">Choose the window length and drag the highlight on the chart, or use the slider below it. Each line is the gross annualized return of the window ending on that date; after today, under the simulation scenario. Below, the ranking of the investments in the window, which reorders as it moves.</p>
 <div class="chips jan-tam" id="c-jan-tam"></div>
 <div class="legenda" id="c-jan-leg"></div>
 <div class="grafico" id="c-jan-graf"></div>
 <input type="range" id="c-jan-pos" aria-label="Window end">
 <p class="jan-per" id="c-jan-per" aria-live="polite"></p>
-<div class="jan-cards" id="c-jan-cards"></div>
+<div class="jan-rank" id="c-jan-rank"></div>
 </section>
 </div>
 </div>
@@ -567,7 +579,7 @@ const TXT = {remover: 'Remove', isento: 'Tax-exempt', tipo: 'Type',
   isentoSim: 'Exempt', poupIsenta: 'Tax-exempt', melhor: 'Highest net value', liquido: 'Net value',
   noPeriodo: 'Over the period', aoAno: 'Per year', aoMes: 'Per month', ir: 'Income tax', backtest: 'Backtest', simulacao: 'Simulation', du: ' business days', ano1: '1 year', anosN: '# years', mes1: '1 month', mesesN: '# months', diasN: '# days', semSim: 'No simulation for this index.', irIsento: 'Tax-exempt', irLiq: 'Net of income tax, rate ',
   irSemGanho: 'No income tax: no gain', liquidoAte: 'net value up to ', hoje: 'Today', janela: 'Window: ', janelaSim: ' · partly simulated, scenario ', janelaSimToda: ' · simulated, scenario ', janelaAria: 'Rolling window: drag or use the arrow keys',
-  acumulado: 'Cumulative', historico: 'History of windows of ', pior: 'worst ', melhorJ: 'best ', aoAnoSuf: ' per year', semDadoJanela: 'No data in this window.',
+  acumulado: 'Cumulative', historico: 'History of windows of ', pior: 'worst ', melhorJ: 'best ', aoAnoSuf: ' per year',
   bruto: 'Gross', liquidoCurto: 'Net', valorBruto: 'Gross value', valorAplicado: 'Amount invested',
   curva: 'Market curve', focus: 'Focus', semProj: ': no projection; calculated up to ',
   projCurva: 'ANBIMA yield curve scenario of ', projFocus: 'Focus scenario of ',
@@ -917,7 +929,7 @@ function desenharJanelas() {
   const box = document.getElementById('c-jan-graf'), leg = document.getElementById('c-jan-leg'), pos = document.getElementById('c-jan-pos');
   box.textContent = ''; leg.textContent = ''; janG = null;
   document.querySelectorAll('#c-jan-tam .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.du === janTam)));
-  if (!janSeries.length || janTam > LIM) { document.getElementById('c-jan-cards').textContent = ''; document.getElementById('c-jan-per').textContent = ''; return; }
+  if (!janSeries.length || janTam > LIM) { document.getElementById('c-jan-rank').textContent = ''; document.getElementById('c-jan-per').textContent = ''; return; }
   janFim = Math.max(janTam, Math.min(janFim, LIM));
   pos.min = janTam; pos.max = LIM; pos.value = janFim;
   janSeries.forEach(s => { const sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')'; leg.append(el('span', {}, [sw, nome(s.c)])); });
@@ -985,12 +997,13 @@ function desenharJanelas() {
     const d = {ArrowLeft: -21, ArrowRight: 21, PageDown: -252, PageUp: 252}[ev.key];
     if (d) { moverJanela(janFim + d); ev.preventDefault(); }
   });
+  montarRanking();
   moverJanela(janFim);
 }
 function moverJanela(fimNovo) {
   janFim = Math.max(janTam, Math.min(fimNovo, LIM));
   document.getElementById('c-jan-pos').value = janFim;
-  const ini = janFim - janTam, cards = document.getElementById('c-jan-cards');
+  const ini = janFim - janTam;
   if (janG) {
     janG.rect.setAttribute('x', janG.x(ini)); janG.rect.setAttribute('width', Math.max(2, janG.x(janFim) - janG.x(ini)));
     janSeries.forEach((s, j) => { const v = anualJan(s.ret(ini, janFim)), p = janG.pontos[j];
@@ -999,19 +1012,43 @@ function moverJanela(fimNovo) {
   const tam = TAMANHOS.find(t => t.du === janTam);
   document.getElementById('c-jan-per').textContent = TXT.janela + dataTxt(T[ini]) + ' – ' + dataTxt(T[janFim]) + ' (' + (tam ? tam.rot : janTam + TXT.du) + ')'
     + (janFim > HOJE ? (ini >= HOJE ? TXT.janelaSimToda : TXT.janelaSim) + (CEN === 'curva' ? TXT.curva : TXT.focus) : '');
-  cards.textContent = '';
+  // ranking: cada linha vai para a posição do seu retorno ao ano; a barra parte do zero, na escala da janela
+  const vals = janSeries.map(s => { const r = s.ret(ini, janFim); return {s, r, a: anualJan(r)}; }), ok = vals.filter(v => v.a != null);
+  const lo = Math.min(0, ...ok.map(v => v.a)), hi = Math.max(0, ...ok.map(v => v.a)), esc = v => (v - lo) / ((hi - lo) || 1) * 100;
+  vals.slice().sort((p, q) => (q.a == null ? -Infinity : q.a) - (p.a == null ? -Infinity : p.a)).forEach((v, k) => {
+    const u = v.s.ui;
+    if (!u) return;
+    u.li.style.transform = 'translateY(' + k * altLinha() + 'px)';
+    u.li.classList.toggle('lider', k === 0 && v.a != null);
+    u.pos.textContent = v.a == null ? '–' : String(k + 1);
+    u.zero.style.left = esc(0) + '%';
+    if (v.a == null) { u.barra.style.width = '0'; u.ac.textContent = u.aa.textContent = '–'; return; }
+    const a = esc(Math.min(0, v.a)), b = esc(Math.max(0, v.a));
+    u.barra.style.left = a + '%'; u.barra.style.width = Math.max(0.5, b - a) + '%';
+    u.ac.textContent = fmtP(v.r - 1); u.aa.textContent = fmtP(v.a);
+  });
+}
+// ranking da janela: uma linha por aplicação, com a pior e a melhor janela inteira do histórico (fim até hoje)
+const altLinha = () => matchMedia('(max-width:600px)').matches ? 64 : 52;
+function montarRanking() {
+  const box = document.getElementById('c-jan-rank'), tam = TAMANHOS.find(t => t.du === janTam);
+  box.textContent = '';
+  box.append(el('div', {className: 'jr-cab', ariaHidden: 'true'}, [el('span'), el('span'), el('span'), el('span', {textContent: TXT.acumulado}), el('span', {textContent: TXT.aoAno})]));
+  const lista = el('ol', {className: 'jr-lista'});
+  lista.style.height = janSeries.length * altLinha() + 'px';
   janSeries.forEach(s => {
-    const r = s.ret(ini, janFim), cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + s.c.cor + ')';
-    const card = el('div', {className: 'jan-card'}, [el('div', {className: 'tile-nome'}, [cor, nome(s.c)])]);
-    if (r == null) card.append(el('div', {className: 'jan-hist', textContent: TXT.semDadoJanela}));
-    else card.append(el('div', {className: 'jan-num'}, [el('span', {className: 'jn-rot', textContent: TXT.acumulado}), el('span', {className: 'jn-rot', textContent: TXT.aoAno}),
-      el('span', {className: 'jn-v', textContent: fmtP(r - 1)}), el('span', {className: 'jn-v', textContent: fmtP(anualJan(r))})]));
-    // pior e melhor janela inteira no histórico (fim até hoje)
     let pior = null, melhor = null;
     for (let e = janTam; e <= HOJE; e++) { const v = s.ret(e - janTam, e); if (v == null) continue; if (pior == null || v < pior) pior = v; if (melhor == null || v > melhor) melhor = v; }
-    if (pior != null) card.append(el('div', {className: 'jan-hist', textContent: TXT.historico + (tam ? tam.rot : '') + ': ' + TXT.pior + fmtP(anualJan(pior)) + ', ' + TXT.melhorJ + fmtP(anualJan(melhor)) + TXT.aoAnoSuf}));
-    cards.append(card);
+    const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + s.c.cor + ')';
+    const hist = pior == null ? '' : TXT.historico + (tam ? tam.rot : '') + ': ' + TXT.pior + fmtP(anualJan(pior)) + ', ' + TXT.melhorJ + fmtP(anualJan(melhor)) + TXT.aoAnoSuf;
+    const u = s.ui = {pos: el('span', {className: 'jr-pos'}), zero: el('span', {className: 'jr-zero'}), barra: el('span', {className: 'jr-barra'}),
+      ac: el('span', {className: 'jr-v jr-ac'}), aa: el('span', {className: 'jr-v jr-aa'})};
+    u.barra.style.background = 'var(--s' + s.c.cor + ')';
+    u.li = el('li', {className: 'jr-linha'}, [u.pos, el('div', {className: 'jr-nome'}, [el('span', {className: 'tile-nome'}, [cor, nome(s.c)]), el('span', {className: 'jr-hist', textContent: hist, title: hist})]),
+      el('div', {className: 'jr-trilho'}, [u.zero, u.barra]), u.ac, u.aa]);
+    lista.append(u.li);
   });
+  box.append(lista);
 }
 TAMANHOS.forEach(t => {
   const b = el('button', {type: 'button', className: 'chip', textContent: t.rot});
