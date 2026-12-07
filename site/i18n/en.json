@@ -1457,5 +1457,11 @@
  "pior": "worst",
  "· parte em simulação, cenário": "· partly simulated, scenario",
  "Ano a ano: a mesma tabela da página de Regimes, com índices de mercado (ANBIMA, B3 e Yahoo Finance) que não entram como aplicação na calculadora.": "Year by year: the same table as on the Regimes page, with market indices (ANBIMA, B3 and Yahoo Finance) that are not available as investments in the calculator.",
- "· em simulação, cenário": "· simulated, scenario"
+ "· em simulação, cenário": "· simulated, scenario",
+ "Escolha o tamanho da janela e arraste o destaque no gráfico, ou use a barra abaixo dele. Cada linha é o retorno bruto ao ano da janela que termina naquela data; depois de hoje, pelo cenário da simulação. Embaixo, o ranking das aplicações na janela, que se reordena enquanto ela se move.": "Choose the window length and drag the highlight on the chart, or use the slider below it. Each line is the gross annualized return of the window ending on that date; after today, under the simulation scenario. Below, the ranking of the investments in the window, which reorders as it moves.",
+ "(max-width:⟨0⟩px)": "(max-width:⟨0⟩px)",
+ "jr-v jr-aa": "jr-v jr-aa",
+ "jr-v jr-ac": "jr-v jr-ac",
+ "px)": "px)",
+ "translateY(": "translateY("
 }
