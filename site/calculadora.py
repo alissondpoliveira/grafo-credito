@@ -200,6 +200,22 @@ CSS = """
 .dica div{display:flex;align-items:center;gap:10px;justify-content:space-between}.dica div span{display:inline-flex;align-items:center;gap:6px}
 .metodo summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style-position:outside}
 .metodo ul{font-size:.88rem;color:var(--ink-2);margin:.8rem 0 0;padding-left:1.1rem}.metodo li{margin:.35rem 0}
+.calc .nota{font-size:.8rem;color:var(--ink-3);margin:.7rem 0 0}
+.calc .intro-sec{font-size:.88rem;color:var(--ink-2);margin:0 0 12px}
+.jan-tam{margin:0 0 12px}
+.grafico .janela{fill:color-mix(in srgb,var(--accent) 12%,transparent);stroke:var(--accent);stroke-width:1.5;cursor:grab}
+.grafico .janela:active{cursor:grabbing}
+.grafico .zero{stroke:var(--ink-3);stroke-width:1}
+.grafico .ponto{stroke:var(--surface);stroke-width:1.5}
+#c-jan-graf svg{touch-action:pan-y;user-select:none}
+#c-jan-pos{min-height:0;margin:8px 0 2px;box-shadow:none}
+#c-jan-pos::-webkit-slider-runnable-track{background:var(--line-2)}#c-jan-pos::-moz-range-track{background:var(--line-2)}
+.jan-per{font-size:.85rem;color:var(--ink-2);margin:2px 0 12px;font-variant-numeric:tabular-nums}
+.jan-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:10px}
+.jan-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.jan-num{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:8px}
+.jan-num .jn-rot{font-size:.68rem;color:var(--ink-3)}.jan-num .jn-v{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}
+.jan-hist{font-size:.72rem;color:var(--ink-3);margin-top:8px;font-variant-numeric:tabular-nums}
 @media (max-width:900px){.calc-grid{grid-template-columns:1fr}.calc-lado{position:static}}
 """
 
@@ -239,6 +255,16 @@ CORPO = """<header class="calc-topo">
 <div class="legenda" id="c-legenda"></div>
 <div class="grafico" id="c-grafico"></div>
 </section>
+<section class="painel" id="c-sec-jan">
+<h2>Janelas móveis</h2>
+<p class="intro-sec">Escolha o tamanho da janela e arraste o destaque no gráfico, ou use a barra abaixo dele. Cada linha é o retorno bruto ao ano da janela que termina naquela data; depois de hoje, pelo cenário da simulação.</p>
+<div class="chips jan-tam" id="c-jan-tam"></div>
+<div class="legenda" id="c-jan-leg"></div>
+<div class="grafico" id="c-jan-graf"></div>
+<input type="range" id="c-jan-pos" aria-label="Fim da janela">
+<p class="jan-per" id="c-jan-per" aria-live="polite"></p>
+<div class="jan-cards" id="c-jan-cards"></div>
+</section>
 </div>
 </div>
 <div class="calc-tabelas">
@@ -252,6 +278,7 @@ CORPO = """<header class="calc-topo">
 <div class="tabela-wrap"><table id="c-tab-sim"><thead><tr><th>Aplicação</th><th>Valor aplicado</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao mês (bruto)</th><th>Ao ano (bruto)</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
 <div id="c-av-sim"></div>
 </section>
+<!--TABELA_ANOS-->
 <details class="painel metodo">
 <summary>Como é calculado</summary>
 <ul>
@@ -266,6 +293,8 @@ CORPO = """<header class="calc-topo">
 <li>Backtest e simulação: o backtest vai da data inicial até hoje, com dados realizados; a simulação vai de hoje até a data final, com o cenário escolhido. Cada tabela trata a sua janela como uma aplicação própria, com o IR pelo prazo dela; o gráfico emenda as duas, tracejado depois de hoje. Com zero anos de backtest ou de simulação, a página mostra só a outra janela.</li>
 <li>Cenários da simulação. Curva de mercado: CDI e Selic pelas taxas a termo da curva prefixada da ANBIMA (ETTJ), interpolada a termo constante entre os vértices; IPCA pela inflação implícita a termo da mesma curva. As duas embutem prêmios (de prazo e de risco de inflação), então tendem a ficar acima do que o mercado de fato espera. Focus: medianas anuais das expectativas de Selic (fim de ano) e IPCA coletadas pelo Banco Central; a Selic varia em linha reta entre os fins de ano e fica constante depois do último ano da pesquisa, e o CDI fica 0,10 ponto abaixo dela. Horizonte de até 10 anos, o limite da curva prefixada.</li>
 <li>Na simulação, o prefixado segue a taxa contratada; a poupança segue a regra oficial sobre a Selic projetada (0,5% ao mês acima de 8,5% de Selic, 70% da Selic abaixo disso), com a TR constante no último valor. IGP-M e dólar não têm projeção: o cálculo para no último dado e a página avisa. Meses de IPCA ainda não publicados entram pelo cenário escolhido.</li>
+<li>Janelas móveis: para cada data, o retorno bruto da janela de tamanho fixo (em dias úteis: 126 para 6 meses, 252 por ano) que termina nela, anualizado pela base de 252 dias úteis. Depois de hoje, as janelas usam o cenário da simulação. A pior e a melhor janela consideram só janelas inteiras no histórico. Na poupança, a janela que começa antes de 04/05/2012 segue a regra antiga e a que começa depois, a nova; os créditos seguem o aniversário do primeiro dia da série, uma aproximação que pode deslocar um crédito mensal em janelas curtas.</li>
+<li>Ano a ano: a mesma tabela da página de Regimes, com índices de mercado (ANBIMA, B3 e Yahoo Finance) que não entram como aplicação na calculadora.</li>
 <li>Rentabilidade passada não garante rentabilidade futura. Conteúdo educacional, sem recomendação de investimento.</li>
 </ul>
 </details>
@@ -294,7 +323,9 @@ const TXT = {remover: 'Remover', isento: 'Isento de IR', tipo: 'Tipo',
   semPeriodo: 'Escolha um período de backtest, de simulação ou os dois.', semAniversario: ': o período não completa um mês desde o depósito; a poupança não rende.',
   isentoSim: 'Isento', poupIsenta: 'Isenta', melhor: 'Maior valor líquido', liquido: 'Valor líquido',
   noPeriodo: 'No período', aoAno: 'Ao ano', aoMes: 'Ao mês', ir: 'IR', backtest: 'Backtest', simulacao: 'Simulação', du: ' dias úteis', ano1: '1 ano', anosN: '# anos', mes1: '1 mês', mesesN: '# meses', diasN: '# dias', semSim: 'Sem simulação para este indexador.', irIsento: 'Isento de IR', irLiq: 'Líquido de IR, alíquota ',
-  irSemGanho: 'Sem IR: não houve ganho', liquidoAte: 'valor líquido até ', hoje: 'Hoje', bruto: 'Bruto', liquidoCurto: 'Líquido', valorBruto: 'Valor bruto', valorAplicado: 'Valor aplicado',
+  irSemGanho: 'Sem IR: não houve ganho', liquidoAte: 'valor líquido até ', hoje: 'Hoje', janela: 'Janela: ', janelaSim: ' · parte em simulação, cenário ', janelaSimToda: ' · em simulação, cenário ', janelaAria: 'Janela móvel: arraste ou use as setas',
+  acumulado: 'Acumulado', historico: 'Histórico de janelas de ', pior: 'pior ', melhorJ: 'melhor ', aoAnoSuf: ' ao ano', semDadoJanela: 'Sem dado nesta janela.',
+  bruto: 'Bruto', liquidoCurto: 'Líquido', valorBruto: 'Valor bruto', valorAplicado: 'Valor aplicado',
   curva: 'Curva de mercado', focus: 'Focus', semProj: ': sem projeção; calculado até ',
   projCurva: 'Cenário da curva de juros da ANBIMA de ', projFocus: 'Cenário Focus de ',
   projCurvaFim: ' (CDI pelas taxas a termo, IPCA pela inflação implícita). Não é previsão: é o que o mercado precifica, com prêmios.',
@@ -483,6 +514,7 @@ function preencher(id, dA, dB, linhas, valor, avisos) {
 }
 
 function atualizar() {
+  atualizarJanelas();
   const valor = valorAplicado;
   const d0 = intDe(document.getElementById('c-ini').value), d1 = intDe(document.getElementById('c-fim').value);
   const avisos = document.getElementById('c-avisos'), resumo = document.getElementById('c-resumo');
@@ -620,6 +652,132 @@ function desenharGrafico(g) {
   alvo.addEventListener('pointerleave', () => { dica.hidden = true; mira.setAttribute('visibility', 'hidden'); });
 }
 
+// ---------- janelas móveis: retorno bruto de cada aplicação em janelas de tamanho fixo, arrastáveis (07/12/2026) ----------
+const TAMANHOS = [{du: 126, rot: '6 meses'}, {du: 252, rot: '1 ano'}, {du: 504, rot: '2 anos'}, {du: 756, rot: '3 anos'},
+  {du: 1260, rot: '5 anos'}, {du: 2520, rot: '10 anos'}];
+let janTam = 252, janFim = HOJE, janSeries = [], janG = null;
+// fator de s até e (índices de T) para uma aplicação; null onde a série não chega
+function indiceTotal(c) {
+  if (c.tipo === 'poup') {
+    const i2 = idx(20120504), fa = calcular(c, 0, LIM, T[0], T[LIM]).f, fn = calcular(c, i2, LIM, T[i2], T[LIM]).f;
+    return (a, b) => a < i2 ? (b < fa.length ? fa[b] / fa[a] : null) : (b - i2 < fn.length ? fn[b - i2] / fn[a - i2] : null);
+  }
+  const f = calcular(c, 0, LIM, T[0], T[LIM]).f;
+  return (a, b) => b < f.length ? f[b] / f[a] : null;
+}
+const anualJan = r => r == null ? null : Math.pow(r, 252 / janTam) - 1;
+function atualizarJanelas() {
+  janSeries = cenarios.map(c => ({c, ret: indiceTotal(c)}));
+  desenharJanelas();
+}
+function desenharJanelas() {
+  const box = document.getElementById('c-jan-graf'), leg = document.getElementById('c-jan-leg'), pos = document.getElementById('c-jan-pos');
+  box.textContent = ''; leg.textContent = ''; janG = null;
+  document.querySelectorAll('#c-jan-tam .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.du === janTam)));
+  if (!janSeries.length || janTam > LIM) { document.getElementById('c-jan-cards').textContent = ''; document.getElementById('c-jan-per').textContent = ''; return; }
+  janFim = Math.max(janTam, Math.min(janFim, LIM));
+  pos.min = janTam; pos.max = LIM; pos.value = janFim;
+  janSeries.forEach(s => { const sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')'; leg.append(el('span', {}, [sw, nome(s.c)])); });
+  const W = Math.max(300, Math.round(box.clientWidth || 960)), estreito = W < 600, H = estreito ? 240 : 320;
+  const m = {t: 12, r: 16, b: 28, l: estreito ? 52 : 60}, passo = Math.max(1, Math.ceil(LIM / 700));
+  // retorno móvel ao ano, amostrado a cada `passo` dias úteis (mais o último ponto)
+  const amostra = [];
+  for (let e = janTam; e <= LIM; e += passo) amostra.push(e);
+  if (amostra[amostra.length - 1] !== LIM) amostra.push(LIM);
+  let ymin = 0, ymax = 0;
+  const linhas = janSeries.map(s => amostra.map(e => { const v = anualJan(s.ret(e - janTam, e)); if (v != null) { ymin = Math.min(ymin, v); ymax = Math.max(ymax, v); } return v; }));
+  if (ymax === ymin) ymax = ymin + 0.01;
+  const pad = (ymax - ymin) * 0.06; ymin -= pad; ymax += pad;
+  const x = k => m.l + k / LIM * (W - m.l - m.r), y = v => m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b);
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  const nsEl = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Retorno bruto ao ano em janelas móveis');
+  const eixo = nsEl('g', {class: 'eixo'});
+  for (let k = 0; k <= 4; k++) {
+    const v = ymin + (ymax - ymin) * k / 4, yy = y(v);
+    svg.append(nsEl('line', {class: 'grade', x1: m.l, x2: W - m.r, y1: yy, y2: yy}));
+    const t = nsEl('text', {x: m.l - 8, y: yy + 4, 'text-anchor': 'end'}); t.textContent = fmtN(v * 100, 0) + '%'; eixo.append(t);
+  }
+  if (ymin < 0 && ymax > 0) svg.append(nsEl('line', {class: 'zero', x1: m.l, x2: W - m.r, y1: y(0), y2: y(0)}));
+  const anoDe = k => Math.floor(T[k] / 10000), salto = Math.max(1, Math.ceil((anoDe(LIM) - anoDe(0)) / (estreito ? 5 : 10)));
+  for (let k = 1; k <= LIM; k++) if (anoDe(k) !== anoDe(k - 1) && anoDe(k) % salto === 0) {
+    const t = nsEl('text', {x: x(k), y: H - 6, 'text-anchor': 'middle'}); t.textContent = String(anoDe(k)); eixo.append(t);
+  }
+  svg.append(eixo);
+  if (LIM > HOJE) {
+    svg.append(nsEl('line', {class: 'hoje', x1: x(HOJE), x2: x(HOJE), y1: m.t, y2: H - m.b}));
+    const th = nsEl('text', {class: 'hoje-rot', x: x(HOJE) + 4, y: m.t + 10}); th.textContent = TXT.hoje; svg.append(th);
+  }
+  // linhas: contínuas até hoje, tracejadas depois; interrompidas onde a série não tem dado
+  janSeries.forEach((s, j) => {
+    let real = '', proj = '', antes = false;
+    amostra.forEach((e, n) => {
+      const v = linhas[j][n];
+      if (v == null) { antes = false; return; }
+      const p = x(e).toFixed(1) + ',' + y(v).toFixed(1);
+      if (e <= HOJE) real += (antes ? 'L' : 'M') + p;
+      else { if (!proj && antes && n > 0 && amostra[n - 1] <= HOJE) proj = 'M' + x(amostra[n - 1]).toFixed(1) + ',' + y(linhas[j][n - 1]).toFixed(1); proj += (proj ? 'L' : 'M') + p; }
+      antes = true;
+    });
+    if (real) svg.append(nsEl('path', {class: 'linha', d: real, stroke: 'var(--s' + s.c.cor + ')'}));
+    if (proj) { const pp = nsEl('path', {class: 'linha', d: proj, stroke: 'var(--s' + s.c.cor + ')'}); pp.classList.add('proj'); svg.append(pp); }
+  });
+  const rect = nsEl('rect', {class: 'janela', y: m.t, height: H - m.t - m.b, rx: 3, tabindex: 0, 'aria-label': TXT.janelaAria});
+  svg.append(rect);
+  const pontos = janSeries.map(s => { const c = nsEl('circle', {class: 'ponto', r: 4, fill: 'var(--s' + s.c.cor + ')'}); svg.append(c); return c; });
+  box.append(svg);
+  janG = {x, y, rect, pontos, W, m, svg};
+  // arrastar: dentro do destaque, mantém a distância até a borda direita; fora dele, centraliza no ponteiro
+  let arraste = null;
+  const kDe = ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W; return (px - m.l) / (W - m.l - m.r) * LIM; };
+  svg.addEventListener('pointerdown', ev => {
+    const k = kDe(ev), dentro = k >= janFim - janTam && k <= janFim;
+    arraste = dentro ? janFim - k : janTam / 2;
+    svg.setPointerCapture(ev.pointerId); moverJanela(Math.round(k + arraste)); ev.preventDefault();
+  });
+  svg.addEventListener('pointermove', ev => { if (arraste != null) moverJanela(Math.round(kDe(ev) + arraste)); });
+  const soltar = () => { arraste = null; };
+  svg.addEventListener('pointerup', soltar); svg.addEventListener('pointercancel', soltar);
+  rect.addEventListener('keydown', ev => {
+    const d = {ArrowLeft: -21, ArrowRight: 21, PageDown: -252, PageUp: 252}[ev.key];
+    if (d) { moverJanela(janFim + d); ev.preventDefault(); }
+  });
+  moverJanela(janFim);
+}
+function moverJanela(fimNovo) {
+  janFim = Math.max(janTam, Math.min(fimNovo, LIM));
+  document.getElementById('c-jan-pos').value = janFim;
+  const ini = janFim - janTam, cards = document.getElementById('c-jan-cards');
+  if (janG) {
+    janG.rect.setAttribute('x', janG.x(ini)); janG.rect.setAttribute('width', Math.max(2, janG.x(janFim) - janG.x(ini)));
+    janSeries.forEach((s, j) => { const v = anualJan(s.ret(ini, janFim)), p = janG.pontos[j];
+      p.setAttribute('visibility', v == null ? 'hidden' : 'visible'); if (v != null) { p.setAttribute('cx', janG.x(janFim)); p.setAttribute('cy', janG.y(v)); } });
+  }
+  const tam = TAMANHOS.find(t => t.du === janTam);
+  document.getElementById('c-jan-per').textContent = TXT.janela + dataTxt(T[ini]) + ' – ' + dataTxt(T[janFim]) + ' (' + (tam ? tam.rot : janTam + TXT.du) + ')'
+    + (janFim > HOJE ? (ini >= HOJE ? TXT.janelaSimToda : TXT.janelaSim) + (CEN === 'curva' ? TXT.curva : TXT.focus) : '');
+  cards.textContent = '';
+  janSeries.forEach(s => {
+    const r = s.ret(ini, janFim), cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + s.c.cor + ')';
+    const card = el('div', {className: 'jan-card'}, [el('div', {className: 'tile-nome'}, [cor, nome(s.c)])]);
+    if (r == null) card.append(el('div', {className: 'jan-hist', textContent: TXT.semDadoJanela}));
+    else card.append(el('div', {className: 'jan-num'}, [el('span', {className: 'jn-rot', textContent: TXT.acumulado}), el('span', {className: 'jn-rot', textContent: TXT.aoAno}),
+      el('span', {className: 'jn-v', textContent: fmtP(r - 1)}), el('span', {className: 'jn-v', textContent: fmtP(anualJan(r))})]));
+    // pior e melhor janela inteira no histórico (fim até hoje)
+    let pior = null, melhor = null;
+    for (let e = janTam; e <= HOJE; e++) { const v = s.ret(e - janTam, e); if (v == null) continue; if (pior == null || v < pior) pior = v; if (melhor == null || v > melhor) melhor = v; }
+    if (pior != null) card.append(el('div', {className: 'jan-hist', textContent: TXT.historico + (tam ? tam.rot : '') + ': ' + TXT.pior + fmtP(anualJan(pior)) + ', ' + TXT.melhorJ + fmtP(anualJan(melhor)) + TXT.aoAnoSuf}));
+    cards.append(card);
+  });
+}
+TAMANHOS.forEach(t => {
+  const b = el('button', {type: 'button', className: 'chip', textContent: t.rot});
+  b.dataset.du = t.du;
+  b.addEventListener('click', () => { janTam = t.du; desenharJanelas(); });
+  document.getElementById('c-jan-tam').append(b);
+});
+document.getElementById('c-jan-pos').addEventListener('input', ev => moverJanela(+ev.target.value));
+
 const ini = document.getElementById('c-ini'), fim = document.getElementById('c-fim');
 const ultimo = DIAS[N - 1];
 ini.min = fim.min = isoDe(DIAS[0]); ini.max = isoDe(ultimo); fim.max = isoDe(T[LIM]);
@@ -668,7 +826,7 @@ vInp.addEventListener('input', () => { valorAplicado = parseInt(vInp.value.repla
 document.getElementById('c-add').addEventListener('click', () => { adicionar('pcdi', 100); desenharLista(); atualizar(); });
 adicionar('pcdi', 100); adicionar('pre', 12); adicionar('ipca', 6); adicionar('poup');
 desenharLista(); atualizar();
-let espera; window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => desenharGrafico(ultimoG), 150); });
+let espera; window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { desenharGrafico(ultimoG); desenharJanelas(); }, 150); });
 }
 fetch('/calculadora/series.json', {cache: 'no-cache'}).then(r => r.json()).then(s => { window.SERIES = s; iniciarCalc(); })
   .catch(() => { document.getElementById('c-base').textContent = 'Não foi possível carregar os dados. Tente recarregar a página.'; });
