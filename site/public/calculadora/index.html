@@ -810,10 +810,11 @@ function atualizar() {
       else {
         if (x.parcial) tile.append(el('div', {className: 'tile-datas', textContent: '(' + TXT.liquidoAte + dataTxt(x.fimEf) + ')'}));
         const linha = (rot, v) => el('div', {}, [el('span', {className: 'tl-rot', textContent: rot}), el('span', {className: 'tl-v', textContent: v})]);
-        tile.append(el('div', {className: 'tile-rot', textContent: TXT.liquido}),
-          el('div', {className: 'tile-valor', textContent: fmtR(valor * x.fl)}),
+        // bruto em destaque; aplicado e líquido embaixo, com a nota do IR logo depois do líquido
+        tile.append(el('div', {className: 'tile-rot', textContent: TXT.valorBruto}),
+          el('div', {className: 'tile-valor', textContent: fmtR(valor * x.fb)}),
+          el('div', {className: 'tile-linhas'}, [linha(TXT.valorAplicado, fmtR(valor)), linha(TXT.liquido, fmtR(valor * x.fl))]),
           el('div', {className: 'tile-ir', textContent: x.isento ? TXT.irIsento : x.fb > 1 ? TXT.irLiq + fmtN(x.aliq * 100, 1) + '%' : TXT.irSemGanho}),
-          el('div', {className: 'tile-linhas'}, [linha(TXT.valorAplicado, fmtR(valor)), linha(TXT.valorBruto, fmtR(valor * x.fb))]),
           el('div', {className: 'tile-dados'}, [el('span'), celula('td-cab', TXT.noPeriodo), celula('td-cab', TXT.aoMes), celula('td-cab', TXT.aoAno),
             celula('td-lin', TXT.bruto), celula('td-v', fmtP(x.fb - 1)), celula('td-v', fmtP(x.am)), celula('td-v', fmtP(x.aa)),
             celula('td-lin', TXT.liquidoCurto), celula('td-v', fmtP(x.fl - 1)), celula('td-v', fmtP(x.amL)), celula('td-v', fmtP(x.aaL))]));
