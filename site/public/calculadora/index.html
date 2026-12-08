@@ -503,7 +503,7 @@ body.gaveta-aberta .gaveta{transform:none}
 </section>
 <section class="painel" id="c-sec-jan">
 <h2>Janelas móveis</h2>
-<p class="intro-sec">Escolha o tamanho da janela e arraste o destaque no gráfico, ou use a barra abaixo dele. Cada linha é o retorno bruto ao ano da janela que termina naquela data; depois de hoje, pelo cenário da simulação. Embaixo, o ranking das aplicações na janela, que se reordena enquanto ela se move.</p>
+<p class="intro-sec">Escolha o tamanho da janela e arraste o destaque no gráfico, ou use a barra abaixo dele. Cada ponto da linha é o retorno bruto ao ano da janela que começa naquela data; depois de hoje, pelo cenário da simulação. Embaixo, o ranking das aplicações na janela, que se reordena enquanto ela se move.</p>
 <div class="chips jan-tam" id="c-jan-tam"></div>
 <div class="legenda" id="c-jan-leg"></div>
 <div class="grafico" id="c-jan-graf"></div>
@@ -547,7 +547,7 @@ body.gaveta-aberta .gaveta{transform:none}
 <li>Backtest e simulação: o backtest vai da data inicial até hoje, com dados realizados; a simulação vai de hoje até a data final, com o cenário escolhido. Cada tabela trata a sua janela como uma aplicação própria, com o IR pelo prazo dela; o gráfico emenda as duas, tracejado depois de hoje. Com zero anos de backtest ou de simulação, a página mostra só a outra janela.</li>
 <li>Cenários da simulação. Curva de mercado: CDI e Selic pelas taxas a termo da curva prefixada da ANBIMA (ETTJ), interpolada a termo constante entre os vértices; IPCA pela inflação implícita a termo da mesma curva. As duas embutem prêmios (de prazo e de risco de inflação), então tendem a ficar acima do que o mercado de fato espera. Focus: medianas anuais das expectativas de Selic (fim de ano) e IPCA coletadas pelo Banco Central; a Selic varia em linha reta entre os fins de ano e fica constante depois do último ano da pesquisa, e o CDI fica 0,10 ponto abaixo dela. Horizonte de até 10 anos, o limite da curva prefixada.</li>
 <li>Na simulação, o prefixado segue a taxa contratada; a poupança segue a regra oficial sobre a Selic projetada (0,5% ao mês acima de 8,5% de Selic, 70% da Selic abaixo disso), com a TR constante no último valor. IGP-M e dólar não têm projeção: o cálculo para no último dado e a página avisa. Meses de IPCA ainda não publicados entram pelo cenário escolhido.</li>
-<li>Janelas móveis: para cada data, o retorno bruto da janela de tamanho fixo (em dias úteis: 126 para 6 meses, 252 por ano) que termina nela, anualizado pela base de 252 dias úteis. Depois de hoje, as janelas usam o cenário da simulação. A pior e a melhor janela consideram só janelas inteiras no histórico. Na poupança, a janela que começa antes de 04/05/2012 segue a regra antiga e a que começa depois, a nova; os créditos seguem o aniversário do primeiro dia da série, uma aproximação que pode deslocar um crédito mensal em janelas curtas.</li>
+<li>Janelas móveis: para cada data, o retorno bruto da janela de tamanho fixo (em dias úteis: 126 para 6 meses, 252 por ano) que começa nela, anualizado pela base de 252 dias úteis. Depois de hoje, as janelas usam o cenário da simulação. A pior e a melhor janela consideram só janelas inteiras no histórico. Na poupança, a janela que começa antes de 04/05/2012 segue a regra antiga e a que começa depois, a nova; os créditos seguem o aniversário do primeiro dia da série, uma aproximação que pode deslocar um crédito mensal em janelas curtas.</li>
 <li>Ano a ano: a mesma tabela da página de Regimes, com índices de mercado (ANBIMA, B3 e Yahoo Finance) que não entram como aplicação na calculadora.</li>
 <li>Rentabilidade passada não garante rentabilidade futura. Conteúdo educacional, sem recomendação de investimento.</li>
 </ul>
@@ -943,8 +943,8 @@ function desenharJanelas() {
   const linhas = janSeries.map(s => amostra.map(e => { const v = anualJan(s.ret(e - janTam, e)); if (v != null) { ymin = Math.min(ymin, v); ymax = Math.max(ymax, v); } return v; }));
   if (ymax === ymin) ymax = ymin + 0.01;
   const pad = (ymax - ymin) * 0.06; ymin -= pad; ymax += pad;
-  // o eixo vai do fim da primeira janela completa (janTam) até LIM: antes disso não há janela inteira para desenhar
-  const x = k => m.l + (k - janTam) / (LIM - janTam || 1) * (W - m.l - m.r), y = v => m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b);
+  // eixo de 0 a LIM; cada janela é desenhada no seu início (e - janTam), então o destaque cobre a janela inteira
+  const x = k => m.l + k / LIM * (W - m.l - m.r), y = v => m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b);
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
   const nsEl = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Retorno bruto ao ano em janelas móveis');
@@ -955,8 +955,8 @@ function desenharJanelas() {
     const t = nsEl('text', {x: m.l - 8, y: yy + 4, 'text-anchor': 'end'}); t.textContent = fmtN(v * 100, 0) + '%'; eixo.append(t);
   }
   if (ymin < 0 && ymax > 0) svg.append(nsEl('line', {class: 'zero', x1: m.l, x2: W - m.r, y1: y(0), y2: y(0)}));
-  const anoDe = k => Math.floor(T[k] / 10000), salto = Math.max(1, Math.ceil((anoDe(LIM) - anoDe(janTam)) / (estreito ? 5 : 10)));
-  for (let k = janTam + 1; k <= LIM; k++) if (anoDe(k) !== anoDe(k - 1) && anoDe(k) % salto === 0) {
+  const anoDe = k => Math.floor(T[k] / 10000), salto = Math.max(1, Math.ceil((anoDe(LIM) - anoDe(0)) / (estreito ? 5 : 10)));
+  for (let k = 1; k <= LIM; k++) if (anoDe(k) !== anoDe(k - 1) && anoDe(k) % salto === 0) {
     const t = nsEl('text', {x: x(k), y: H - 6, 'text-anchor': 'middle'}); t.textContent = String(anoDe(k)); eixo.append(t);
   }
   svg.append(eixo);
@@ -970,9 +970,9 @@ function desenharJanelas() {
     amostra.forEach((e, n) => {
       const v = linhas[j][n];
       if (v == null) { antes = false; return; }
-      const p = x(e).toFixed(1) + ',' + y(v).toFixed(1);
+      const p = x(e - janTam).toFixed(1) + ',' + y(v).toFixed(1);
       if (e <= HOJE) real += (antes ? 'L' : 'M') + p;
-      else { if (!proj && antes && n > 0 && amostra[n - 1] <= HOJE) proj = 'M' + x(amostra[n - 1]).toFixed(1) + ',' + y(linhas[j][n - 1]).toFixed(1); proj += (proj ? 'L' : 'M') + p; }
+      else { if (!proj && antes && n > 0 && amostra[n - 1] <= HOJE) proj = 'M' + x(amostra[n - 1] - janTam).toFixed(1) + ',' + y(linhas[j][n - 1]).toFixed(1); proj += (proj ? 'L' : 'M') + p; }
       antes = true;
     });
     if (real) svg.append(nsEl('path', {class: 'linha', d: real, stroke: 'var(--s' + s.c.cor + ')'}));
@@ -985,7 +985,7 @@ function desenharJanelas() {
   janG = {x, y, rect, pontos, W, m, svg};
   // arrastar: dentro do destaque, mantém a distância até a borda direita; fora dele, centraliza no ponteiro
   let arraste = null;
-  const kDe = ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W; return janTam + (px - m.l) / (W - m.l - m.r) * (LIM - janTam); };
+  const kDe = ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W; return (px - m.l) / (W - m.l - m.r) * LIM; };
   svg.addEventListener('pointerdown', ev => {
     const k = kDe(ev), dentro = k >= janFim - janTam && k <= janFim;
     arraste = dentro ? janFim - k : janTam / 2;
@@ -1006,10 +1006,9 @@ function moverJanela(fimNovo) {
   document.getElementById('c-jan-pos').value = janFim;
   const ini = janFim - janTam;
   if (janG) {
-    const x0 = Math.max(janG.x(ini), janG.m.l);
-    janG.rect.setAttribute('x', x0); janG.rect.setAttribute('width', Math.max(2, janG.x(janFim) - x0));
+    janG.rect.setAttribute('x', janG.x(ini)); janG.rect.setAttribute('width', Math.max(2, janG.x(janFim) - janG.x(ini)));
     janSeries.forEach((s, j) => { const v = anualJan(s.ret(ini, janFim)), p = janG.pontos[j];
-      p.setAttribute('visibility', v == null ? 'hidden' : 'visible'); if (v != null) { p.setAttribute('cx', janG.x(janFim)); p.setAttribute('cy', janG.y(v)); } });
+      p.setAttribute('visibility', v == null ? 'hidden' : 'visible'); if (v != null) { p.setAttribute('cx', janG.x(ini)); p.setAttribute('cy', janG.y(v)); } });
   }
   const tam = TAMANHOS.find(t => t.du === janTam);
   document.getElementById('c-jan-per').textContent = TXT.janela + dataTxt(T[ini]) + ' – ' + dataTxt(T[janFim]) + ' (' + (tam ? tam.rot : janTam + TXT.du) + ')'
