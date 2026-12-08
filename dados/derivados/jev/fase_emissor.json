@@ -3234,5 +3234,13 @@
  "33592510000154|15|Modificação de Projeções Divulgadas": {
   "fase": "operacional",
   "confianca": 1.0
+ },
+ "08439659000150|6|Renúncia da Diretora Vice-presidente de ": {
+  "fase": "operacional",
+  "confianca": 0.38
+ },
+ "|4|Controlada da Orizon emite R$500 mi em d": {
+  "fase": "operacional",
+  "confianca": 0.5
  }
 }
