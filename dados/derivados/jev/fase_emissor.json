@@ -3106,5 +3106,133 @@
  "42310775000103|8|Fato Relevante DFs": {
   "fase": "operacional",
   "confianca": 0.46
+ },
+ "71208516000174|15|Conclusão Alienação Operação IOT": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "00242184000104|15|Dividendo por ação||Prorrogação do prazo": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "16590234000176|15|Reorganização societária": {
+  "fase": "operacional",
+  "confianca": 0.94
+ },
+ "10923227000162|3|BTG Pactual (BPAC11)": {
+  "fase": "operacional",
+  "confianca": 0.61
+ },
+ "64904295000103|15|Aquisição de Ações de Emissão da Própria": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "09114805000130|15|9ª (Nona) Emissão de Debêntures Simples,": {
+  "fase": "operacional",
+  "confianca": 0.92
+ },
+ "47508411000156|15|Arbitragem Casino": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "19014221000147|9|Incorporação da Arinos Energias Renováve": {
+  "fase": "operacional",
+  "confianca": 0.53
+ },
+ "06981176000158|7|Comunicado ao Mercado - Liquidação das D": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "08845676000198|14|Fato Relevante - Alteração CEO e Conselh": {
+  "fase": "operacional",
+  "confianca": 0.94
+ },
+ "02474103000119|15|Resultado do leilão de baterias": {
+  "fase": "operacional",
+  "confianca": 0.82
+ },
+ "00864214000106|15|Reroganização Societária da Alsol": {
+  "fase": "operacional",
+  "confianca": 0.92
+ },
+ "33611500000119|15|Plano de investimentos em CAPEX 2026 e 2": {
+  "fase": "operacional",
+  "confianca": 0.85
+ },
+ "12104241000402|15|Reunião do Conselho de Administração Ped": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "28367479000118|3|Contrato de compra e venda de ações": {
+  "fase": "operacional",
+  "confianca": 0.67
+ },
+ "89086144001198|2|Petrobras (PETR4) nega acordo com BP, Us": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "76484013000145|15|Aprovação, pelo Conselho de Administraçã": {
+  "fase": "operacional",
+  "confianca": 0.88
+ },
+ "43776517000180|15|Reajuste Tarifário 2027": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "40263170000183|12|Fato Relevante": {
+  "fase": "operacional",
+  "confianca": 0.43
+ },
+ "84684455000163|15|Reorganização societária de acionista CR": {
+  "fase": "operacional",
+  "confianca": 0.76
+ },
+ "94813102000170|15|Atualização do Guidance Operacional": {
+  "fase": "operacional",
+  "confianca": 0.85
+ },
+ "42278473000103|15|Fechamento de Alienação Inter Seguros": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "03798096000173|1|Mattos Filho assessora AGEO em emissão d": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "08364948000138|15|Vitória de projeto no Leilão Aneel 06/20": {
+  "fase": "transicao",
+  "confianca": 0.68
+ },
+ "08902291000115|15|Renúncia e Anúncio de Novo Diretor-Super": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "25369840000157|15|Leilão de Reserva de Capacidade BESS": {
+  "fase": "operacional",
+  "confianca": 0.5
+ },
+ "19521322000104|8|Alteração de Diretor Presidente e Direto": {
+  "fase": "operacional",
+  "confianca": 0.83
+ },
+ "08170849000115|15|OPA Unificada": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "51137031000120|1|Em modelo de project finance, EPR Litora": {
+  "fase": "construcao",
+  "confianca": 0.1
+ },
+ "01417222000177|15|Celebração, Alteração ou Rescisão de Aco": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "02421421000111|15|Incorporacao ISystems": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "33592510000154|15|Modificação de Projeções Divulgadas": {
+  "fase": "operacional",
+  "confianca": 1.0
  }
 }
