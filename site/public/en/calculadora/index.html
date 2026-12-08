@@ -547,7 +547,7 @@ body.gaveta-aberta .gaveta{transform:none}
 <li>Backtest and simulation: the backtest runs from the start date to today, with realized data; the simulation runs from today to the end date, with the chosen scenario. Each table treats its window as a separate investment, with income tax by its own term; the chart joins both, dashed after today. With zero years of backtest or simulation, the page shows only the other window.</li>
 <li>Simulation scenarios. Market curve: CDI and Selic from the forward rates of ANBIMA's fixed-rate yield curve (ETTJ), with flat-forward interpolation between vertices; IPCA from the forward implied inflation of the same curve. Both carry premiums (term and inflation risk), so they tend to sit above what the market actually expects. Focus: annual median expectations for Selic (year-end) and IPCA collected by the Central Bank of Brazil; Selic moves linearly between year-ends and stays flat after the last survey year, and CDI sits 0.10 point below it. Horizon of up to 10 years, the limit of the fixed-rate curve.</li>
 <li>In the simulation, the fixed rate keeps the contracted rate; the savings account follows the official rule on the projected Selic (0.5% a month above 8.5% Selic, 70% of Selic below that), with TR held at its latest value. IGP-M and the dollar have no projection: the calculation stops at the latest data point and the page says so. IPCA months not yet published come from the chosen scenario.</li>
-<li>Rolling windows: for each date, the gross return of the fixed-length window (in business days: 126 for 6 months, 252 per year), drawn inside the window itself (at its start for the first window, at its end for the last one and proportionally in between), annualized on a 252 business-day basis. After today, windows use the simulation scenario. The worst and best windows count only complete windows in the history. For the savings account, a window starting before May 4, 2012 follows the old rule and one starting after it, the new rule; credits follow the anniversary of the series' first day, an approximation that can shift one monthly credit in short windows.</li>
+<li>Rolling windows: for each date, the gross return of the fixed-length window (in business days: 126 for 6 months, 252 per year), drawn inside the window itself (at its start for the first window, at its end from the window ending today onwards and proportionally in between), annualized on a 252 business-day basis. After today, windows use the simulation scenario. The worst and best windows count only complete windows in the history. For the savings account, a window starting before May 4, 2012 follows the old rule and one starting after it, the new rule; credits follow the anniversary of the series' first day, an approximation that can shift one monthly credit in short windows.</li>
 <li>Year by year: the same table as on the Regimes page, with market indices (ANBIMA, B3 and Yahoo Finance) that are not available as investments in the calculator.</li>
 <li>Past returns do not guarantee future returns. Educational content, not investment advice.</li>
 </ul>
@@ -943,9 +943,10 @@ function desenharJanelas() {
   const linhas = janSeries.map(s => amostra.map(e => { const v = anualJan(s.ret(e - janTam, e)); if (v != null) { ymin = Math.min(ymin, v); ymax = Math.max(ymax, v); } return v; }));
   if (ymax === ymin) ymax = ymin + 0.01;
   const pad = (ymax - ymin) * 0.06; ymin -= pad; ymax += pad;
-  // eixo de 0 a LIM; o ponto da janela que termina em e fica dentro dela: no início na primeira janela, no fim na última,
-  // proporcional no meio (como o cursor de uma barra de rolagem), para as linhas irem de ponta a ponta
-  const pe = e => (e - janTam) * LIM / (LIM - janTam || 1);
+  // eixo de 0 a LIM; o ponto da janela que termina em e fica dentro dela: no início na primeira janela e proporcional até
+  // a que termina hoje, desenhada em cima da linha Hoje; depois, no fim da janela. Assim as linhas vão de ponta a ponta
+  // e o tracejado (janelas com dias simulados) começa exatamente em Hoje
+  const pe = e => e >= HOJE ? e : (e - janTam) * HOJE / (HOJE - janTam || 1);
   const x = k => m.l + k / LIM * (W - m.l - m.r), y = v => m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b);
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
   const nsEl = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
