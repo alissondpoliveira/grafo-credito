@@ -305,7 +305,7 @@ CORPO = """<header class="calc-topo">
 <li>Backtest e simulação: o backtest vai da data inicial até hoje, com dados realizados; a simulação vai de hoje até a data final, com o cenário escolhido. Cada tabela trata a sua janela como uma aplicação própria, com o IR pelo prazo dela; o gráfico emenda as duas, tracejado depois de hoje. Com zero anos de backtest ou de simulação, a página mostra só a outra janela.</li>
 <li>Cenários da simulação. Curva de mercado: CDI e Selic pelas taxas a termo da curva prefixada da ANBIMA (ETTJ), interpolada a termo constante entre os vértices; IPCA pela inflação implícita a termo da mesma curva. As duas embutem prêmios (de prazo e de risco de inflação), então tendem a ficar acima do que o mercado de fato espera. Focus: medianas anuais das expectativas de Selic (fim de ano) e IPCA coletadas pelo Banco Central; a Selic varia em linha reta entre os fins de ano e fica constante depois do último ano da pesquisa, e o CDI fica 0,10 ponto abaixo dela. Horizonte de até 10 anos, o limite da curva prefixada.</li>
 <li>Na simulação, o prefixado segue a taxa contratada; a poupança segue a regra oficial sobre a Selic projetada (0,5% ao mês acima de 8,5% de Selic, 70% da Selic abaixo disso), com a TR constante no último valor. IGP-M e dólar não têm projeção: o cálculo para no último dado e a página avisa. Meses de IPCA ainda não publicados entram pelo cenário escolhido.</li>
-<li>Janelas móveis: para cada data, o retorno bruto da janela de tamanho fixo (em dias úteis: 126 para 6 meses, 252 por ano), desenhado dentro da própria janela (no início dela na primeira janela, no fim dela na última e proporcional entre as duas), anualizado pela base de 252 dias úteis. Depois de hoje, as janelas usam o cenário da simulação. A pior e a melhor janela consideram só janelas inteiras no histórico. Na poupança, a janela que começa antes de 04/05/2012 segue a regra antiga e a que começa depois, a nova; os créditos seguem o aniversário do primeiro dia da série, uma aproximação que pode deslocar um crédito mensal em janelas curtas.</li>
+<li>Janelas móveis: para cada data, o retorno bruto da janela de tamanho fixo (em dias úteis: 126 para 6 meses, 252 por ano), desenhado dentro da própria janela (no início dela na primeira janela, no fim dela a partir da que termina hoje e proporcional entre as duas), anualizado pela base de 252 dias úteis. Depois de hoje, as janelas usam o cenário da simulação. A pior e a melhor janela consideram só janelas inteiras no histórico. Na poupança, a janela que começa antes de 04/05/2012 segue a regra antiga e a que começa depois, a nova; os créditos seguem o aniversário do primeiro dia da série, uma aproximação que pode deslocar um crédito mensal em janelas curtas.</li>
 <li>Ano a ano: a mesma tabela da página de Regimes, com índices de mercado (ANBIMA, B3 e Yahoo Finance) que não entram como aplicação na calculadora.</li>
 <li>Rentabilidade passada não garante rentabilidade futura. Conteúdo educacional, sem recomendação de investimento.</li>
 </ul>
@@ -700,9 +700,10 @@ function desenharJanelas() {
   const linhas = janSeries.map(s => amostra.map(e => { const v = anualJan(s.ret(e - janTam, e)); if (v != null) { ymin = Math.min(ymin, v); ymax = Math.max(ymax, v); } return v; }));
   if (ymax === ymin) ymax = ymin + 0.01;
   const pad = (ymax - ymin) * 0.06; ymin -= pad; ymax += pad;
-  // eixo de 0 a LIM; o ponto da janela que termina em e fica dentro dela: no início na primeira janela, no fim na última,
-  // proporcional no meio (como o cursor de uma barra de rolagem), para as linhas irem de ponta a ponta
-  const pe = e => (e - janTam) * LIM / (LIM - janTam || 1);
+  // eixo de 0 a LIM; o ponto da janela que termina em e fica dentro dela: no início na primeira janela e proporcional até
+  // a que termina hoje, desenhada em cima da linha Hoje; depois, no fim da janela. Assim as linhas vão de ponta a ponta
+  // e o tracejado (janelas com dias simulados) começa exatamente em Hoje
+  const pe = e => e >= HOJE ? e : (e - janTam) * HOJE / (HOJE - janTam || 1);
   const x = k => m.l + k / LIM * (W - m.l - m.r), y = v => m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b);
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
   const nsEl = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
