@@ -3242,5 +3242,25 @@
  "|4|Controlada da Orizon emite R$500 mi em d": {
   "fase": "operacional",
   "confianca": 0.5
+ },
+ "10923227000162|2|Eneva (ENEV3) compra ações e debêntures ": {
+  "fase": "operacional",
+  "confianca": 0.56
+ },
+ "08336783000190|2|Celesc (CLSC3; CLSC4) registra reajuste ": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "06981176000158|8|Comunicado ao Mercado - Liquidação das D": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "03798096000173|2|Ageo Terminais vai emitir R$ 450 milhões": {
+  "fase": "operacional",
+  "confianca": 0.88
+ },
+ "05965546000109|1|INFORMATIVO: COMPANHIA DE ELETRICIDADE D": {
+  "fase": "operacional",
+  "confianca": 0.98
  }
 }
