@@ -3262,5 +3262,9 @@
  "05965546000109|1|INFORMATIVO: COMPANHIA DE ELETRICIDADE D": {
   "fase": "operacional",
   "confianca": 0.98
+ },
+ "03497792000140|1|Rodovias Integradas do Oeste Lança 14ª E": {
+  "fase": "operacional",
+  "confianca": 0.85
  }
 }
