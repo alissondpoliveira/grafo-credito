@@ -3266,5 +3266,17 @@
  "03497792000140|1|Rodovias Integradas do Oeste Lança 14ª E": {
   "fase": "operacional",
   "confianca": 0.85
+ },
+ "84683374000300|10|Klabin, PetroRecôncavo, Tupy, Romi, Hype": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "42644220000106|8|Fato Relevante DFs": {
+  "fase": "operacional",
+  "confianca": 0.76
+ },
+ "42310775000103|9|Fato Relevante DFs": {
+  "fase": "operacional",
+  "confianca": 0.55
  }
 }
