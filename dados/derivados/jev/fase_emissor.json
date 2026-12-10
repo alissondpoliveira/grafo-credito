@@ -3278,5 +3278,9 @@
  "42310775000103|9|Fato Relevante DFs": {
   "fase": "operacional",
   "confianca": 0.55
+ },
+ "89086144001198|5|Randoncorp (RAPT3): Goldman Sachs inform": {
+  "fase": "operacional",
+  "confianca": 1.0
  }
 }
