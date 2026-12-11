@@ -680,7 +680,7 @@ def gerar_home() -> str:
 </div>
 
 <section class="h-in h-noticias" id="noticias" aria-labelledby="t-not" hidden>
-<div class="h-cab"><h2 id="t-not">Últimas do News Digest</h2><a href="https://mercado.alissonprata.io/">Todas as edições →</a></div>
+<div class="h-cab"><h2 id="t-not">Últimas do News Digest</h2><a href="/mercado/">Todas as edições →</a></div>
 <div class="nt-janela"><div class="nt-trilho" id="noticias-trilho" data-i18n-skip></div></div>
 </section>
 
@@ -736,9 +736,9 @@ def gerar_home() -> str:
 <p class="acoes"><a href="/artigos">Ler os artigos</a><a href="{SUBSTACK}">Assinar no Substack</a><a href="{NEWSLETTER}">Assinar no LinkedIn</a></p>
 </article>
 <article class="cartao leve">
-<h3><a href="https://mercado.alissonprata.io/">Mercado</a></h3>
+<h3><a href="/mercado/">Mercado</a></h3>
 <p>Morning Call, Fechamento de Mercado e News Digest, com áudio e as fontes de cada edição, publicados todo dia útil. O Morning Call e o Fechamento também saem como podcast no Substack.</p>
-<p class="acoes"><a href="https://mercado.alissonprata.io/">Abrir o Mercado</a><a href="{SUBSTACK}">Ouvir no Substack</a></p>
+<p class="acoes"><a href="/mercado/">Abrir o Mercado</a><a href="{SUBSTACK}">Ouvir no Substack</a></p>
 </article>
 </div>
 </section>
@@ -2338,7 +2338,7 @@ def _data_br(iso: str) -> str:
 
 MENU = [("artigos", "/artigos", "Artigos"), ("grafo", "/grafo-credito", "Grafo de Crédito"),
         ("qualidade", "/qualidade/", "Qualidade dos Lucros"), ("calculadora", "/calculadora", "Calculadora"),
-        ("regimes", "/regimes", "Regimes"), ("mercado", "https://mercado.alissonprata.io/", "Mercado")]
+        ("regimes", "/regimes", "Regimes"), ("mercado", "/mercado/", "Mercado")]
 
 
 def topo(ativo: str = "", tema: bool = False) -> str:
