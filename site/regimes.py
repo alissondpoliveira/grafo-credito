@@ -17,6 +17,8 @@ B3, ouro e S&P 500 em reais) com a leitura "enquanto durou" ao lado de janelas d
 e a tabela por ano civil. IHFA e IDA ficaram de fora: sem fonte acessível pelo coletor.
 11/12/2026 (pedido do Alisson): o IHFA entra, pela planilha pública do histórico no ANBIMA Data, como grupo próprio
 (multimercados).
+11/12/2026 (pedido do Alisson): IDA-DI e IDA-IPCA (debêntures), também do ANBIMA Data, cada um no grupo do seu
+indexador (caixa e pós-fixado; inflação).
 """
 
 import bisect
@@ -227,12 +229,13 @@ def dados_grafico(r: dict) -> dict:
 
 CLASSES = [("cdi", "CDI"), ("imas", "IMA-S (títulos pós-fixados)"), ("irfm", "IRF-M (prefixados)"),
            ("imab5", "IMA-B 5 (IPCA+ até 5 anos)"), ("imab", "IMA-B (IPCA+)"), ("imab5p", "IMA-B 5+ (IPCA+ acima de 5 anos)"),
+           ("idadi", "IDA-DI (debêntures em CDI)"), ("idaipca", "IDA-IPCA (debêntures em IPCA+)"),
            ("ihfa", "IHFA (multimercados)"), ("ibov", "Ibovespa"), ("smal", "Small caps (SMAL11)"), ("idiv", "IDIV (dividendos)"), ("ifix", "IFIX (fundos imobiliários)"),
            ("dolar", "Dólar (PTAX)"), ("ouro", "Ouro em reais"), ("sp500", "S&amp;P 500 em reais")]
 # grupo de cada classe na tabela por ano (a cor é do grupo; o nome vai escrito em cada célula)
-GRUPO = {"cdi": "caixa", "imas": "caixa", "irfm": "pre", "imab5": "infl", "imab": "infl", "imab5p": "infl", "ihfa": "multi",
+GRUPO = {"cdi": "caixa", "imas": "caixa", "irfm": "pre", "imab5": "infl", "imab": "infl", "imab5p": "infl", "idadi": "caixa", "idaipca": "infl", "ihfa": "multi",
          "ibov": "bolsa", "smal": "bolsa", "idiv": "bolsa", "ifix": "bolsa", "dolar": "fora", "ouro": "fora", "sp500": "fora"}
-CURTO = {"cdi": "CDI", "imas": "IMA-S", "irfm": "IRF-M", "imab5": "IMA-B 5", "imab": "IMA-B", "imab5p": "IMA-B 5+", "ihfa": "IHFA", "ibov": "Ibovespa",
+CURTO = {"cdi": "CDI", "imas": "IMA-S", "irfm": "IRF-M", "imab5": "IMA-B 5", "imab": "IMA-B", "imab5p": "IMA-B 5+", "idadi": "IDA-DI", "idaipca": "IDA-IPCA", "ihfa": "IHFA", "ibov": "Ibovespa",
          "smal": "SMAL11", "idiv": "IDIV", "ifix": "IFIX", "dolar": "Dólar", "ouro": "Ouro", "sp500": "S&amp;P 500", "ipca": "IPCA"}
 JANELAS = [(63, "3 meses"), (126, "6 meses"), (252, "12 meses")]
 
@@ -268,6 +271,8 @@ def classes(r: dict) -> dict | None:
         for k, col in (("imas", "IMA-S"), ("irfm", "IRF-M"), ("imab5", "IMA-B 5"), ("imab", "IMA-B"), ("imab5p", "IMA-B 5+")):
             series[k] = _serie_csv(merc / "ima.csv", col)
         series["ihfa"] = _serie_csv(merc / "ihfa.csv", "IHFA")
+        for k, col in (("idadi", "IDA-DI"), ("idaipca", "IDA-IPCA")):
+            series[k] = _serie_csv(merc / "ida.csv", col)
         for k, col in (("idiv", "IDIV"), ("ifix", "IFIX")):
             series[k] = _serie_csv(merc / "indices_b3.csv", col)
     except FileNotFoundError:
@@ -904,7 +909,7 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <li><b>Sinal de inflação.</b> IPCA mensal encadeado em número-índice. Subindo quando a variação de 12 meses supera a de 36 meses anualizada. O mês de referência passa a valer no dia {DIA_IPCA} do mês seguinte.</li>
 <li><b>Regime.</b> A combinação dos dois estados, em quatro quadros. Não há nota nem peso: o regime é uma classificação.</li>
 <li><b>Retorno por regime.</b> O retorno entre dois pregões vai para o regime do pregão anterior, o último conhecido no fechamento. O IPCA de cada mês é distribuído igualmente pelos dias úteis do mês. Anualização por 252 dias úteis sobre a soma dos dias de cada regime. O cálculo para no último mês com IPCA publicado.</li>
-<li><b>Classes.</b> CDI (série 12 do Banco Central); IMA-S, IRF-M, IMA-B 5, IMA-B e IMA-B 5+ da ANBIMA; IHFA, o índice de fundos multimercados da ANBIMA, desde o fim de 2007, com 3 dias úteis de defasagem; Ibovespa (só preço); SMAL11 (iShares, reinveste dividendos) desde 2008; IDIV desde 2006 e IFIX desde o fim de 2010, da B3, ambos índices de retorno total; dólar pela PTAX de venda; ouro (contrato futuro na Comex, em US$ por onça) e S&amp;P 500 com dividendos, convertidos pela PTAX. Cada classe entra a partir do primeiro dia da sua série.</li>
+<li><b>Classes.</b> CDI (série 12 do Banco Central); IMA-S, IRF-M, IMA-B 5, IMA-B e IMA-B 5+ da ANBIMA; IDA-DI e IDA-IPCA, os índices de debêntures da ANBIMA, desde 2009; IHFA, o índice de fundos multimercados da ANBIMA, desde o fim de 2007, com 3 dias úteis de defasagem; Ibovespa (só preço); SMAL11 (iShares, reinveste dividendos) desde 2008; IDIV desde 2006 e IFIX desde o fim de 2010, da B3, ambos índices de retorno total; dólar pela PTAX de venda; ouro (contrato futuro na Comex, em US$ por onça) e S&amp;P 500 com dividendos, convertidos pela PTAX. Cada classe entra a partir do primeiro dia da sua série.</li>
 <li><b>Depois de entrar no regime.</b> Para cada episódio, o retorno acima do IPCA de 63, 126 e 252 dias úteis a partir do primeiro dia do regime, mesmo que ele mude no meio da janela; mostra a mediana dos episódios com a janela inteira e o IPCA publicado, e em quantos a classe ganhou do CDI na mesma janela.</li>
 <li><b>Ano a ano.</b> Retorno nominal de cada classe no ano civil, do último pregão do ano anterior ao último do ano; o IPCA do ano como referência; o regime do ano é o que vigorou em mais pregões.</li>
 </ol>
@@ -934,7 +939,7 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <ul>
 <li>Selic meta (série 432), IPCA (433), CDI (12) e PTAX (1): Sistema Gerenciador de Séries do Banco Central.</li>
 <li>LTN: Preços e taxas dos títulos públicos do Tesouro Direto, Tesouro Transparente.</li>
-<li>IMA-S, IRF-M, IMA-B 5, IMA-B e IMA-B 5+: série histórica do IMA, ANBIMA. IHFA: histórico do índice no ANBIMA Data. IDIV e IFIX: estatísticas históricas dos índices, B3.</li>
+<li>IMA-S, IRF-M, IMA-B 5, IMA-B e IMA-B 5+: série histórica do IMA, ANBIMA. IHFA, IDA-DI e IDA-IPCA: histórico dos índices no ANBIMA Data. IDIV e IFIX: estatísticas históricas dos índices, B3.</li>
 <li>Cotações das ações: arquivo de cotações históricas da B3 (COTAHIST).</li>
 <li>Ibovespa, SMAL11, ouro (GC=F) e S&amp;P 500 com dividendos (^SP500TR): Yahoo Finance, o Ibovespa conferido contra a série 7 do Banco Central de 2002 a 2019 (diferença mediana zero).</li>
 <li>Empresas: painel de qualidade dos lucros (CVM) e Grafo de Crédito (ANBIMA, SND, CVM); ações listadas pelo formulário cadastral da CVM (FCA, valores mobiliários) e pelo COTAHIST.</li>
