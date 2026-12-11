@@ -492,11 +492,12 @@ const RM='(prefers-reduced-motion: reduce)';
 const br=(v,c)=>v.toLocaleString(L,{minimumFractionDigits:c,maximumFractionDigits:c});
 const pct=v=>(v>=0?'+':'−')+br(Math.abs(v*100),2)+'%';
 const pp=v=>(v>=0?'+':'−')+br(Math.abs(v),2)+' p.p.';
-const NOMES={ibov:['Ibovespa',0,'',''],smll:['Small Caps',0,'',''],ifix:['IFIX',0,'',''],di:['DI Jan/28',2,'','%'],
+const NOMES={ibov:['Ibovespa',0,'',''],smll:['Small Caps',0,'',''],ifix:['IFIX',0,'',''],
  usd:['Dollar',4,'R$ ',''],eur:['Euro',4,'R$ ',''],spx:['S&P 500',0,'',''],ndx:['Nasdaq',0,'',''],
  ust:['10-year Treasury',2,'','%'],brent:['Brent oil',2,'US$ ',''],
  ouro:['Gold',0,'US$ ',''],btc:['Bitcoin',0,'US$ ','']};
-const TAXA={di:1,ust:1};
+const TAXA={ust:1};
+const DI=/^di(\d\d)$/;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function rolar(trilho){
  if(matchMedia(RM).matches||trilho.dataset.rola)return;
@@ -509,6 +510,7 @@ function rolar(trilho){
 const trilho=document.getElementById('faixa');
 if(trilho){
  fetch('/api/cotacoes').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  (d.itens||[]).forEach(x=>{const m=DI.exec(x.id);if(m){NOMES[x.id]=['DI Jan/'+m[1],2,'','%'];TAXA[x.id]=1;}});
   const its=(d.itens||[]).filter(x=>NOMES[x.id]&&isFinite(x.v));
   if(!its.length)return Promise.reject();
   const h=its.map(x=>{const n=NOMES[x.id];const dif=TAXA[x.id]?x.v-x.v/(1+x.var):null;
