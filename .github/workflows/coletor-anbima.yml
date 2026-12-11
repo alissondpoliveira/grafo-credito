@@ -51,7 +51,7 @@ jobs:
           python coletor/tesouro_ltn.py
           python coletor/ibovespa.py
 
-      - name: Índices IMA da ANBIMA e IFIX/IDIV da B3 para a página de regimes
+      - name: Índices IMA e IHFA da ANBIMA e IFIX/IDIV da B3 para a página de regimes
         continue-on-error: true
         run: python coletor/indices_mercado.py
 

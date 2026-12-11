@@ -3,6 +3,8 @@
 - ANBIMA, família IMA (IRF-M, IMA-B 5, IMA-B 5+, IMA-B, IMA-S): um arquivo por data de referência no site da ANBIMA
   (informacoes/ima/ima-sh-down.asp). Grava dados/mercado/ima.csv.
 - B3, IFIX e IDIV: fechamentos diários por ano nas estatísticas históricas de índices da B3. Grava dados/mercado/indices_b3.csv.
+- ANBIMA, IHFA (multimercados): o histórico inteiro, desde 28/09/2007, na planilha pública do ANBIMA Data (baixada
+  inteira a cada rodada; sai com 3 dias úteis de defasagem). Grava dados/mercado/ihfa.csv.
 
 Os dias úteis vêm do CDI diário do Banco Central (dados/bcb/cdi_diario.csv).
 
@@ -19,8 +21,10 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -29,6 +33,7 @@ URL_IMA = "https://www.anbima.com.br/informacoes/ima/ima-sh-down.asp"
 URL_B3 = "https://sistemaswebb3-listados.b3.com.br/indexStatisticsProxy/IndexCall/GetPortfolioDay/{}"
 IMA = ["IRF-M", "IMA-B 5", "IMA-B 5+", "IMA-B", "IMA-S"]
 B3 = ["IFIX", "IDIV"]
+URL_IHFA = "https://s3-data-prd-use1-precos.s3.us-east-1.amazonaws.com/arquivos/indices-historico/IHFA-HISTORICO.xls"
 
 
 def _get(req) -> bytes:
@@ -112,6 +117,29 @@ def coletar_b3(anos: range) -> None:
     print(f"B3: {len(linhas)} dias, de {min(linhas)} a {max(linhas)}")
 
 
+def coletar_ihfa() -> None:
+    """A planilha tem extensão .xls, mas é um .xlsx (zip com XML): lida só com a biblioteca padrão."""
+    z = zipfile.ZipFile(io.BytesIO(_get(urllib.request.Request(URL_IHFA, headers={"User-Agent": "Mozilla/5.0"}))))
+    m = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    textos = ["".join(t.text or "" for t in si.iter(m + "t"))
+              for si in ET.fromstring(z.read("xl/sharedStrings.xml")).iter(m + "si")]
+    linhas = {}
+    for lin in ET.fromstring(z.read("xl/worksheets/sheet1.xml")).iter(m + "row"):
+        cel = {}
+        for c in lin.iter(m + "c"):
+            v = c.find(m + "v")
+            if v is not None:
+                cel[c.get("r").rstrip("0123456789")] = textos[int(v.text)] if c.get("t") == "s" else v.text
+        if cel.get("A") != "IHFA" or not cel.get("B") or not cel.get("C"):
+            continue  # cabeçalho
+        d = (date(1899, 12, 30) + timedelta(days=int(float(cel["B"])))).isoformat()  # data serial do Excel
+        linhas[d] = {"data": d, "IHFA": f"{float(cel['C']):.6f}"}
+    if len(linhas) < 4000:
+        raise ValueError(f"planilha do IHFA com só {len(linhas)} dias")
+    _gravar(PASTA / "ihfa.csv", linhas, ["IHFA"])
+    print(f"IHFA: {len(linhas)} dias, de {min(linhas)} a {max(linhas)}")
+
+
 def main() -> None:
     with (RAIZ / "dados" / "bcb" / "cdi_diario.csv").open(encoding="utf-8") as f:
         uteis = [date.fromisoformat(r["data"]) for r in csv.DictReader(f)]
@@ -124,7 +152,7 @@ def main() -> None:
         dias, anos = uteis[-15:], range(hoje.year - 1, hoje.year + 1)
     PASTA.mkdir(parents=True, exist_ok=True)
     falhas = []
-    for nome, f in (("IMA", lambda: coletar_ima(dias)), ("B3", lambda: coletar_b3(anos))):
+    for nome, f in (("IMA", lambda: coletar_ima(dias)), ("B3", lambda: coletar_b3(anos)), ("IHFA", coletar_ihfa)):
         try:
             f()
         except Exception as e:
