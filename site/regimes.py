@@ -1,8 +1,9 @@
 """Regimes de juros e inflação (www.alissonprata.io/regimes), linha de estudo do Alisson, 02/12/2026.
 
 Cada dia útil desde 2005 cai em um de quatro regimes, cruzando dois sinais públicos:
-- Juros: LTN de 1 ano (coletor/tesouro_ltn.py) contra a Selic meta (SGS 432). Corte quando a LTN fica 0,25 p.p. ou
-  mais abaixo da Selic; alta quando fica 0,25 p.p. ou mais acima; entre as duas, mantém o estado anterior.
+- Juros: LTN de 1 ano (coletor/tesouro_ltn.py) menos 0,11 p.p. (prêmio da LTN sobre o swap pré-DI de 360 dias,
+  mediana de 2005 a 2019) contra a Selic meta (SGS 432). Corte quando essa taxa fica 0,3 p.p. ou mais abaixo da Selic;
+  alta quando fica 0,3 p.p. ou mais acima; entre as duas, mantém o estado anterior.
 - Inflação: IPCA de 12 meses contra o IPCA de 36 meses anualizado (SGS 433). Subindo quando o de 12 meses é maior.
   O IPCA de um mês entra no dia 10 do mês seguinte, a data típica da divulgação do IBGE.
 
@@ -19,13 +20,15 @@ e a tabela por ano civil. IHFA e IDA ficaram de fora: sem fonte acessível pelo 
 (multimercados).
 11/12/2026 (pedido do Alisson): IDA-DI e IDA-IPCA (debêntures), também do ANBIMA Data, cada um no grupo do seu
 indexador (caixa e pós-fixado; inflação).
-11/12/2026 (pedido do Alisson): aproximar o modelo quantitativo de regimes da XP Research, que não publica a
-metodologia. Calibração contra o que a XP divulgou: início de 2020 em "inflação em alta, juros em queda"; virada para
-juros em queda em 07/05/2025; Brasil entrando em "inflação em alta, juros em alta" em dez/2026; duração média de 164
-dias; Ibovespa real por regime desde 2002 (+11,2%, +9,7%, +7,6%, −17,5%). Testadas tendências de 1 a 6 meses do
-IPCA 12 meses e da LTN; ficou a regra de antes com duas mudanças: banda de 0,25 p.p. (era 0,5) e o IPCA valendo no
-dia 10 (era 15). Acerta 2020 e dez/2026, vira em 20/05/2025 e dura 170 dias na média. Bandas de 0,1 a 0,2 p.p.
-acertam a virada de 2025 no dia seguinte ao da XP, mas põem o início de 2020 em juros em alta.
+11/12/2026 (pedido do Alisson): aproximar um modelo quantitativo de regimes de mercado que não publica a metodologia
+e não é citado no site. Primeira rodada: banda de 0,25 p.p. (era 0,5) e IPCA valendo no dia 10 (era 15).
+11/12/2026, segunda rodada, contra a lista de episódios de "inflação subindo, juros em corte" de 2008 a 2020 de um
+relatório de jun/2025, que compara o swap de 360 dias com a Selic: a LTN passa a entrar descontada do prêmio sobre o
+swap (0,11 p.p.) e a banda vai a 0,3 p.p. Sobreposição dos dias desse regime com a lista: 0,69 para 0,74; concordância
+com o sinal pelo swap de 2005 a 2019: 96% para 99%; virada para corte em 2025 no dia seguinte ao do relatório (era
+13 dias depois). Testados também médias móveis do spread (3 a 21 pregões), Selic do dia seguinte ao Copom e outras
+regras de inflação (12x24, 12x60, tendência de 1 a 6 meses, 3 e 6 meses anualizados contra 12): 12x36 segue a melhor,
+e os fins de episódio da lista caem nas datas de divulgação do IPCA, como aqui.
 """
 
 import bisect
@@ -37,7 +40,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 BCB = RAIZ / "dados" / "bcb"
-BANDA = 0.25
+PREMIO_LTN = 0.11  # LTN de 1 ano menos swap pré-DI de 360 dias, mediana de 2005 a 2019
+BANDA = 0.3
 DIA_IPCA = 10
 INICIO = date(2005, 1, 1)
 
@@ -111,7 +115,7 @@ def calcular() -> dict | None:
     i_m, mes_atual = 0, None
     for d, p in grade:
         if d in ltn:
-            sp = ltn[d] - selic[d]
+            sp = ltn[d] - PREMIO_LTN - selic[d]
             if sp <= -BANDA:
                 est_j = True
             elif sp >= BANDA:
@@ -198,7 +202,7 @@ def calcular() -> dict | None:
     ciclos = lambda campo: sum(1 for a, b in zip(dias, dias[1:]) if a[campo] is not None and b[campo] != a[campo]) + 1
 
     # sinal de juros sem a banda, só para mostrar por que ela existe
-    bruto = [(x["d"], x["ltn"] < x["selic"]) for x in dias if x["ltn"] is not None]
+    bruto = [(x["d"], x["ltn"] - PREMIO_LTN < x["selic"]) for x in dias if x["ltn"] is not None]
     trocas = [i for i in range(1, len(bruto)) if bruto[i][1] != bruto[i - 1][1]]
     curtos = sum(1 for a, b in zip(trocas, trocas[1:]) if (bruto[b][0] - bruto[a][0]).days < 20)
 
@@ -806,9 +810,9 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
     gap = (h["i12"] - h["i36"]) * 100
     ep_atual = r["eps"][-1]
     if h["corte"]:
-        vira_j = f"Volta para alta se a LTN passar de {_n(ref['selic'] + BANDA, 2)}%."
+        vira_j = f"Volta para alta se a LTN passar de {_n(ref['selic'] + PREMIO_LTN + BANDA, 2)}%."
     else:
-        vira_j = f"Passa para corte se a LTN cair abaixo de {_n(ref['selic'] - BANDA, 2)}%."
+        vira_j = f"Passa para corte se a LTN cair abaixo de {_n(ref['selic'] + PREMIO_LTN - BANDA, 2)}%."
     s_topo, s_det = _sent_html(s)
     lin_eps = "".join(
         f'<tr><td><span class="cor" style="background:var({COR[e["reg"]]})"></span>{NOME[e["reg"]]}</td>'
@@ -882,8 +886,8 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <div class="legenda"><span><span class="cor" style="background:var(--ink)"></span>Selic meta</span><span><span class="cor" style="background:var(--s7)"></span>LTN de 1 ano</span><span><span class="faixa" style="background:var(--s3)"></span>Corte</span><span><span class="faixa" style="background:var(--s8)"></span>Alta</span></div>
 <div class="grafico" id="g-juros"></div>
 <p><b>O que mede.</b> A LTN é o título prefixado do Tesouro. A taxa de uma LTN de 1 ano embute a Selic média que o mercado espera para os próximos 12 meses, mais um prêmio de prazo. Quando ela fica abaixo da Selic de hoje, o mercado está pagando por cortes; acima, por altas.</p>
-<p><b>Regra.</b> Corte quando a LTN fica 0,25 p.p. ou mais abaixo da Selic meta; alta quando fica 0,25 p.p. ou mais acima; entre as duas, o sinal mantém o estado anterior.</p>
-<p><b>Por que a banda.</b> Sem ela, a regra trocaria de estado {r['sem_banda'][0]} vezes desde 2005, {r['sem_banda'][1]} delas por menos de 20 dias, quase sempre com a LTN colada na Selic. Com a banda, são {r['ciclos_juros']} ciclos. Um quarto de ponto equivale a um movimento do Copom e cobre o prêmio da LTN sobre o swap de 1 ano, de 0,11 p.p. na mediana de 2005 a 2019. A largura foi calibrada para aproximar o modelo de regimes da XP (veja a metodologia).</p>
+<p><b>Regra.</b> Primeiro, tira da LTN 0,11 p.p., o quanto ela costuma pagar acima do swap pré-DI de 1 ano, a taxa de referência do mercado para os próximos 12 meses. Corte quando essa taxa fica 0,3 p.p. ou mais abaixo da Selic meta; alta quando fica 0,3 p.p. ou mais acima; entre as duas, o sinal mantém o estado anterior.</p>
+<p><b>Por que a banda.</b> Sem ela, a regra trocaria de estado {r['sem_banda'][0]} vezes desde 2005, {r['sem_banda'][1]} delas por menos de 20 dias, quase sempre com a LTN colada na Selic. Com a banda, são {r['ciclos_juros']} ciclos. A largura de 0,3 p.p., pouco mais que um movimento de um quarto de ponto do Copom, foi calibrada contra episódios publicados (veja a metodologia).</p>
 </article>
 <article class="painel">
 <h3>Inflação: IPCA de 12 meses contra o de 3 anos</h3>
@@ -913,13 +917,13 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <h3>Camada 1: regime macro</h3>
 <ol>
 <li><b>Dias.</b> Pregões do Ibovespa desde {_br(r['primeiro'])}, primeiro dia com os dois sinais definidos.</li>
-<li><b>Sinal de juros.</b> Taxa de 1 ano da LTN (Tesouro Prefixado) no Tesouro Direto: taxa de recompra da manhã, interpolada pelos dias corridos entre a LTN que vence antes de 360 dias e a que vence depois. Comparada com a Selic meta vigente no dia. Corte quando LTN ≤ Selic − 0,25 p.p.; alta quando LTN ≥ Selic + 0,25 p.p.; entre os dois limites, mantém o estado. Em dia sem taxa do Tesouro, mantém o estado anterior.</li>
+<li><b>Sinal de juros.</b> Taxa de 1 ano da LTN (Tesouro Prefixado) no Tesouro Direto: taxa de recompra da manhã, interpolada pelos dias corridos entre a LTN que vence antes de 360 dias e a que vence depois. Menos 0,11 p.p., a mediana da diferença entre essa taxa e o swap pré-DI de 360 dias de 2005 a 2019, e comparada com a Selic meta vigente no dia. Corte quando LTN − 0,11 ≤ Selic − 0,3 p.p.; alta quando LTN − 0,11 ≥ Selic + 0,3 p.p.; entre os dois limites, mantém o estado. Em dia sem taxa do Tesouro, mantém o estado anterior.</li>
 <li><b>Sinal de inflação.</b> IPCA mensal encadeado em número-índice. Subindo quando a variação de 12 meses supera a de 36 meses anualizada. O mês de referência passa a valer no dia {DIA_IPCA} do mês seguinte.</li>
 <li><b>Regime.</b> A combinação dos dois estados, em quatro quadros. Não há nota nem peso: o regime é uma classificação.</li>
 <li><b>Retorno por regime.</b> O retorno entre dois pregões vai para o regime do pregão anterior, o último conhecido no fechamento. O IPCA de cada mês é distribuído igualmente pelos dias úteis do mês. Anualização por 252 dias úteis sobre a soma dos dias de cada regime. O cálculo para no último mês com IPCA publicado.</li>
 <li><b>Classes.</b> CDI (série 12 do Banco Central); IMA-S, IRF-M, IMA-B 5, IMA-B e IMA-B 5+ da ANBIMA; IDA-DI e IDA-IPCA, os índices de debêntures da ANBIMA, desde 2009; IHFA, o índice de fundos multimercados da ANBIMA, desde o fim de 2007, com 3 dias úteis de defasagem; Ibovespa (só preço); SMAL11 (iShares, reinveste dividendos) desde 2008; IDIV desde 2006 e IFIX desde o fim de 2010, da B3, ambos índices de retorno total; dólar pela PTAX de venda; ouro (contrato futuro na Comex, em US$ por onça) e S&amp;P 500 com dividendos, convertidos pela PTAX. Cada classe entra a partir do primeiro dia da sua série.</li>
 <li><b>Depois de entrar no regime.</b> Para cada episódio, o retorno acima do IPCA de 63, 126 e 252 dias úteis a partir do primeiro dia do regime, mesmo que ele mude no meio da janela; mostra a mediana dos episódios com a janela inteira e o IPCA publicado, e em quantos a classe ganhou do CDI na mesma janela.</li>
-<li><b>Calibração.</b> A XP Research usa um modelo quantitativo de regimes de juros e inflação e não publica a metodologia. Esta página aproxima o resultado com dados públicos: a banda de 0,25 p.p. e o IPCA valendo no dia 10 foram escolhidos para reproduzir o que a XP divulgou, como o início de 2020 em inflação subindo com juros em corte, a virada para juros em corte em maio de 2025 (aqui em 20/05; na XP, 07/05) e a entrada em inflação subindo com juros em alta em dezembro de 2026. Os episódios duram {r['dur_media']} dias na média; na XP, 164. É uma aproximação, não o modelo da XP.</li>
+<li><b>Calibração.</b> O desconto de 0,11 p.p., a banda de 0,3 p.p. e o IPCA valendo no dia 10 foram escolhidos para reproduzir uma lista publicada de episódios de inflação subindo com juros em corte, de 2008 a 2020, feita com o swap de 360 dias: os dias nesse regime aqui e na lista coincidem em 74%, e a virada para juros em corte de maio de 2025 cai aqui em 08/05, um dia depois da lista. Foram testadas médias móveis do spread e outras regras de inflação, que não melhoraram o ajuste. Os episódios duram {r['dur_media']} dias na média.</li>
 <li><b>Ano a ano.</b> Retorno nominal de cada classe no ano civil, do último pregão do ano anterior ao último do ano; o IPCA do ano como referência; o regime do ano é o que vigorou em mais pregões.</li>
 </ol>
 <h3>Camada 2: sentimento</h3>
@@ -932,14 +936,14 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <h3>Camada 3: empresa</h3>
 <ol>
 <li><b>Universo.</b> Só empresas com ações negociadas na B3: o CNPJ é ligado ao código de negociação pelo formulário cadastral da CVM (FCA), e a ação precisa ter negócio no COTAHIST nos últimos 21 pregões. Emissores de debêntures sem ações em bolsa, como subsidiárias e companhias fechadas, ficam de fora.</li>
-<li><b>Contabilidade.</b> M-Score de Beneish (alerta acima de {_n(emp["limiar"] if emp else -1.78, 2)}), accrual ratio e Z-Score de Altman, do painel de qualidade dos lucros (beneish.alissonprata.io).</li>
+<li><b>Contabilidade.</b> M-Score de Beneish (alerta acima de {_n(emp["limiar"] if emp else -1.78, 2)}), accrual ratio e Z-Score de Altman, do painel <a href="/qualidade/">Qualidade dos Lucros</a>.</li>
 <li><b>Bancos.</b> Sinais inspirados no CAMELS do painel de bancos (IF.data do Banco Central), para os conglomerados prudenciais dos segmentos S1 e S2: Basileia, capital principal, ativos problemáticos, inadimplência, cobertura, custo do risco, ROE, resultado não recorrente, liquidez e crédito sobre depósitos, no período contra o mesmo período do ano anterior, com o alerta e os sinais do painel. Bancos não emitem debêntures (captam por letra financeira e CDB), por isso não têm leitura de spread. Entram só os bancos com ações na B3; bancos públicos sem ações, cooperativas e bancos fechados ficam de fora. As financeiras com debêntures no Grafo que não são bancos aparecem só com o spread.</li>
 <li><b>Crédito.</b> Debêntures da própria empresa (mesma raiz de CNPJ) no Grafo de Crédito: spread sobre a curva, spread justo pelos pares de setor, prazo e indexador, desvio em pontos-base e em desvios-padrão, e variação do spread em 21 pregões. Leitura: desvio de até 1 desvio-padrão é "em linha com os pares"; variação acima de 15 pontos em 21 pregões é abertura, acima de 40 é abertura forte.</li>
 </ol>
 <h3>Limites</h3>
 <ul>
 <li>A amostra macro começa em 2005 porque o histórico de taxas do Tesouro Direto começa em 31/12/2004; o índice de sentimento começa dois anos depois do primeiro dado de 2003, por causa da janela do z-score. Os quadros reúnem poucos episódios cada, e um episódio longo pesa mais que vários curtos.</li>
-<li>O swap pré-DI de 360 dias deixou de ser publicado pelo Banco Central em setembro de 2019. De 2005 a 2019, o sinal de juros pela LTN concordou com o sinal pelo swap em 95% dos dias, sem banda. A taxa de recompra do Tesouro Direto inclui a margem do Tesouro; a banda absorve essa diferença.</li>
+<li>O swap pré-DI de 360 dias deixou de ser publicado pelo Banco Central em setembro de 2019. De 2005 a 2019, com o desconto de 0,11 p.p. e a mesma banda, o sinal de juros pela LTN concordou com o sinal pelo swap em 99% dos dias. A taxa de recompra do Tesouro Direto inclui a margem do Tesouro; o desconto tira essa diferença.</li>
 <li>O COTAHIST não ajusta proventos. Saltos de mais de 10 vezes num pregão (grupamentos da época da cotação por lote de mil) são ajustados pela razão exata; entre 1,8 e 10 vezes, só quando ficam a menos de 5% de 2, 3, 4, 5, 6, 8 ou 10. Dividendos não são ajustados.</li>
 <li>O índice de sentimento usa quatro dos seis componentes da especificação: fluxo estrangeiro e aluguel de ações ainda não entram.</li>
 <li>O Ibovespa é índice de preço e não inclui dividendos. Os regimes descrevem o ambiente, não o explicam: crises externas, eleições e choques de commodities aparecem dentro dos quadros sem distinção.</li>

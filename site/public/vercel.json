@@ -68,6 +68,60 @@
       ],
       "destination": "/en/",
       "permanent": false
+    },
+    {
+      "source": "/qualidade/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/qualidade/",
+      "permanent": false
+    },
+    {
+      "source": "/qualidade/",
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "lang"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": ".*pt.*"
+        }
+      ],
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language"
+        }
+      ],
+      "destination": "/en/qualidade/",
+      "permanent": false
+    },
+    {
+      "source": "/qualidade",
+      "destination": "/qualidade/",
+      "permanent": true
+    },
+    {
+      "source": "/en/qualidade",
+      "destination": "/en/qualidade/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/qualidade/:p(.*)",
+      "destination": "https://beneish.alissonprata.io/qualidade/:p"
+    },
+    {
+      "source": "/en/qualidade/:p(.*)",
+      "destination": "https://beneish.alissonprata.io/en/qualidade/:p"
     }
   ]
 }
