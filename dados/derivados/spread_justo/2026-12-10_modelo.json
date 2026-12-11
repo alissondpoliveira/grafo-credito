@@ -1,199 +1,199 @@
 {
  "data_referencia": "2026-12-10",
- "n": 525,
- "r2": 0.3752110353895778,
- "dp_residuos_bps": 72.04972845166044,
+ "n": 528,
+ "r2": 0.37383199360436614,
+ "dp_residuos_bps": 72.0481154832257,
  "especificacao": "provisória, a validar",
  "coeficientes": [
   {
    "variavel": "constante",
    "descricao": "Constante (transmissão)",
-   "coef": 242.65092736284245,
-   "erro_padrao_hc1": 37.078831312133374,
+   "coef": 243.27159537067246,
+   "erro_padrao_hc1": 36.932462610043416,
    "vif": null
   },
   {
    "variavel": "duration_mod",
    "descricao": "Duration modificada (anos)",
-   "coef": 16.09788021930728,
-   "erro_padrao_hc1": 2.0938981314806293,
-   "vif": 1.234585183142345
+   "coef": 16.11329435402018,
+   "erro_padrao_hc1": 2.0932237099062188,
+   "vif": 1.2362441758035447
   },
   {
    "variavel": "garantia_real",
    "descricao": "Garantia real (1 = sim)",
-   "coef": 26.362059171425834,
-   "erro_padrao_hc1": 12.079357305843896,
-   "vif": 1.3353512412361386
+   "coef": 25.461700810250363,
+   "erro_padrao_hc1": 12.021985232236833,
+   "vif": 1.3401426844417588
   },
   {
    "variavel": "controle_documentado",
    "descricao": "Controlador declarado na CVM (1 = sim)",
-   "coef": -2.6966883888503173,
-   "erro_padrao_hc1": 9.274296429563831,
-   "vif": 1.5778174200698214
+   "coef": -2.166661201230559,
+   "erro_padrao_hc1": 9.219377887603109,
+   "vif": 1.5773701268524325
   },
   {
    "variavel": "ln_volume",
    "descricao": "ln(volume emitido, R$ milhões)",
-   "coef": -7.799128584356638,
-   "erro_padrao_hc1": 5.755186487283329,
-   "vif": 1.9030643124538225
+   "coef": -8.015101376005676,
+   "erro_padrao_hc1": 5.726015185849568,
+   "vif": 1.9003164376862454
   },
   {
    "variavel": "liquidez",
    "descricao": "Dias com negócio nos últimos 180 dias (%)",
-   "coef": 0.2759717730579816,
-   "erro_padrao_hc1": 0.16824140070423832,
-   "vif": 1.7455907507029274
+   "coef": 0.288144854949871,
+   "erro_padrao_hc1": 0.16778672959183247,
+   "vif": 1.744246035736557
   },
   {
    "variavel": "tail",
    "descricao": "Folga até o fim da concessão (anos; só transmissão)",
-   "coef": -0.8034804455787076,
-   "erro_padrao_hc1": 1.4133513801092006,
-   "vif": 4.326264935164898
+   "coef": -0.8354217908001909,
+   "erro_padrao_hc1": 1.4154349545983727,
+   "vif": 4.3699731888271796
   },
   {
    "variavel": "seg_aeroportos",
    "descricao": "Segmento: aeroportos (vs transmissão)",
-   "coef": 85.06841158856655,
-   "erro_padrao_hc1": 34.56475898009008,
-   "vif": 1.2739553943815016
+   "coef": 86.0589211969751,
+   "erro_padrao_hc1": 34.47611404644741,
+   "vif": 1.273621156159634
   },
   {
    "variavel": "seg_agro_acucar_etanol",
    "descricao": "Segmento: agro acucar etanol (vs transmissão)",
-   "coef": 120.65738365556447,
-   "erro_padrao_hc1": 34.03737975987568,
-   "vif": 2.0636801295710256
+   "coef": 120.28694091836829,
+   "erro_padrao_hc1": 33.98937146863603,
+   "vif": 2.0623745273784975
   },
   {
    "variavel": "seg_distribuicao",
    "descricao": "Segmento: distribuicao (vs transmissão)",
-   "coef": 37.24032113716039,
-   "erro_padrao_hc1": 23.674832420238598,
-   "vif": 7.469769613134751
+   "coef": 36.57622114552615,
+   "erro_padrao_hc1": 23.66657625811822,
+   "vif": 7.476289051691367
   },
   {
    "variavel": "seg_distribuicao_gas",
    "descricao": "Segmento: distribuicao gas (vs transmissão)",
-   "coef": -10.916393810106948,
-   "erro_padrao_hc1": 23.39537041540411,
-   "vif": 1.6655023484287383
+   "coef": -11.553233493842747,
+   "erro_padrao_hc1": 23.3764004915541,
+   "vif": 1.664809542831424
   },
   {
    "variavel": "seg_energia_diversificada",
    "descricao": "Segmento: energia diversificada (vs transmissão)",
-   "coef": 168.55827976395193,
-   "erro_padrao_hc1": 26.86289417112757,
-   "vif": 1.9194703477430721
+   "coef": 168.28390674853273,
+   "erro_padrao_hc1": 26.837609068399335,
+   "vif": 1.917866599027231
   },
   {
    "variavel": "seg_ferrovias",
    "descricao": "Segmento: ferrovias (vs transmissão)",
-   "coef": 56.97169110912353,
-   "erro_padrao_hc1": 25.65914251873915,
-   "vif": 2.954927647807592
+   "coef": 56.237328578503494,
+   "erro_padrao_hc1": 25.64460346925694,
+   "vif": 2.953536208633698
   },
   {
    "variavel": "seg_geracao",
    "descricao": "Segmento: geracao (vs transmissão)",
-   "coef": 64.34174677144554,
-   "erro_padrao_hc1": 23.85287332919984,
-   "vif": 4.88935371687505
+   "coef": 63.099844047451185,
+   "erro_padrao_hc1": 23.77595301153564,
+   "vif": 4.929177445889158
   },
   {
    "variavel": "seg_integrada_gt",
    "descricao": "Segmento: integrada gt (vs transmissão)",
-   "coef": 20.54768175201081,
-   "erro_padrao_hc1": 23.840287442538642,
-   "vif": 2.489122108821257
+   "coef": 20.123366023413826,
+   "erro_padrao_hc1": 23.817326389183794,
+   "vif": 2.487124335917741
   },
   {
    "variavel": "seg_locacao",
    "descricao": "Segmento: locacao (vs transmissão)",
-   "coef": -88.26209668243575,
-   "erro_padrao_hc1": 25.13439815239773,
-   "vif": 1.2950851754083896
+   "coef": -88.65199575322468,
+   "erro_padrao_hc1": 25.057166288162517,
+   "vif": 1.2939910073285368
   },
   {
    "variavel": "seg_mineracao_siderurgia",
    "descricao": "Segmento: mineracao siderurgia (vs transmissão)",
-   "coef": -94.06052407926637,
-   "erro_padrao_hc1": 23.620225167149645,
-   "vif": 1.449252758452124
+   "coef": -94.3229314578819,
+   "erro_padrao_hc1": 23.56074378854495,
+   "vif": 1.4480199386136752
   },
   {
    "variavel": "seg_mobilidade_urbana",
    "descricao": "Segmento: mobilidade urbana (vs transmissão)",
-   "coef": 62.715155139680284,
-   "erro_padrao_hc1": 33.62629624022273,
-   "vif": 1.424553585112914
+   "coef": 62.399493092837346,
+   "erro_padrao_hc1": 33.82292882151732,
+   "vif": 1.4241988777518086
   },
   {
    "variavel": "seg_oleo_gas",
    "descricao": "Segmento: oleo gas (vs transmissão)",
-   "coef": 8.108838404163647,
-   "erro_padrao_hc1": 34.821102044636135,
-   "vif": 1.8815391861196251
+   "coef": 7.544430864383145,
+   "erro_padrao_hc1": 34.856892330807334,
+   "vif": 1.88030341827088
   },
   {
    "variavel": "seg_outros",
    "descricao": "Segmento: outros (vs transmissão)",
-   "coef": 83.10747394961503,
-   "erro_padrao_hc1": 42.30886600090303,
-   "vif": 1.4446466617653893
+   "coef": 82.73549845841913,
+   "erro_padrao_hc1": 42.37078419177235,
+   "vif": 1.4440412355408019
   },
   {
    "variavel": "seg_outros_corporativo",
    "descricao": "Segmento: outros corporativo (vs transmissão)",
-   "coef": 44.47883098832668,
-   "erro_padrao_hc1": 25.13419375016131,
-   "vif": 2.411901153387954
+   "coef": 44.662032410933996,
+   "erro_padrao_hc1": 25.065525669688586,
+   "vif": 2.4093574071070747
   },
   {
    "variavel": "seg_portos",
    "descricao": "Segmento: portos (vs transmissão)",
-   "coef": 5.574430371836547,
-   "erro_padrao_hc1": 26.4145560183286,
-   "vif": 1.4315806584132262
+   "coef": 5.367128360073863,
+   "erro_padrao_hc1": 26.474709011241842,
+   "vif": 1.431028130989436
   },
   {
    "variavel": "seg_rodovias",
    "descricao": "Segmento: rodovias (vs transmissão)",
-   "coef": 134.82766742314524,
-   "erro_padrao_hc1": 26.399603864877538,
-   "vif": 3.545634941492459
+   "coef": 134.7482116782192,
+   "erro_padrao_hc1": 26.386858310862614,
+   "vif": 3.545636673081432
   },
   {
    "variavel": "seg_saneamento",
    "descricao": "Segmento: saneamento (vs transmissão)",
-   "coef": 47.1096651202783,
-   "erro_padrao_hc1": 30.812788692869482,
-   "vif": 3.0813455916311105
+   "coef": 46.883156684233334,
+   "erro_padrao_hc1": 30.77205328785071,
+   "vif": 3.0785205020246202
   },
   {
    "variavel": "seg_telecom",
    "descricao": "Segmento: telecom (vs transmissão)",
-   "coef": 41.76324715275831,
-   "erro_padrao_hc1": 37.35090193786718,
-   "vif": 1.968085044318157
+   "coef": 48.15742162708075,
+   "erro_padrao_hc1": 36.35141829066426,
+   "vif": 2.029040361720177
   }
  ],
  "isencao": {
-  "coef_bps": -20.402726822904842,
-  "erro_padrao_hc1": 21.65406925080911,
-  "r2": 0.3696461545041885,
+  "coef_bps": -21.053905685297476,
+  "erro_padrao_hc1": 21.670025758071137,
+  "r2": 0.36772927580058357,
   "n_tributadas": 10,
-  "n_isentas": 515,
+  "n_isentas": 518,
   "leitura": "negativo = o mercado paga menos spread pela isenção; compare com o gross-up de 15% aplicado"
  },
  "high_yield": {
   "corte_ipca_bps": 300.0,
   "corte_di_bps": 300.0,
   "janela_evento_dias": 365,
-  "n_series": 170
+  "n_series": 171
  },
  "di": {
   "n": 539,

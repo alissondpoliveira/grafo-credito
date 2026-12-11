@@ -311,7 +311,7 @@ ITSA18,ITAUSA S/A,ITAUSA S/A,corporativo,financeiro,CVM (CNPJ),Emp. Adm. Part. -
 JHSFA1,JHSF PARTICIPAÇÕES S/A,JHSF PARTICIPACOES S/A,corporativo,outros_corporativo,CVM (CNPJ),"Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração"
 JHSFA3,JHSF PARTICIPAÇÕES S/A,JHSF PARTICIPACOES S/A,corporativo,outros_corporativo,CVM (CNPJ),"Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração"
 JSLGA5,JSL S/A,JSL S.A,transporte,logistica,CVM (CNPJ),Serviços Transporte e Logística
-JSMLA5,SIMPAR S.A.,SIMPAR S.A.,transporte,logistica,CVM (CNPJ),Serviços Transporte e Logística
+JSMLA5,SIMPAR S.A.,JSL S.A,transporte,logistica,CVM (CNPJ),Serviços Transporte e Logística
 LCAMC2,COMPANHIA DE LOCAÇÃO DAS AMÉRICAS,LOCALIZA RENT A CAR S/A,transporte,locacao,CVM (CNPJ),Serviços Transporte e Logística
 LETS18,LETS RENT A CAR S/A,LETS RENT A CAR S/A,transporte,locacao,CVM (CNPJ),Serviços Transporte e Logística
 LMTP26,LM TRANSPORTES INTERESTADUAIS SERVIÇOS E COMÉRCIOS S.A.,LM TRANSPORTES INTERESTADUAIS SERVICOS E COMERCIO S.A.,transporte,logistica,CVM (CNPJ),Emp. Adm. Part. - Serviços Transporte e Logística
@@ -587,7 +587,7 @@ AGEO15,AGEO TERMINAIS E ARMAZENS GERAIS S/A,AGEO TERMINAIS E ARMAZENS GERAIS S/A
 AGIZ11,AGUAS DA IMPERATRIZ S.A.,AGUAS DA IMPERATRIZ S.A.,saneamento_gas,saneamento,nome do emissor,
 AHGD13,ATHON GERACAO DISTRIBUIDA S/A,ATHON GERACAO DISTRIBUIDA S/A,energia,geracao,nome do emissor,
 ALAR14,TRIPLE PLAY BRASIL PARTICIPACOES S.A.,ALARES INTERNET PARTICIPACOES S/A,corporativo,telecom,CVM (CNPJ),Emp. Adm. Part. - Telecomunicações
-ALGAB1,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,corporativo,telecom,CVM (CNPJ),Telecomunicações
+ALGAB1,ALGAR TELECOM S/A,,corporativo,telecom,CVM (nome),Telecomunicações
 ALGAC2,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,corporativo,telecom,CVM (CNPJ),Telecomunicações
 ALGE16,ALIANCA GERACAO DE ENERGIA S.A,ALIANCA GERACAO DE ENERGIA S/A,energia,geracao,nome do emissor,
 ALGTA4,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,corporativo,telecom,CVM (CNPJ),Telecomunicações
@@ -985,7 +985,7 @@ JALL14,JALLES MACHADO S.A.,JALLES MACHADO S.A.,corporativo,agro_acucar_etanol,CV
 JALL15,JALLES MACHADO S.A.,JALLES MACHADO S.A.,corporativo,agro_acucar_etanol,CVM (CNPJ),"Agricultura (Açúcar, Álcool e Cana)"
 JALL21,JALLES MACHADO S.A.,JALLES MACHADO S.A.,corporativo,agro_acucar_etanol,CVM (CNPJ),"Agricultura (Açúcar, Álcool e Cana)"
 JALL24,JALLES MACHADO S.A.,JALLES MACHADO S.A.,corporativo,agro_acucar_etanol,CVM (CNPJ),"Agricultura (Açúcar, Álcool e Cana)"
-JSMLB5,SIMPAR S.A.,SIMPAR S.A.,transporte,logistica,CVM (CNPJ),Serviços Transporte e Logística
+JSMLB5,SIMPAR S.A.,JSL S.A,transporte,logistica,CVM (CNPJ),Serviços Transporte e Logística
 JTEE11,JANAUBA TRANSMISSORA DE ENERGIA ELETRICA  S/A,JANAUBA TRANSMISSORA DE ENERGIA ELETRICA S.A.,energia,transmissao,nome do emissor,
 JTEE12,JANAUBA TRANSMISSORA DE ENERGIA ELETRICA  S/A,JANAUBA TRANSMISSORA DE ENERGIA ELETRICA S.A.,energia,transmissao,nome do emissor,
 KLBNA5,KLABIN S/A,KLABIN S/A,corporativo,papel_celulose,CVM (CNPJ),Papel e Celulose
