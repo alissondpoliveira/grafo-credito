@@ -442,7 +442,7 @@ def traduzir_js(js: str, mem: Memoria) -> str:
 MARCADOR_IDIOMA = "<!--idioma-->"
 CSS_IDIOMA = (".idioma{position:fixed;top:12px;right:14px;z-index:60;font:600 .75rem/1 Inter,system-ui,sans-serif;letter-spacing:.04em;"
               "padding:6px 9px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink-2);text-decoration:none}"
-              ".idioma:hover{color:var(--accent);border-color:var(--accent)}.barra-acoes .idioma,.nav .idioma{position:static;margin-left:.9rem}")
+              ".idioma:hover{color:var(--accent);border-color:var(--accent)}")
 
 # Valores que vêm dos dados (segmento, garantia, nível de alerta...) são trocados na tela, depois que o JavaScript
 # os escreve: o nó de texto inteiro tem de ser igual ao valor. Opção sem value guarda o original no value, para os

@@ -1,32 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR" data-estilo="terminal">
 <head>
 <meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tema')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Credit Graph</title>
 <meta name="description" content="Credit Graph: control, risk groups, and spread deviation of energy transmission debentures.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c5cab'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
 <link rel="alternate" hreflang="pt-BR" href="https://www.alissonprata.io/grafo-credito"><link rel="alternate" hreflang="en" href="https://www.alissonprata.io/en/grafo-credito"><link rel="alternate" hreflang="x-default" href="https://www.alissonprata.io/grafo-credito"><meta name="caminho" content="/grafo-credito">
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;
- --bg:#f7f6f3;--surface:#fcfcfb;--surface-2:#f0efec;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a65;--line:#e2e0da;--line-2:#d3d1ca;
- --accent:#1c5cab;--hull:rgba(82,81,78,.06);--hull-line:rgba(82,81,78,.28);--edge:#b5b3ab;
- --div-neg-2:#1c5cab;--div-neg-1:#86b6ef;--div-0:#d9d7d1;--div-pos-1:#f0a3a2;--div-pos-2:#c7302f;--doc-oficial:#4a3aa7;--doc-noticia:#eda100;--m-energia:#eda100;--m-infra:#4a3aa7;--m-commod:#008300;--m-consumo:#e87ba4;}
+:root{color-scheme:light;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+ --bg:#f7f4ee;--surface:#fffdf9;--surface-2:#efe9de;--ink:#1d1b17;--ink-2:#57524a;--ink-3:#6f695e;--line:#e4ddcf;--line-2:#d3c9b6;
+ --accent:#1f5592;--ouro:#8a6a2f;--alta:#2f7d55;--queda:#b8453a;--hull:rgba(87,82,74,.06);--hull-line:rgba(87,82,74,.28);--edge:#b9b0a0;
+ --div-neg-2:#1c5cab;--div-neg-1:#86b6ef;--div-0:#dcd5c8;--div-pos-1:#f0a3a2;--div-pos-2:#c7302f;--doc-oficial:#4a3aa7;--doc-noticia:#eda100;--m-energia:#eda100;--m-infra:#4a3aa7;--m-commod:#008300;--m-consumo:#e87ba4;}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;
- --bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;
- --accent:#6da7ec;--hull:rgba(195,194,183,.06);--hull-line:rgba(195,194,183,.25);--edge:#4d4c48;
- --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#4a4a46;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#008300;--m-consumo:#d55181;}}
+ --bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;
+ --accent:#6aaee8;--ouro:#d4af37;--alta:#3fb68b;--queda:#ef6f6c;--hull:rgba(169,188,207,.06);--hull-line:rgba(169,188,207,.25);--edge:#3b5470;
+ --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#2e4560;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#2fa84f;--m-consumo:#d55181;}}
 :root[data-theme="dark"]{color-scheme:dark;
- --bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;
- --accent:#6da7ec;--hull:rgba(195,194,183,.06);--hull-line:rgba(195,194,183,.25);--edge:#4d4c48;
- --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#4a4a46;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#008300;--m-consumo:#d55181;}
+ --bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;
+ --accent:#6aaee8;--ouro:#d4af37;--alta:#3fb68b;--queda:#ef6f6c;--hull:rgba(169,188,207,.06);--hull-line:rgba(169,188,207,.25);--edge:#3b5470;
+ --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#2e4560;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#2fa84f;--m-consumo:#d55181;}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
-.estreito{max-width:640px;padding-top:72px}
-.home{max-width:880px;padding-top:72px}
+.estreito{max-width:640px;padding-top:48px}
+.home{max-width:880px;padding-top:48px}
+/* ---------- cabeçalho e rodapé únicos (etapa 1 do novo layout, 11/12/2026) ---------- */
+.site-topo{background:var(--bg);border-bottom:1px solid var(--line)}
+.site-in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:22px}
+.site-marca{font-family:Newsreader,Georgia,serif;font-size:1.3rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;flex:none}
+.site-topo nav.site-menu{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:2px;padding:0;margin:0;border:0;font-size:.875rem;overflow-x:auto;scrollbar-width:none}
+.site-topo .site-menu a{margin:0;padding:6px 10px;color:var(--ink-2);font-weight:500;text-decoration:none;white-space:nowrap}
+.site-topo .site-menu a:hover{color:var(--ink)}.site-topo .site-menu a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ouro)}
+.site-acoes{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none}.site-acoes .idioma{position:static}
+.site-tema{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);padding:0;font-size:.9rem}
+footer.site-rodape{margin-top:72px;padding:0;border-top:1px solid var(--line);font-size:.8125rem;color:var(--ink-3)}
+.site-rodape .site-in{display:grid;grid-template-columns:auto 1fr;gap:6px 32px;padding:24px 16px 40px;align-items:start}
+.site-rodape .site-marca{font-size:1.1rem}.site-rodape p{margin:0}.site-rodape .links{justify-self:end}.site-rodape .links a{margin:0 0 0 1.25rem}
+.site-rodape .aviso{grid-column:1/-1;max-width:720px}
+[data-estilo="terminal"] :is(.tile b,.stats dd,.res b,.tile-valor,.usd-num .v,.grande,.gauge-leitura .v){font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
+.kicker{color:var(--ouro)}
+@media (max-width:700px){.site-in{flex-wrap:wrap;gap:4px 12px;padding:10px 12px}.site-topo nav.site-menu{order:3;flex:1 1 100%;margin:0 -10px}.site-rodape .site-in{grid-template-columns:1fr}.site-rodape .links{justify-self:start}.site-rodape .links a{margin:0 1.1rem 0 0}}
 .topo-home .dek{font-size:1.15rem;max-width:680px}
 .cred{font-size:.875rem;color:var(--ink-3);margin-top:.2rem}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:14px}
@@ -44,7 +61,6 @@ main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
 .notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px;margin-top:10px}
 .notas h3{font-size:.95rem;margin:0 0 .3rem}.notas p{color:var(--ink-2);font-size:.92rem;margin:0}
 .bio{color:var(--ink-2);max-width:680px}
-.rodape-home{margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
 h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em}
 h1{font-size:2.6rem;line-height:1.1;margin:.25rem 0 .75rem}
 h2{font-size:1.45rem;margin:0 0 .35rem}
@@ -153,8 +169,6 @@ footer{margin-top:56px;font-size:.8125rem;color:var(--ink-3);border-top:1px soli
 .barra #busca{padding:.5rem 2.2rem .5rem 2.2rem;font-size:.9375rem;border-radius:9px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a8984' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E") no-repeat 10px 50%}
 .atalho,kbd{font:600 .75rem Inter,system-ui,sans-serif;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:0 .35rem;color:var(--ink-3);background:var(--surface)}
 .atalho{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
-.barra-acoes{margin-left:auto;display:flex;gap:10px;align-items:center;flex:none}
-.link-sobre{font-size:.875rem;color:var(--ink-2);text-decoration:none}.link-sobre:hover{color:var(--ink)}
 .icone{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);padding:0;font-size:.9375rem;color:var(--ink-2);text-decoration:none;flex:none}
 .icone:hover{color:var(--ink);border-color:var(--ink-3)}
 .abas{max-width:1240px;margin:0 auto;padding:0 10px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -312,7 +326,7 @@ body.gaveta-aberta .gaveta{transform:none}
  .gav-cab h2{font-size:1.35rem}
  .tabela{max-height:none}
 }
-.idioma{position:fixed;top:12px;right:14px;z-index:60;font:600 .75rem/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:6px 9px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink-2);text-decoration:none}.idioma:hover{color:var(--accent);border-color:var(--accent)}.barra-acoes .idioma,.nav .idioma{position:static;margin-left:.9rem}</style>
+.idioma{position:fixed;top:12px;right:14px;z-index:60;font:600 .75rem/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:6px 9px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink-2);text-decoration:none}.idioma:hover{color:var(--accent);border-color:var(--accent)}</style>
 <script>window.TRD={"Adimplente": "Performing", "Aeroportos": "Airports", "Agro, açúcar e etanol": "Agriculture, sugar, and ethanol", "Alimentos e bebidas": "Food and beverages", "Amortização": "Amortization", "Comercialização": "Commercialization", "Créditos": "Credits", "Distribuição": "Distribution", "Distribuição de gás": "Gas distribution", "Educação": "Education", "Em atraso": "Past due", "Ferrovias": "Railroads", "Financeiro": "Financial", "Flutuante": "Floating", "Geração": "Generation", "Holdings de energia": "Energy holdings", "Imobiliário e construção": "Real estate and construction", "Indústria": "Industry", "Integradas G+T": "Integrated G+T", "Juros": "Interest", "Locação de veículos": "Vehicle rental", "Logística": "Logistics", "Mezanino": "Mezzanine", "Mineração e siderurgia": "Mining and steel", "Mobilidade urbana": "Urban mobility", "Outros corporativos": "Other corporates", "Papel e celulose": "Pulp and paper", "Portos": "Ports", "Prêmio": "Premium", "Quirografária": "Unsecured", "Química": "Chemicals", "Resgate Total Antecipado": "Early Total Redemption", "Rodovias": "Highways", "Saneamento": "Sanitation", "Saúde": "Healthcare", "Serviços ambientais": "Environmental services", "Serviços e lazer": "Services and leisure", "Subordinada": "Subordinated", "Sênior": "Senior", "Tecnologia e mídia": "Technology and media", "Telecomunicações": "Telecommunications", "Transmissão": "Transmission", "Título de Dívida": "Debt Security", "Varejo": "Retail", "Vencimento": "Maturity", "Z-spread de mercado 302 bps": "Market Z-spread 302 bps", "Z-spread de mercado 303 bps": "Market Z-spread 303 bps", "Z-spread de mercado 310 bps": "Market Z-spread 310 bps", "Z-spread de mercado 318 bps": "Market Z-spread 318 bps", "Z-spread de mercado 324 bps": "Market Z-spread 324 bps", "Z-spread de mercado 326 bps": "Market Z-spread 326 bps", "Z-spread de mercado 340 bps": "Market Z-spread 340 bps", "Z-spread de mercado 393 bps": "Market Z-spread 393 bps", "Z-spread de mercado 395 bps": "Market Z-spread 395 bps", "Z-spread de mercado 407 bps": "Market Z-spread 407 bps", "Z-spread de mercado 410 bps": "Market Z-spread 410 bps", "Z-spread de mercado 421 bps": "Market Z-spread 421 bps", "Z-spread de mercado 423 bps": "Market Z-spread 423 bps", "Z-spread de mercado 439 bps": "Market Z-spread 439 bps", "Z-spread de mercado 460 bps": "Market Z-spread 460 bps", "Z-spread de mercado 481 bps": "Market Z-spread 481 bps", "Z-spread de mercado 492 bps": "Market Z-spread 492 bps", "Z-spread de mercado 506 bps": "Market Z-spread 506 bps", "Z-spread de mercado 507 bps": "Market Z-spread 507 bps", "Z-spread de mercado 517 bps": "Market Z-spread 517 bps", "Z-spread de mercado 518 bps": "Market Z-spread 518 bps", "Z-spread de mercado 524 bps": "Market Z-spread 524 bps", "Z-spread de mercado 541 bps": "Market Z-spread 541 bps", "Z-spread de mercado 547 bps": "Market Z-spread 547 bps", "Z-spread de mercado 570 bps": "Market Z-spread 570 bps", "Z-spread de mercado 577 bps": "Market Z-spread 577 bps", "Z-spread de mercado 611 bps": "Market Z-spread 611 bps", "Z-spread de mercado 614 bps": "Market Z-spread 614 bps", "Z-spread de mercado 626 bps": "Market Z-spread 626 bps", "Z-spread de mercado 643 bps": "Market Z-spread 643 bps", "Z-spread de mercado 676 bps": "Market Z-spread 676 bps", "Z-spread de mercado 693 bps": "Market Z-spread 693 bps", "Z-spread de mercado 713 bps": "Market Z-spread 713 bps", "Z-spread de mercado 715 bps": "Market Z-spread 715 bps", "Z-spread de mercado 718 bps": "Market Z-spread 718 bps", "Z-spread de mercado 719 bps": "Market Z-spread 719 bps", "Z-spread de mercado 754 bps": "Market Z-spread 754 bps", "Z-spread de mercado 758 bps": "Market Z-spread 758 bps", "Z-spread de mercado 771 bps": "Market Z-spread 771 bps", "Z-spread de mercado 780 bps": "Market Z-spread 780 bps", "Z-spread de mercado 794 bps": "Market Z-spread 794 bps", "Z-spread de mercado 798 bps": "Market Z-spread 798 bps", "Z-spread de mercado 804 bps": "Market Z-spread 804 bps", "Z-spread de mercado 808 bps": "Market Z-spread 808 bps", "Z-spread de mercado 815 bps": "Market Z-spread 815 bps", "Z-spread de mercado 819 bps": "Market Z-spread 819 bps", "Z-spread de mercado 864 bps": "Market Z-spread 864 bps", "Z-spread de mercado 938 bps": "Market Z-spread 938 bps", "Z-spread de mercado 946 bps": "Market Z-spread 946 bps", "Z-spread de mercado 959 bps": "Market Z-spread 959 bps", "Z-spread de mercado 976 bps": "Market Z-spread 976 bps", "a cada 5 meses": "every 5 months", "anual": "annual", "evento de crédito negativo: 2026-03-11: Pedido de recuperação extrajudicial da Raízen": "negative credit event: 2026-03-11: Raízen files for out-of-court reorganization", "evento de crédito negativo: 2026-03-11: Recuperação extrajudicial da Raízen pode afetar outras empre": "negative credit event: 2026-03-11: Raízen's out-of-court reorganization may affect other compan", "evento de crédito negativo: 2026-03-19: Compass tem rating rebaixado antes de IPO": "negative credit event: 2026-03-19: Compass has rating downgraded ahead of IPO", "evento de crédito negativo: 2026-04-02: Suzano ativa gatilho de juros maiores após não bater meta cl": "negative credit event: 2026-04-02: Suzano activates higher interest rate trigger after missing clim", "evento de crédito negativo: 2026-04-27: Cemig (CMIG4) anuncia repactuação de R$ 14,2 mi em UBP": "negative credit event: 2026-04-27: Cemig (CMIG4) announces repactuation of R$ 14.2 million in UBP", "evento de crédito negativo: 2026-05-04: Rating da Energisa: entenda os motivos do corte da nota": "negative credit event: 2026-05-04: Energisa Rating: understand the reasons for the downgrade", "evento de crédito negativo: 2026-05-12: Comunicado acerca de pedido judicial": "negative credit event: 2026-05-12: Notice regarding court filing", "evento de crédito negativo: 2026-06-05: A reestruturação de R$ 4,57 bilhões do GPA avança rumo à sua": "negative credit event: 2026-06-05: GPA's R$ 4.57 billion restructuring advances toward its", "evento de crédito negativo: 2026-09-09: Extensão Waiver B3": "negative credit event: 2026-09-09: B3 Waiver Extension", "incorporacao de juros": "interest incorporation", "mensal": "monthly", "semestral": "semiannual", "spread sobre CDI 1011 bps": "spread over CDI 1011 bps", "spread sobre CDI 310 bps": "spread over CDI 310 bps", "spread sobre CDI 312 bps": "spread over CDI 312 bps", "spread sobre CDI 317 bps": "spread over CDI 317 bps", "spread sobre CDI 322 bps": "spread over CDI 322 bps", "spread sobre CDI 326 bps": "spread over CDI 326 bps", "spread sobre CDI 331 bps": "spread over CDI 331 bps", "spread sobre CDI 339 bps": "spread over CDI 339 bps", "spread sobre CDI 342 bps": "spread over CDI 342 bps", "spread sobre CDI 346 bps": "spread over CDI 346 bps", "spread sobre CDI 351 bps": "spread over CDI 351 bps", "spread sobre CDI 356 bps": "spread over CDI 356 bps", "spread sobre CDI 375 bps": "spread over CDI 375 bps", "spread sobre CDI 392 bps": "spread over CDI 392 bps", "spread sobre CDI 398 bps": "spread over CDI 398 bps", "spread sobre CDI 414 bps": "spread over CDI 414 bps", "spread sobre CDI 431 bps": "spread over CDI 431 bps", "spread sobre CDI 438 bps": "spread over CDI 438 bps", "spread sobre CDI 450 bps": "spread over CDI 450 bps", "spread sobre CDI 453 bps": "spread over CDI 453 bps", "spread sobre CDI 458 bps": "spread over CDI 458 bps", "spread sobre CDI 467 bps": "spread over CDI 467 bps", "spread sobre CDI 476 bps": "spread over CDI 476 bps", "spread sobre CDI 483 bps": "spread over CDI 483 bps", "spread sobre CDI 496 bps": "spread over CDI 496 bps", "spread sobre CDI 571 bps": "spread over CDI 571 bps", "spread sobre CDI 577 bps": "spread over CDI 577 bps", "spread sobre CDI 579 bps": "spread over CDI 579 bps", "spread sobre CDI 595 bps": "spread over CDI 595 bps", "spread sobre CDI 634 bps": "spread over CDI 634 bps", "spread sobre CDI 650 bps": "spread over CDI 650 bps", "spread sobre CDI 664 bps": "spread over CDI 664 bps", "spread sobre CDI 680 bps": "spread over CDI 680 bps", "spread sobre CDI 699 bps": "spread over CDI 699 bps", "spread sobre CDI 737 bps": "spread over CDI 737 bps", "spread sobre CDI 911 bps": "spread over CDI 911 bps", "spread sobre CDI 930 bps": "spread over CDI 930 bps", "spread sobre CDI 979 bps": "spread over CDI 979 bps", "trimestral": "quarterly", "Óleo, gás e combustíveis": "Oil, gas and fuels"};(function(){const M=window.TRD;const k=s=>s.trim();
 function tr(n){const t=n.nodeValue,v=M[k(t)];if(v===undefined)return;const p=n.parentNode;
 if(p&&p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',k(t));n.nodeValue=t.replace(k(t),v);}
@@ -322,14 +336,13 @@ new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')tr(m.target)
 document.addEventListener('DOMContentLoaded',()=>anda(document.body));})();</script></head>
 <body>
 
-<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <a class="pular" href="#conteudo">Skip to content</a>
+<header class="site-topo"><div class="site-in"><a class="site-marca" href="/en/">Alisson Prata</a><nav class="site-menu" aria-label="Sections"><a href="/en/artigos">Articles</a><a href="/en/grafo-credito" aria-current="page">Credit Graph</a><a href="/en/calculadora">Calculator</a><a href="/en/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Market</a></nav><div class="site-acoes"><button id="tema" class="site-tema" type="button" aria-label="Toggle light or dark theme" title="Light or dark theme">◐</button><script>document.getElementById('tema').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme)}catch(e){}})</script><a class="idioma" data-i18n-skip data-idioma href="/grafo-credito" hreflang="pt-BR" lang="pt-BR" onclick="document.cookie='lang=pt;path=/;max-age=31536000;SameSite=Lax';this.href=this.getAttribute('href')+location.hash" title="Ver em português">PT</a></div></div></header>
 <header class="barra">
 <div class="barra-in">
-<a class="marca-site" href="#inicio" data-vista="inicio" title="Taxas ANBIMA do último dia útil coletado (qui. 10/12/2026); site atualizado em 11/12/2026 às 10:05 (horário de Brasília). Atualização automática todo dia útil à noite."><b>Grafo de Crédito</b><span>mercado de qui. 10/12/2026 · atualizado 11/12, 10:05 <em id="statusDados" class="status-dados">carregando…</em></span></a>
+<a class="marca-site" href="#inicio" data-vista="inicio" title="Taxas ANBIMA do último dia útil coletado (qui. 10/12/2026); site atualizado em 11/12/2026 às 14:30 (horário de Brasília). Atualização automática todo dia útil à noite."><b>Grafo de Crédito</b><span>mercado de qui. 10/12/2026 · atualizado 11/12, 14:30 <em id="statusDados" class="status-dados">carregando…</em></span></a>
 <div class="busca-caixa"><input id="busca" type="search" autocomplete="off" placeholder="Search for code, ISIN, company, or group" aria-label="Search for asset, issuer, or group"><kbd class="atalho" aria-hidden="true">/</kbd>
 <ul id="resultados" role="listbox"></ul></div>
-<div class="barra-acoes"><button id="tema" class="icone" aria-label="Toggle light or dark theme" title="Light or dark theme">◐</button><a class="link-sobre" href="https://mercado.alissonprata.io/">Markets</a><a class="link-sobre" href="/en/" style="margin-left:.9rem">About</a><a class="idioma" data-i18n-skip data-idioma href="/grafo-credito" hreflang="pt-BR" lang="pt-BR" onclick="document.cookie='lang=pt;path=/;max-age=31536000;SameSite=Lax';this.href=this.getAttribute('href')+location.hash" title="Ver em português">PT</a></div>
 </div>
 <nav class="abas" aria-label="Sections">
 <a href="#inicio" data-vista="inicio">Overview</a><a href="#mapa" data-vista="mapa">Map</a><a href="#valor" data-vista="valor">Relative value</a><a href="#ativos" data-vista="ativos">Assets</a><a href="#simulador" data-vista="simulador">Simulator</a><a href="#cri" data-vista="cri">CRI and CRA</a><a href="#metodo" data-vista="metodo">Method</a>
@@ -1737,8 +1750,9 @@ document.addEventListener('DOMContentLoaded',()=>anda(document.body));})();</scr
 </ul>
 </section>
 
-<footer><p class="atualizacao">Dados de mercado de qui. 10/12/2026. Site atualizado em 11/12/2026 às 10:05 (horário de Brasília); a coleta roda automaticamente todo dia útil à noite.</p>Sources: ANBIMA (debenture and government bond rates, ETTJ), SND/debentures.com.br (features and schedule), CVM (Formulário de Referência and IPE), trustees (indentures). Reference date Dec 10, 2026. The indicative rate is a fair price reference, not necessarily a closed trade. Research and educational content. Does not constitute investment advice.</footer>
+<footer><p class="atualizacao">Dados de mercado de qui. 10/12/2026. Site atualizado em 11/12/2026 às 14:30 (horário de Brasília); a coleta roda automaticamente todo dia útil à noite.</p>Sources: ANBIMA (debenture and government bond rates, ETTJ), SND/debentures.com.br (features and schedule), CVM (Formulário de Referência and IPE), trustees (indentures). Reference date Dec 10, 2026. The indicative rate is a fair price reference, not necessarily a closed trade. Research and educational content. Does not constitute investment advice.</footer>
 </main>
+<footer class="site-rodape"><div class="site-in"><a class="site-marca" href="/en/">Alisson Prata</a><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="https://alissonoliveiracfp.substack.com/">Subscribe on Substack</a><a href="https://www.linkedin.com/newsletters/financial-syntax-7449592226130874368/">Subscribe on LinkedIn</a></p><p class="aviso">Study content and personal opinion, with no institutional affiliation. Nothing here is investment advice.</p></div></footer>
 <div id="fundo" class="fundo"></div>
 <aside id="gaveta" class="gaveta" role="dialog" aria-labelledby="gavTitulo" hidden>
 <div class="gav-topo"><div id="gavCab" class="gav-cab"></div><button id="gavFechar" class="icone" aria-label="Close the sheet" title="Close (Esc)">✕</button></div>
@@ -2412,11 +2426,7 @@ document.addEventListener('keydown', e => {
   else if (e.key==='/' && !digitando) { e.preventDefault(); document.getElementById('busca').focus(); }
 });
 
-// tema claro ou escuro escolhido pela pessoa (o padrão segue o sistema)
-document.getElementById('tema').onclick = () => {
-  const r = document.documentElement, escuro = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  r.dataset.theme = escuro ? 'light' : 'dark'; try { localStorage.setItem('tema', r.dataset.theme); } catch(e) {}
-};
+// tema claro ou escuro: botão do cabeçalho do site (topo())
 
 // vistos recentemente: ponto de retorno na visão geral
 const CHAVE_RECENTES = 'gc_recentes';

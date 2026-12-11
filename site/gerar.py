@@ -37,27 +37,44 @@ SUBSTACK = "https://alissonoliveiracfp.substack.com/"
 SUBSTACK_EN = "https://financialsyntax.substack.com/"
 SUBSTACK_PERFIL = "https://substack.com/@alissonoliveiracfp"
 
-FONTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">'
+FONTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">'
 
-# Tokens: superfícies e tintas neutras + par divergente azul/vermelho da paleta de referência (dataviz)
+# Tokens (11/12/2026, novo layout pedido pelo Alisson): o claro é o editorial (papel creme, serifa) e o escuro é o
+# terminal (azul-marinho). Páginas de leitura seguem o sistema; ferramentas abrem no terminal (pagina(estilo="terminal")),
+# com o botão de tema para voltar ao claro. Dourado, alta, queda e série têm o mesmo papel nos dois.
+_CLARO = """--bg:#f7f4ee;--surface:#fffdf9;--surface-2:#efe9de;--ink:#1d1b17;--ink-2:#57524a;--ink-3:#6f695e;--line:#e4ddcf;--line-2:#d3c9b6;
+ --accent:#1f5592;--ouro:#8a6a2f;--alta:#2f7d55;--queda:#b8453a;--hull:rgba(87,82,74,.06);--hull-line:rgba(87,82,74,.28);--edge:#b9b0a0;
+ --div-neg-2:#1c5cab;--div-neg-1:#86b6ef;--div-0:#dcd5c8;--div-pos-1:#f0a3a2;--div-pos-2:#c7302f;--doc-oficial:#4a3aa7;--doc-noticia:#eda100;--m-energia:#eda100;--m-infra:#4a3aa7;--m-commod:#008300;--m-consumo:#e87ba4;"""
+_ESCURO = """color-scheme:dark;
+ --bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;
+ --accent:#6aaee8;--ouro:#d4af37;--alta:#3fb68b;--queda:#ef6f6c;--hull:rgba(169,188,207,.06);--hull-line:rgba(169,188,207,.25);--edge:#3b5470;
+ --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#2e4560;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#2fa84f;--m-consumo:#d55181;"""
 CSS = """
-:root{color-scheme:light;
- --bg:#f7f6f3;--surface:#fcfcfb;--surface-2:#f0efec;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a65;--line:#e2e0da;--line-2:#d3d1ca;
- --accent:#1c5cab;--hull:rgba(82,81,78,.06);--hull-line:rgba(82,81,78,.28);--edge:#b5b3ab;
- --div-neg-2:#1c5cab;--div-neg-1:#86b6ef;--div-0:#d9d7d1;--div-pos-1:#f0a3a2;--div-pos-2:#c7302f;--doc-oficial:#4a3aa7;--doc-noticia:#eda100;--m-energia:#eda100;--m-infra:#4a3aa7;--m-commod:#008300;--m-consumo:#e87ba4;}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;
- --bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;
- --accent:#6da7ec;--hull:rgba(195,194,183,.06);--hull-line:rgba(195,194,183,.25);--edge:#4d4c48;
- --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#4a4a46;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#008300;--m-consumo:#d55181;}}
-:root[data-theme="dark"]{color-scheme:dark;
- --bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;
- --accent:#6da7ec;--hull:rgba(195,194,183,.06);--hull-line:rgba(195,194,183,.25);--edge:#4d4c48;
- --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#4a4a46;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#008300;--m-consumo:#d55181;}
+:root{color-scheme:light;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+ """ + _CLARO + """}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){""" + _ESCURO + """}}
+:root[data-theme="dark"]{""" + _ESCURO + """}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
-.estreito{max-width:640px;padding-top:72px}
-.home{max-width:880px;padding-top:72px}
+.estreito{max-width:640px;padding-top:48px}
+.home{max-width:880px;padding-top:48px}
+/* ---------- cabeçalho e rodapé únicos (etapa 1 do novo layout, 11/12/2026) ---------- */
+.site-topo{background:var(--bg);border-bottom:1px solid var(--line)}
+.site-in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:22px}
+.site-marca{font-family:Newsreader,Georgia,serif;font-size:1.3rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;flex:none}
+.site-topo nav.site-menu{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:2px;padding:0;margin:0;border:0;font-size:.875rem;overflow-x:auto;scrollbar-width:none}
+.site-topo .site-menu a{margin:0;padding:6px 10px;color:var(--ink-2);font-weight:500;text-decoration:none;white-space:nowrap}
+.site-topo .site-menu a:hover{color:var(--ink)}.site-topo .site-menu a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ouro)}
+.site-acoes{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none}.site-acoes .idioma{position:static}
+.site-tema{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);padding:0;font-size:.9rem}
+footer.site-rodape{margin-top:72px;padding:0;border-top:1px solid var(--line);font-size:.8125rem;color:var(--ink-3)}
+.site-rodape .site-in{display:grid;grid-template-columns:auto 1fr;gap:6px 32px;padding:24px 16px 40px;align-items:start}
+.site-rodape .site-marca{font-size:1.1rem}.site-rodape p{margin:0}.site-rodape .links{justify-self:end}.site-rodape .links a{margin:0 0 0 1.25rem}
+.site-rodape .aviso{grid-column:1/-1;max-width:720px}
+[data-estilo="terminal"] :is(.tile b,.stats dd,.res b,.tile-valor,.usd-num .v,.grande,.gauge-leitura .v){font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
+.kicker{color:var(--ouro)}
+@media (max-width:700px){.site-in{flex-wrap:wrap;gap:4px 12px;padding:10px 12px}.site-topo nav.site-menu{order:3;flex:1 1 100%;margin:0 -10px}.site-rodape .site-in{grid-template-columns:1fr}.site-rodape .links{justify-self:start}.site-rodape .links a{margin:0 1.1rem 0 0}}
 .topo-home .dek{font-size:1.15rem;max-width:680px}
 .cred{font-size:.875rem;color:var(--ink-3);margin-top:.2rem}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:14px}
@@ -75,7 +92,6 @@ main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
 .notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px;margin-top:10px}
 .notas h3{font-size:.95rem;margin:0 0 .3rem}.notas p{color:var(--ink-2);font-size:.92rem;margin:0}
 .bio{color:var(--ink-2);max-width:680px}
-.rodape-home{margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
 h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em}
 h1{font-size:2.6rem;line-height:1.1;margin:.25rem 0 .75rem}
 h2{font-size:1.45rem;margin:0 0 .35rem}
@@ -184,8 +200,6 @@ footer{margin-top:56px;font-size:.8125rem;color:var(--ink-3);border-top:1px soli
 .barra #busca{padding:.5rem 2.2rem .5rem 2.2rem;font-size:.9375rem;border-radius:9px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a8984' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E") no-repeat 10px 50%}
 .atalho,kbd{font:600 .75rem Inter,system-ui,sans-serif;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:0 .35rem;color:var(--ink-3);background:var(--surface)}
 .atalho{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
-.barra-acoes{margin-left:auto;display:flex;gap:10px;align-items:center;flex:none}
-.link-sobre{font-size:.875rem;color:var(--ink-2);text-decoration:none}.link-sobre:hover{color:var(--ink)}
 .icone{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);padding:0;font-size:.9375rem;color:var(--ink-2);text-decoration:none;flex:none}
 .icone:hover{color:var(--ink);border-color:var(--ink-3)}
 .abas{max-width:1240px;margin:0 auto;padding:0 10px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -355,16 +369,22 @@ def link_idioma() -> str:
     return i18n.MARCADOR_IDIOMA
 
 
-def pagina(titulo: str, descricao: str, corpo: str, head_extra: str = "", caminho: str | None = None, botao: bool = True) -> str:
-    """caminho: endereço da página sem o /en (ex.: "/artigos"); com ele, entram as versões alternativas por idioma."""
+def pagina(titulo: str, descricao: str, corpo: str, head_extra: str = "", caminho: str | None = None, botao: bool = False,
+           estilo: str = "editorial") -> str:
+    """caminho: endereço da página sem o /en (ex.: "/artigos"); com ele, entram as versões alternativas por idioma.
+    estilo: "editorial" segue o tema do sistema; "terminal" abre no escuro, salvo se a pessoa escolheu o claro.
+    botao: botão de idioma solto no canto (o padrão agora é o que vai dentro de topo())."""
+    tema = ("<script>try{document.documentElement.dataset.theme=localStorage.getItem('tema')||'dark'}"
+            "catch(e){document.documentElement.dataset.theme='dark'}</script>") if estilo == "terminal" else ""
     alternativas = ""
     if caminho is not None:
         alternativas = (f'<link rel="alternate" hreflang="pt-BR" href="{SITE}{caminho}"><link rel="alternate" hreflang="en" href="{SITE}/en{caminho}">'
                         f'<link rel="alternate" hreflang="x-default" href="{SITE}{caminho}"><meta name="caminho" content="{caminho}">')
     return f"""<!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-estilo="{estilo}">
 <head>
 <meta charset="utf-8">
+{tema}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(descricao)}">
@@ -466,7 +486,8 @@ def gerar_home() -> str:
     leg_b = '<p class="leg">Distribuição do M-Score; a linha marca o limiar de −1,78.</p>' if b and b["svg"] else ""
     recentes = "".join(f'<li><a href="/artigos/{a["slug"]}">{html.escape(a["titulo"])}</a></li>' for a in _artigos()[:3])
     recentes = f'<ul class="recentes" data-i18n-skip>{recentes}</ul>' if recentes else ""
-    corpo = f"""<main class="home">
+    corpo = f"""{topo()}
+<main class="home">
 <header class="topo-home">
 <div class="kicker">Crédito privado · qualidade contábil · mercado brasileiro</div>
 <h1>Alisson Prata</h1>
@@ -545,11 +566,8 @@ def gerar_home() -> str:
 <p class="bio">Sou engenheiro de produção pela UFTM, onde o trabalho de conclusão foi em otimização, e trabalho no mercado financeiro desde 2019. Sou planejador financeiro CFP® e estou no Level II do Programa CFA. Os projetos deste site são de estudo: uso dados abertos para entender como o crédito é precificado no Brasil e quanto a contabilidade de uma empresa merece confiança, e publico o caminho junto com o resultado.</p>
 </section>
 
-<footer class="rodape-home">
-<p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="{SUBSTACK_PERFIL}">Substack</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="/artigos">Financial Syntax</a></p>
-<p class="fraco pequeno">Projetos educacionais e pessoais, sem fim comercial e sem vínculo institucional. Os modelos são simplificados, podem conter erros e nada aqui é recomendação de investimento.</p>
-</footer>
-</main>"""
+</main>
+{rodape()}"""
     pessoa = {"@context": "https://schema.org", "@type": "Person", "name": "Alisson Prata", "url": "https://www.alissonprata.io/",
               "description": "Análises e ferramentas sobre crédito privado, qualidade contábil e mercado brasileiro.",
               "sameAs": ["https://www.linkedin.com/in/alissonpoliveira", "https://github.com/alissondpoliveira", SUBSTACK_PERFIL]}
@@ -1431,11 +1449,7 @@ document.addEventListener('keydown', e => {
   else if (e.key==='/' && !digitando) { e.preventDefault(); document.getElementById('busca').focus(); }
 });
 
-// tema claro ou escuro escolhido pela pessoa (o padrão segue o sistema)
-document.getElementById('tema').onclick = () => {
-  const r = document.documentElement, escuro = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  r.dataset.theme = escuro ? 'light' : 'dark'; try { localStorage.setItem('tema', r.dataset.theme); } catch(e) {}
-};
+// tema claro ou escuro: botão do cabeçalho do site (topo())
 
 // vistos recentemente: ponto de retorno na visão geral
 const CHAVE_RECENTES = 'gc_recentes';
@@ -1879,14 +1893,13 @@ def gerar_projeto() -> str:
 
     n_seg = len({u.get("segmento") for u in universo.values()})
     n_hy = sum(1 for d in desvios.values() if d.get("faixa") == "high_yield")
-    corpo = f"""<script>try{{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    corpo = f"""<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+{topo("grafo", tema=True)}
 <header class="barra">
 <div class="barra-in">
 <a class="marca-site" href="#inicio" data-vista="inicio" title="Taxas ANBIMA do último dia útil coletado ({dia_semana}); site atualizado em {gerado_longo} (horário de Brasília). Atualização automática todo dia útil à noite."><b>Grafo de Crédito</b><span>mercado de {dia_semana} · atualizado {gerado_curto} <em id="statusDados" class="status-dados">carregando…</em></span></a>
 <div class="busca-caixa"><input id="busca" type="search" autocomplete="off" placeholder="Buscar código, ISIN, empresa ou grupo" aria-label="Buscar ativo, emissor ou grupo"><kbd class="atalho" aria-hidden="true">/</kbd>
 <ul id="resultados" role="listbox"></ul></div>
-<div class="barra-acoes"><button id="tema" class="icone" aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">◐</button><a class="link-sobre" href="https://mercado.alissonprata.io/">Mercado</a><a class="link-sobre" href="/" style="margin-left:.9rem">Sobre</a>{link_idioma()}</div>
 </div>
 <nav class="abas" aria-label="Seções">
 <a href="#inicio" data-vista="inicio">Visão geral</a><a href="#mapa" data-vista="mapa">Mapa</a><a href="#valor" data-vista="valor">Valor relativo</a><a href="#ativos" data-vista="ativos">Ativos</a><a href="#simulador" data-vista="simulador">Simulador</a><a href="#cri" data-vista="cri">CRI e CRA</a><a href="#metodo" data-vista="metodo">Método</a>
@@ -2067,6 +2080,7 @@ def gerar_projeto() -> str:
 
 <footer><p class="atualizacao">Dados de mercado de {dia_semana}. Site atualizado em {gerado_longo} (horário de Brasília); a coleta roda automaticamente todo dia útil à noite.</p>Fontes: ANBIMA (taxas de debêntures e títulos públicos, ETTJ), SND/debentures.com.br (características e agenda), CVM (Formulário de Referência e IPE), agentes fiduciários (escrituras). Data de referência {dia}. A taxa indicativa é referência de preço justo, não necessariamente negócio fechado. Conteúdo de pesquisa e educacional. Não constitui recomendação de investimento.</footer>
 </main>
+{rodape()}
 <div id="fundo" class="fundo"></div>
 <aside id="gaveta" class="gaveta" role="dialog" aria-labelledby="gavTitulo" hidden>
 <div class="gav-topo"><div id="gavCab" class="gav-cab"></div><button id="gavFechar" class="icone" aria-label="Fechar a ficha" title="Fechar (Esc)">✕</button></div>
@@ -2079,7 +2093,7 @@ def gerar_projeto() -> str:
 fetch('/grafo-credito/dados.json', {cache: 'no-cache'}).then(r => r.json()).then(d => { if (window.TRD) for (const k in d.segmentos) d.segmentos[k] = window.TRD[d.segmentos[k]] || d.segmentos[k]; window.DADOS = d; iniciar(); document.getElementById('statusDados').hidden = true; })
   .catch(() => { const st = document.getElementById('statusDados'); st.textContent = 'falha ao carregar os dados; recarregue a página'; st.classList.add('erro'); });</script>"""
     return pagina("Grafo de Crédito", "Grafo de Crédito: controle, grupos de risco e desvio de spread das debêntures de transmissão de energia.", corpo,
-                  caminho="/grafo-credito", botao=False)
+                  caminho="/grafo-credito", estilo="terminal")
 
 
 # ---------------------------------------------------------------- artigos (Financial Syntax)
@@ -2087,7 +2101,6 @@ fetch('/grafo-credito/dados.json', {cache: 'no-cache'}).then(r => r.json()).then
 MESES = ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")
 
 CSS_ARTIGOS = """
-nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--ink-2);font-weight:400}nav .nav-dir a:last-child{margin-right:0}
 .recentes{margin:.1rem 0 .8rem;padding-left:1.1rem;font-size:.92rem}.recentes li{margin:.25rem 0}
 .recentes a{color:var(--ink);text-decoration:none}.recentes a:hover{color:var(--accent)}
 .lista-artigos{list-style:none;padding:0;margin:8px 0 0}
@@ -2131,14 +2144,26 @@ def _data_br(iso: str) -> str:
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
-def _topo() -> str:
-    return ('<nav><a href="/">Alisson Prata</a><span class="nav-dir"><a href="/artigos">Artigos</a>'
-            '<a href="/grafo-credito">Grafo de Crédito</a><a href="/calculadora">Calculadora</a><a href="/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Mercado</a></span></nav>')
+MENU = [("artigos", "/artigos", "Artigos"), ("grafo", "/grafo-credito", "Grafo de Crédito"), ("calculadora", "/calculadora", "Calculadora"),
+        ("regimes", "/regimes", "Regimes"), ("mercado", "https://mercado.alissonprata.io/", "Mercado")]
 
 
-RODAPE_ARTIGOS = ('<footer><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a>'
-                  f'<a href="https://github.com/alissondpoliveira">GitHub</a><a href="{SUBSTACK}">Assinar no Substack</a><a href="{NEWSLETTER}">Assinar no LinkedIn</a></p>'
-                  '<p>Conteúdo de estudo e opinião pessoal, sem vínculo institucional. Nada aqui é recomendação de investimento.</p></footer>')
+def topo(ativo: str = "", tema: bool = False) -> str:
+    """Cabeçalho único do site. tema: botão claro/escuro (nas ferramentas, que abrem no escuro)."""
+    atual = ' aria-current="page"'
+    links = "".join(f'<a href="{href}"{atual if k == ativo else ""}>{nome}</a>' for k, href, nome in MENU)
+    botao = ('<button id="tema" class="site-tema" type="button" aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">◐</button>'
+             "<script>document.getElementById('tema').addEventListener('click',()=>{const r=document.documentElement;"
+             "r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme)}catch(e){}})</script>") if tema else ""
+    return (f'<header class="site-topo"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a>'
+            f'<nav class="site-menu" aria-label="Seções">{links}</nav><div class="site-acoes">{botao}{link_idioma()}</div></div></header>')
+
+
+def rodape() -> str:
+    return ('<footer class="site-rodape"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a>'
+            '<p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a>'
+            f'<a href="https://github.com/alissondpoliveira">GitHub</a><a href="{SUBSTACK}">Assinar no Substack</a><a href="{NEWSLETTER}">Assinar no LinkedIn</a></p>'
+            '<p class="aviso">Conteúdo de estudo e opinião pessoal, sem vínculo institucional. Nada aqui é recomendação de investimento.</p></div></footer>')
 
 AUTOR = {"@type": "Person", "name": "Alisson Prata", "url": SITE + "/",
          "sameAs": ["https://www.linkedin.com/in/alissonpoliveira", "https://github.com/alissondpoliveira", SUBSTACK_PERFIL]}
@@ -2147,8 +2172,8 @@ AUTOR = {"@type": "Person", "name": "Alisson Prata", "url": SITE + "/",
 def gerar_artigo(a: dict) -> str:
     url = f"{SITE}/artigos/{a['slug']}"
     img = re.search(r'<img src="([^"]+)"', a["corpo"])
-    corpo = f"""<main class="estreito">
-{_topo()}
+    corpo = f"""{topo("artigos")}
+<main class="estreito">
 <article>
 <div class="kicker"><a href="/artigos" style="color:inherit;text-decoration:none">{html.escape(a.get("serie") or "Artigo")}</a></div>
 <h1 data-i18n-skip>{html.escape(a["titulo"])}</h1>
@@ -2158,8 +2183,8 @@ def gerar_artigo(a: dict) -> str:
 </div>
 <p class="origem">Publicado originalmente no LinkedIn em {_data_br(a["publicado"])}{", na newsletter Financial Syntax" if a.get("serie") else ""}. <a href="{html.escape(a["url_linkedin"])}">Ver no LinkedIn</a></p>
 </article>
-{RODAPE_ARTIGOS}
-</main>"""
+</main>
+{rodape()}"""
     dados = {"@context": "https://schema.org", "@type": "Article", "headline": a["titulo"], "description": a["resumo"],
              "datePublished": a["publicado"], "dateModified": a["publicado"], "inLanguage": "pt-BR",
              "author": AUTOR, "publisher": AUTOR, "mainEntityOfPage": url, "url": url,
@@ -2184,8 +2209,8 @@ def gerar_lista_artigos(artigos: list[dict]) -> str:
 <h2 data-i18n-skip><a href="/artigos/{a["slug"]}">{html.escape(a["titulo"])}</a></h2>
 <p data-i18n-skip>{html.escape(a["resumo"])}</p></li>""" for a in artigos)
     desc = "Artigos de Alisson Prata, CFP®, e a newsletter Financial Syntax: análises de mercado com fonte, data e memória de cálculo."
-    corpo = f"""<main class="estreito">
-{_topo()}
+    corpo = f"""{topo("artigos")}
+<main class="estreito">
 <header>
 <div class="kicker">Escrita</div>
 <h1>Artigos</h1>
@@ -2193,8 +2218,8 @@ def gerar_lista_artigos(artigos: list[dict]) -> str:
 <p class="acoes"><a href="{SUBSTACK}">Assinar no Substack</a><a href="{NEWSLETTER}">Assinar no LinkedIn</a></p>
 </header>
 <ul class="lista-artigos">{itens}</ul>
-{RODAPE_ARTIGOS}
-</main>"""
+</main>
+{rodape()}"""
     dados = {"@context": "https://schema.org", "@type": "Blog", "name": "Artigos de Alisson Prata", "url": SITE + "/artigos", "author": AUTOR,
              "blogPost": [{"@type": "BlogPosting", "headline": a["titulo"], "url": f"{SITE}/artigos/{a['slug']}", "datePublished": a["publicado"]} for a in artigos]}
     head = (f'<link rel="canonical" href="{SITE}/artigos"><meta property="og:type" content="website"><meta property="og:title" content="Artigos · Alisson Prata">'
@@ -2224,17 +2249,17 @@ def gerar_calculadora() -> str | None:
 {regimes._ano_a_ano(r, c)}
 </section>
 </section>""" if c else "")
-    corpo = f"""<main class="calc">
-{_topo()}
+    corpo = f"""{topo("calculadora", tema=True)}
+<main class="calc">
 {calculadora.CORPO.replace("<!--TABELA_ANOS-->", anos)}
-{RODAPE_ARTIGOS}
 </main>
+{rodape()}
 <script>{calculadora.JS}{regimes.JS_ANOS if c else ""}{"anos();" if c else ""}</script>"""
     head = (f'<link rel="canonical" href="{SITE}/calculadora"><meta property="og:type" content="website">'
             f'<meta property="og:title" content="Calculadora de retornos · Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/calculadora">'
             f'<style>{CSS_ARTIGOS}{calculadora.CSS}{regimes.CSS_ANOS}</style>')
-    return pagina("Calculadora de retornos · Alisson Prata", desc, corpo, head, caminho="/calculadora")
+    return pagina("Calculadora de retornos · Alisson Prata", desc, corpo, head, caminho="/calculadora", estilo="terminal")
 
 
 def gerar_regimes() -> str | None:
@@ -2248,17 +2273,17 @@ def gerar_regimes() -> str | None:
         (PUBLICO / "regimes" / "empresas.json").write_text(regimes.json_empresas(emp), encoding="utf-8")
     desc = ("Regimes de juros e inflação desde 2005, índice de sentimento das ações da B3, classes de ativos por regime e a ficha "
             "contábil e de crédito de uma empresa, com a metodologia completa. Estudo, não recomendação.")
-    corpo = f"""<main class="reg">
-{_topo()}
+    corpo = f"""{topo("regimes", tema=True)}
+<main class="reg">
 {regimes.corpo(r, c, s, emp)}
-{RODAPE_ARTIGOS}
 </main>
+{rodape()}
 <script>{regimes.js(r, s, emp)}</script>"""
     head = (f'<link rel="canonical" href="{SITE}/regimes"><meta property="og:type" content="website">'
             f'<meta property="og:title" content="Regimes de juros e inflação · Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/regimes">'
             f'<style>{CSS_ARTIGOS}{regimes.CSS}</style>')
-    return pagina("Regimes de juros e inflação · Alisson Prata", desc, corpo, head, caminho="/regimes")
+    return pagina("Regimes de juros e inflação · Alisson Prata", desc, corpo, head, caminho="/regimes", estilo="terminal")
 
 
 def gerar_sitemap(artigos: list[dict]) -> str:

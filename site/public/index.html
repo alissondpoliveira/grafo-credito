@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-estilo="editorial">
 <head>
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alisson Prata</title>
 <meta name="description" content="Alisson Prata: ferramentas e análises sobre crédito privado, qualidade contábil e mercado brasileiro, com dados públicos.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c5cab'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
 <link rel="alternate" hreflang="pt-BR" href="https://www.alissonprata.io/"><link rel="alternate" hreflang="en" href="https://www.alissonprata.io/en/"><link rel="alternate" hreflang="x-default" href="https://www.alissonprata.io/"><meta name="caminho" content="/">
 <link rel="canonical" href="https://www.alissonprata.io/"><meta property="og:type" content="profile"><meta property="og:title" content="Alisson Prata"><meta property="og:description" content="Alisson Prata: ferramentas e análises sobre crédito privado, qualidade contábil e mercado brasileiro, com dados públicos."><meta property="og:url" content="https://www.alissonprata.io/"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Alisson Prata", "url": "https://www.alissonprata.io/", "description": "Análises e ferramentas sobre crédito privado, qualidade contábil e mercado brasileiro.", "sameAs": ["https://www.linkedin.com/in/alissonpoliveira", "https://github.com/alissondpoliveira", "https://substack.com/@alissonoliveiracfp"]}</script><style>
-nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--ink-2);font-weight:400}nav .nav-dir a:last-child{margin-right:0}
 .recentes{margin:.1rem 0 .8rem;padding-left:1.1rem;font-size:.92rem}.recentes li{margin:.25rem 0}
 .recentes a{color:var(--ink);text-decoration:none}.recentes a:hover{color:var(--accent)}
 .lista-artigos{list-style:none;padding:0;margin:8px 0 0}
@@ -25,25 +25,41 @@ nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--i
 .texto a{overflow-wrap:anywhere}
 .origem{margin-top:40px;padding:14px 16px;background:var(--surface-2);border-radius:10px;font-size:.875rem;color:var(--ink-2)}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;
- --bg:#f7f6f3;--surface:#fcfcfb;--surface-2:#f0efec;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a65;--line:#e2e0da;--line-2:#d3d1ca;
- --accent:#1c5cab;--hull:rgba(82,81,78,.06);--hull-line:rgba(82,81,78,.28);--edge:#b5b3ab;
- --div-neg-2:#1c5cab;--div-neg-1:#86b6ef;--div-0:#d9d7d1;--div-pos-1:#f0a3a2;--div-pos-2:#c7302f;--doc-oficial:#4a3aa7;--doc-noticia:#eda100;--m-energia:#eda100;--m-infra:#4a3aa7;--m-commod:#008300;--m-consumo:#e87ba4;}
+:root{color-scheme:light;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+ --bg:#f7f4ee;--surface:#fffdf9;--surface-2:#efe9de;--ink:#1d1b17;--ink-2:#57524a;--ink-3:#6f695e;--line:#e4ddcf;--line-2:#d3c9b6;
+ --accent:#1f5592;--ouro:#8a6a2f;--alta:#2f7d55;--queda:#b8453a;--hull:rgba(87,82,74,.06);--hull-line:rgba(87,82,74,.28);--edge:#b9b0a0;
+ --div-neg-2:#1c5cab;--div-neg-1:#86b6ef;--div-0:#dcd5c8;--div-pos-1:#f0a3a2;--div-pos-2:#c7302f;--doc-oficial:#4a3aa7;--doc-noticia:#eda100;--m-energia:#eda100;--m-infra:#4a3aa7;--m-commod:#008300;--m-consumo:#e87ba4;}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;
- --bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;
- --accent:#6da7ec;--hull:rgba(195,194,183,.06);--hull-line:rgba(195,194,183,.25);--edge:#4d4c48;
- --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#4a4a46;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#008300;--m-consumo:#d55181;}}
+ --bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;
+ --accent:#6aaee8;--ouro:#d4af37;--alta:#3fb68b;--queda:#ef6f6c;--hull:rgba(169,188,207,.06);--hull-line:rgba(169,188,207,.25);--edge:#3b5470;
+ --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#2e4560;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#2fa84f;--m-consumo:#d55181;}}
 :root[data-theme="dark"]{color-scheme:dark;
- --bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;
- --accent:#6da7ec;--hull:rgba(195,194,183,.06);--hull-line:rgba(195,194,183,.25);--edge:#4d4c48;
- --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#4a4a46;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#008300;--m-consumo:#d55181;}
+ --bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;
+ --accent:#6aaee8;--ouro:#d4af37;--alta:#3fb68b;--queda:#ef6f6c;--hull:rgba(169,188,207,.06);--hull-line:rgba(169,188,207,.25);--edge:#3b5470;
+ --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#2e4560;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#2fa84f;--m-consumo:#d55181;}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
-.estreito{max-width:640px;padding-top:72px}
-.home{max-width:880px;padding-top:72px}
+.estreito{max-width:640px;padding-top:48px}
+.home{max-width:880px;padding-top:48px}
+/* ---------- cabeçalho e rodapé únicos (etapa 1 do novo layout, 11/12/2026) ---------- */
+.site-topo{background:var(--bg);border-bottom:1px solid var(--line)}
+.site-in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:22px}
+.site-marca{font-family:Newsreader,Georgia,serif;font-size:1.3rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;flex:none}
+.site-topo nav.site-menu{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:2px;padding:0;margin:0;border:0;font-size:.875rem;overflow-x:auto;scrollbar-width:none}
+.site-topo .site-menu a{margin:0;padding:6px 10px;color:var(--ink-2);font-weight:500;text-decoration:none;white-space:nowrap}
+.site-topo .site-menu a:hover{color:var(--ink)}.site-topo .site-menu a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ouro)}
+.site-acoes{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none}.site-acoes .idioma{position:static}
+.site-tema{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);padding:0;font-size:.9rem}
+footer.site-rodape{margin-top:72px;padding:0;border-top:1px solid var(--line);font-size:.8125rem;color:var(--ink-3)}
+.site-rodape .site-in{display:grid;grid-template-columns:auto 1fr;gap:6px 32px;padding:24px 16px 40px;align-items:start}
+.site-rodape .site-marca{font-size:1.1rem}.site-rodape p{margin:0}.site-rodape .links{justify-self:end}.site-rodape .links a{margin:0 0 0 1.25rem}
+.site-rodape .aviso{grid-column:1/-1;max-width:720px}
+[data-estilo="terminal"] :is(.tile b,.stats dd,.res b,.tile-valor,.usd-num .v,.grande,.gauge-leitura .v){font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
+.kicker{color:var(--ouro)}
+@media (max-width:700px){.site-in{flex-wrap:wrap;gap:4px 12px;padding:10px 12px}.site-topo nav.site-menu{order:3;flex:1 1 100%;margin:0 -10px}.site-rodape .site-in{grid-template-columns:1fr}.site-rodape .links{justify-self:start}.site-rodape .links a{margin:0 1.1rem 0 0}}
 .topo-home .dek{font-size:1.15rem;max-width:680px}
 .cred{font-size:.875rem;color:var(--ink-3);margin-top:.2rem}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:14px}
@@ -61,7 +77,6 @@ main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
 .notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px;margin-top:10px}
 .notas h3{font-size:.95rem;margin:0 0 .3rem}.notas p{color:var(--ink-2);font-size:.92rem;margin:0}
 .bio{color:var(--ink-2);max-width:680px}
-.rodape-home{margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
 h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em}
 h1{font-size:2.6rem;line-height:1.1;margin:.25rem 0 .75rem}
 h2{font-size:1.45rem;margin:0 0 .35rem}
@@ -170,8 +185,6 @@ footer{margin-top:56px;font-size:.8125rem;color:var(--ink-3);border-top:1px soli
 .barra #busca{padding:.5rem 2.2rem .5rem 2.2rem;font-size:.9375rem;border-radius:9px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a8984' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E") no-repeat 10px 50%}
 .atalho,kbd{font:600 .75rem Inter,system-ui,sans-serif;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:0 .35rem;color:var(--ink-3);background:var(--surface)}
 .atalho{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
-.barra-acoes{margin-left:auto;display:flex;gap:10px;align-items:center;flex:none}
-.link-sobre{font-size:.875rem;color:var(--ink-2);text-decoration:none}.link-sobre:hover{color:var(--ink)}
 .icone{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);padding:0;font-size:.9375rem;color:var(--ink-2);text-decoration:none;flex:none}
 .icone:hover{color:var(--ink);border-color:var(--ink-3)}
 .abas{max-width:1240px;margin:0 auto;padding:0 10px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -329,10 +342,11 @@ body.gaveta-aberta .gaveta{transform:none}
  .gav-cab h2{font-size:1.35rem}
  .tabela{max-height:none}
 }
-.idioma{position:fixed;top:12px;right:14px;z-index:60;font:600 .75rem/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:6px 9px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink-2);text-decoration:none}.idioma:hover{color:var(--accent);border-color:var(--accent)}.barra-acoes .idioma,.nav .idioma{position:static;margin-left:.9rem}</style>
+.idioma{position:fixed;top:12px;right:14px;z-index:60;font:600 .75rem/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:6px 9px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink-2);text-decoration:none}.idioma:hover{color:var(--accent);border-color:var(--accent)}</style>
 </head>
 <body>
-<a class="idioma" data-i18n-skip data-idioma href="/en/" hreflang="en" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax';this.href=this.getAttribute('href')+location.hash" title="View in English">EN</a>
+
+<header class="site-topo"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><nav class="site-menu" aria-label="Seções"><a href="/artigos">Artigos</a><a href="/grafo-credito">Grafo de Crédito</a><a href="/calculadora">Calculadora</a><a href="/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Mercado</a></nav><div class="site-acoes"><a class="idioma" data-i18n-skip data-idioma href="/en/" hreflang="en" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax';this.href=this.getAttribute('href')+location.hash" title="View in English">EN</a></div></div></header>
 <main class="home">
 <header class="topo-home">
 <div class="kicker">Crédito privado · qualidade contábil · mercado brasileiro</div>
@@ -412,10 +426,7 @@ body.gaveta-aberta .gaveta{transform:none}
 <p class="bio">Sou engenheiro de produção pela UFTM, onde o trabalho de conclusão foi em otimização, e trabalho no mercado financeiro desde 2019. Sou planejador financeiro CFP® e estou no Level II do Programa CFA. Os projetos deste site são de estudo: uso dados abertos para entender como o crédito é precificado no Brasil e quanto a contabilidade de uma empresa merece confiança, e publico o caminho junto com o resultado.</p>
 </section>
 
-<footer class="rodape-home">
-<p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://substack.com/@alissonoliveiracfp">Substack</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="/artigos">Financial Syntax</a></p>
-<p class="fraco pequeno">Projetos educacionais e pessoais, sem fim comercial e sem vínculo institucional. Os modelos são simplificados, podem conter erros e nada aqui é recomendação de investimento.</p>
-</footer>
 </main>
+<footer class="site-rodape"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="https://alissonoliveiracfp.substack.com/">Assinar no Substack</a><a href="https://www.linkedin.com/newsletters/financial-syntax-7449592226130874368/">Assinar no LinkedIn</a></p><p class="aviso">Conteúdo de estudo e opinião pessoal, sem vínculo institucional. Nada aqui é recomendação de investimento.</p></div></footer>
 </body>
 </html>
