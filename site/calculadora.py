@@ -126,7 +126,7 @@ CSS = """
 .calc-resultados{display:flex;flex-direction:column;gap:16px;min-width:0}
 .calc-tabelas{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .calc-tabelas section,.calc-tabelas details{margin:0}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sombra)}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sombra)}
 .painel h2{font-size:1.05rem;margin:0 0 .9rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0}
 .campo{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:500;color:var(--ink-3);margin-bottom:14px}
 .campo .rotulo{display:block}
@@ -160,7 +160,7 @@ CSS = """
 .resumo{display:flex;flex-direction:column;gap:20px}
 .resumo-tit{font-size:1.05rem;margin:0 0 10px;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0}
 .resumo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:16px}
-.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:2px}
+.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:2px}
 .tile.melhor{border-color:var(--accent)}
 .tile-nome{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--ink)}
 .tile-rot{font-size:.66rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-top:14px}

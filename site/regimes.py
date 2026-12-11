@@ -987,7 +987,7 @@ CSS = """
 .reg-topo{margin-bottom:22px}.reg-topo h1{margin-bottom:.4rem}
 .aviso-estudo{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:.88rem;color:var(--ink-2);margin-top:14px}
 .aviso-estudo b{color:var(--ink)}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sombra)}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sombra)}
 .reg h2{font-size:1.3rem;margin:0 0 .8rem}
 .painel h2,.painel h3{font-family:Inter,system-ui,sans-serif;letter-spacing:0}
 .painel h3{font-size:1rem;font-weight:600;margin:0 0 .7rem}
@@ -1109,7 +1109,7 @@ CSS = """
 .abas-reg button{font:inherit;font-size:.84rem;display:inline-flex;align-items:center;gap:2px;cursor:pointer;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 12px;min-height:36px}
 .abas-reg button[aria-selected="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface));color:var(--ink);font-weight:600}
 .abas-reg em{font-style:normal;font-size:.68rem;font-weight:600;background:var(--ink);color:var(--surface);border-radius:999px;padding:1px 7px;margin-left:6px}
-.barras{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--sombra)}
+.barras{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;box-shadow:var(--sombra)}
 .b-cab,.b-lin{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2.2fr) 64px minmax(0,1fr);gap:4px 14px;align-items:center}
 .b-cab{font-size:.68rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--line-2)}
 .b-cab .b-legenda{text-align:center}

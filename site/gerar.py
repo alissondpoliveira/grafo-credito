@@ -57,8 +57,8 @@ CSS = """
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
-.estreito{max-width:640px;padding-top:48px}
-.home{max-width:880px;padding-top:48px}
+.estreito{max-width:680px;padding-top:48px}
+.home{max-width:none;padding:0}
 /* ---------- cabeçalho e rodapé únicos (etapa 1 do novo layout, 11/12/2026) ---------- */
 .site-topo{background:var(--bg);border-bottom:1px solid var(--line)}
 .site-in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:22px}
@@ -73,7 +73,6 @@ footer.site-rodape{margin-top:72px;padding:0;border-top:1px solid var(--line);fo
 .site-rodape .site-marca{font-size:1.1rem}.site-rodape p{margin:0}.site-rodape .links{justify-self:end}.site-rodape .links a{margin:0 0 0 1.25rem}
 .site-rodape .aviso{grid-column:1/-1;max-width:720px}
 [data-estilo="terminal"] :is(.tile b,.stats dd,.res b,.tile-valor,.usd-num .v,.grande,.gauge-leitura .v){font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
-.kicker{color:var(--ouro)}
 @media (max-width:700px){.site-in{flex-wrap:wrap;gap:4px 12px;padding:10px 12px}.site-topo nav.site-menu{order:3;flex:1 1 100%;margin:0 -10px}.site-rodape .site-in{grid-template-columns:1fr}.site-rodape .links{justify-self:start}.site-rodape .links a{margin:0 1.1rem 0 0}}
 .topo-home .dek{font-size:1.15rem;max-width:680px}
 .cred{font-size:.875rem;color:var(--ink-3);margin-top:.2rem}
@@ -98,7 +97,7 @@ h2{font-size:1.45rem;margin:0 0 .35rem}
 h3{font-size:.9375rem;margin:1.25rem 0 .4rem}
 p{margin:.4rem 0 .9rem}
 a{color:var(--accent)}
-.kicker{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.kicker{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro)}
 .dek{color:var(--ink-2);font-size:1.05rem;max-width:720px}
 .muted{color:var(--ink-2)}.fraco{color:var(--ink-3)}.pequeno{font-size:.875rem}
 nav{display:flex;justify-content:space-between;align-items:center;font-size:.875rem;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:28px}
@@ -111,7 +110,7 @@ section{margin-top:48px}
 .tile span{display:block;font-size:.8125rem;color:var(--ink-2)}
 .tile b{display:block;font-size:1.55rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
 .tile small{color:var(--ink-3);font-size:.75rem}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
 #grafo{width:100%;height:auto;aspect-ratio:16/10;display:block;touch-action:none;border-radius:10px}
 .controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
 .controles label{font-size:.8125rem;color:var(--ink-2);display:inline-flex;gap:6px;align-items:center}
@@ -472,85 +471,167 @@ def _numeros_home() -> dict:
     return out
 
 
+def _csv_ultimos(caminho: Path, col: str, n: int = 2, ate: str | None = None) -> list[tuple[str, float]]:
+    """Últimas n linhas com valor de uma coluna de CSV (data na coluna "data"), até a data `ate`, se dada."""
+    with caminho.open(encoding="utf-8") as f:
+        lin = [(r["data"], float(r[col])) for r in csv.DictReader(f) if r.get(col) and (ate is None or r["data"] <= ate)]
+    return lin[-n:]
+
+
+def _mercado_home() -> dict:
+    """Números da faixa de mercado e dos cartões da home. Cada item que falhar some da faixa, sem derrubar a página."""
+    bcb, merc, hoje = RAIZ / "dados" / "bcb", RAIZ / "dados" / "mercado", date.today().isoformat()
+    out = {}
+    def item(nome, f):
+        try:
+            out[nome] = f()
+        except Exception as exc:
+            print(f"home: {nome} indisponível ({exc})")
+    var = lambda l: l[-1][1] / l[-2][1] - 1
+    item("selic", lambda: _csv_ultimos(bcb / "selic_meta.csv", "valor", 1, hoje)[-1][1])
+    item("cdi", lambda: (1 + _csv_ultimos(bcb / "cdi_diario.csv", "valor", 1)[-1][1] / 100) ** 252 - 1)
+    item("ptax", lambda: (lambda l: (l[-1][1], var(l), l[-1][0]))(_csv_ultimos(bcb / "ptax_venda.csv", "valor")))
+    item("ibov", lambda: (lambda l: (l[-1][1], var(l), l[-1][0]))(_csv_ultimos(merc / "ibovespa.csv", "fechamento")))
+    item("imab", lambda: (lambda l: (l[-1][1], var(l)))(_csv_ultimos(merc / "ima.csv", "IMA-B")))
+
+    def ihfa():
+        l = _csv_ultimos(merc / "ihfa.csv", "IHFA", 400)
+        base = [v for d, v in l if d[:4] < l[-1][0][:4]][-1]
+        return l[-1][1] / base - 1
+    item("ihfa", ihfa)
+
+    def funil():  # dólar no funil: posição da PTAX nas bandas de 20 dias úteis e 2 desvios, como na calculadora
+        p = [v for _, v in _csv_ultimos(bcb / "ptax_venda.csv", "valor", 20)]
+        m = sum(p) / len(p)
+        dp = (sum((x - m) ** 2 for x in p) / len(p)) ** .5
+        return (p[-1] - (m - 2 * dp)) / (4 * dp)
+    item("funil", funil)
+
+    def calc():  # R$ 10 mil a 100% do CDI nos últimos 5 anos, bruto (o primeiro cartão da calculadora)
+        with (bcb / "cdi_diario.csv").open(encoding="utf-8") as f:
+            l = [(r["data"], float(r["valor"])) for r in csv.DictReader(f)]
+        fim = date.fromisoformat(l[-1][0])
+        ini = fim.replace(year=fim.year - 5).isoformat()
+        v = 10000.0
+        for d, x in l:
+            if ini <= d < l[-1][0]:
+                v *= 1 + x / 100
+        return v
+    item("calc", calc)
+
+    def regime():
+        r = regimes.calcular()
+        return regimes.NOME[r["hoje"]["reg"]], regimes.COR[r["hoje"]["reg"]]
+    item("regime", regime)
+    return out
+
+
+def _faixa(m: dict) -> str:
+    """Faixa de mercado no topo da home: último dado de cada série."""
+    pct = lambda v, c=2: f"{v * 100:+.{c}f}%".replace(".", ",").replace("-", "−")
+    br = lambda v, c=2: f"{v:,.{c}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    seta = lambda v: f'<div class="{"sobe" if v >= 0 else "cai"}">{pct(v)}</div>'
+    zona = lambda p: "abaixo do funil" if p < 0 else "perto da banda de baixo" if p < .2 else "meio do funil" if p <= .8 else "perto da banda de cima" if p <= 1 else "acima do funil"
+    its = []
+    if "selic" in m:
+        its.append(f'<div class="r">Selic</div><div class="n">{br(m["selic"])}%</div>')
+    if "cdi" in m:
+        its.append(f'<div class="r">CDI</div><div class="n">{br(m["cdi"] * 100)}%</div>')
+    if "ptax" in m:
+        its.append(f'<div class="r">PTAX</div><div class="n">R$ {br(m["ptax"][0], 4)}</div>{seta(m["ptax"][1])}')
+    if "funil" in m:
+        its.append(f'<div class="r">Dólar</div><div class="n">{zona(m["funil"])}</div>')
+    if "ibov" in m:
+        its.append(f'<div class="r">Ibovespa</div><div class="n">{br(m["ibov"][0], 0)}</div>{seta(m["ibov"][1])}')
+    if "imab" in m:
+        its.append(f'<div class="r">IMA-B</div>{seta(m["imab"][1])}')
+    if "ihfa" in m:
+        its.append(f'<div class="r">IHFA no ano</div><div class="n">{pct(m["ihfa"])}</div>')
+    if not its:
+        return ""
+    data = f'<div class="faixa-data">fechamento de {m["ibov"][2][8:10]}/{m["ibov"][2][5:7]}</div>' if "ibov" in m else ""
+    return ('<div class="faixa" aria-label="Mercado"><div class="faixa-in">'
+            + "".join(f'<div class="faixa-it">{x}</div>' for x in its) + data + "</div></div>")
+
+
+CSS_HOME = ('\n/* ---------- home (etapa 2 do novo layout, 11/12/2026) ---------- */\n.faixa{background:var(--ink);color:var(--bg)}\n.faixa-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;gap:26px;align-items:baseline;overflow-x:auto;scrollbar-width:none;font-size:.8125rem;white-space:nowrap}\n.faixa-it{display:flex;gap:6px;align-items:baseline}.faixa-it .r{opacity:.72}.faixa-it .n{font-family:var(--mono);font-weight:500}\n.faixa-it .sobe,.faixa-it .cai{font-family:var(--mono);font-size:.75rem}.faixa-it .sobe{color:#7fc99a}.faixa-it .cai{color:#ef9a8e}\n.faixa-data{margin-left:auto;opacity:.6;font-size:.75rem}\n.h-in{max-width:1200px;margin:0 auto;padding:0 16px}\n.h-heroi{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;padding-top:56px;padding-bottom:48px;align-items:start}\n.h-heroi h1{font-size:3.1rem;margin:.35rem 0 .8rem}\n.h-ultimos{border-left:1px solid var(--line);padding-left:28px}\n.h-ultimos h2{font-size:.75rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);margin:0 0 .4rem}\n.h-ultimos ol{list-style:none;margin:0;padding:0}.h-ultimos li{padding:.7rem 0;border-bottom:1px solid var(--line)}\n.h-ultimos li a{font-family:Newsreader,Georgia,serif;font-size:1.1rem;font-weight:600;line-height:1.3;color:var(--ink);text-decoration:none}.h-ultimos li a:hover{color:var(--accent)}\n.h-ultimos time{display:block;font-size:.75rem;color:var(--ink-3);margin-top:2px}\n.bloco-terminal{' + _ESCURO + 'background:var(--bg);color:var(--ink);padding:44px 0 48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}\n.bloco-terminal .h-cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}\n.bloco-terminal h2{margin:0}.bloco-terminal .h-cab p{margin:0;color:var(--ink-2);font-size:.9rem}\n.cards-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}\n.card-num{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px;display:flex;flex-direction:column}\n.card-num .kicker{font-size:.7rem}\n.card-num h3{font-family:Newsreader,Georgia,serif;font-size:1.2rem;font-weight:600;margin:.15rem 0 .5rem}.card-num h3 a{color:var(--ink);text-decoration:none}.card-num h3 a:hover{color:var(--accent)}\n.card-num .val{font-family:var(--mono);font-size:1.9rem;font-weight:500;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}\n.card-num .ctx{color:var(--ink-2);font-size:.875rem;margin:.2rem 0 .4rem}\n.card-num .mini{width:100%;height:48px;margin:.2rem 0 .3rem;fill:var(--ouro);opacity:.75}.card-num .mini .ref{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}\n.card-num .desc{color:var(--ink-2);font-size:.85rem;margin:.2rem 0 .7rem}\n.card-num .meta{margin-top:auto;font-size:.75rem;color:var(--ink-3)}.card-num .acoes{margin:.4rem 0 0;font-size:.875rem}\n.h-secao{padding-top:56px}.h-secao>h2{margin-bottom:14px}\n.home .notas{margin-top:6px}.home .bio{font-size:1rem}\n@media (max-width:820px){.h-heroi{grid-template-columns:1fr;gap:28px;padding-top:36px}.h-heroi h1{font-size:2.4rem}.h-ultimos{border-left:0;padding-left:0}}\n')
+
+
 def gerar_home() -> str:
     n = _numeros_home()
     fmtn = lambda v: f"{v:,}".replace(",", ".")
     g, b, k = n["grafo"], n["beneish"], n["bancos"]
-    stats_g = (f'<dl class="stats"><div><dt>Séries</dt><dd>{fmtn(g["series"])}</dd></div><div><dt>Emissores</dt><dd>{fmtn(g["emissores"])}</dd></div>'
-               f'<div><dt>Grupos de risco</dt><dd>{fmtn(g["grupos"])}</dd></div></dl>') if g else ""
-    stats_b = (f'<dl class="stats"><div><dt>Companhias</dt><dd>{fmtn(b["empresas"])}</dd></div><div><dt>Acima do limiar</dt><dd>{fmtn(b["acima"])}</dd></div>'
-               + (f'<div><dt>Bancos e financeiras</dt><dd>{fmtn(k["avaliadas"])}</dd></div>' if k else f'<div><dt>Exercício</dt><dd>{b["exercicio"]}</dd></div>')
-               + '</dl>') if b else ""
     datas_b = (f' · {b["rotulo"]}' if b else "") + (f' · bancos em {k["data_base"][4:]}/{k["data_base"][:4]}' if k else "")
-    leg_g = '<p class="leg">Desvio do spread em relação ao justo pelos pares, em pontos-base; a linha marca zero.</p>' if g and g["svg"] else ""
-    leg_b = '<p class="leg">Distribuição do M-Score; a linha marca o limiar de −1,78.</p>' if b and b["svg"] else ""
-    recentes = "".join(f'<li><a href="/artigos/{a["slug"]}">{html.escape(a["titulo"])}</a></li>' for a in _artigos()[:3])
-    recentes = f'<ul class="recentes" data-i18n-skip>{recentes}</ul>' if recentes else ""
+    m = _mercado_home()
+    br = lambda v, c=0: f"{v:,.{c}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    ultimos = "".join(f'<li><a href="/artigos/{a["slug"]}" data-i18n-skip>{html.escape(a["titulo"])}</a><time datetime="{a["publicado"]}">{_data_br(a["publicado"])}</time></li>'
+                      for a in _artigos()[:4])
+    ultimos = f'<aside class="h-ultimos" aria-labelledby="t-ult"><h2 id="t-ult">Últimos artigos</h2><ol>{ultimos}</ol><p class="acoes"><a href="/artigos">Todos os artigos</a></p></aside>' if ultimos else ""
+    val_reg = (f'<div class="val" style="font-size:1.25rem;font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:0">'
+               f'{m["regime"][0]}</div>'
+               if "regime" in m else "")
     corpo = f"""{topo()}
 <main class="home">
+{_faixa(m)}
+<div class="h-in h-heroi">
 <header class="topo-home">
 <div class="kicker">Crédito privado · qualidade contábil · mercado brasileiro</div>
 <h1>Alisson Prata</h1>
 <p class="dek">Construo ferramentas e escrevo análises sobre crédito privado, qualidade da informação contábil e mercado brasileiro, com dados públicos, memória de cálculo aberta e o limite de cada modelo declarado.</p>
 <p class="cred">CFP® · Candidato ao Level II do Programa CFA · Engenheiro de produção (UFTM)</p>
 </header>
+{ultimos}
+</div>
 
-<section aria-labelledby="t-proj">
-<h2 id="t-proj">Projetos</h2>
-<div class="cartoes">
-<article class="cartao">
+<section class="bloco-terminal" aria-labelledby="t-proj">
+<div class="h-in">
+<div class="h-cab"><h2 id="t-proj">Ferramentas</h2><p>Dados públicos, atualizados sozinhos, com a fórmula de cada número.</p></div>
+<div class="cards-num">
+<article class="card-num">
 <div class="kicker">Crédito privado</div>
 <h3><a href="/grafo-credito">Grafo de Crédito</a></h3>
-<p>Quanto cada debênture paga acima da curva de juros, quem controla o emissor e como o spread se compara ao dos pares de mesmo setor, prazo e indexador.</p>
-<div class="base">{g["svg"] if g else ""}{leg_g}
-{stats_g}
-<p class="meta">ANBIMA, SND, CVM e ANEEL · atualizado todo dia útil{(" · mercado de " + g["data"]) if g and g["data"] else ""}</p>
-<p class="acoes"><a href="/grafo-credito">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito">Código</a></p></div>
+{f'<div class="val">{fmtn(g["series"])}</div><p class="ctx">séries de {fmtn(g["emissores"])} emissores comparadas aos pares</p>' if g else ""}
+{g["svg"] if g else ""}
+<p class="desc">Quanto cada debênture paga acima da curva de juros, quem controla o emissor e como o spread se compara ao dos pares.</p>
+<p class="meta">ANBIMA, SND, CVM e ANEEL{(" · mercado de " + g["data"]) if g and g["data"] else ""}</p>
+<p class="acoes"><a href="/grafo-credito">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito">Código</a></p>
 </article>
-<article class="cartao">
+<article class="card-num">
 <div class="kicker">Qualidade contábil</div>
 <h3><a href="https://beneish.alissonprata.io/">Qualidade dos Lucros</a></h3>
-<p>Dá para confiar no lucro reportado? Nas companhias abertas não financeiras, o M-Score de Beneish (1999) procura nas demonstrações da CVM o padrão associado a lucro manipulado, o accrual ratio mede quanto do lucro passou pelo caixa e o Z-Score de Altman mede o risco de insolvência. Nos bancos, sete sinais inspirados no CAMELS olham provisão, ativos problemáticos, resultado não recorrente e capital de todas as instituições do IF.data do Banco Central.</p>
-<div class="base">{b["svg"] if b else ""}{leg_b}
-{stats_b}
-<p class="meta">DFP e IPE da CVM, IF.data do Banco Central, eventos classificados pelo JEV (TypeSafe) · atualizado toda segunda-feira{datas_b}</p>
-<p class="acoes"><a href="https://beneish.alissonprata.io/">Empresas</a><a href="https://beneish.alissonprata.io/bancos/">Bancos</a><a href="https://github.com/alissondpoliveira/Evaluating-Quality-of-Financial-Reports">Código</a></p></div>
+{f'<div class="val">{fmtn(b["acima"])}</div><p class="ctx">de {fmtn(b["empresas"])} companhias acima do limiar do M-Score</p>' if b else ""}
+{b["svg"] if b else ""}
+<p class="desc">M-Score de Beneish, accrual ratio e Z-Score de Altman nas companhias abertas; sete sinais inspirados no CAMELS nos bancos.</p>
+<p class="meta">CVM e IF.data do Banco Central{datas_b}</p>
+<p class="acoes"><a href="https://beneish.alissonprata.io/">Empresas</a><a href="https://beneish.alissonprata.io/bancos/">Bancos</a></p>
 </article>
-<article class="cartao">
+<article class="card-num">
 <div class="kicker">Investimentos</div>
 <h3><a href="/calculadora">Calculadora de retornos</a></h3>
-<p>Quanto teria rendido uma aplicação entre duas datas e quanto o mercado precifica que ela vai render daqui para frente. Prefixado, % do CDI, CDI +, IPCA +, IGP-M +, dólar, Selic e poupança, até oito lado a lado, em valor bruto e líquido de IR, com o histórico desde 1995 e a projeção pela curva de juros da ANBIMA ou pelo Focus.</p>
-<div class="base">
-<p class="meta">Séries do Banco Central, curva de juros da ANBIMA e Focus · atualizado todo dia útil</p>
-<p class="acoes"><a href="/calculadora">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/calculadora.py">Código</a></p></div>
+{f'<div class="val">R$ {br(m["calc"])}</div><p class="ctx">R$ 10 mil a 100% do CDI nos últimos 5 anos, bruto</p>' if "calc" in m else ""}
+<p class="desc">Prefixado, % do CDI, IPCA +, dólar e poupança lado a lado, do histórico desde 1995 à projeção pela curva de juros, com o dólar no funil.</p>
+<p class="meta">Banco Central, ANBIMA e Focus · todo dia útil</p>
+<p class="acoes"><a href="/calculadora">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/calculadora.py">Código</a></p>
 </article>
-<article class="cartao">
+<article class="card-num">
 <div class="kicker">Macro · linha de estudo</div>
 <h3><a href="/regimes">Regimes de juros e inflação</a></h3>
-<p>Modelo em camadas com regras fixas: o regime de juros e inflação de hoje num mapa, o termômetro de sentimento das ações da B3, a que classes de ativos cada regime foi favorável desde 2005 e a ficha de uma empresa que cruza qualidade contábil com o spread das suas debêntures. Metodologia inteira publicada. Estudo, não recomendação.</p>
-<div class="base">
-<p class="meta">Banco Central, Tesouro Direto e Ibovespa · atualizado todo dia útil</p>
-<p class="acoes"><a href="/regimes">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/regimes.py">Código</a></p></div>
+{val_reg}<p class="ctx">{"o regime de hoje, pela LTN de 1 ano e o IPCA" if val_reg else ""}</p>
+<p class="desc">O regime de hoje num mapa, o sentimento das ações da B3 e a que classes cada regime foi favorável desde 2005.</p>
+<p class="meta">Banco Central, Tesouro Direto e Ibovespa · todo dia útil</p>
+<p class="acoes"><a href="/regimes">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/regimes.py">Código</a></p>
 </article>
 </div>
-</section>
-
-<section aria-labelledby="t-metodo">
-<h2 id="t-metodo">Como trabalho</h2>
-<div class="notas">
-<div><h3>O dado é conferido na fonte</h3><p>Cada número vem de base pública com data. Antes de confiar em um índice, confiro a conta no documento original: foi assim que apareceu, no M-Score, uma conta de tributos a recuperar lida como contas a receber, e empresas sem controladas que só publicam demonstração individual.</p></div>
-<div><h3>Todo modelo tem um limite escrito</h3><p>As réguas de Beneish vêm de empresas americanas das décadas de 1980 e 1990; por isso o site mostra, ao lado, a posição da empresa no setor brasileiro. Nos bancos, as réguas dos sete sinais são escolhas minhas, sem pesos estimados, e a página diz isso. O spread justo do Grafo não mede o prêmio de liquidez de cada papel.</p></div>
-<div><h3>Cada indicador mostra a fórmula</h3><p>Os sites têm um botão de explicação em cada número calculado, com a definição, a fórmula e como ler. O código está aberto, e as atualizações rodam sozinhas, com a data na página.</p></div>
 </div>
 </section>
 
-<section aria-labelledby="t-escrita">
+<div class="h-in">
+<section class="h-secao" aria-labelledby="t-escrita">
 <h2 id="t-escrita">Escrita</h2>
 <div class="cartoes">
 <article class="cartao leve">
 <h3><a href="/artigos">Financial Syntax</a></h3>
 <p>Newsletter de análises de mercado para o investidor que quer o mecanismo, não a manchete. Cada texto cita fonte e data, mostra a memória de cálculo e declara o que o modelo usado não mede.</p>
-{recentes}
 <p class="acoes"><a href="/artigos">Ler os artigos</a><a href="{SUBSTACK}">Assinar no Substack</a><a href="{NEWSLETTER}">Assinar no LinkedIn</a></p>
 </article>
 <article class="cartao leve">
@@ -561,11 +642,20 @@ def gerar_home() -> str:
 </div>
 </section>
 
-<section aria-labelledby="t-sobre">
+<section class="h-secao" aria-labelledby="t-metodo">
+<h2 id="t-metodo">Como trabalho</h2>
+<div class="notas">
+<div><h3>O dado é conferido na fonte</h3><p>Cada número vem de base pública com data. Antes de confiar em um índice, confiro a conta no documento original: foi assim que apareceu, no M-Score, uma conta de tributos a recuperar lida como contas a receber, e empresas sem controladas que só publicam demonstração individual.</p></div>
+<div><h3>Todo modelo tem um limite escrito</h3><p>As réguas de Beneish vêm de empresas americanas das décadas de 1980 e 1990; por isso o site mostra, ao lado, a posição da empresa no setor brasileiro. Nos bancos, as réguas dos sete sinais são escolhas minhas, sem pesos estimados, e a página diz isso. O spread justo do Grafo não mede o prêmio de liquidez de cada papel.</p></div>
+<div><h3>Cada indicador mostra a fórmula</h3><p>Os sites têm um botão de explicação em cada número calculado, com a definição, a fórmula e como ler. O código está aberto, e as atualizações rodam sozinhas, com a data na página.</p></div>
+</div>
+</section>
+
+<section class="h-secao" aria-labelledby="t-sobre">
 <h2 id="t-sobre">Sobre</h2>
 <p class="bio">Sou engenheiro de produção pela UFTM, onde o trabalho de conclusão foi em otimização, e trabalho no mercado financeiro desde 2019. Sou planejador financeiro CFP® e estou no Level II do Programa CFA. Os projetos deste site são de estudo: uso dados abertos para entender como o crédito é precificado no Brasil e quanto a contabilidade de uma empresa merece confiança, e publico o caminho junto com o resultado.</p>
 </section>
-
+</div>
 </main>
 {rodape()}"""
     pessoa = {"@context": "https://schema.org", "@type": "Person", "name": "Alisson Prata", "url": "https://www.alissonprata.io/",
@@ -576,7 +666,7 @@ def gerar_home() -> str:
             f'<meta property="og:type" content="profile"><meta property="og:title" content="Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="https://www.alissonprata.io/">'
             f'<meta name="twitter:card" content="summary">'
-            f'<script type="application/ld+json">{json.dumps(pessoa, ensure_ascii=False)}</script><style>{CSS_ARTIGOS}</style>')
+            f'<script type="application/ld+json">{json.dumps(pessoa, ensure_ascii=False)}</script><style>{CSS_ARTIGOS}{CSS_HOME}</style>')
     return pagina("Alisson Prata", desc, corpo, head, caminho="/")
 
 
@@ -2101,14 +2191,14 @@ fetch('/grafo-credito/dados.json', {cache: 'no-cache'}).then(r => r.json()).then
 MESES = ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")
 
 CSS_ARTIGOS = """
-.recentes{margin:.1rem 0 .8rem;padding-left:1.1rem;font-size:.92rem}.recentes li{margin:.25rem 0}
-.recentes a{color:var(--ink);text-decoration:none}.recentes a:hover{color:var(--accent)}
 .lista-artigos{list-style:none;padding:0;margin:8px 0 0}
 .lista-artigos li{padding:18px 0;border-bottom:1px solid var(--line)}
+.lista-artigos li:first-child{padding:6px 0 26px;border-bottom:2px solid var(--ink)}.lista-artigos li:first-child h2{font-size:2rem;line-height:1.15;margin:.3rem 0 .5rem}.lista-artigos li:first-child p{font-size:1.05rem}
 .lista-artigos h2{font-size:1.3rem;margin:.15rem 0 .3rem}.lista-artigos h2 a{color:var(--ink);text-decoration:none}.lista-artigos h2 a:hover{color:var(--accent)}
 .lista-artigos p{color:var(--ink-2);margin:0}
-.meta-artigo{font-size:.875rem;color:var(--ink-3);margin:0 0 28px}
-.texto{font-size:1.0625rem;line-height:1.75}
+.meta-artigo{font-size:.875rem;color:var(--ink-3);margin:0 0 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.texto{font-family:Newsreader,Georgia,serif;font-size:1.22rem;line-height:1.65;color:var(--ink)}
+.texto h2,.texto h3{font-family:Newsreader,Georgia,serif}.texto table,.texto figcaption,.texto code{font-family:Inter,system-ui,sans-serif;font-size:.9rem}
 .texto h2{font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .6rem}
 .texto p{margin:0 0 1.1rem}.texto li{margin:.3rem 0}.texto li p{margin:0}
 .texto figure{margin:1.6rem 0}.texto img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}

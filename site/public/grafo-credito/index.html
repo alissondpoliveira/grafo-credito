@@ -26,8 +26,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
-.estreito{max-width:640px;padding-top:48px}
-.home{max-width:880px;padding-top:48px}
+.estreito{max-width:680px;padding-top:48px}
+.home{max-width:none;padding:0}
 /* ---------- cabeçalho e rodapé únicos (etapa 1 do novo layout, 11/12/2026) ---------- */
 .site-topo{background:var(--bg);border-bottom:1px solid var(--line)}
 .site-in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:22px}
@@ -42,7 +42,6 @@ footer.site-rodape{margin-top:72px;padding:0;border-top:1px solid var(--line);fo
 .site-rodape .site-marca{font-size:1.1rem}.site-rodape p{margin:0}.site-rodape .links{justify-self:end}.site-rodape .links a{margin:0 0 0 1.25rem}
 .site-rodape .aviso{grid-column:1/-1;max-width:720px}
 [data-estilo="terminal"] :is(.tile b,.stats dd,.res b,.tile-valor,.usd-num .v,.grande,.gauge-leitura .v){font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
-.kicker{color:var(--ouro)}
 @media (max-width:700px){.site-in{flex-wrap:wrap;gap:4px 12px;padding:10px 12px}.site-topo nav.site-menu{order:3;flex:1 1 100%;margin:0 -10px}.site-rodape .site-in{grid-template-columns:1fr}.site-rodape .links{justify-self:start}.site-rodape .links a{margin:0 1.1rem 0 0}}
 .topo-home .dek{font-size:1.15rem;max-width:680px}
 .cred{font-size:.875rem;color:var(--ink-3);margin-top:.2rem}
@@ -67,7 +66,7 @@ h2{font-size:1.45rem;margin:0 0 .35rem}
 h3{font-size:.9375rem;margin:1.25rem 0 .4rem}
 p{margin:.4rem 0 .9rem}
 a{color:var(--accent)}
-.kicker{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.kicker{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro)}
 .dek{color:var(--ink-2);font-size:1.05rem;max-width:720px}
 .muted{color:var(--ink-2)}.fraco{color:var(--ink-3)}.pequeno{font-size:.875rem}
 nav{display:flex;justify-content:space-between;align-items:center;font-size:.875rem;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:28px}
@@ -80,7 +79,7 @@ section{margin-top:48px}
 .tile span{display:block;font-size:.8125rem;color:var(--ink-2)}
 .tile b{display:block;font-size:1.55rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
 .tile small{color:var(--ink-3);font-size:.75rem}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
 #grafo{width:100%;height:auto;aspect-ratio:16/10;display:block;touch-action:none;border-radius:10px}
 .controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
 .controles label{font-size:.8125rem;color:var(--ink-2);display:inline-flex;gap:6px;align-items:center}
@@ -334,7 +333,7 @@ body.gaveta-aberta .gaveta{transform:none}
 <header class="site-topo"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><nav class="site-menu" aria-label="Seções"><a href="/artigos">Artigos</a><a href="/grafo-credito" aria-current="page">Grafo de Crédito</a><a href="/calculadora">Calculadora</a><a href="/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Mercado</a></nav><div class="site-acoes"><button id="tema" class="site-tema" type="button" aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">◐</button><script>document.getElementById('tema').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme)}catch(e){}})</script><a class="idioma" data-i18n-skip data-idioma href="/en/grafo-credito" hreflang="en" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax';this.href=this.getAttribute('href')+location.hash" title="View in English">EN</a></div></div></header>
 <header class="barra">
 <div class="barra-in">
-<a class="marca-site" href="#inicio" data-vista="inicio" title="Taxas ANBIMA do último dia útil coletado (qui. 10/12/2026); site atualizado em 11/12/2026 às 14:30 (horário de Brasília). Atualização automática todo dia útil à noite."><b>Grafo de Crédito</b><span>mercado de qui. 10/12/2026 · atualizado 11/12, 14:30 <em id="statusDados" class="status-dados">carregando…</em></span></a>
+<a class="marca-site" href="#inicio" data-vista="inicio" title="Taxas ANBIMA do último dia útil coletado (qui. 10/12/2026); site atualizado em 11/12/2026 às 14:54 (horário de Brasília). Atualização automática todo dia útil à noite."><b>Grafo de Crédito</b><span>mercado de qui. 10/12/2026 · atualizado 11/12, 14:54 <em id="statusDados" class="status-dados">carregando…</em></span></a>
 <div class="busca-caixa"><input id="busca" type="search" autocomplete="off" placeholder="Buscar código, ISIN, empresa ou grupo" aria-label="Buscar ativo, emissor ou grupo"><kbd class="atalho" aria-hidden="true">/</kbd>
 <ul id="resultados" role="listbox"></ul></div>
 </div>
@@ -1744,7 +1743,7 @@ body.gaveta-aberta .gaveta{transform:none}
 </ul>
 </section>
 
-<footer><p class="atualizacao">Dados de mercado de qui. 10/12/2026. Site atualizado em 11/12/2026 às 14:30 (horário de Brasília); a coleta roda automaticamente todo dia útil à noite.</p>Fontes: ANBIMA (taxas de debêntures e títulos públicos, ETTJ), SND/debentures.com.br (características e agenda), CVM (Formulário de Referência e IPE), agentes fiduciários (escrituras). Data de referência 10/12/2026. A taxa indicativa é referência de preço justo, não necessariamente negócio fechado. Conteúdo de pesquisa e educacional. Não constitui recomendação de investimento.</footer>
+<footer><p class="atualizacao">Dados de mercado de qui. 10/12/2026. Site atualizado em 11/12/2026 às 14:54 (horário de Brasília); a coleta roda automaticamente todo dia útil à noite.</p>Fontes: ANBIMA (taxas de debêntures e títulos públicos, ETTJ), SND/debentures.com.br (características e agenda), CVM (Formulário de Referência e IPE), agentes fiduciários (escrituras). Data de referência 10/12/2026. A taxa indicativa é referência de preço justo, não necessariamente negócio fechado. Conteúdo de pesquisa e educacional. Não constitui recomendação de investimento.</footer>
 </main>
 <footer class="site-rodape"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="https://alissonoliveiracfp.substack.com/">Assinar no Substack</a><a href="https://www.linkedin.com/newsletters/financial-syntax-7449592226130874368/">Assinar no LinkedIn</a></p><p class="aviso">Conteúdo de estudo e opinião pessoal, sem vínculo institucional. Nada aqui é recomendação de investimento.</p></div></footer>
 <div id="fundo" class="fundo"></div>
