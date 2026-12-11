@@ -2234,7 +2234,8 @@ def _data_br(iso: str) -> str:
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
-MENU = [("artigos", "/artigos", "Artigos"), ("grafo", "/grafo-credito", "Grafo de Crédito"), ("calculadora", "/calculadora", "Calculadora"),
+MENU = [("artigos", "/artigos", "Artigos"), ("grafo", "/grafo-credito", "Grafo de Crédito"),
+        ("qualidade", "https://beneish.alissonprata.io/", "Qualidade dos Lucros"), ("calculadora", "/calculadora", "Calculadora"),
         ("regimes", "/regimes", "Regimes"), ("mercado", "https://mercado.alissonprata.io/", "Mercado")]
 
 
