@@ -229,6 +229,40 @@ CSS = """
 .jr-hist{display:none}.jr-v{font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){.jr-linha,.jr-barra{transition:none}}
 @media (max-width:900px){.calc-grid{grid-template-columns:1fr}.calc-lado{position:static}}
+/* partes da página (11/12/2026): índice no topo e cada parte com número, título e uma linha de descrição */
+.calc-indice{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 32px}
+.calc-indice a{font-size:.82rem;font-weight:500;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;text-decoration:none}
+.calc-indice a:hover{border-color:var(--accent);color:var(--accent)}
+.parte{margin:0 0 48px;scroll-margin-top:16px}
+.parte-cab{margin:0 0 18px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.parte-tit{display:flex;align-items:center;gap:10px;font-size:1.35rem;margin:0}
+.parte-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--surface);font:600 .85rem Inter,system-ui,sans-serif;flex:none}
+.parte-desc{font-size:.92rem;color:var(--ink-2);margin:.5rem 0 0;max-width:820px}
+.parte>.painel+.painel{margin-top:16px}
+.parte>section.painel,.parte>details.painel{margin:0}
+/* dólar no funil */
+.usd-topo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 18px}
+@media (max-width:600px){.usd-topo{grid-template-columns:1fr 1fr;gap:8px}.usd-num.destaque{grid-column:1/-1}.usd-num .v{font-size:1.05rem}}
+.usd-num{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.usd-num .rot{font-size:.66rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.usd-num .v{font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.usd-num .sub{font-size:.72rem;color:var(--ink-3);margin-top:2px}
+.usd-num.destaque{border-color:var(--accent)}.usd-num.destaque .v{font-size:1.5rem}
+.usd-regua{position:relative;display:flex;height:14px;border-radius:7px;overflow:visible;margin:6px 0 0}
+.usd-regua span{height:100%}
+.usd-regua .z-fora-b{background:color-mix(in srgb,var(--s3) 40%,transparent);border-radius:7px 0 0 7px}
+.usd-regua .z-baixo{background:color-mix(in srgb,var(--s3) 22%,transparent)}
+.usd-regua .z-meio{background:var(--line)}
+.usd-regua .z-cima{background:color-mix(in srgb,var(--s8) 22%,transparent)}
+.usd-regua .z-fora-c{background:color-mix(in srgb,var(--s8) 40%,transparent);border-radius:0 7px 7px 0}
+.usd-marca{position:absolute;top:-5px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:var(--ink);transition:left .3s ease}
+.usd-regua-rot{position:relative;height:16px;font-size:.7rem;color:var(--ink-3);margin-top:4px}
+.usd-regua-rot span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.usd-leitura{font-size:1rem;font-weight:600;margin:16px 0 4px}
+.grafico .faixa{fill:color-mix(in srgb,var(--s1) 10%,transparent);stroke:none}
+.grafico .banda{fill:none;stroke:var(--ink-3);stroke-width:1}
+.grafico .media{fill:none;stroke:var(--ink-3);stroke-width:1.2;stroke-dasharray:4 4}
+@media (prefers-reduced-motion:reduce){.usd-marca{transition:none}}
 """
 
 CORPO = """<header class="calc-topo">
@@ -236,6 +270,10 @@ CORPO = """<header class="calc-topo">
 <h1>Calculadora de retornos</h1>
 <p class="dek">Quanto teria rendido uma aplicação entre duas datas, com os índices que de fato aconteceram: CDI, Selic, IPCA, IGP-M, dólar e poupança, a partir das séries do Banco Central. Compare até oito aplicações lado a lado, em valor bruto e líquido de IR: o backtest mostra como cada uma se comportou até hoje, e a simulação, como se comporta daqui para frente com o que a curva de juros precifica ou o que os economistas do Focus esperam.</p>
 </header>
+<p class="calc-indice"><a href="#p-calc">Calculadora</a><a href="#p-janelas">Janelas móveis</a><a href="#p-anos">Ano a ano</a><a href="#p-dolar">Dólar no funil</a><a href="#p-metodo">Como é calculado</a></p>
+<section class="parte" id="p-calc">
+<div class="parte-cab"><h2 class="parte-tit"><span class="parte-num">1</span>Calculadora</h2>
+<p class="parte-desc">Escolha o valor, o período e as aplicações. Os cartões, o gráfico e as tabelas mostram o backtest, até hoje, e a simulação, daqui para frente.</p></div>
 <div class="calc-grid">
 <aside class="calc-lado">
 <section class="painel">
@@ -267,16 +305,6 @@ CORPO = """<header class="calc-topo">
 <div class="legenda" id="c-legenda"></div>
 <div class="grafico" id="c-grafico"></div>
 </section>
-<section class="painel" id="c-sec-jan">
-<h2>Janelas móveis</h2>
-<p class="intro-sec">Escolha o tamanho da janela e arraste o destaque no gráfico, ou use a barra abaixo dele. Cada ponto da linha é o retorno bruto ao ano de uma janela e fica dentro dela, onde está a bolinha no destaque; depois de hoje, pelo cenário da simulação. Embaixo, o ranking das aplicações na janela, que se reordena enquanto ela se move.</p>
-<div class="chips jan-tam" id="c-jan-tam"></div>
-<div class="legenda" id="c-jan-leg"></div>
-<div class="grafico" id="c-jan-graf"></div>
-<input type="range" id="c-jan-pos" aria-label="Fim da janela">
-<p class="jan-per" id="c-jan-per" aria-live="polite"></p>
-<div class="jan-rank" id="c-jan-rank"></div>
-</section>
 </div>
 </div>
 <div class="calc-tabelas">
@@ -290,8 +318,40 @@ CORPO = """<header class="calc-topo">
 <div class="tabela-wrap"><table id="c-tab-sim"><thead><tr><th>Aplicação</th><th>Valor aplicado</th><th>Valor bruto</th><th>Rentabilidade bruta</th><th>Ao mês (bruto)</th><th>Ao ano (bruto)</th><th>% do CDI</th><th>IR</th><th>Valor líquido</th><th>Rentabilidade líquida</th></tr></thead><tbody></tbody></table></div>
 <div id="c-av-sim"></div>
 </section>
+</div>
+</section>
+<section class="parte" id="p-janelas">
+<div class="parte-cab"><h2 class="parte-tit"><span class="parte-num">2</span>Janelas móveis</h2>
+<p class="parte-desc">Como as aplicações escolhidas na calculadora se comportaram em janelas de tamanho fixo ao longo de toda a história, e no futuro pelo cenário da simulação.</p></div>
+<section class="painel" id="c-sec-jan">
+<h2>Retorno bruto ao ano em janelas móveis</h2>
+<p class="intro-sec">Escolha o tamanho da janela e arraste o destaque no gráfico, ou use a barra abaixo dele. Cada ponto da linha é o retorno bruto ao ano de uma janela e fica dentro dela, onde está a bolinha no destaque; depois de hoje, pelo cenário da simulação. Embaixo, o ranking das aplicações na janela, que se reordena enquanto ela se move.</p>
+<div class="chips jan-tam" id="c-jan-tam"></div>
+<div class="legenda" id="c-jan-leg"></div>
+<div class="grafico" id="c-jan-graf"></div>
+<input type="range" id="c-jan-pos" aria-label="Fim da janela">
+<p class="jan-per" id="c-jan-per" aria-live="polite"></p>
+<div class="jan-rank" id="c-jan-rank"></div>
+</section>
+</section>
 <!--TABELA_ANOS-->
-<details class="painel metodo">
+<section class="parte" id="p-dolar">
+<div class="parte-cab"><h2 class="parte-tit"><span class="parte-num">4</span>Dólar no funil</h2>
+<p class="parte-desc">Onde o dólar de hoje está em relação ao próprio momento recente, pelas bandas de Bollinger sobre a PTAX de venda do Banco Central. O funil acompanha o preço todo dia, então a leitura é sempre em volta do patamar atual, e não de números antigos.</p></div>
+<section class="painel" id="c-sec-usd">
+<h2>PTAX de venda e bandas de Bollinger</h2>
+<div class="chips jan-tam" id="c-usd-tam"></div>
+<div class="usd-topo" id="c-usd-num"></div>
+<div class="usd-regua" id="c-usd-regua"><span class="z-fora-b"></span><span class="z-baixo"></span><span class="z-meio"></span><span class="z-cima"></span><span class="z-fora-c"></span><i class="usd-marca" id="c-usd-marca"></i></div>
+<div class="usd-regua-rot"><span id="c-usd-rot-b">Banda de baixo</span><span id="c-usd-rot-m">Média</span><span id="c-usd-rot-c">Banda de cima</span></div>
+<p class="usd-leitura" id="c-usd-leitura" aria-live="polite"></p>
+<p class="nota" id="c-usd-alerta"></p>
+<div class="legenda" id="c-usd-leg"></div>
+<div class="grafico" id="c-usd-graf"></div>
+<p class="nota">Leitura estatística do momento, não recomendação de compra ou venda. Em tendência forte, o dólar pode andar colado numa banda por semanas: estar perto da banda de baixo não garante que ele não caia mais, nem perto da de cima, que ele não suba mais.</p>
+</section>
+</section>
+<details class="painel metodo parte" id="p-metodo">
 <summary>Como é calculado</summary>
 <ul>
 <li>Fonte: séries do Banco Central (SGS), as mesmas da Calculadora do Cidadão: CDI (12), Selic (11), dólar PTAX de venda (1), IPCA (433), IGP-M (189) e poupança (25 e 195). Atualizadas todo dia útil à noite.</li>
@@ -307,10 +367,11 @@ CORPO = """<header class="calc-topo">
 <li>Na simulação, o prefixado segue a taxa contratada; a poupança segue a regra oficial sobre a Selic projetada (0,5% ao mês acima de 8,5% de Selic, 70% da Selic abaixo disso), com a TR constante no último valor. IGP-M e dólar não têm projeção: o cálculo para no último dado e a página avisa. Meses de IPCA ainda não publicados entram pelo cenário escolhido.</li>
 <li>Janelas móveis: para cada data, o retorno bruto da janela de tamanho fixo (em dias úteis: 126 para 6 meses, 252 por ano), desenhado dentro da própria janela (no início dela na primeira janela, no fim dela a partir da que termina hoje e proporcional entre as duas), anualizado pela base de 252 dias úteis. Depois de hoje, as janelas usam o cenário da simulação. A pior e a melhor janela consideram só janelas inteiras no histórico. Na poupança, a janela que começa antes de 04/05/2012 segue a regra antiga e a que começa depois, a nova; os créditos seguem o aniversário do primeiro dia da série, uma aproximação que pode deslocar um crédito mensal em janelas curtas.</li>
 <li>Ano a ano: a mesma tabela da página de Regimes, com índices de mercado (ANBIMA, B3 e Yahoo Finance) que não entram como aplicação na calculadora.</li>
+<li>Dólar no funil: bandas de Bollinger sobre a PTAX de venda. A linha do meio é a média móvel simples dos últimos 20, 50 ou 100 dias úteis, e as bandas ficam a 2 desvios padrão (populacional) acima e abaixo dela, recalculadas todo dia. A posição no funil é (PTAX − banda de baixo) ÷ (banda de cima − banda de baixo): 0% na banda de baixo e 100% na de cima; abaixo de 20% conta como perto da banda de baixo e acima de 80%, perto da de cima. A largura do funil é a distância entre as bandas dividida pela média, comparada com a dos últimos 12 meses (terço de baixo: estreito; terço de cima: largo). A PTAX sai uma vez por dia útil, por volta das 13h; a página usa a última publicada.</li>
 <li>Rentabilidade passada não garante rentabilidade futura. Conteúdo educacional, sem recomendação de investimento.</li>
 </ul>
 </details>
-</div>"""
+"""
 
 JS = r"""
 function iniciarCalc(){
@@ -868,7 +929,111 @@ vInp.addEventListener('input', () => { valorAplicado = parseInt(vInp.value.repla
 document.getElementById('c-add').addEventListener('click', () => { adicionar('pcdi', 100); desenharLista(); atualizar(); });
 adicionar('pcdi', 100); adicionar('pre', 12); adicionar('ipca', 6); adicionar('poup');
 desenharLista(); atualizar();
-let espera; window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { desenharGrafico(ultimoG); desenharJanelas(); }, 150); });
+// dólar no funil: bandas de Bollinger sobre a PTAX (média móvel simples de n dias úteis ± 2 desvios), últimos 12 meses
+const USD_TAM = [{n: 20, rot: '20 dias úteis'}, {n: 50, rot: '50 dias úteis'}, {n: 100, rot: '100 dias úteis'}];
+const USD_TXT = {ptax: 'PTAX de ', media: 'Média de # dias', baixo: 'Banda de baixo', cima: 'Banda de cima', posicao: 'Posição no funil',
+  largura: 'Largura do funil', estreito: 'estreito para os últimos 12 meses', normal: 'normal para os últimos 12 meses', largo: 'largo para os últimos 12 meses',
+  foraB: 'Abaixo da banda de baixo: o dólar está mais barato que o normal das últimas # sessões.',
+  pertoB: 'Perto da banda de baixo: o dólar está barato em relação às últimas # sessões.',
+  meio: 'No meio do funil: o dólar está dentro do normal das últimas # sessões.',
+  pertoC: 'Perto da banda de cima: o dólar está caro em relação às últimas # sessões.',
+  foraC: 'Acima da banda de cima: o dólar está mais caro que o normal das últimas # sessões.',
+  tendC: 'Há # sessões seguidas perto ou acima da banda de cima: sinal de tendência de alta, em que o dólar costuma seguir colado na banda em vez de voltar à média.',
+  tendB: 'Há # sessões seguidas perto ou abaixo da banda de baixo: sinal de tendência de queda, em que o dólar costuma seguir colado na banda em vez de voltar à média.',
+  legPtax: 'PTAX de venda', legMedia: 'Média móvel', legBandas: 'Bandas (2 desvios)'};
+let usdN = 20;
+const reais4 = v => 'R$ ' + fmtN(v, 4);
+function bandasUsd(n) {
+  const P = S.ptax, pts = [];
+  for (let k = Math.max(n - 1, HOJE - 251); k <= HOJE; k++) {
+    let a = 0, b = 0;
+    for (let j = k - n + 1; j <= k; j++) { a += P[j]; b += P[j] * P[j]; }
+    const m = a / n, dp = Math.sqrt(Math.max(0, b / n - m * m));
+    pts.push({k, p: P[k], m, lo: m - 2 * dp, hi: m + 2 * dp, pb: dp ? (P[k] - (m - 2 * dp)) / (4 * dp) : 0.5, bw: 4 * dp / m});
+  }
+  return pts;
+}
+function desenharDolar() {
+  const pts = bandasUsd(usdN), h = pts[pts.length - 1], q = s => s.replace('#', usdN);
+  document.querySelectorAll('#c-usd-tam .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === usdN)));
+  // largura do funil de hoje contra a dos últimos 12 meses (terços)
+  const ordem = pts.map(p => p.bw).sort((a, b) => a - b), pos = ordem.filter(v => v < h.bw).length / Math.max(1, ordem.length - 1);
+  const card = (rot, v, sub, cls) => el('div', {className: 'usd-num' + (cls ? ' ' + cls : '')},
+    [el('div', {className: 'rot', textContent: rot}), el('div', {className: 'v', textContent: v})].concat(sub ? [el('div', {className: 'sub', textContent: sub})] : []));
+  const num = document.getElementById('c-usd-num'); num.textContent = '';
+  num.append(card(USD_TXT.ptax + dataTxt(DIAS[h.k]), reais4(h.p), '', 'destaque'), card(USD_TXT.baixo, reais4(h.lo)), card(q(USD_TXT.media), reais4(h.m)),
+    card(USD_TXT.cima, reais4(h.hi)), card(USD_TXT.posicao, fmtN(h.pb * 100, 0) + '%'),
+    card(USD_TXT.largura, fmtN(h.bw * 100, 1) + '%', pos < 1 / 3 ? USD_TXT.estreito : pos > 2 / 3 ? USD_TXT.largo : USD_TXT.normal));
+  // régua de -25% a 125% da posição no funil: as bandas ficam em 1/6 e 5/6 da largura
+  const larg = [0.25, 0.2, 0.6, 0.2, 0.25];
+  document.querySelectorAll('#c-usd-regua span').forEach((z, j) => { z.style.width = larg[j] / 1.5 * 100 + '%'; });
+  document.getElementById('c-usd-marca').style.left = Math.min(100, Math.max(0, (h.pb + 0.25) / 1.5 * 100)) + '%';
+  document.getElementById('c-usd-rot-b').style.left = 0.25 / 1.5 * 100 + '%';
+  document.getElementById('c-usd-rot-m').style.left = '50%';
+  document.getElementById('c-usd-rot-c').style.left = 1.25 / 1.5 * 100 + '%';
+  document.getElementById('c-usd-leitura').textContent = q(h.pb < 0 ? USD_TXT.foraB : h.pb < 0.2 ? USD_TXT.pertoB : h.pb <= 0.8 ? USD_TXT.meio : h.pb <= 1 ? USD_TXT.pertoC : USD_TXT.foraC);
+  // tendência: sessões seguidas na mesma ponta do funil até hoje
+  const ponta = h.pb > 0.8 ? 1 : h.pb < 0.2 ? -1 : 0;
+  let seg = 0;
+  for (let j = pts.length - 1; j >= 0 && ponta && (ponta > 0 ? pts[j].pb > 0.8 : pts[j].pb < 0.2); j--) seg++;
+  document.getElementById('c-usd-alerta').textContent = seg >= 5 ? (ponta > 0 ? USD_TXT.tendC : USD_TXT.tendB).replace('#', seg) : '';
+  // legenda e gráfico
+  const leg = document.getElementById('c-usd-leg'); leg.textContent = '';
+  [[USD_TXT.legPtax, 'var(--s1)'], [USD_TXT.legMedia, 'var(--ink-3)'], [USD_TXT.legBandas, 'color-mix(in srgb,var(--s1) 25%,transparent)']].forEach(([t, c]) => {
+    const sw = el('span', {className: 'cor'}); sw.style.background = c; leg.append(el('span', {}, [sw, t])); });
+  const box = document.getElementById('c-usd-graf'); box.textContent = '';
+  const W = Math.max(300, Math.round(box.clientWidth || 960)), estreito = W < 600, H = estreito ? 240 : 300;
+  const m = {t: 12, r: 16, b: 28, l: estreito ? 52 : 60};
+  let ymin = Math.min(...pts.map(p => Math.min(p.lo, p.p))), ymax = Math.max(...pts.map(p => Math.max(p.hi, p.p)));
+  const pad = (ymax - ymin) * 0.06 || 0.01; ymin -= pad; ymax += pad;
+  const k0 = pts[0].k, x = k => m.l + (k - k0) / ((h.k - k0) || 1) * (W - m.l - m.r), y = v => m.t + (1 - (v - ymin) / (ymax - ymin)) * (H - m.t - m.b);
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  const nsEl = (tag, at) => { const e = document.createElementNS(NS, tag); for (const a in at) e.setAttribute(a, at[a]); return e; };
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'PTAX de venda e bandas de Bollinger');
+  const eixo = nsEl('g', {class: 'eixo'});
+  for (let j = 0; j <= 4; j++) {
+    const v = ymin + (ymax - ymin) * j / 4, yy = y(v);
+    svg.append(nsEl('line', {class: 'grade', x1: m.l, x2: W - m.r, y1: yy, y2: yy}));
+    const t = nsEl('text', {x: m.l - 8, y: yy + 4, 'text-anchor': 'end'}); t.textContent = fmtN(v, 2); eixo.append(t);
+  }
+  const mesDe = k => Math.floor(DIAS[k] / 100), passoMes = estreito ? 3 : 2;
+  pts.forEach((p, j) => { if (j && mesDe(p.k) !== mesDe(pts[j - 1].k) && (mesDe(p.k) % 100 - 1) % passoMes === 0) {
+    const t = nsEl('text', {x: x(p.k), y: H - 6, 'text-anchor': 'middle'});
+    t.textContent = new Date(isoDe(DIAS[p.k]) + 'T12:00:00').toLocaleDateString(LOC, {month: 'short', year: '2-digit'}); eixo.append(t); } });
+  svg.append(eixo);
+  const caminho = f => pts.map((p, j) => (j ? 'L' : 'M') + x(p.k).toFixed(1) + ',' + y(f(p)).toFixed(1)).join('');
+  svg.append(nsEl('path', {class: 'faixa', d: caminho(p => p.hi) + pts.slice().reverse().map(p => 'L' + x(p.k).toFixed(1) + ',' + y(p.lo).toFixed(1)).join('') + 'Z'}));
+  svg.append(nsEl('path', {class: 'banda', d: caminho(p => p.hi)}), nsEl('path', {class: 'banda', d: caminho(p => p.lo)}), nsEl('path', {class: 'media', d: caminho(p => p.m)}));
+  svg.append(nsEl('path', {class: 'linha', d: caminho(p => p.p), stroke: 'var(--s1)'}));
+  svg.append(nsEl('circle', {class: 'ponto', r: 4.5, cx: x(h.k), cy: y(h.p), fill: 'var(--s1)'}));
+  // dica ao passar o mouse: data, PTAX, média e bandas
+  const mira = nsEl('line', {class: 'mira', y1: m.t, y2: H - m.b, visibility: 'hidden'}); svg.append(mira);
+  const dica = el('div', {className: 'dica', hidden: true});
+  box.append(svg, dica);
+  svg.addEventListener('pointermove', ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+    const j = Math.max(0, Math.min(pts.length - 1, Math.round((px - m.l) / (W - m.l - m.r) * (pts.length - 1)))), p = pts[j];
+    mira.setAttribute('x1', x(p.k)); mira.setAttribute('x2', x(p.k)); mira.setAttribute('visibility', 'visible');
+    dica.textContent = '';
+    const lin = (a, b) => el('div', {}, [el('span', {textContent: a}), el('span', {textContent: b})]);
+    dica.append(el('b', {textContent: dataTxt(DIAS[p.k])}), lin(USD_TXT.legPtax, reais4(p.p)), lin(USD_TXT.cima, reais4(p.hi)),
+      lin(q(USD_TXT.media), reais4(p.m)), lin(USD_TXT.baixo, reais4(p.lo)), lin(USD_TXT.posicao, fmtN(p.pb * 100, 0) + '%'));
+    dica.hidden = false;
+    const bx = box.getBoundingClientRect(), lx = ev.clientX - bx.left;
+    dica.style.left = Math.min(lx + 12, bx.width - dica.offsetWidth - 4) + 'px'; dica.style.top = '8px';
+  });
+  svg.addEventListener('pointerleave', () => { mira.setAttribute('visibility', 'hidden'); dica.hidden = true; });
+}
+USD_TAM.forEach(t => {
+  const b = el('button', {type: 'button', className: 'chip', textContent: t.rot});
+  b.dataset.n = t.n;
+  b.addEventListener('click', () => { usdN = t.n; desenharDolar(); });
+  document.getElementById('c-usd-tam').append(b);
+});
+desenharDolar();
+// o índice abre o "Como é calculado", que é um <details> fechado
+document.querySelector('.calc-indice a[href="#p-metodo"]').addEventListener('click', () => { document.getElementById('p-metodo').open = true; });
+let espera; window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { desenharGrafico(ultimoG); desenharJanelas(); desenharDolar(); }, 150); });
 }
 fetch('/calculadora/series.json', {cache: 'no-cache'}).then(r => r.json()).then(s => { window.SERIES = s; iniciarCalc(); })
   .catch(() => { document.getElementById('c-base').textContent = 'Não foi possível carregar os dados. Tente recarregar a página.'; });

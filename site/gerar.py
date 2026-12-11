@@ -2215,11 +2215,14 @@ def gerar_calculadora() -> str | None:
     # tabela por ano: a mesma da página de Regimes (pedido do Alisson em 07/12/2026)
     r = regimes.calcular()
     c = regimes.classes(r) if r else None
-    anos = (f"""<section class="painel" id="c-sec-anos">
-<h2>Ano a ano: a tabela das classes</h2>
+    anos = (f"""<section class="parte" id="p-anos">
+<div class="parte-cab"><h2 class="parte-tit"><span class="parte-num">3</span>Ano a ano</h2>
+<p class="parte-desc">A rentabilidade das classes de ativos em cada ano, com índices de mercado que não entram como aplicação na calculadora.</p></div>
+<section class="painel" id="c-sec-anos">
 <p class="intro-sec">Cada coluna é um ano, com as classes da maior para a menor rentabilidade. A cor diz o grupo da classe e o nome vai escrito em cada quadro; o IPCA aparece como referência, então tudo que fica acima dele ganhou da inflação naquele ano.</p>
 <p class="intro-sec">Abaixo de cada ano, o regime de juros e inflação em que ele mais ficou. Os regimes estão explicados na página <a href="/regimes">Regimes</a>.</p>
 {regimes._ano_a_ano(r, c)}
+</section>
 </section>""" if c else "")
     corpo = f"""<main class="calc">
 {_topo()}
