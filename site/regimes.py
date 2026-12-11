@@ -1,10 +1,10 @@
 """Regimes de juros e inflação (www.alissonprata.io/regimes), linha de estudo do Alisson, 02/12/2026.
 
 Cada dia útil desde 2005 cai em um de quatro regimes, cruzando dois sinais públicos:
-- Juros: LTN de 1 ano (coletor/tesouro_ltn.py) contra a Selic meta (SGS 432). Corte quando a LTN fica 0,5 p.p. ou
-  mais abaixo da Selic; alta quando fica 0,5 p.p. ou mais acima; entre as duas, mantém o estado anterior.
+- Juros: LTN de 1 ano (coletor/tesouro_ltn.py) contra a Selic meta (SGS 432). Corte quando a LTN fica 0,25 p.p. ou
+  mais abaixo da Selic; alta quando fica 0,25 p.p. ou mais acima; entre as duas, mantém o estado anterior.
 - Inflação: IPCA de 12 meses contra o IPCA de 36 meses anualizado (SGS 433). Subindo quando o de 12 meses é maior.
-  O IPCA de um mês só entra no dia 15 do mês seguinte, depois da divulgação do IBGE.
+  O IPCA de um mês entra no dia 10 do mês seguinte, a data típica da divulgação do IBGE.
 
 Retorno por regime: o retorno do Ibovespa (coletor/ibovespa.py) e do CDI entre dois pregões vai para o regime do
 pregão anterior, o último conhecido no momento da decisão. Retorno real descontado pelo IPCA do mês, distribuído
@@ -19,6 +19,13 @@ e a tabela por ano civil. IHFA e IDA ficaram de fora: sem fonte acessível pelo 
 (multimercados).
 11/12/2026 (pedido do Alisson): IDA-DI e IDA-IPCA (debêntures), também do ANBIMA Data, cada um no grupo do seu
 indexador (caixa e pós-fixado; inflação).
+11/12/2026 (pedido do Alisson): aproximar o modelo quantitativo de regimes da XP Research, que não publica a
+metodologia. Calibração contra o que a XP divulgou: início de 2020 em "inflação em alta, juros em queda"; virada para
+juros em queda em 07/05/2025; Brasil entrando em "inflação em alta, juros em alta" em dez/2026; duração média de 164
+dias; Ibovespa real por regime desde 2002 (+11,2%, +9,7%, +7,6%, −17,5%). Testadas tendências de 1 a 6 meses do
+IPCA 12 meses e da LTN; ficou a regra de antes com duas mudanças: banda de 0,25 p.p. (era 0,5) e o IPCA valendo no
+dia 10 (era 15). Acerta 2020 e dez/2026, vira em 20/05/2025 e dura 170 dias na média. Bandas de 0,1 a 0,2 p.p.
+acertam a virada de 2025 no dia seguinte ao da XP, mas põem o início de 2020 em juros em alta.
 """
 
 import bisect
@@ -30,8 +37,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 BCB = RAIZ / "dados" / "bcb"
-BANDA = 0.5
-DIA_IPCA = 15
+BANDA = 0.25
+DIA_IPCA = 10
 INICIO = date(2005, 1, 1)
 
 # código: (inflação subindo?, juros em corte?)
@@ -200,7 +207,8 @@ def calcular() -> dict | None:
     return {"dias": dias, "acum": {k: anual(k) for k in list(REGIMES) + ["JTrue", "JFalse", "ITrue", "IFalse", "total"]},
             "eps": eps, "trans": trans, "hoje": hoje, "ltn_ref": ultimo_ltn, "ini_juros": inicio_estado("corte"),
             "ini_infl": inicio_estado("sobe"), "ciclos_juros": ciclos("corte"), "ciclos_infl": ciclos("sobe"),
-            "ultimo_ipca": ultimo_ipca, "sem_banda": (len(trocas), curtos), "primeiro": next(x["d"] for x in dias if x["reg"])}
+            "ultimo_ipca": ultimo_ipca, "sem_banda": (len(trocas), curtos),
+            "dur_media": round(sum(e["corridos"] for e in eps if not e["aberto"]) / max(1, sum(1 for e in eps if not e["aberto"]))), "primeiro": next(x["d"] for x in dias if x["reg"])}
 
 
 def dados_grafico(r: dict) -> dict:
@@ -874,8 +882,8 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <div class="legenda"><span><span class="cor" style="background:var(--ink)"></span>Selic meta</span><span><span class="cor" style="background:var(--s7)"></span>LTN de 1 ano</span><span><span class="faixa" style="background:var(--s3)"></span>Corte</span><span><span class="faixa" style="background:var(--s8)"></span>Alta</span></div>
 <div class="grafico" id="g-juros"></div>
 <p><b>O que mede.</b> A LTN é o título prefixado do Tesouro. A taxa de uma LTN de 1 ano embute a Selic média que o mercado espera para os próximos 12 meses, mais um prêmio de prazo. Quando ela fica abaixo da Selic de hoje, o mercado está pagando por cortes; acima, por altas.</p>
-<p><b>Regra.</b> Corte quando a LTN fica 0,5 p.p. ou mais abaixo da Selic meta; alta quando fica 0,5 p.p. ou mais acima; entre as duas, o sinal mantém o estado anterior.</p>
-<p><b>Por que a banda.</b> Sem ela, a regra trocaria de estado {r['sem_banda'][0]} vezes desde 2005, {r['sem_banda'][1]} delas por menos de 20 dias, quase sempre com a LTN colada na Selic. Com a banda, são {r['ciclos_juros']} ciclos. Meio ponto equivale a dois movimentos de 0,25 p.p. do Copom e cobre o prêmio da LTN sobre o swap de 1 ano, de 0,11 p.p. na mediana de 2005 a 2019.</p>
+<p><b>Regra.</b> Corte quando a LTN fica 0,25 p.p. ou mais abaixo da Selic meta; alta quando fica 0,25 p.p. ou mais acima; entre as duas, o sinal mantém o estado anterior.</p>
+<p><b>Por que a banda.</b> Sem ela, a regra trocaria de estado {r['sem_banda'][0]} vezes desde 2005, {r['sem_banda'][1]} delas por menos de 20 dias, quase sempre com a LTN colada na Selic. Com a banda, são {r['ciclos_juros']} ciclos. Um quarto de ponto equivale a um movimento do Copom e cobre o prêmio da LTN sobre o swap de 1 ano, de 0,11 p.p. na mediana de 2005 a 2019. A largura foi calibrada para aproximar o modelo de regimes da XP (veja a metodologia).</p>
 </article>
 <article class="painel">
 <h3>Inflação: IPCA de 12 meses contra o de 3 anos</h3>
@@ -883,7 +891,7 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <div class="grafico" id="g-infl"></div>
 <p><b>O que mede.</b> Se a inflação recente está acima ou abaixo da sua própria tendência. O IPCA de 3 anos anualizado é a tendência de médio prazo; o de 12 meses, o ritmo recente.</p>
 <p><b>Regra.</b> Inflação subindo quando o IPCA de 12 meses é maior que o de 36 meses anualizado, (índice<sub>t</sub> / índice<sub>t−36</sub>)<sup>1/3</sup> − 1; caindo no caso contrário.</p>
-<p><b>Quando muda.</b> Uma vez por mês, no dia {DIA_IPCA} do mês seguinte ao de referência, para não usar o IPCA antes da divulgação do IBGE. Este sinal não precisa de banda: são {r['ciclos_infl']} ciclos desde 2005, e só três duraram um ou dois meses.</p>
+<p><b>Quando muda.</b> Uma vez por mês, no dia {DIA_IPCA} do mês seguinte ao de referência, a data típica da divulgação do IBGE. Este sinal não precisa de banda: são {r['ciclos_infl']} ciclos desde 2005, e só três duraram um ou dois meses.</p>
 </article>
 </div>
 <article class="painel">
@@ -905,12 +913,13 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <h3>Camada 1: regime macro</h3>
 <ol>
 <li><b>Dias.</b> Pregões do Ibovespa desde {_br(r['primeiro'])}, primeiro dia com os dois sinais definidos.</li>
-<li><b>Sinal de juros.</b> Taxa de 1 ano da LTN (Tesouro Prefixado) no Tesouro Direto: taxa de recompra da manhã, interpolada pelos dias corridos entre a LTN que vence antes de 360 dias e a que vence depois. Comparada com a Selic meta vigente no dia. Corte quando LTN ≤ Selic − 0,5 p.p.; alta quando LTN ≥ Selic + 0,5 p.p.; entre os dois limites, mantém o estado. Em dia sem taxa do Tesouro, mantém o estado anterior.</li>
+<li><b>Sinal de juros.</b> Taxa de 1 ano da LTN (Tesouro Prefixado) no Tesouro Direto: taxa de recompra da manhã, interpolada pelos dias corridos entre a LTN que vence antes de 360 dias e a que vence depois. Comparada com a Selic meta vigente no dia. Corte quando LTN ≤ Selic − 0,25 p.p.; alta quando LTN ≥ Selic + 0,25 p.p.; entre os dois limites, mantém o estado. Em dia sem taxa do Tesouro, mantém o estado anterior.</li>
 <li><b>Sinal de inflação.</b> IPCA mensal encadeado em número-índice. Subindo quando a variação de 12 meses supera a de 36 meses anualizada. O mês de referência passa a valer no dia {DIA_IPCA} do mês seguinte.</li>
 <li><b>Regime.</b> A combinação dos dois estados, em quatro quadros. Não há nota nem peso: o regime é uma classificação.</li>
 <li><b>Retorno por regime.</b> O retorno entre dois pregões vai para o regime do pregão anterior, o último conhecido no fechamento. O IPCA de cada mês é distribuído igualmente pelos dias úteis do mês. Anualização por 252 dias úteis sobre a soma dos dias de cada regime. O cálculo para no último mês com IPCA publicado.</li>
 <li><b>Classes.</b> CDI (série 12 do Banco Central); IMA-S, IRF-M, IMA-B 5, IMA-B e IMA-B 5+ da ANBIMA; IDA-DI e IDA-IPCA, os índices de debêntures da ANBIMA, desde 2009; IHFA, o índice de fundos multimercados da ANBIMA, desde o fim de 2007, com 3 dias úteis de defasagem; Ibovespa (só preço); SMAL11 (iShares, reinveste dividendos) desde 2008; IDIV desde 2006 e IFIX desde o fim de 2010, da B3, ambos índices de retorno total; dólar pela PTAX de venda; ouro (contrato futuro na Comex, em US$ por onça) e S&amp;P 500 com dividendos, convertidos pela PTAX. Cada classe entra a partir do primeiro dia da sua série.</li>
 <li><b>Depois de entrar no regime.</b> Para cada episódio, o retorno acima do IPCA de 63, 126 e 252 dias úteis a partir do primeiro dia do regime, mesmo que ele mude no meio da janela; mostra a mediana dos episódios com a janela inteira e o IPCA publicado, e em quantos a classe ganhou do CDI na mesma janela.</li>
+<li><b>Calibração.</b> A XP Research usa um modelo quantitativo de regimes de juros e inflação e não publica a metodologia. Esta página aproxima o resultado com dados públicos: a banda de 0,25 p.p. e o IPCA valendo no dia 10 foram escolhidos para reproduzir o que a XP divulgou, como o início de 2020 em inflação subindo com juros em corte, a virada para juros em corte em maio de 2025 (aqui em 20/05; na XP, 07/05) e a entrada em inflação subindo com juros em alta em dezembro de 2026. Os episódios duram {r['dur_media']} dias na média; na XP, 164. É uma aproximação, não o modelo da XP.</li>
 <li><b>Ano a ano.</b> Retorno nominal de cada classe no ano civil, do último pregão do ano anterior ao último do ano; o IPCA do ano como referência; o regime do ano é o que vigorou em mais pregões.</li>
 </ol>
 <h3>Camada 2: sentimento</h3>
