@@ -1547,5 +1547,7 @@
  "⟦0⟧⟨0⟩ de setembro de ⟨1⟩⟦1⟧": "⟦0⟧September ⟨0⟩, ⟨1⟩⟦1⟧",
  "⟦0⟧⟨0⟩ de outubro de ⟨1⟩⟦1⟧": "⟦0⟧October ⟨0⟩, ⟨1⟩⟦1⟧",
  "⟦0⟧⟨0⟩ de novembro de ⟨1⟩⟦1⟧": "⟦0⟧November ⟨0⟩, ⟨1⟩⟦1⟧",
- "⟦0⟧⟨0⟩ de dezembro de ⟨1⟩⟦1⟧": "⟦0⟧December ⟨0⟩, ⟨1⟩⟦1⟧"
+ "⟦0⟧⟨0⟩ de dezembro de ⟨1⟩⟦1⟧": "⟦0⟧December ⟨0⟩, ⟨1⟩⟦1⟧",
+ "ao ano, acima da inflação": "per year, above inflation",
+ "⟦0⟧O número de cada regime é o retorno do Ibovespa⟦1⟧, acima da inflação e ao ano, nos dias em que o regime vigorou; não é o retorno de uma carteira nem a média das classes de ativos, que aparecem uma a uma mais abaixo. Colunas pelo sinal de juros, linhas pelo de inflação. Cada círculo resume todos os dias em que aquele regime vigorou de ⟨0⟩ até o último IPCA publicado (⟨1⟩/⟨2⟩), somando os vários episódios, não só o último. O quadro ao lado é o episódio de hoje.": "⟦0⟧The number in each regime is the Ibovespa's return⟦1⟧, above inflation and per year, on the days the regime was in force; it is not the return of a portfolio or the average of the asset classes, which are shown one by one further down. Columns follow the rate signal, rows the inflation signal. Each circle summarizes every day that regime was in force from ⟨0⟩ to the latest published IPCA (⟨1⟩/⟨2⟩), adding up all episodes, not only the last one. The box alongside is today's episode."
 }

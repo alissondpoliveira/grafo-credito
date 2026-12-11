@@ -65,7 +65,7 @@
 .circ.atual{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 22%,var(--surface))}
 .circ .nome{font-size:.88rem;font-weight:600;line-height:1.25;max-width:85%}.circ .linha b{font-weight:600}
 .circ .grande{font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:6px}
-.circ .rot{font-size:.7rem;color:var(--ink-3)}
+.circ .rot{font-size:.7rem;color:var(--ink-3)}.circ .rot-ibov{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}.circ .rot-ibov+.grande{margin-top:0}
 .circ .linha{font-size:.72rem;color:var(--ink-2);margin-top:2px}
 .circ .mini{display:flex;gap:14px;margin:6px 0 4px}.circ .mini b{font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
 .aqui{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);font-size:.68rem;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
@@ -223,7 +223,7 @@ table.depois .v.pos{color:var(--div-neg-2)}table.depois .v.neg{color:var(--div-p
 
 @media (max-width:700px){
  .diagrama{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px 8px}
- .circ{padding:10px}.circ .nome{font-size:.72rem}.circ .grande{font-size:1.25rem;margin-top:2px}.circ .rot{font-size:.58rem}.circ .linha{font-size:.6rem}
+ .circ{padding:10px}.circ .nome{font-size:.72rem}.circ .grande{font-size:1.25rem;margin-top:2px}.circ .rot{font-size:.58rem}.circ .rot-ibov{font-size:.58rem;margin-top:2px}.circ .linha{font-size:.6rem}
  .aqui{font-size:.6rem;padding:2px 8px}.mini-tiles{grid-template-columns:1fr}.grafico.mapa{height:340px}
  .circ .linha{display:none}.trilho-cel,.debs th:nth-child(4),.debs td:nth-child(6),.debs th:nth-child(6){display:none}.selo-sp,.debs td,.debs th{white-space:normal}table.depois td,table.depois th{white-space:normal;padding:6px 4px}table.depois{font-size:.76rem}.selo-sp{border-radius:6px}.debs td,.debs th{padding-left:4px;padding-right:4px}
  .conta-lin{grid-template-columns:1fr 1fr}.conta-nome,.conta-efeito{grid-column:1 / -1}
@@ -612,19 +612,19 @@ body.gaveta-aberta .gaveta{transform:none}
 
 <section aria-labelledby="t-diag">
 <h2 id="t-diag">The four regimes</h2>
-<p class="intro">Columns follow the rate signal, rows the inflation signal. Each circle summarizes every day that regime was in force from Jan 4, 2005 to the latest published IPCA (10/2026), adding up all episodes, not only the last one. The big number is the Ibovespa return above inflation, per year, on those days. The box alongside is today's episode.</p>
+<p class="intro"><strong>The number in each regime is the Ibovespa's return</strong>, above inflation and per year, on the days the regime was in force; it is not the return of a portfolio or the average of the asset classes, which are shown one by one further down. Columns follow the rate signal, rows the inflation signal. Each circle summarizes every day that regime was in force from Jan 4, 2005 to the latest published IPCA (10/2026), adding up all episodes, not only the last one. The box alongside is today's episode.</p>
 <div class="diag-wrap">
 <div class="diagrama">
 <div></div><div class="eixo-col">Rates being cut</div><div class="eixo-col">Rates rising</div>
 <div class="eixo-lin">Inflation rising</div><div class="circ" style="--c:var(--s4)"><div class="nome">Inflation rising, rates being cut</div>
-<div class="grande">+9.3%</div><div class="rot">Ibovespa above inflation, per year</div>
+<div class="rot-ibov">Ibovespa</div><div class="grande">+9.3%</div><div class="rot">per year, above inflation</div>
 <div class="linha">10 episodes · 13% of the time</div></div><div class="circ" style="--c:var(--s8)"><div class="nome">Inflation rising, rates rising</div>
-<div class="grande">−14.8%</div><div class="rot">Ibovespa above inflation, per year</div>
+<div class="rot-ibov">Ibovespa</div><div class="grande">−14.8%</div><div class="rot">per year, above inflation</div>
 <div class="linha">8 episodes · 30% of the time</div></div>
 <div class="eixo-lin">Inflation falling</div><div class="circ" style="--c:var(--s3)"><div class="nome">Inflation falling, rates being cut</div>
-<div class="grande">+16.7%</div><div class="rot">Ibovespa above inflation, per year</div>
+<div class="rot-ibov">Ibovespa</div><div class="grande">+16.7%</div><div class="rot">per year, above inflation</div>
 <div class="linha">10 episodes · 36% of the time</div></div><div class="circ atual" style="--c:var(--s1)"><div class="aqui">We are here</div><div class="nome">Inflation falling, rates rising</div>
-<div class="grande">+7.6%</div><div class="rot">Ibovespa above inflation, per year</div>
+<div class="rot-ibov">Ibovespa</div><div class="grande">+7.6%</div><div class="rot">per year, above inflation</div>
 <div class="linha">9 episodes · 21% of the time</div></div>
 </div>
 <aside class="painel ep-atual" style="--c:var(--s1)">

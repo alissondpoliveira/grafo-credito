@@ -590,7 +590,7 @@ def _diagrama(r: dict) -> str:
         atual = k == reg_h
         selo = '<div class="aqui">Estamos aqui</div>' if atual else ""
         return f"""<div class="circ{' atual' if atual else ''}" style="--c:var({COR[k]})">{selo}<div class="nome">{NOME[k]}</div>
-<div class="grande">{_pct(a["ibov_real"], 1)}</div><div class="rot">Ibovespa acima da inflação, ao ano</div>
+<div class="rot-ibov">Ibovespa</div><div class="grande">{_pct(a["ibov_real"], 1)}</div><div class="rot">ao ano, acima da inflação</div>
 <div class="linha">{n} episódios · {_pct(a["fracao"], 0, False)} do tempo</div></div>"""
 
     ep = r["eps"][-1]
@@ -854,7 +854,7 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 
 <section aria-labelledby="t-diag">
 <h2 id="t-diag">Os quatro regimes</h2>
-<p class="intro">Colunas pelo sinal de juros, linhas pelo de inflação. Cada círculo resume todos os dias em que aquele regime vigorou de {_br(r['primeiro'])} até o último IPCA publicado ({r['ultimo_ipca']:%m/%Y}), somando os vários episódios, não só o último. O número grande é o retorno do Ibovespa acima da inflação, ao ano, nesses dias. O quadro ao lado é o episódio de hoje.</p>
+<p class="intro"><strong>O número de cada regime é o retorno do Ibovespa</strong>, acima da inflação e ao ano, nos dias em que o regime vigorou; não é o retorno de uma carteira nem a média das classes de ativos, que aparecem uma a uma mais abaixo. Colunas pelo sinal de juros, linhas pelo de inflação. Cada círculo resume todos os dias em que aquele regime vigorou de {_br(r['primeiro'])} até o último IPCA publicado ({r['ultimo_ipca']:%m/%Y}), somando os vários episódios, não só o último. O quadro ao lado é o episódio de hoje.</p>
 {_diagrama(r)}
 <p class="nota">Retornos anualizados por 252 dias úteis, sem dividendos no Ibovespa (índice de preço). A tabela de todos os episódios está mais abaixo.</p>
 </section>
@@ -1018,7 +1018,7 @@ CSS = """
 .circ.atual{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 22%,var(--surface))}
 .circ .nome{font-size:.88rem;font-weight:600;line-height:1.25;max-width:85%}.circ .linha b{font-weight:600}
 .circ .grande{font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:6px}
-.circ .rot{font-size:.7rem;color:var(--ink-3)}
+.circ .rot{font-size:.7rem;color:var(--ink-3)}.circ .rot-ibov{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}.circ .rot-ibov+.grande{margin-top:0}
 .circ .linha{font-size:.72rem;color:var(--ink-2);margin-top:2px}
 .circ .mini{display:flex;gap:14px;margin:6px 0 4px}.circ .mini b{font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
 .aqui{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);font-size:.68rem;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
@@ -1163,7 +1163,7 @@ __ANOS_CSS__
 
 @media (max-width:700px){
  .diagrama{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px 8px}
- .circ{padding:10px}.circ .nome{font-size:.72rem}.circ .grande{font-size:1.25rem;margin-top:2px}.circ .rot{font-size:.58rem}.circ .linha{font-size:.6rem}
+ .circ{padding:10px}.circ .nome{font-size:.72rem}.circ .grande{font-size:1.25rem;margin-top:2px}.circ .rot{font-size:.58rem}.circ .rot-ibov{font-size:.58rem;margin-top:2px}.circ .linha{font-size:.6rem}
  .aqui{font-size:.6rem;padding:2px 8px}.mini-tiles{grid-template-columns:1fr}.grafico.mapa{height:340px}
  .circ .linha{display:none}.trilho-cel,.debs th:nth-child(4),.debs td:nth-child(6),.debs th:nth-child(6){display:none}.selo-sp,.debs td,.debs th{white-space:normal}table.depois td,table.depois th{white-space:normal;padding:6px 4px}table.depois{font-size:.76rem}.selo-sp{border-radius:6px}.debs td,.debs th{padding-left:4px;padding-right:4px}
  .conta-lin{grid-template-columns:1fr 1fr}.conta-nome,.conta-efeito{grid-column:1 / -1}
