@@ -27,10 +27,25 @@
 
 /* ---------- home (etapa 2 do novo layout, 11/12/2026) ---------- */
 .faixa{background:var(--ink);color:var(--bg)}
-.faixa-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;gap:26px;align-items:baseline;overflow-x:auto;scrollbar-width:none;font-size:.8125rem;white-space:nowrap}
+.faixa-in{overflow:hidden;font-size:.8125rem;white-space:nowrap}
+.faixa-trilho{display:flex;width:max-content;padding:9px 0}
+.faixa-trilho.rola{animation:rolar var(--dur,60s) linear infinite}.faixa:hover .faixa-trilho,.faixa:focus-within .faixa-trilho{animation-play-state:paused}
+@keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.faixa-g{display:flex;gap:26px;align-items:baseline;padding:0 26px 0 16px}.faixa-g[hidden]{display:none}
+.faixa-rot{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);opacity:.95}
+@media (prefers-reduced-motion:reduce){.faixa-in{overflow-x:auto;scrollbar-width:none}}
 .faixa-it{display:flex;gap:6px;align-items:baseline}.faixa-it .r{opacity:.72}.faixa-it .n{font-family:var(--mono);font-weight:500}
 .faixa-it .sobe,.faixa-it .cai{font-family:var(--mono);font-size:.75rem}.faixa-it .sobe{color:#7fc99a}.faixa-it .cai{color:#ef9a8e}
-.faixa-data{margin-left:auto;opacity:.6;font-size:.75rem}
+.h-noticias{padding:0 0 44px}.h-noticias[hidden]{display:none}
+.h-noticias .h-cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.h-noticias h2{font-size:.75rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);margin:0}
+.h-noticias .h-cab a{font-size:.85rem;font-weight:500;text-decoration:none}
+.nt-janela{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.nt-trilho{display:flex;gap:14px;width:max-content}.nt-trilho.rola{animation:rolar var(--dur,90s) linear infinite}.nt-janela:hover .nt-trilho,.nt-janela:focus-within .nt-trilho{animation-play-state:paused}
+.noticia{display:flex;flex-direction:column;gap:6px;width:280px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.noticia:hover{border-color:var(--accent)}.nt-ed{font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.nt-tit{font-family:Newsreader,Georgia,serif;font-size:1.05rem;font-weight:600;line-height:1.3;white-space:normal}
+@media (prefers-reduced-motion:reduce){.nt-janela{overflow-x:auto}}
 .h-in{max-width:1200px;margin:0 auto;padding:0 16px}
 .h-heroi{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;padding-top:56px;padding-bottom:48px;align-items:start}
 .h-heroi h1{font-size:3.1rem;margin:.35rem 0 .8rem}
@@ -380,16 +395,21 @@ body.gaveta-aberta .gaveta{transform:none}
 
 <header class="site-topo"><div class="site-in"><a class="site-marca" href="/en/">Alisson Prata</a><nav class="site-menu" aria-label="Sections"><a href="/en/artigos">Articles</a><a href="/en/grafo-credito">Credit Graph</a><a href="/en/qualidade/">Earnings Quality</a><a href="/en/calculadora">Calculator</a><a href="/en/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Market</a></nav><div class="site-acoes"><a class="idioma" data-i18n-skip data-idioma href="/" hreflang="pt-BR" lang="pt-BR" onclick="document.cookie='lang=pt;path=/;max-age=31536000;SameSite=Lax';this.href=this.getAttribute('href')+location.hash" title="Ver em português">PT</a></div></div></header>
 <main class="home">
-<div class="faixa" aria-label="Market"><div class="faixa-in"><div class="faixa-it"><div class="r">Selic</div><div class="n">13.75%</div></div><div class="faixa-it"><div class="r">CDI</div><div class="n">13.65%</div></div><div class="faixa-it"><div class="r">PTAX</div><div class="n">R$ 5.7407</div><div class="sobe">+0.11%</div></div><div class="faixa-it"><div class="r">Dollar</div><div class="n">mid-funnel</div></div><div class="faixa-it"><div class="r">Ibovespa</div><div class="n">165,490</div><div class="cai">−0.05%</div></div><div class="faixa-it"><div class="r">IMA-B</div><div class="sobe">+0.07%</div></div><div class="faixa-it"><div class="r">IHFA YTD</div><div class="n">+6.85%</div></div><div class="faixa-data">close of 12/11</div></div></div>
+<div class="faixa" aria-label="Market"><div class="faixa-in"><div class="faixa-trilho" id="faixa"><div class="faixa-g" id="faixa-agora" hidden><div class="faixa-rot">Now</div></div><div class="faixa-g"><div class="faixa-rot">Macro</div><div class="faixa-it"><div class="r">Selic</div><div class="n">13.75%</div></div><div class="faixa-it"><div class="r">CDI</div><div class="n">13.65%</div></div><div class="faixa-it"><div class="r">IPCA 12 months</div><div class="n">4.82%</div></div><div class="faixa-it"><div class="r">GDP, 4 quarters</div><div class="n">+2.0%</div></div><div class="faixa-it"><div class="r">Focus IPCA 2027</div><div class="n">5.32%</div></div><div class="faixa-it"><div class="r">Focus Selic 2027</div><div class="n">13.00%</div></div></div><div class="faixa-g"><div class="faixa-rot">close of 12/11</div><div class="faixa-it"><div class="r">PTAX</div><div class="n">R$ 5.7407</div><div class="sobe">+0.11%</div></div><div class="faixa-it"><div class="r">Dollar in the funnel</div><div class="n">mid-funnel</div></div><div class="faixa-it"><div class="r">Ibovespa</div><div class="n">165,490</div><div class="cai">−0.05%</div></div><div class="faixa-it"><div class="r">IMA-B</div><div class="sobe">+0.07%</div></div><div class="faixa-it"><div class="r">IHFA YTD</div><div class="n">+6.85%</div></div></div></div></div></div>
 <div class="h-in h-heroi">
 <header class="topo-home">
 <div class="kicker">Private credit · accounting quality · Brazilian market</div>
 <h1>Alisson Prata</h1>
-<p class="dek">I build tools and write analyses on private credit, accounting information quality, and the Brazilian market, with public data, open calculation methodology, and each model's limitations disclosed.</p>
-<p class="cred">CFP® · Level II Candidate in the CFA Program · Production Engineer (UFTM)</p>
+<p class="dek">Investment and asset allocation specialist, with experience in high-net-worth portfolios, private credit, suitability and macroeconomic analysis at XP Investimentos, Santander and Itaú Unibanco.</p>
+<p class="dek">Production engineer (UFTM), with an MBA in Investments and Private Banking (Ibmec), CFP®, C-Pro I (ANBIMA) and a CFA Level I pass. Here I independently publish analytical models, credit studies and market tracking built on public data from CVM, ANBIMA and B3.</p>
 </header>
 <aside class="h-ultimos" aria-labelledby="t-ult"><h2 id="t-ult">Latest articles</h2><ol><li><a href="/en/artigos/os-cenarios-de-tegmark-para-a-ia-avancada-por-que-as-utopias" data-i18n-skip>Tegmark&#x27;s Scenarios for Advanced AI: Why the Economic Utopias Do Not Survive the Incentive Structure</a><time datetime="2026-11-26">November 26, 2026</time></li><li><a href="/en/artigos/a-ilusao-do-cambio-parado" data-i18n-skip>The Illusion of a Stagnant Exchange Rate</a><time datetime="2026-09-23">September 23, 2026</time></li><li><a href="/en/artigos/divida-publica-de-brasil-eua-e-argentina-sob-o-framework-de" data-i18n-skip>Public Debt of Brazil, the US, and Argentina Under Ray Dalio&#x27;s Framework</a><time datetime="2026-08-04">August 4, 2026</time></li><li><a href="/en/artigos/da-inflacao-global-a-carteira-do-cliente-a-cadeia-que" data-i18n-skip>From Global Inflation to the Client&#x27;s Portfolio: The Chain That Ran Through Expert XP 2026</a><time datetime="2026-07-29">July 29, 2026</time></li></ol><p class="acoes"><a href="/en/artigos">All articles</a></p></aside>
 </div>
+
+<section class="h-in h-noticias" id="noticias" aria-labelledby="t-not" hidden>
+<div class="h-cab"><h2 id="t-not">Latest from the News Digest (in Portuguese)</h2><a href="https://mercado.alissonprata.io/">All editions →</a></div>
+<div class="nt-janela"><div class="nt-trilho" id="noticias-trilho" data-i18n-skip></div></div>
+</section>
 
 <section class="bloco-terminal" aria-labelledby="t-proj">
 <div class="h-in">
@@ -465,6 +485,59 @@ body.gaveta-aberta .gaveta{transform:none}
 </section>
 </div>
 </main>
+<script>
+(function(){
+const L=document.documentElement.lang==='en'?'en-US':'en-US';
+const RM='(prefers-reduced-motion: reduce)';
+const br=(v,c)=>v.toLocaleString(L,{minimumFractionDigits:c,maximumFractionDigits:c});
+const pct=v=>(v>=0?'+':'−')+br(Math.abs(v*100),2)+'%';
+const pp=v=>(v>=0?'+':'−')+br(Math.abs(v),2)+' p.p.';
+const NOMES={ibov:['Ibovespa',0,'',''],smll:['Small Caps',0,'',''],ifix:['IFIX',0,'',''],di:['DI Jan/28',2,'','%'],
+ usd:['Dollar',4,'R$ ',''],eur:['Euro',4,'R$ ',''],spx:['S&P 500',0,'',''],ndx:['Nasdaq',0,'',''],
+ ust:['10-year Treasury',2,'','%'],brent:['Brent oil',2,'US$ ',''],
+ ouro:['Gold',0,'US$ ',''],btc:['Bitcoin',0,'US$ ','']};
+const TAXA={di:1,ust:1};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rolar(trilho){
+ if(matchMedia(RM).matches||trilho.dataset.rola)return;
+ trilho.dataset.rola=1;
+ trilho.insertAdjacentHTML('beforeend',trilho.innerHTML.replace(/ id="[^"]*"/g,''));
+ [...trilho.children].slice(trilho.children.length/2).forEach(x=>x.setAttribute('aria-hidden','true'));
+ trilho.style.setProperty('--dur',Math.max(20,trilho.scrollWidth/2/45)+'s');
+ trilho.classList.add('rola');
+}
+const trilho=document.getElementById('faixa');
+if(trilho){
+ fetch('/api/cotacoes').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const its=(d.itens||[]).filter(x=>NOMES[x.id]&&isFinite(x.v));
+  if(!its.length)return Promise.reject();
+  const h=its.map(x=>{const n=NOMES[x.id];const dif=TAXA[x.id]?x.v-x.v/(1+x.var):null;
+   return '<div class="faixa-it"><div class="r">'+n[0]+'</div><div class="n">'+n[2]+br(x.v,n[1])+n[3]+'</div><div class="'+(x.var>=0?'sobe':'cai')+'">'+(dif!==null?pp(dif):pct(x.var))+'</div></div>';}).join('');
+  const g=document.getElementById('faixa-agora');
+  g.insertAdjacentHTML('beforeend',h);
+  g.querySelector('.faixa-rot').textContent='Today, delayed';
+  g.hidden=false;
+ }).catch(()=>{}).finally(()=>rolar(trilho));
+}
+const sec=document.getElementById('noticias');
+if(sec){
+ fetch('/api/noticias').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const its=(d.itens||[]).slice(0,18);
+  if(!its.length)return;
+  const quando=q=>{const t=new Date(q);return t.toLocaleDateString(L,{day:'2-digit',month:'2-digit'})};
+  const tr=document.getElementById('noticias-trilho');
+  tr.innerHTML=its.map(x=>'<a class="noticia" href="'+esc(x.link)+'"><span class="nt-ed">'+esc(x.edicao)+' · '+quando(x.quando)+'</span><span class="nt-tit">'+esc(x.titulo)+'</span></a>').join('');
+  sec.hidden=false;
+  if(!matchMedia(RM).matches){
+   tr.insertAdjacentHTML('beforeend',tr.innerHTML);
+   [...tr.children].slice(its.length).forEach(x=>{x.setAttribute('aria-hidden','true');x.tabIndex=-1});
+   tr.style.setProperty('--dur',Math.max(40,its.length*6)+'s');
+   tr.classList.add('rola');
+  }
+ }).catch(()=>{});
+}
+})();
+</script>
 <footer class="site-rodape"><div class="site-in"><a class="site-marca" href="/en/">Alisson Prata</a><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="https://financialsyntax.substack.com/">Subscribe on Substack</a><a href="https://www.linkedin.com/newsletters/financial-syntax-7449592226130874368/">Subscribe on LinkedIn</a></p><p class="aviso">Study content and personal opinion, with no institutional affiliation. Nothing here is investment advice.</p></div></footer>
 </body>
 </html>

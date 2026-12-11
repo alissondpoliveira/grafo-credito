@@ -116,6 +116,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/noticias",
+      "destination": "https://mercado.alissonprata.io/ultimas.json"
+    },
+    {
       "source": "/qualidade/:p(.*)",
       "destination": "https://beneish.alissonprata.io/qualidade/:p"
     },

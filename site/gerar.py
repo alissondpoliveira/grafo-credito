@@ -494,6 +494,32 @@ def _mercado_home() -> dict:
     item("ibov", lambda: (lambda l: (l[-1][1], var(l), l[-1][0]))(_csv_ultimos(merc / "ibovespa.csv", "fechamento")))
     item("imab", lambda: (lambda l: (l[-1][1], var(l)))(_csv_ultimos(merc / "ima.csv", "IMA-B")))
 
+    def ipca12():
+        with (bcb / "ipca_mensal.csv").open(encoding="utf-8") as f:
+            l = [(r["mes"], float(r["variacao_pct"])) for r in csv.DictReader(f) if r.get("variacao_pct")][-12:]
+        v = 1.0
+        for _, x in l:
+            v *= 1 + x / 100
+        return v - 1, l[-1][0]
+    item("ipca12", ipca12)
+
+    def focus():  # medianas da última pesquisa Focus para o ano seguinte
+        with (bcb / "focus_anual.csv").open(encoding="utf-8") as f:
+            l = list(csv.DictReader(f))
+        ult = max(r["data_pesquisa"] for r in l)
+        ano = str(int(ult[:4]) + 1)
+        v = {r["indicador"]: float(r["mediana"]) for r in l if r["data_pesquisa"] == ult and r["ano"] == ano}
+        return ano, v["IPCA"], v["Selic"]
+    item("focus", focus)
+
+    def pib():  # IBGE, Contas Nacionais Trimestrais (SIDRA 5932): PIB acumulado em 4 trimestres contra os 4 anteriores
+        from urllib.request import urlopen
+        url = "https://apisidra.ibge.gov.br/values/t/5932/n1/all/v/6562/p/last%201/c11255/90707"
+        with urlopen(url, timeout=20) as r:
+            x = json.load(r)[1]
+        return float(x["V"]) / 100, x["D3N"]
+    item("pib", pib)
+
     def ihfa():
         l = _csv_ultimos(merc / "ihfa.csv", "IHFA", 400)
         base = [v for d, v in l if d[:4] < l[-1][0][:4]][-1]
@@ -527,34 +553,102 @@ def _mercado_home() -> dict:
 
 
 def _faixa(m: dict) -> str:
-    """Faixa de mercado no topo da home: último dado de cada série."""
+    """Faixa rolante no topo da home: dados macro e fechamentos do último pregão coletado (gerados aqui) e, por cima,
+    as cotações do dia que o script da home busca em /api/cotacoes (B3 com cerca de 15 minutos de atraso, exterior
+    pelo Yahoo Finance). Sem as cotações do dia, fica o fechamento do Ibovespa."""
     pct = lambda v, c=2: f"{v * 100:+.{c}f}%".replace(".", ",").replace("-", "−")
     br = lambda v, c=2: f"{v:,.{c}f}".replace(",", "X").replace(".", ",").replace("X", ".")
     seta = lambda v: f'<div class="{"sobe" if v >= 0 else "cai"}">{pct(v)}</div>'
     zona = lambda p: "abaixo do funil" if p < 0 else "perto da banda de baixo" if p < .2 else "meio do funil" if p <= .8 else "perto da banda de cima" if p <= 1 else "acima do funil"
-    its = []
+    macro, fech = [], []
     if "selic" in m:
-        its.append(f'<div class="r">Selic</div><div class="n">{br(m["selic"])}%</div>')
+        macro.append(f'<div class="r">Selic</div><div class="n">{br(m["selic"])}%</div>')
     if "cdi" in m:
-        its.append(f'<div class="r">CDI</div><div class="n">{br(m["cdi"] * 100)}%</div>')
+        macro.append(f'<div class="r">CDI</div><div class="n">{br(m["cdi"] * 100)}%</div>')
+    if "ipca12" in m:
+        macro.append(f'<div class="r">IPCA 12 meses</div><div class="n">{br(m["ipca12"][0] * 100)}%</div>')
+    if "pib" in m:
+        macro.append(f'<div class="r">PIB 4 trimestres</div><div class="n">{pct(m["pib"][0], 1)}</div>')
+    if "focus" in m:
+        macro.append(f'<div class="r">Focus IPCA {m["focus"][0]}</div><div class="n">{br(m["focus"][1])}%</div>')
+        macro.append(f'<div class="r">Focus Selic {m["focus"][0]}</div><div class="n">{br(m["focus"][2])}%</div>')
     if "ptax" in m:
-        its.append(f'<div class="r">PTAX</div><div class="n">R$ {br(m["ptax"][0], 4)}</div>{seta(m["ptax"][1])}')
+        fech.append(f'<div class="r">PTAX</div><div class="n">R$ {br(m["ptax"][0], 4)}</div>{seta(m["ptax"][1])}')
     if "funil" in m:
-        its.append(f'<div class="r">Dólar</div><div class="n">{zona(m["funil"])}</div>')
+        fech.append(f'<div class="r">Dólar no funil</div><div class="n">{zona(m["funil"])}</div>')
     if "ibov" in m:
-        its.append(f'<div class="r">Ibovespa</div><div class="n">{br(m["ibov"][0], 0)}</div>{seta(m["ibov"][1])}')
+        fech.append(f'<div class="r">Ibovespa</div><div class="n">{br(m["ibov"][0], 0)}</div>{seta(m["ibov"][1])}')
     if "imab" in m:
-        its.append(f'<div class="r">IMA-B</div>{seta(m["imab"][1])}')
+        fech.append(f'<div class="r">IMA-B</div>{seta(m["imab"][1])}')
     if "ihfa" in m:
-        its.append(f'<div class="r">IHFA no ano</div><div class="n">{pct(m["ihfa"])}</div>')
-    if not its:
+        fech.append(f'<div class="r">IHFA no ano</div><div class="n">{pct(m["ihfa"])}</div>')
+    if not macro and not fech:
         return ""
-    data = f'<div class="faixa-data">fechamento de {m["ibov"][2][8:10]}/{m["ibov"][2][5:7]}</div>' if "ibov" in m else ""
-    return ('<div class="faixa" aria-label="Mercado"><div class="faixa-in">'
-            + "".join(f'<div class="faixa-it">{x}</div>' for x in its) + data + "</div></div>")
+    grupo = lambda rot, its, extra="": (f'<div class="faixa-g"{extra}><div class="faixa-rot">{rot}</div>'
+                                        + "".join(f'<div class="faixa-it">{x}</div>' for x in its) + "</div>")
+    data = f'fechamento de {m["ibov"][2][8:10]}/{m["ibov"][2][5:7]}' if "ibov" in m else "último fechamento"
+    return ('<div class="faixa" aria-label="Mercado"><div class="faixa-in"><div class="faixa-trilho" id="faixa">'
+            + '<div class="faixa-g" id="faixa-agora" hidden><div class="faixa-rot">Agora</div></div>'
+            + (grupo("Macro", macro) if macro else "") + (grupo(data, fech) if fech else "")
+            + "</div></div></div>")
 
 
-CSS_HOME = ('\n/* ---------- home (etapa 2 do novo layout, 11/12/2026) ---------- */\n.faixa{background:var(--ink);color:var(--bg)}\n.faixa-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;gap:26px;align-items:baseline;overflow-x:auto;scrollbar-width:none;font-size:.8125rem;white-space:nowrap}\n.faixa-it{display:flex;gap:6px;align-items:baseline}.faixa-it .r{opacity:.72}.faixa-it .n{font-family:var(--mono);font-weight:500}\n.faixa-it .sobe,.faixa-it .cai{font-family:var(--mono);font-size:.75rem}.faixa-it .sobe{color:#7fc99a}.faixa-it .cai{color:#ef9a8e}\n.faixa-data{margin-left:auto;opacity:.6;font-size:.75rem}\n.h-in{max-width:1200px;margin:0 auto;padding:0 16px}\n.h-heroi{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;padding-top:56px;padding-bottom:48px;align-items:start}\n.h-heroi h1{font-size:3.1rem;margin:.35rem 0 .8rem}\n.h-ultimos{border-left:1px solid var(--line);padding-left:28px}\n.h-ultimos h2{font-size:.75rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);margin:0 0 .4rem}\n.h-ultimos ol{list-style:none;margin:0;padding:0}.h-ultimos li{padding:.7rem 0;border-bottom:1px solid var(--line)}\n.h-ultimos li a{font-family:Newsreader,Georgia,serif;font-size:1.1rem;font-weight:600;line-height:1.3;color:var(--ink);text-decoration:none}.h-ultimos li a:hover{color:var(--accent)}\n.h-ultimos time{display:block;font-size:.75rem;color:var(--ink-3);margin-top:2px}\n.bloco-terminal{' + _ESCURO + 'background:var(--bg);color:var(--ink);padding:44px 0 48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}\n.bloco-terminal .h-cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}\n.bloco-terminal h2{margin:0}.bloco-terminal .h-cab p{margin:0;color:var(--ink-2);font-size:.9rem}\n.cards-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}\n.card-num{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px;display:flex;flex-direction:column}\n.card-num .kicker{font-size:.7rem}\n.card-num h3{font-family:Newsreader,Georgia,serif;font-size:1.2rem;font-weight:600;margin:.15rem 0 .5rem}.card-num h3 a{color:var(--ink);text-decoration:none}.card-num h3 a:hover{color:var(--accent)}\n.card-num .val{font-family:var(--mono);font-size:1.9rem;font-weight:500;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}\n.card-num .ctx{color:var(--ink-2);font-size:.875rem;margin:.2rem 0 .4rem}\n.card-num .mini{width:100%;height:48px;margin:.2rem 0 .3rem;fill:var(--ouro);opacity:.75}.card-num .mini .ref{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}\n.card-num .desc{color:var(--ink-2);font-size:.85rem;margin:.2rem 0 .7rem}\n.card-num .meta{margin-top:auto;font-size:.75rem;color:var(--ink-3)}.card-num .acoes{margin:.4rem 0 0;font-size:.875rem}\n.h-secao{padding-top:56px}.h-secao>h2{margin-bottom:14px}\n.home .notas{margin-top:6px}.home .bio{font-size:1rem}\n@media (max-width:820px){.h-heroi{grid-template-columns:1fr;gap:28px;padding-top:36px}.h-heroi h1{font-size:2.4rem}.h-ultimos{border-left:0;padding-left:0}}\n')
+# cotações do dia e carrossel do News Digest (busca no navegador; sem resposta, a faixa fica com os fechamentos)
+JS_HOME = r"""
+(function(){
+const L=document.documentElement.lang==='en'?'en-US':'pt-BR';
+const RM='(prefers-reduced-motion: reduce)';
+const br=(v,c)=>v.toLocaleString(L,{minimumFractionDigits:c,maximumFractionDigits:c});
+const pct=v=>(v>=0?'+':'−')+br(Math.abs(v*100),2)+'%';
+const pp=v=>(v>=0?'+':'−')+br(Math.abs(v),2)+' p.p.';
+const NOMES={ibov:['Ibovespa',0,'',''],smll:['Small Caps',0,'',''],ifix:['IFIX',0,'',''],di:['DI jan/28',2,'','%'],
+ usd:['Dólar',4,'R$ ',''],eur:['Euro',4,'R$ ',''],spx:['S&P 500',0,'',''],ndx:['Nasdaq',0,'',''],
+ ust:['Treasury 10 anos',2,'','%'],brent:['Petróleo Brent',2,'US$ ',''],
+ ouro:['Ouro',0,'US$ ',''],btc:['Bitcoin',0,'US$ ','']};
+const TAXA={di:1,ust:1};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rolar(trilho){
+ if(matchMedia(RM).matches||trilho.dataset.rola)return;
+ trilho.dataset.rola=1;
+ trilho.insertAdjacentHTML('beforeend',trilho.innerHTML.replace(/ id="[^"]*"/g,''));
+ [...trilho.children].slice(trilho.children.length/2).forEach(x=>x.setAttribute('aria-hidden','true'));
+ trilho.style.setProperty('--dur',Math.max(20,trilho.scrollWidth/2/45)+'s');
+ trilho.classList.add('rola');
+}
+const trilho=document.getElementById('faixa');
+if(trilho){
+ fetch('/api/cotacoes').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const its=(d.itens||[]).filter(x=>NOMES[x.id]&&isFinite(x.v));
+  if(!its.length)return Promise.reject();
+  const h=its.map(x=>{const n=NOMES[x.id];const dif=TAXA[x.id]?x.v-x.v/(1+x.var):null;
+   return '<div class="faixa-it"><div class="r">'+n[0]+'</div><div class="n">'+n[2]+br(x.v,n[1])+n[3]+'</div><div class="'+(x.var>=0?'sobe':'cai')+'">'+(dif!==null?pp(dif):pct(x.var))+'</div></div>';}).join('');
+  const g=document.getElementById('faixa-agora');
+  g.insertAdjacentHTML('beforeend',h);
+  g.querySelector('.faixa-rot').textContent='Hoje, com atraso';
+  g.hidden=false;
+ }).catch(()=>{}).finally(()=>rolar(trilho));
+}
+const sec=document.getElementById('noticias');
+if(sec){
+ fetch('/api/noticias').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const its=(d.itens||[]).slice(0,18);
+  if(!its.length)return;
+  const quando=q=>{const t=new Date(q);return t.toLocaleDateString(L,{day:'2-digit',month:'2-digit'})};
+  const tr=document.getElementById('noticias-trilho');
+  tr.innerHTML=its.map(x=>'<a class="noticia" href="'+esc(x.link)+'"><span class="nt-ed">'+esc(x.edicao)+' · '+quando(x.quando)+'</span><span class="nt-tit">'+esc(x.titulo)+'</span></a>').join('');
+  sec.hidden=false;
+  if(!matchMedia(RM).matches){
+   tr.insertAdjacentHTML('beforeend',tr.innerHTML);
+   [...tr.children].slice(its.length).forEach(x=>{x.setAttribute('aria-hidden','true');x.tabIndex=-1});
+   tr.style.setProperty('--dur',Math.max(40,its.length*6)+'s');
+   tr.classList.add('rola');
+  }
+ }).catch(()=>{});
+}
+})();
+"""
+
+CSS_HOME = ('\n/* ---------- home (etapa 2 do novo layout, 11/12/2026) ---------- */\n.faixa{background:var(--ink);color:var(--bg)}\n.faixa-in{overflow:hidden;font-size:.8125rem;white-space:nowrap}\n.faixa-trilho{display:flex;width:max-content;padding:9px 0}\n.faixa-trilho.rola{animation:rolar var(--dur,60s) linear infinite}.faixa:hover .faixa-trilho,.faixa:focus-within .faixa-trilho{animation-play-state:paused}\n@keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}\n.faixa-g{display:flex;gap:26px;align-items:baseline;padding:0 26px 0 16px}.faixa-g[hidden]{display:none}\n.faixa-rot{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);opacity:.95}\n@media (prefers-reduced-motion:reduce){.faixa-in{overflow-x:auto;scrollbar-width:none}}\n.faixa-it{display:flex;gap:6px;align-items:baseline}.faixa-it .r{opacity:.72}.faixa-it .n{font-family:var(--mono);font-weight:500}\n.faixa-it .sobe,.faixa-it .cai{font-family:var(--mono);font-size:.75rem}.faixa-it .sobe{color:#7fc99a}.faixa-it .cai{color:#ef9a8e}\n.h-noticias{padding:0 0 44px}.h-noticias[hidden]{display:none}\n.h-noticias .h-cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}\n.h-noticias h2{font-size:.75rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);margin:0}\n.h-noticias .h-cab a{font-size:.85rem;font-weight:500;text-decoration:none}\n.nt-janela{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}\n.nt-trilho{display:flex;gap:14px;width:max-content}.nt-trilho.rola{animation:rolar var(--dur,90s) linear infinite}.nt-janela:hover .nt-trilho,.nt-janela:focus-within .nt-trilho{animation-play-state:paused}\n.noticia{display:flex;flex-direction:column;gap:6px;width:280px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}\n.noticia:hover{border-color:var(--accent)}.nt-ed{font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}\n.nt-tit{font-family:Newsreader,Georgia,serif;font-size:1.05rem;font-weight:600;line-height:1.3;white-space:normal}\n@media (prefers-reduced-motion:reduce){.nt-janela{overflow-x:auto}}\n.h-in{max-width:1200px;margin:0 auto;padding:0 16px}\n.h-heroi{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;padding-top:56px;padding-bottom:48px;align-items:start}\n.h-heroi h1{font-size:3.1rem;margin:.35rem 0 .8rem}\n.h-ultimos{border-left:1px solid var(--line);padding-left:28px}\n.h-ultimos h2{font-size:.75rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);margin:0 0 .4rem}\n.h-ultimos ol{list-style:none;margin:0;padding:0}.h-ultimos li{padding:.7rem 0;border-bottom:1px solid var(--line)}\n.h-ultimos li a{font-family:Newsreader,Georgia,serif;font-size:1.1rem;font-weight:600;line-height:1.3;color:var(--ink);text-decoration:none}.h-ultimos li a:hover{color:var(--accent)}\n.h-ultimos time{display:block;font-size:.75rem;color:var(--ink-3);margin-top:2px}\n.bloco-terminal{' + _ESCURO + 'background:var(--bg);color:var(--ink);padding:44px 0 48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}\n.bloco-terminal .h-cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}\n.bloco-terminal h2{margin:0}.bloco-terminal .h-cab p{margin:0;color:var(--ink-2);font-size:.9rem}\n.cards-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}\n.card-num{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px;display:flex;flex-direction:column}\n.card-num .kicker{font-size:.7rem}\n.card-num h3{font-family:Newsreader,Georgia,serif;font-size:1.2rem;font-weight:600;margin:.15rem 0 .5rem}.card-num h3 a{color:var(--ink);text-decoration:none}.card-num h3 a:hover{color:var(--accent)}\n.card-num .val{font-family:var(--mono);font-size:1.9rem;font-weight:500;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}\n.card-num .ctx{color:var(--ink-2);font-size:.875rem;margin:.2rem 0 .4rem}\n.card-num .mini{width:100%;height:48px;margin:.2rem 0 .3rem;fill:var(--ouro);opacity:.75}.card-num .mini .ref{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}\n.card-num .desc{color:var(--ink-2);font-size:.85rem;margin:.2rem 0 .7rem}\n.card-num .meta{margin-top:auto;font-size:.75rem;color:var(--ink-3)}.card-num .acoes{margin:.4rem 0 0;font-size:.875rem}\n.h-secao{padding-top:56px}.h-secao>h2{margin-bottom:14px}\n.home .notas{margin-top:6px}.home .bio{font-size:1rem}\n@media (max-width:820px){.h-heroi{grid-template-columns:1fr;gap:28px;padding-top:36px}.h-heroi h1{font-size:2.4rem}.h-ultimos{border-left:0;padding-left:0}}\n')
 
 
 def gerar_home() -> str:
@@ -577,11 +671,16 @@ def gerar_home() -> str:
 <header class="topo-home">
 <div class="kicker">Crédito privado · qualidade contábil · mercado brasileiro</div>
 <h1>Alisson Prata</h1>
-<p class="dek">Construo ferramentas e escrevo análises sobre crédito privado, qualidade da informação contábil e mercado brasileiro, com dados públicos, memória de cálculo aberta e o limite de cada modelo declarado.</p>
-<p class="cred">CFP® · Candidato ao Level II do Programa CFA · Engenheiro de produção (UFTM)</p>
+<p class="dek">Especialista em investimentos e alocação de ativos, com experiência em carteiras de alta renda, crédito privado, suitability e análise macroeconômica na XP Investimentos, no Santander e no Itaú Unibanco.</p>
+<p class="dek">Engenheiro de produção (UFTM), com MBA em Investimentos e Private Banking (Ibmec), CFP®, C-Pro I (ANBIMA) e aprovado no Level I do CFA. Aqui publico, de forma independente, modelos analíticos, estudos de crédito e acompanhamentos de mercado feitos com dados públicos da CVM, da ANBIMA e da B3.</p>
 </header>
 {ultimos}
 </div>
+
+<section class="h-in h-noticias" id="noticias" aria-labelledby="t-not" hidden>
+<div class="h-cab"><h2 id="t-not">Últimas do News Digest</h2><a href="https://mercado.alissonprata.io/">Todas as edições →</a></div>
+<div class="nt-janela"><div class="nt-trilho" id="noticias-trilho" data-i18n-skip></div></div>
+</section>
 
 <section class="bloco-terminal" aria-labelledby="t-proj">
 <div class="h-in">
@@ -657,6 +756,7 @@ def gerar_home() -> str:
 </section>
 </div>
 </main>
+<script>{JS_HOME}</script>
 {rodape()}"""
     pessoa = {"@context": "https://schema.org", "@type": "Person", "name": "Alisson Prata", "url": "https://www.alissonprata.io/",
               "description": "Análises e ferramentas sobre crédito privado, qualidade contábil e mercado brasileiro.",
