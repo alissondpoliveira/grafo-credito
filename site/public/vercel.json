@@ -116,12 +116,12 @@
   ],
   "rewrites": [
     {
-      "source": "/qualidade/:p*",
-      "destination": "https://beneish.alissonprata.io/qualidade/:p*"
+      "source": "/qualidade/:p(.*)",
+      "destination": "https://beneish.alissonprata.io/qualidade/:p"
     },
     {
-      "source": "/en/qualidade/:p*",
-      "destination": "https://beneish.alissonprata.io/en/qualidade/:p*"
+      "source": "/en/qualidade/:p(.*)",
+      "destination": "https://beneish.alissonprata.io/en/qualidade/:p"
     }
   ]
 }
