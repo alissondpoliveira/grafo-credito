@@ -11,7 +11,17 @@ from http.server import BaseHTTPRequestHandler
 from urllib.request import Request, urlopen
 
 UA = {"User-Agent": "Mozilla/5.0 (alissonprata.io)"}
-B3 = [("ibov", "IBOV"), ("smll", "SMLL"), ("ifix", "IFIX"), ("di", "DI1F28")]
+B3 = [("ibov", "IBOV"), ("smll", "SMLL"), ("ifix", "IFIX")]
+
+
+def _vencimentos_di(hoje=None):
+    """Vértices da curva de DI futuro (contratos de janeiro, os que o mercado acompanha): o primeiro janeiro a pelo
+    menos 6 meses, o seguinte e os anos ímpares depois, até 5 vértices. Em dez/2026: jan/28, 29, 31, 33 e 35. Depois
+    de 2032, só os anos ímpares têm negócio de verdade na B3; o mais longo listado é de cerca de 10 anos."""
+    hoje = hoje or datetime.now(timezone.utc)
+    y = hoje.year + (1 if hoje.month < 7 else 2)
+    impar = y + 2 if (y + 2) % 2 else y + 3
+    return [y, y + 1] + [impar + 2 * i for i in range(3)]
 YAHOO = [("usd", "BRL=X"), ("eur", "EURBRL=X"), ("spx", "^GSPC"), ("ndx", "^IXIC"), ("ust", "^TNX"),
          ("brent", "BZ=F"), ("ouro", "GC=F"), ("btc", "BTC-USD")]
 
@@ -43,7 +53,8 @@ def cotacoes():
         except Exception:
             return None
     with ThreadPoolExecutor(12) as ex:
-        res = list(ex.map(lambda t: tenta(*t), [(_b3, x) for x in B3] + [(_yahoo, x) for x in YAHOO]))
+        dis = [(f"di{a % 100}", f"DI1F{a % 100}") for a in _vencimentos_di()]
+        res = list(ex.map(lambda t: tenta(*t), [(_b3, x) for x in B3 + dis] + [(_yahoo, x) for x in YAHOO]))
     return [r for r in res if r]
 
 
