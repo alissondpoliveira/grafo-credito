@@ -3282,5 +3282,25 @@
  "89086144001198|5|Randoncorp (RAPT3): Goldman Sachs inform": {
   "fase": "operacional",
   "confianca": 1.0
+ },
+ "04973790000142|1|CPFL Energia e CPFL Geração anunciam reo": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "02016507000169|14|6ª Emissão de Debêntures da AXIA Energia": {
+  "fase": "operacional",
+  "confianca": 0.89
+ },
+ "|5|Algar Telecom vai emitir R$ 400 milhões ": {
+  "fase": "operacional",
+  "confianca": 0.91
+ },
+ "23520790000131|1|Brookfield vende três ativos de transmis": {
+  "fase": "operacional",
+  "confianca": 0.77
+ },
+ "48127008000140|1|Cleitinho pede que TCE-MG apure reajuste": {
+  "fase": "operacional",
+  "confianca": 0.98
  }
 }
