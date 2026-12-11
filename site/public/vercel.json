@@ -112,12 +112,31 @@
       "source": "/en/qualidade",
       "destination": "/en/qualidade/",
       "permanent": true
+    },
+    {
+      "source": "/mercado",
+      "destination": "/mercado/",
+      "permanent": true
+    },
+    {
+      "source": "/en/mercado",
+      "destination": "/mercado/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/mercado/:p(.*)",
+      "destination": "/mercado/en/:p",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/api/noticias",
       "destination": "https://mercado.alissonprata.io/ultimas.json"
+    },
+    {
+      "source": "/mercado/:p(.*)",
+      "destination": "https://mercado.alissonprata.io/mercado/:p"
     },
     {
       "source": "/qualidade/:p(.*)",
