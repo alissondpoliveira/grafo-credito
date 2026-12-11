@@ -598,12 +598,12 @@ def gerar_home() -> str:
 </article>
 <article class="card-num">
 <div class="kicker">Qualidade contábil</div>
-<h3><a href="https://beneish.alissonprata.io/">Qualidade dos Lucros</a></h3>
+<h3><a href="/qualidade/">Qualidade dos Lucros</a></h3>
 {f'<div class="val">{fmtn(b["acima"])}</div><p class="ctx">de {fmtn(b["empresas"])} companhias acima do limiar do M-Score</p>' if b else ""}
 {b["svg"] if b else ""}
 <p class="desc">M-Score de Beneish, accrual ratio e Z-Score de Altman nas companhias abertas; sete sinais inspirados no CAMELS nos bancos.</p>
 <p class="meta">CVM e IF.data do Banco Central{datas_b}</p>
-<p class="acoes"><a href="https://beneish.alissonprata.io/">Empresas</a><a href="https://beneish.alissonprata.io/bancos/">Bancos</a></p>
+<p class="acoes"><a href="/qualidade/">Empresas</a><a href="/qualidade/bancos/">Bancos</a></p>
 </article>
 <article class="card-num">
 <div class="kicker">Investimentos</div>
@@ -2235,7 +2235,7 @@ def _data_br(iso: str) -> str:
 
 
 MENU = [("artigos", "/artigos", "Artigos"), ("grafo", "/grafo-credito", "Grafo de Crédito"),
-        ("qualidade", "https://beneish.alissonprata.io/", "Qualidade dos Lucros"), ("calculadora", "/calculadora", "Calculadora"),
+        ("qualidade", "/qualidade/", "Qualidade dos Lucros"), ("calculadora", "/calculadora", "Calculadora"),
         ("regimes", "/regimes", "Regimes"), ("mercado", "https://mercado.alissonprata.io/", "Mercado")]
 
 
@@ -2379,7 +2379,7 @@ def gerar_regimes() -> str | None:
 
 def gerar_sitemap(artigos: list[dict]) -> str:
     hoje = date.today().isoformat()
-    urls = [(SITE + "/", hoje), (SITE + "/grafo-credito", hoje), (SITE + "/calculadora", hoje), (SITE + "/regimes", hoje), (SITE + "/artigos", artigos[0]["publicado"] if artigos else hoje)]
+    urls = [(SITE + "/", hoje), (SITE + "/grafo-credito", hoje), (SITE + "/calculadora", hoje), (SITE + "/regimes", hoje), (SITE + "/qualidade/", hoje), (SITE + "/qualidade/bancos/", hoje), (SITE + "/artigos", artigos[0]["publicado"] if artigos else hoje)]
     urls += [(f"{SITE}/artigos/{a['slug']}", a["publicado"]) for a in artigos]
     traduzidos = {p.stem for p in (ARTIGOS / "en").glob("*.json")}
     urls += [(_link_en(u), d) for u, d in urls if "/artigos/" not in u or u.rsplit("/", 1)[1] in traduzidos]
