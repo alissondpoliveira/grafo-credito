@@ -37,27 +37,43 @@ SUBSTACK = "https://alissonoliveiracfp.substack.com/"
 SUBSTACK_EN = "https://financialsyntax.substack.com/"
 SUBSTACK_PERFIL = "https://substack.com/@alissonoliveiracfp"
 
-FONTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">'
+FONTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">'
 
-# Tokens: superfícies e tintas neutras + par divergente azul/vermelho da paleta de referência (dataviz)
+# Tokens (11/12/2026, novo layout pedido pelo Alisson): o claro é o editorial (papel creme, serifa) e o escuro é o
+# terminal (azul-marinho). Páginas de leitura seguem o sistema; ferramentas abrem no terminal (pagina(estilo="terminal")),
+# com o botão de tema para voltar ao claro. Dourado, alta, queda e série têm o mesmo papel nos dois.
+_CLARO = """--bg:#f7f4ee;--surface:#fffdf9;--surface-2:#efe9de;--ink:#1d1b17;--ink-2:#57524a;--ink-3:#6f695e;--line:#e4ddcf;--line-2:#d3c9b6;
+ --accent:#1f5592;--ouro:#8a6a2f;--alta:#2f7d55;--queda:#b8453a;--hull:rgba(87,82,74,.06);--hull-line:rgba(87,82,74,.28);--edge:#b9b0a0;
+ --div-neg-2:#1c5cab;--div-neg-1:#86b6ef;--div-0:#dcd5c8;--div-pos-1:#f0a3a2;--div-pos-2:#c7302f;--doc-oficial:#4a3aa7;--doc-noticia:#eda100;--m-energia:#eda100;--m-infra:#4a3aa7;--m-commod:#008300;--m-consumo:#e87ba4;"""
+_ESCURO = """color-scheme:dark;
+ --bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;
+ --accent:#6aaee8;--ouro:#d4af37;--alta:#3fb68b;--queda:#ef6f6c;--hull:rgba(169,188,207,.06);--hull-line:rgba(169,188,207,.25);--edge:#3b5470;
+ --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#2e4560;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#2fa84f;--m-consumo:#d55181;"""
 CSS = """
-:root{color-scheme:light;
- --bg:#f7f6f3;--surface:#fcfcfb;--surface-2:#f0efec;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a65;--line:#e2e0da;--line-2:#d3d1ca;
- --accent:#1c5cab;--hull:rgba(82,81,78,.06);--hull-line:rgba(82,81,78,.28);--edge:#b5b3ab;
- --div-neg-2:#1c5cab;--div-neg-1:#86b6ef;--div-0:#d9d7d1;--div-pos-1:#f0a3a2;--div-pos-2:#c7302f;--doc-oficial:#4a3aa7;--doc-noticia:#eda100;--m-energia:#eda100;--m-infra:#4a3aa7;--m-commod:#008300;--m-consumo:#e87ba4;}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;
- --bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;
- --accent:#6da7ec;--hull:rgba(195,194,183,.06);--hull-line:rgba(195,194,183,.25);--edge:#4d4c48;
- --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#4a4a46;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#008300;--m-consumo:#d55181;}}
-:root[data-theme="dark"]{color-scheme:dark;
- --bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;
- --accent:#6da7ec;--hull:rgba(195,194,183,.06);--hull-line:rgba(195,194,183,.25);--edge:#4d4c48;
- --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#4a4a46;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#008300;--m-consumo:#d55181;}
+:root{color-scheme:light;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+ """ + _CLARO + """}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){""" + _ESCURO + """}}
+:root[data-theme="dark"]{""" + _ESCURO + """}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
-.estreito{max-width:640px;padding-top:72px}
-.home{max-width:880px;padding-top:72px}
+.estreito{max-width:680px;padding-top:48px}
+.home{max-width:none;padding:0}
+/* ---------- cabeçalho e rodapé únicos (etapa 1 do novo layout, 11/12/2026) ---------- */
+.site-topo{background:var(--bg);border-bottom:1px solid var(--line)}
+.site-in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:22px}
+.site-marca{font-family:Newsreader,Georgia,serif;font-size:1.3rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;flex:none}
+.site-topo nav.site-menu{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:2px;padding:0;margin:0;border:0;font-size:.875rem;overflow-x:auto;scrollbar-width:none}
+.site-topo .site-menu a{margin:0;padding:6px 10px;color:var(--ink-2);font-weight:500;text-decoration:none;white-space:nowrap}
+.site-topo .site-menu a:hover{color:var(--ink)}.site-topo .site-menu a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ouro)}
+.site-acoes{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none}.site-acoes .idioma{position:static}
+.site-tema{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);padding:0;font-size:.9rem}
+footer.site-rodape{margin-top:72px;padding:0;border-top:1px solid var(--line);font-size:.8125rem;color:var(--ink-3)}
+.site-rodape .site-in{display:grid;grid-template-columns:auto 1fr;gap:6px 32px;padding:24px 16px 40px;align-items:start}
+.site-rodape .site-marca{font-size:1.1rem}.site-rodape p{margin:0}.site-rodape .links{justify-self:end}.site-rodape .links a{margin:0 0 0 1.25rem}
+.site-rodape .aviso{grid-column:1/-1;max-width:720px}
+[data-estilo="terminal"] :is(.tile b,.stats dd,.res b,.tile-valor,.usd-num .v,.grande,.gauge-leitura .v){font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
+@media (max-width:700px){.site-in{flex-wrap:wrap;gap:4px 12px;padding:10px 12px}.site-topo nav.site-menu{order:3;flex:1 1 100%;margin:0 -10px}.site-rodape .site-in{grid-template-columns:1fr}.site-rodape .links{justify-self:start}.site-rodape .links a{margin:0 1.1rem 0 0}}
 .topo-home .dek{font-size:1.15rem;max-width:680px}
 .cred{font-size:.875rem;color:var(--ink-3);margin-top:.2rem}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:14px}
@@ -75,14 +91,13 @@ main{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
 .notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px;margin-top:10px}
 .notas h3{font-size:.95rem;margin:0 0 .3rem}.notas p{color:var(--ink-2);font-size:.92rem;margin:0}
 .bio{color:var(--ink-2);max-width:680px}
-.rodape-home{margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
 h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em}
 h1{font-size:2.6rem;line-height:1.1;margin:.25rem 0 .75rem}
 h2{font-size:1.45rem;margin:0 0 .35rem}
 h3{font-size:.9375rem;margin:1.25rem 0 .4rem}
 p{margin:.4rem 0 .9rem}
 a{color:var(--accent)}
-.kicker{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.kicker{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro)}
 .dek{color:var(--ink-2);font-size:1.05rem;max-width:720px}
 .muted{color:var(--ink-2)}.fraco{color:var(--ink-3)}.pequeno{font-size:.875rem}
 nav{display:flex;justify-content:space-between;align-items:center;font-size:.875rem;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:28px}
@@ -95,7 +110,7 @@ section{margin-top:48px}
 .tile span{display:block;font-size:.8125rem;color:var(--ink-2)}
 .tile b{display:block;font-size:1.55rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
 .tile small{color:var(--ink-3);font-size:.75rem}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
 #grafo{width:100%;height:auto;aspect-ratio:16/10;display:block;touch-action:none;border-radius:10px}
 .controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
 .controles label{font-size:.8125rem;color:var(--ink-2);display:inline-flex;gap:6px;align-items:center}
@@ -184,8 +199,6 @@ footer{margin-top:56px;font-size:.8125rem;color:var(--ink-3);border-top:1px soli
 .barra #busca{padding:.5rem 2.2rem .5rem 2.2rem;font-size:.9375rem;border-radius:9px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a8984' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E") no-repeat 10px 50%}
 .atalho,kbd{font:600 .75rem Inter,system-ui,sans-serif;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:0 .35rem;color:var(--ink-3);background:var(--surface)}
 .atalho{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
-.barra-acoes{margin-left:auto;display:flex;gap:10px;align-items:center;flex:none}
-.link-sobre{font-size:.875rem;color:var(--ink-2);text-decoration:none}.link-sobre:hover{color:var(--ink)}
 .icone{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);padding:0;font-size:.9375rem;color:var(--ink-2);text-decoration:none;flex:none}
 .icone:hover{color:var(--ink);border-color:var(--ink-3)}
 .abas{max-width:1240px;margin:0 auto;padding:0 10px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -355,16 +368,22 @@ def link_idioma() -> str:
     return i18n.MARCADOR_IDIOMA
 
 
-def pagina(titulo: str, descricao: str, corpo: str, head_extra: str = "", caminho: str | None = None, botao: bool = True) -> str:
-    """caminho: endereço da página sem o /en (ex.: "/artigos"); com ele, entram as versões alternativas por idioma."""
+def pagina(titulo: str, descricao: str, corpo: str, head_extra: str = "", caminho: str | None = None, botao: bool = False,
+           estilo: str = "editorial") -> str:
+    """caminho: endereço da página sem o /en (ex.: "/artigos"); com ele, entram as versões alternativas por idioma.
+    estilo: "editorial" segue o tema do sistema; "terminal" abre no escuro, salvo se a pessoa escolheu o claro.
+    botao: botão de idioma solto no canto (o padrão agora é o que vai dentro de topo())."""
+    tema = ("<script>try{document.documentElement.dataset.theme=localStorage.getItem('tema')||'dark'}"
+            "catch(e){document.documentElement.dataset.theme='dark'}</script>") if estilo == "terminal" else ""
     alternativas = ""
     if caminho is not None:
         alternativas = (f'<link rel="alternate" hreflang="pt-BR" href="{SITE}{caminho}"><link rel="alternate" hreflang="en" href="{SITE}/en{caminho}">'
                         f'<link rel="alternate" hreflang="x-default" href="{SITE}{caminho}"><meta name="caminho" content="{caminho}">')
     return f"""<!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-estilo="{estilo}">
 <head>
 <meta charset="utf-8">
+{tema}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(descricao)}">
@@ -452,84 +471,167 @@ def _numeros_home() -> dict:
     return out
 
 
+def _csv_ultimos(caminho: Path, col: str, n: int = 2, ate: str | None = None) -> list[tuple[str, float]]:
+    """Últimas n linhas com valor de uma coluna de CSV (data na coluna "data"), até a data `ate`, se dada."""
+    with caminho.open(encoding="utf-8") as f:
+        lin = [(r["data"], float(r[col])) for r in csv.DictReader(f) if r.get(col) and (ate is None or r["data"] <= ate)]
+    return lin[-n:]
+
+
+def _mercado_home() -> dict:
+    """Números da faixa de mercado e dos cartões da home. Cada item que falhar some da faixa, sem derrubar a página."""
+    bcb, merc, hoje = RAIZ / "dados" / "bcb", RAIZ / "dados" / "mercado", date.today().isoformat()
+    out = {}
+    def item(nome, f):
+        try:
+            out[nome] = f()
+        except Exception as exc:
+            print(f"home: {nome} indisponível ({exc})")
+    var = lambda l: l[-1][1] / l[-2][1] - 1
+    item("selic", lambda: _csv_ultimos(bcb / "selic_meta.csv", "valor", 1, hoje)[-1][1])
+    item("cdi", lambda: (1 + _csv_ultimos(bcb / "cdi_diario.csv", "valor", 1)[-1][1] / 100) ** 252 - 1)
+    item("ptax", lambda: (lambda l: (l[-1][1], var(l), l[-1][0]))(_csv_ultimos(bcb / "ptax_venda.csv", "valor")))
+    item("ibov", lambda: (lambda l: (l[-1][1], var(l), l[-1][0]))(_csv_ultimos(merc / "ibovespa.csv", "fechamento")))
+    item("imab", lambda: (lambda l: (l[-1][1], var(l)))(_csv_ultimos(merc / "ima.csv", "IMA-B")))
+
+    def ihfa():
+        l = _csv_ultimos(merc / "ihfa.csv", "IHFA", 400)
+        base = [v for d, v in l if d[:4] < l[-1][0][:4]][-1]
+        return l[-1][1] / base - 1
+    item("ihfa", ihfa)
+
+    def funil():  # dólar no funil: posição da PTAX nas bandas de 20 dias úteis e 2 desvios, como na calculadora
+        p = [v for _, v in _csv_ultimos(bcb / "ptax_venda.csv", "valor", 20)]
+        m = sum(p) / len(p)
+        dp = (sum((x - m) ** 2 for x in p) / len(p)) ** .5
+        return (p[-1] - (m - 2 * dp)) / (4 * dp)
+    item("funil", funil)
+
+    def calc():  # R$ 10 mil a 100% do CDI nos últimos 5 anos, bruto (o primeiro cartão da calculadora)
+        with (bcb / "cdi_diario.csv").open(encoding="utf-8") as f:
+            l = [(r["data"], float(r["valor"])) for r in csv.DictReader(f)]
+        fim = date.fromisoformat(l[-1][0])
+        ini = fim.replace(year=fim.year - 5).isoformat()
+        v = 10000.0
+        for d, x in l:
+            if ini <= d < l[-1][0]:
+                v *= 1 + x / 100
+        return v
+    item("calc", calc)
+
+    def regime():
+        r = regimes.calcular()
+        return regimes.NOME[r["hoje"]["reg"]], regimes.COR[r["hoje"]["reg"]]
+    item("regime", regime)
+    return out
+
+
+def _faixa(m: dict) -> str:
+    """Faixa de mercado no topo da home: último dado de cada série."""
+    pct = lambda v, c=2: f"{v * 100:+.{c}f}%".replace(".", ",").replace("-", "−")
+    br = lambda v, c=2: f"{v:,.{c}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    seta = lambda v: f'<div class="{"sobe" if v >= 0 else "cai"}">{pct(v)}</div>'
+    zona = lambda p: "abaixo do funil" if p < 0 else "perto da banda de baixo" if p < .2 else "meio do funil" if p <= .8 else "perto da banda de cima" if p <= 1 else "acima do funil"
+    its = []
+    if "selic" in m:
+        its.append(f'<div class="r">Selic</div><div class="n">{br(m["selic"])}%</div>')
+    if "cdi" in m:
+        its.append(f'<div class="r">CDI</div><div class="n">{br(m["cdi"] * 100)}%</div>')
+    if "ptax" in m:
+        its.append(f'<div class="r">PTAX</div><div class="n">R$ {br(m["ptax"][0], 4)}</div>{seta(m["ptax"][1])}')
+    if "funil" in m:
+        its.append(f'<div class="r">Dólar</div><div class="n">{zona(m["funil"])}</div>')
+    if "ibov" in m:
+        its.append(f'<div class="r">Ibovespa</div><div class="n">{br(m["ibov"][0], 0)}</div>{seta(m["ibov"][1])}')
+    if "imab" in m:
+        its.append(f'<div class="r">IMA-B</div>{seta(m["imab"][1])}')
+    if "ihfa" in m:
+        its.append(f'<div class="r">IHFA no ano</div><div class="n">{pct(m["ihfa"])}</div>')
+    if not its:
+        return ""
+    data = f'<div class="faixa-data">fechamento de {m["ibov"][2][8:10]}/{m["ibov"][2][5:7]}</div>' if "ibov" in m else ""
+    return ('<div class="faixa" aria-label="Mercado"><div class="faixa-in">'
+            + "".join(f'<div class="faixa-it">{x}</div>' for x in its) + data + "</div></div>")
+
+
+CSS_HOME = ('\n/* ---------- home (etapa 2 do novo layout, 11/12/2026) ---------- */\n.faixa{background:var(--ink);color:var(--bg)}\n.faixa-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;gap:26px;align-items:baseline;overflow-x:auto;scrollbar-width:none;font-size:.8125rem;white-space:nowrap}\n.faixa-it{display:flex;gap:6px;align-items:baseline}.faixa-it .r{opacity:.72}.faixa-it .n{font-family:var(--mono);font-weight:500}\n.faixa-it .sobe,.faixa-it .cai{font-family:var(--mono);font-size:.75rem}.faixa-it .sobe{color:#7fc99a}.faixa-it .cai{color:#ef9a8e}\n.faixa-data{margin-left:auto;opacity:.6;font-size:.75rem}\n.h-in{max-width:1200px;margin:0 auto;padding:0 16px}\n.h-heroi{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;padding-top:56px;padding-bottom:48px;align-items:start}\n.h-heroi h1{font-size:3.1rem;margin:.35rem 0 .8rem}\n.h-ultimos{border-left:1px solid var(--line);padding-left:28px}\n.h-ultimos h2{font-size:.75rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);margin:0 0 .4rem}\n.h-ultimos ol{list-style:none;margin:0;padding:0}.h-ultimos li{padding:.7rem 0;border-bottom:1px solid var(--line)}\n.h-ultimos li a{font-family:Newsreader,Georgia,serif;font-size:1.1rem;font-weight:600;line-height:1.3;color:var(--ink);text-decoration:none}.h-ultimos li a:hover{color:var(--accent)}\n.h-ultimos time{display:block;font-size:.75rem;color:var(--ink-3);margin-top:2px}\n.bloco-terminal{' + _ESCURO + 'background:var(--bg);color:var(--ink);padding:44px 0 48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}\n.bloco-terminal .h-cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}\n.bloco-terminal h2{margin:0}.bloco-terminal .h-cab p{margin:0;color:var(--ink-2);font-size:.9rem}\n.cards-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}\n.card-num{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px;display:flex;flex-direction:column}\n.card-num .kicker{font-size:.7rem}\n.card-num h3{font-family:Newsreader,Georgia,serif;font-size:1.2rem;font-weight:600;margin:.15rem 0 .5rem}.card-num h3 a{color:var(--ink);text-decoration:none}.card-num h3 a:hover{color:var(--accent)}\n.card-num .val{font-family:var(--mono);font-size:1.9rem;font-weight:500;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}\n.card-num .ctx{color:var(--ink-2);font-size:.875rem;margin:.2rem 0 .4rem}\n.card-num .mini{width:100%;height:48px;margin:.2rem 0 .3rem;fill:var(--ouro);opacity:.75}.card-num .mini .ref{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}\n.card-num .desc{color:var(--ink-2);font-size:.85rem;margin:.2rem 0 .7rem}\n.card-num .meta{margin-top:auto;font-size:.75rem;color:var(--ink-3)}.card-num .acoes{margin:.4rem 0 0;font-size:.875rem}\n.h-secao{padding-top:56px}.h-secao>h2{margin-bottom:14px}\n.home .notas{margin-top:6px}.home .bio{font-size:1rem}\n@media (max-width:820px){.h-heroi{grid-template-columns:1fr;gap:28px;padding-top:36px}.h-heroi h1{font-size:2.4rem}.h-ultimos{border-left:0;padding-left:0}}\n')
+
+
 def gerar_home() -> str:
     n = _numeros_home()
     fmtn = lambda v: f"{v:,}".replace(",", ".")
     g, b, k = n["grafo"], n["beneish"], n["bancos"]
-    stats_g = (f'<dl class="stats"><div><dt>Séries</dt><dd>{fmtn(g["series"])}</dd></div><div><dt>Emissores</dt><dd>{fmtn(g["emissores"])}</dd></div>'
-               f'<div><dt>Grupos de risco</dt><dd>{fmtn(g["grupos"])}</dd></div></dl>') if g else ""
-    stats_b = (f'<dl class="stats"><div><dt>Companhias</dt><dd>{fmtn(b["empresas"])}</dd></div><div><dt>Acima do limiar</dt><dd>{fmtn(b["acima"])}</dd></div>'
-               + (f'<div><dt>Bancos e financeiras</dt><dd>{fmtn(k["avaliadas"])}</dd></div>' if k else f'<div><dt>Exercício</dt><dd>{b["exercicio"]}</dd></div>')
-               + '</dl>') if b else ""
     datas_b = (f' · {b["rotulo"]}' if b else "") + (f' · bancos em {k["data_base"][4:]}/{k["data_base"][:4]}' if k else "")
-    leg_g = '<p class="leg">Desvio do spread em relação ao justo pelos pares, em pontos-base; a linha marca zero.</p>' if g and g["svg"] else ""
-    leg_b = '<p class="leg">Distribuição do M-Score; a linha marca o limiar de −1,78.</p>' if b and b["svg"] else ""
-    recentes = "".join(f'<li><a href="/artigos/{a["slug"]}">{html.escape(a["titulo"])}</a></li>' for a in _artigos()[:3])
-    recentes = f'<ul class="recentes" data-i18n-skip>{recentes}</ul>' if recentes else ""
-    corpo = f"""<main class="home">
+    m = _mercado_home()
+    br = lambda v, c=0: f"{v:,.{c}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    ultimos = "".join(f'<li><a href="/artigos/{a["slug"]}" data-i18n-skip>{html.escape(a["titulo"])}</a><time datetime="{a["publicado"]}">{_data_br(a["publicado"])}</time></li>'
+                      for a in _artigos()[:4])
+    ultimos = f'<aside class="h-ultimos" aria-labelledby="t-ult"><h2 id="t-ult">Últimos artigos</h2><ol>{ultimos}</ol><p class="acoes"><a href="/artigos">Todos os artigos</a></p></aside>' if ultimos else ""
+    val_reg = (f'<div class="val" style="font-size:1.25rem;font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:0">'
+               f'{m["regime"][0]}</div>'
+               if "regime" in m else "")
+    corpo = f"""{topo()}
+<main class="home">
+{_faixa(m)}
+<div class="h-in h-heroi">
 <header class="topo-home">
 <div class="kicker">Crédito privado · qualidade contábil · mercado brasileiro</div>
 <h1>Alisson Prata</h1>
 <p class="dek">Construo ferramentas e escrevo análises sobre crédito privado, qualidade da informação contábil e mercado brasileiro, com dados públicos, memória de cálculo aberta e o limite de cada modelo declarado.</p>
 <p class="cred">CFP® · Candidato ao Level II do Programa CFA · Engenheiro de produção (UFTM)</p>
 </header>
+{ultimos}
+</div>
 
-<section aria-labelledby="t-proj">
-<h2 id="t-proj">Projetos</h2>
-<div class="cartoes">
-<article class="cartao">
+<section class="bloco-terminal" aria-labelledby="t-proj">
+<div class="h-in">
+<div class="h-cab"><h2 id="t-proj">Ferramentas</h2><p>Dados públicos, atualizados sozinhos, com a fórmula de cada número.</p></div>
+<div class="cards-num">
+<article class="card-num">
 <div class="kicker">Crédito privado</div>
 <h3><a href="/grafo-credito">Grafo de Crédito</a></h3>
-<p>Quanto cada debênture paga acima da curva de juros, quem controla o emissor e como o spread se compara ao dos pares de mesmo setor, prazo e indexador.</p>
-<div class="base">{g["svg"] if g else ""}{leg_g}
-{stats_g}
-<p class="meta">ANBIMA, SND, CVM e ANEEL · atualizado todo dia útil{(" · mercado de " + g["data"]) if g and g["data"] else ""}</p>
-<p class="acoes"><a href="/grafo-credito">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito">Código</a></p></div>
+{f'<div class="val">{fmtn(g["series"])}</div><p class="ctx">séries de {fmtn(g["emissores"])} emissores comparadas aos pares</p>' if g else ""}
+{g["svg"] if g else ""}
+<p class="desc">Quanto cada debênture paga acima da curva de juros, quem controla o emissor e como o spread se compara ao dos pares.</p>
+<p class="meta">ANBIMA, SND, CVM e ANEEL{(" · mercado de " + g["data"]) if g and g["data"] else ""}</p>
+<p class="acoes"><a href="/grafo-credito">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito">Código</a></p>
 </article>
-<article class="cartao">
+<article class="card-num">
 <div class="kicker">Qualidade contábil</div>
 <h3><a href="https://beneish.alissonprata.io/">Qualidade dos Lucros</a></h3>
-<p>Dá para confiar no lucro reportado? Nas companhias abertas não financeiras, o M-Score de Beneish (1999) procura nas demonstrações da CVM o padrão associado a lucro manipulado, o accrual ratio mede quanto do lucro passou pelo caixa e o Z-Score de Altman mede o risco de insolvência. Nos bancos, sete sinais inspirados no CAMELS olham provisão, ativos problemáticos, resultado não recorrente e capital de todas as instituições do IF.data do Banco Central.</p>
-<div class="base">{b["svg"] if b else ""}{leg_b}
-{stats_b}
-<p class="meta">DFP e IPE da CVM, IF.data do Banco Central, eventos classificados pelo JEV (TypeSafe) · atualizado toda segunda-feira{datas_b}</p>
-<p class="acoes"><a href="https://beneish.alissonprata.io/">Empresas</a><a href="https://beneish.alissonprata.io/bancos/">Bancos</a><a href="https://github.com/alissondpoliveira/Evaluating-Quality-of-Financial-Reports">Código</a></p></div>
+{f'<div class="val">{fmtn(b["acima"])}</div><p class="ctx">de {fmtn(b["empresas"])} companhias acima do limiar do M-Score</p>' if b else ""}
+{b["svg"] if b else ""}
+<p class="desc">M-Score de Beneish, accrual ratio e Z-Score de Altman nas companhias abertas; sete sinais inspirados no CAMELS nos bancos.</p>
+<p class="meta">CVM e IF.data do Banco Central{datas_b}</p>
+<p class="acoes"><a href="https://beneish.alissonprata.io/">Empresas</a><a href="https://beneish.alissonprata.io/bancos/">Bancos</a></p>
 </article>
-<article class="cartao">
+<article class="card-num">
 <div class="kicker">Investimentos</div>
 <h3><a href="/calculadora">Calculadora de retornos</a></h3>
-<p>Quanto teria rendido uma aplicação entre duas datas e quanto o mercado precifica que ela vai render daqui para frente. Prefixado, % do CDI, CDI +, IPCA +, IGP-M +, dólar, Selic e poupança, até oito lado a lado, em valor bruto e líquido de IR, com o histórico desde 1995 e a projeção pela curva de juros da ANBIMA ou pelo Focus.</p>
-<div class="base">
-<p class="meta">Séries do Banco Central, curva de juros da ANBIMA e Focus · atualizado todo dia útil</p>
-<p class="acoes"><a href="/calculadora">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/calculadora.py">Código</a></p></div>
+{f'<div class="val">R$ {br(m["calc"])}</div><p class="ctx">R$ 10 mil a 100% do CDI nos últimos 5 anos, bruto</p>' if "calc" in m else ""}
+<p class="desc">Prefixado, % do CDI, IPCA +, dólar e poupança lado a lado, do histórico desde 1995 à projeção pela curva de juros, com o dólar no funil.</p>
+<p class="meta">Banco Central, ANBIMA e Focus · todo dia útil</p>
+<p class="acoes"><a href="/calculadora">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/calculadora.py">Código</a></p>
 </article>
-<article class="cartao">
+<article class="card-num">
 <div class="kicker">Macro · linha de estudo</div>
 <h3><a href="/regimes">Regimes de juros e inflação</a></h3>
-<p>Modelo em camadas com regras fixas: o regime de juros e inflação de hoje num mapa, o termômetro de sentimento das ações da B3, a que classes de ativos cada regime foi favorável desde 2005 e a ficha de uma empresa que cruza qualidade contábil com o spread das suas debêntures. Metodologia inteira publicada. Estudo, não recomendação.</p>
-<div class="base">
-<p class="meta">Banco Central, Tesouro Direto e Ibovespa · atualizado todo dia útil</p>
-<p class="acoes"><a href="/regimes">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/regimes.py">Código</a></p></div>
+{val_reg}<p class="ctx">{"o regime de hoje, pela LTN de 1 ano e o IPCA" if val_reg else ""}</p>
+<p class="desc">O regime de hoje num mapa, o sentimento das ações da B3 e a que classes cada regime foi favorável desde 2005.</p>
+<p class="meta">Banco Central, Tesouro Direto e Ibovespa · todo dia útil</p>
+<p class="acoes"><a href="/regimes">Abrir</a><a href="https://github.com/alissondpoliveira/grafo-credito/blob/main/site/regimes.py">Código</a></p>
 </article>
 </div>
-</section>
-
-<section aria-labelledby="t-metodo">
-<h2 id="t-metodo">Como trabalho</h2>
-<div class="notas">
-<div><h3>O dado é conferido na fonte</h3><p>Cada número vem de base pública com data. Antes de confiar em um índice, confiro a conta no documento original: foi assim que apareceu, no M-Score, uma conta de tributos a recuperar lida como contas a receber, e empresas sem controladas que só publicam demonstração individual.</p></div>
-<div><h3>Todo modelo tem um limite escrito</h3><p>As réguas de Beneish vêm de empresas americanas das décadas de 1980 e 1990; por isso o site mostra, ao lado, a posição da empresa no setor brasileiro. Nos bancos, as réguas dos sete sinais são escolhas minhas, sem pesos estimados, e a página diz isso. O spread justo do Grafo não mede o prêmio de liquidez de cada papel.</p></div>
-<div><h3>Cada indicador mostra a fórmula</h3><p>Os sites têm um botão de explicação em cada número calculado, com a definição, a fórmula e como ler. O código está aberto, e as atualizações rodam sozinhas, com a data na página.</p></div>
 </div>
 </section>
 
-<section aria-labelledby="t-escrita">
+<div class="h-in">
+<section class="h-secao" aria-labelledby="t-escrita">
 <h2 id="t-escrita">Escrita</h2>
 <div class="cartoes">
 <article class="cartao leve">
 <h3><a href="/artigos">Financial Syntax</a></h3>
 <p>Newsletter de análises de mercado para o investidor que quer o mecanismo, não a manchete. Cada texto cita fonte e data, mostra a memória de cálculo e declara o que o modelo usado não mede.</p>
-{recentes}
 <p class="acoes"><a href="/artigos">Ler os artigos</a><a href="{SUBSTACK}">Assinar no Substack</a><a href="{NEWSLETTER}">Assinar no LinkedIn</a></p>
 </article>
 <article class="cartao leve">
@@ -540,16 +642,22 @@ def gerar_home() -> str:
 </div>
 </section>
 
-<section aria-labelledby="t-sobre">
+<section class="h-secao" aria-labelledby="t-metodo">
+<h2 id="t-metodo">Como trabalho</h2>
+<div class="notas">
+<div><h3>O dado é conferido na fonte</h3><p>Cada número vem de base pública com data. Antes de confiar em um índice, confiro a conta no documento original: foi assim que apareceu, no M-Score, uma conta de tributos a recuperar lida como contas a receber, e empresas sem controladas que só publicam demonstração individual.</p></div>
+<div><h3>Todo modelo tem um limite escrito</h3><p>As réguas de Beneish vêm de empresas americanas das décadas de 1980 e 1990; por isso o site mostra, ao lado, a posição da empresa no setor brasileiro. Nos bancos, as réguas dos sete sinais são escolhas minhas, sem pesos estimados, e a página diz isso. O spread justo do Grafo não mede o prêmio de liquidez de cada papel.</p></div>
+<div><h3>Cada indicador mostra a fórmula</h3><p>Os sites têm um botão de explicação em cada número calculado, com a definição, a fórmula e como ler. O código está aberto, e as atualizações rodam sozinhas, com a data na página.</p></div>
+</div>
+</section>
+
+<section class="h-secao" aria-labelledby="t-sobre">
 <h2 id="t-sobre">Sobre</h2>
 <p class="bio">Sou engenheiro de produção pela UFTM, onde o trabalho de conclusão foi em otimização, e trabalho no mercado financeiro desde 2019. Sou planejador financeiro CFP® e estou no Level II do Programa CFA. Os projetos deste site são de estudo: uso dados abertos para entender como o crédito é precificado no Brasil e quanto a contabilidade de uma empresa merece confiança, e publico o caminho junto com o resultado.</p>
 </section>
-
-<footer class="rodape-home">
-<p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="{SUBSTACK_PERFIL}">Substack</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="/artigos">Financial Syntax</a></p>
-<p class="fraco pequeno">Projetos educacionais e pessoais, sem fim comercial e sem vínculo institucional. Os modelos são simplificados, podem conter erros e nada aqui é recomendação de investimento.</p>
-</footer>
-</main>"""
+</div>
+</main>
+{rodape()}"""
     pessoa = {"@context": "https://schema.org", "@type": "Person", "name": "Alisson Prata", "url": "https://www.alissonprata.io/",
               "description": "Análises e ferramentas sobre crédito privado, qualidade contábil e mercado brasileiro.",
               "sameAs": ["https://www.linkedin.com/in/alissonpoliveira", "https://github.com/alissondpoliveira", SUBSTACK_PERFIL]}
@@ -558,7 +666,7 @@ def gerar_home() -> str:
             f'<meta property="og:type" content="profile"><meta property="og:title" content="Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="https://www.alissonprata.io/">'
             f'<meta name="twitter:card" content="summary">'
-            f'<script type="application/ld+json">{json.dumps(pessoa, ensure_ascii=False)}</script><style>{CSS_ARTIGOS}</style>')
+            f'<script type="application/ld+json">{json.dumps(pessoa, ensure_ascii=False)}</script><style>{CSS_ARTIGOS}{CSS_HOME}</style>')
     return pagina("Alisson Prata", desc, corpo, head, caminho="/")
 
 
@@ -1431,11 +1539,7 @@ document.addEventListener('keydown', e => {
   else if (e.key==='/' && !digitando) { e.preventDefault(); document.getElementById('busca').focus(); }
 });
 
-// tema claro ou escuro escolhido pela pessoa (o padrão segue o sistema)
-document.getElementById('tema').onclick = () => {
-  const r = document.documentElement, escuro = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  r.dataset.theme = escuro ? 'light' : 'dark'; try { localStorage.setItem('tema', r.dataset.theme); } catch(e) {}
-};
+// tema claro ou escuro: botão do cabeçalho do site (topo())
 
 // vistos recentemente: ponto de retorno na visão geral
 const CHAVE_RECENTES = 'gc_recentes';
@@ -1879,14 +1983,13 @@ def gerar_projeto() -> str:
 
     n_seg = len({u.get("segmento") for u in universo.values()})
     n_hy = sum(1 for d in desvios.values() if d.get("faixa") == "high_yield")
-    corpo = f"""<script>try{{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    corpo = f"""<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+{topo("grafo", tema=True)}
 <header class="barra">
 <div class="barra-in">
 <a class="marca-site" href="#inicio" data-vista="inicio" title="Taxas ANBIMA do último dia útil coletado ({dia_semana}); site atualizado em {gerado_longo} (horário de Brasília). Atualização automática todo dia útil à noite."><b>Grafo de Crédito</b><span>mercado de {dia_semana} · atualizado {gerado_curto} <em id="statusDados" class="status-dados">carregando…</em></span></a>
 <div class="busca-caixa"><input id="busca" type="search" autocomplete="off" placeholder="Buscar código, ISIN, empresa ou grupo" aria-label="Buscar ativo, emissor ou grupo"><kbd class="atalho" aria-hidden="true">/</kbd>
 <ul id="resultados" role="listbox"></ul></div>
-<div class="barra-acoes"><button id="tema" class="icone" aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">◐</button><a class="link-sobre" href="https://mercado.alissonprata.io/">Mercado</a><a class="link-sobre" href="/" style="margin-left:.9rem">Sobre</a>{link_idioma()}</div>
 </div>
 <nav class="abas" aria-label="Seções">
 <a href="#inicio" data-vista="inicio">Visão geral</a><a href="#mapa" data-vista="mapa">Mapa</a><a href="#valor" data-vista="valor">Valor relativo</a><a href="#ativos" data-vista="ativos">Ativos</a><a href="#simulador" data-vista="simulador">Simulador</a><a href="#cri" data-vista="cri">CRI e CRA</a><a href="#metodo" data-vista="metodo">Método</a>
@@ -2067,6 +2170,7 @@ def gerar_projeto() -> str:
 
 <footer><p class="atualizacao">Dados de mercado de {dia_semana}. Site atualizado em {gerado_longo} (horário de Brasília); a coleta roda automaticamente todo dia útil à noite.</p>Fontes: ANBIMA (taxas de debêntures e títulos públicos, ETTJ), SND/debentures.com.br (características e agenda), CVM (Formulário de Referência e IPE), agentes fiduciários (escrituras). Data de referência {dia}. A taxa indicativa é referência de preço justo, não necessariamente negócio fechado. Conteúdo de pesquisa e educacional. Não constitui recomendação de investimento.</footer>
 </main>
+{rodape()}
 <div id="fundo" class="fundo"></div>
 <aside id="gaveta" class="gaveta" role="dialog" aria-labelledby="gavTitulo" hidden>
 <div class="gav-topo"><div id="gavCab" class="gav-cab"></div><button id="gavFechar" class="icone" aria-label="Fechar a ficha" title="Fechar (Esc)">✕</button></div>
@@ -2079,7 +2183,7 @@ def gerar_projeto() -> str:
 fetch('/grafo-credito/dados.json', {cache: 'no-cache'}).then(r => r.json()).then(d => { if (window.TRD) for (const k in d.segmentos) d.segmentos[k] = window.TRD[d.segmentos[k]] || d.segmentos[k]; window.DADOS = d; iniciar(); document.getElementById('statusDados').hidden = true; })
   .catch(() => { const st = document.getElementById('statusDados'); st.textContent = 'falha ao carregar os dados; recarregue a página'; st.classList.add('erro'); });</script>"""
     return pagina("Grafo de Crédito", "Grafo de Crédito: controle, grupos de risco e desvio de spread das debêntures de transmissão de energia.", corpo,
-                  caminho="/grafo-credito", botao=False)
+                  caminho="/grafo-credito", estilo="terminal")
 
 
 # ---------------------------------------------------------------- artigos (Financial Syntax)
@@ -2087,15 +2191,14 @@ fetch('/grafo-credito/dados.json', {cache: 'no-cache'}).then(r => r.json()).then
 MESES = ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")
 
 CSS_ARTIGOS = """
-nav{flex-wrap:wrap;gap:6px 16px}nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--ink-2);font-weight:400}nav .nav-dir a:last-child{margin-right:0}
-.recentes{margin:.1rem 0 .8rem;padding-left:1.1rem;font-size:.92rem}.recentes li{margin:.25rem 0}
-.recentes a{color:var(--ink);text-decoration:none}.recentes a:hover{color:var(--accent)}
 .lista-artigos{list-style:none;padding:0;margin:8px 0 0}
 .lista-artigos li{padding:18px 0;border-bottom:1px solid var(--line)}
+.lista-artigos li:first-child{padding:6px 0 26px;border-bottom:2px solid var(--ink)}.lista-artigos li:first-child h2{font-size:2rem;line-height:1.15;margin:.3rem 0 .5rem}.lista-artigos li:first-child p{font-size:1.05rem}
 .lista-artigos h2{font-size:1.3rem;margin:.15rem 0 .3rem}.lista-artigos h2 a{color:var(--ink);text-decoration:none}.lista-artigos h2 a:hover{color:var(--accent)}
 .lista-artigos p{color:var(--ink-2);margin:0}
-.meta-artigo{font-size:.875rem;color:var(--ink-3);margin:0 0 28px}
-.texto{font-size:1.0625rem;line-height:1.75}
+.meta-artigo{font-size:.875rem;color:var(--ink-3);margin:0 0 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.texto{font-family:Newsreader,Georgia,serif;font-size:1.22rem;line-height:1.65;color:var(--ink)}
+.texto h2,.texto h3{font-family:Newsreader,Georgia,serif}.texto table,.texto figcaption,.texto code{font-family:Inter,system-ui,sans-serif;font-size:.9rem}
 .texto h2{font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .6rem}
 .texto p{margin:0 0 1.1rem}.texto li{margin:.3rem 0}.texto li p{margin:0}
 .texto figure{margin:1.6rem 0}.texto img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
@@ -2131,14 +2234,26 @@ def _data_br(iso: str) -> str:
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
-def _topo() -> str:
-    return ('<nav><a href="/">Alisson Prata</a><span class="nav-dir"><a href="/artigos">Artigos</a>'
-            '<a href="/grafo-credito">Grafo de Crédito</a><a href="/calculadora">Calculadora</a><a href="/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Mercado</a></span></nav>')
+MENU = [("artigos", "/artigos", "Artigos"), ("grafo", "/grafo-credito", "Grafo de Crédito"), ("calculadora", "/calculadora", "Calculadora"),
+        ("regimes", "/regimes", "Regimes"), ("mercado", "https://mercado.alissonprata.io/", "Mercado")]
 
 
-RODAPE_ARTIGOS = ('<footer><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a>'
-                  f'<a href="https://github.com/alissondpoliveira">GitHub</a><a href="{SUBSTACK}">Assinar no Substack</a><a href="{NEWSLETTER}">Assinar no LinkedIn</a></p>'
-                  '<p>Conteúdo de estudo e opinião pessoal, sem vínculo institucional. Nada aqui é recomendação de investimento.</p></footer>')
+def topo(ativo: str = "", tema: bool = False) -> str:
+    """Cabeçalho único do site. tema: botão claro/escuro (nas ferramentas, que abrem no escuro)."""
+    atual = ' aria-current="page"'
+    links = "".join(f'<a href="{href}"{atual if k == ativo else ""}>{nome}</a>' for k, href, nome in MENU)
+    botao = ('<button id="tema" class="site-tema" type="button" aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">◐</button>'
+             "<script>document.getElementById('tema').addEventListener('click',()=>{const r=document.documentElement;"
+             "r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme)}catch(e){}})</script>") if tema else ""
+    return (f'<header class="site-topo"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a>'
+            f'<nav class="site-menu" aria-label="Seções">{links}</nav><div class="site-acoes">{botao}{link_idioma()}</div></div></header>')
+
+
+def rodape() -> str:
+    return ('<footer class="site-rodape"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a>'
+            '<p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a>'
+            f'<a href="https://github.com/alissondpoliveira">GitHub</a><a href="{SUBSTACK}">Assinar no Substack</a><a href="{NEWSLETTER}">Assinar no LinkedIn</a></p>'
+            '<p class="aviso">Conteúdo de estudo e opinião pessoal, sem vínculo institucional. Nada aqui é recomendação de investimento.</p></div></footer>')
 
 AUTOR = {"@type": "Person", "name": "Alisson Prata", "url": SITE + "/",
          "sameAs": ["https://www.linkedin.com/in/alissonpoliveira", "https://github.com/alissondpoliveira", SUBSTACK_PERFIL]}
@@ -2147,8 +2262,8 @@ AUTOR = {"@type": "Person", "name": "Alisson Prata", "url": SITE + "/",
 def gerar_artigo(a: dict) -> str:
     url = f"{SITE}/artigos/{a['slug']}"
     img = re.search(r'<img src="([^"]+)"', a["corpo"])
-    corpo = f"""<main class="estreito">
-{_topo()}
+    corpo = f"""{topo("artigos")}
+<main class="estreito">
 <article>
 <div class="kicker"><a href="/artigos" style="color:inherit;text-decoration:none">{html.escape(a.get("serie") or "Artigo")}</a></div>
 <h1 data-i18n-skip>{html.escape(a["titulo"])}</h1>
@@ -2158,8 +2273,8 @@ def gerar_artigo(a: dict) -> str:
 </div>
 <p class="origem">Publicado originalmente no LinkedIn em {_data_br(a["publicado"])}{", na newsletter Financial Syntax" if a.get("serie") else ""}. <a href="{html.escape(a["url_linkedin"])}">Ver no LinkedIn</a></p>
 </article>
-{RODAPE_ARTIGOS}
-</main>"""
+</main>
+{rodape()}"""
     dados = {"@context": "https://schema.org", "@type": "Article", "headline": a["titulo"], "description": a["resumo"],
              "datePublished": a["publicado"], "dateModified": a["publicado"], "inLanguage": "pt-BR",
              "author": AUTOR, "publisher": AUTOR, "mainEntityOfPage": url, "url": url,
@@ -2184,8 +2299,8 @@ def gerar_lista_artigos(artigos: list[dict]) -> str:
 <h2 data-i18n-skip><a href="/artigos/{a["slug"]}">{html.escape(a["titulo"])}</a></h2>
 <p data-i18n-skip>{html.escape(a["resumo"])}</p></li>""" for a in artigos)
     desc = "Artigos de Alisson Prata, CFP®, e a newsletter Financial Syntax: análises de mercado com fonte, data e memória de cálculo."
-    corpo = f"""<main class="estreito">
-{_topo()}
+    corpo = f"""{topo("artigos")}
+<main class="estreito">
 <header>
 <div class="kicker">Escrita</div>
 <h1>Artigos</h1>
@@ -2193,8 +2308,8 @@ def gerar_lista_artigos(artigos: list[dict]) -> str:
 <p class="acoes"><a href="{SUBSTACK}">Assinar no Substack</a><a href="{NEWSLETTER}">Assinar no LinkedIn</a></p>
 </header>
 <ul class="lista-artigos">{itens}</ul>
-{RODAPE_ARTIGOS}
-</main>"""
+</main>
+{rodape()}"""
     dados = {"@context": "https://schema.org", "@type": "Blog", "name": "Artigos de Alisson Prata", "url": SITE + "/artigos", "author": AUTOR,
              "blogPost": [{"@type": "BlogPosting", "headline": a["titulo"], "url": f"{SITE}/artigos/{a['slug']}", "datePublished": a["publicado"]} for a in artigos]}
     head = (f'<link rel="canonical" href="{SITE}/artigos"><meta property="og:type" content="website"><meta property="og:title" content="Artigos · Alisson Prata">'
@@ -2224,17 +2339,17 @@ def gerar_calculadora() -> str | None:
 {regimes._ano_a_ano(r, c)}
 </section>
 </section>""" if c else "")
-    corpo = f"""<main class="calc">
-{_topo()}
+    corpo = f"""{topo("calculadora", tema=True)}
+<main class="calc">
 {calculadora.CORPO.replace("<!--TABELA_ANOS-->", anos)}
-{RODAPE_ARTIGOS}
 </main>
+{rodape()}
 <script>{calculadora.JS}{regimes.JS_ANOS if c else ""}{"anos();" if c else ""}</script>"""
     head = (f'<link rel="canonical" href="{SITE}/calculadora"><meta property="og:type" content="website">'
             f'<meta property="og:title" content="Calculadora de retornos · Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/calculadora">'
             f'<style>{CSS_ARTIGOS}{calculadora.CSS}{regimes.CSS_ANOS}</style>')
-    return pagina("Calculadora de retornos · Alisson Prata", desc, corpo, head, caminho="/calculadora")
+    return pagina("Calculadora de retornos · Alisson Prata", desc, corpo, head, caminho="/calculadora", estilo="terminal")
 
 
 def gerar_regimes() -> str | None:
@@ -2248,17 +2363,17 @@ def gerar_regimes() -> str | None:
         (PUBLICO / "regimes" / "empresas.json").write_text(regimes.json_empresas(emp), encoding="utf-8")
     desc = ("Regimes de juros e inflação desde 2005, índice de sentimento das ações da B3, classes de ativos por regime e a ficha "
             "contábil e de crédito de uma empresa, com a metodologia completa. Estudo, não recomendação.")
-    corpo = f"""<main class="reg">
-{_topo()}
+    corpo = f"""{topo("regimes", tema=True)}
+<main class="reg">
 {regimes.corpo(r, c, s, emp)}
-{RODAPE_ARTIGOS}
 </main>
+{rodape()}
 <script>{regimes.js(r, s, emp)}</script>"""
     head = (f'<link rel="canonical" href="{SITE}/regimes"><meta property="og:type" content="website">'
             f'<meta property="og:title" content="Regimes de juros e inflação · Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/regimes">'
             f'<style>{CSS_ARTIGOS}{regimes.CSS}</style>')
-    return pagina("Regimes de juros e inflação · Alisson Prata", desc, corpo, head, caminho="/regimes")
+    return pagina("Regimes de juros e inflação · Alisson Prata", desc, corpo, head, caminho="/regimes", estilo="terminal")
 
 
 def gerar_sitemap(artigos: list[dict]) -> str:

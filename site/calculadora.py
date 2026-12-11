@@ -116,7 +116,6 @@ def dados_series() -> dict | None:
 
 CSS = """
 .calc{max-width:1200px}
-.calc nav{flex-wrap:wrap;gap:6px 16px}.calc nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--ink-2);font-weight:400}.calc nav .nav-dir a:last-child{margin-right:0}
 :root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--sombra:0 1px 2px rgba(16,16,15,.04),0 4px 16px rgba(16,16,15,.05)}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}}
 :root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}
@@ -127,7 +126,7 @@ CSS = """
 .calc-resultados{display:flex;flex-direction:column;gap:16px;min-width:0}
 .calc-tabelas{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .calc-tabelas section,.calc-tabelas details{margin:0}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sombra)}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sombra)}
 .painel h2{font-size:1.05rem;margin:0 0 .9rem;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0}
 .campo{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:500;color:var(--ink-3);margin-bottom:14px}
 .campo .rotulo{display:block}
@@ -161,7 +160,7 @@ CSS = """
 .resumo{display:flex;flex-direction:column;gap:20px}
 .resumo-tit{font-size:1.05rem;margin:0 0 10px;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0}
 .resumo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:16px}
-.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:2px}
+.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:2px}
 .tile.melhor{border-color:var(--accent)}
 .tile-nome{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--ink)}
 .tile-rot{font-size:.66rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-top:14px}
