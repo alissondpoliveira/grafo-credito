@@ -185543,5 +185543,74 @@
   "tokens": 905,
   "impacto": "positivo",
   "status": "automatico"
+ },
+ "16590234000176|noticia|2026-11-11|Azzas 2154 (AZZA3) registra lucro líquido recorrente de R$ 1": {
+  "evento": "resultado",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 1.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.97,
+  "impacto_confianca": 0.96,
+  "relevante": 0.97,
+  "modelo": "jev-1.14.0",
+  "tokens": 915,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "50746577000115|noticia|2026-12-12|Resumo da semana: Cosan vende 10% da Rumo (RAIL3) e Loxam as": {
+  "evento": "aquisicao_venda",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 1.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.03,
+  "impacto_confianca": 0.26,
+  "relevante": 0.87,
+  "modelo": "jev-1.14.0",
+  "tokens": 901,
+  "impacto": "neutro",
+  "status": "automatico"
+ },
+ "00864214000106|noticia|2025-11-06|Lucro da Energisa (ENGI11) cai 10% no 3T25 e soma R$ 648,4 m": {
+  "evento": "resultado",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 1.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 0.24,
+  "impacto_confianca": 0.62,
+  "relevante": 0.96,
+  "modelo": "jev-1.14.0",
+  "tokens": 910,
+  "impacto": "negativo",
+  "status": "automatico"
  }
 }
