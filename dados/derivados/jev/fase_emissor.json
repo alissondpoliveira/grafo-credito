@@ -3310,5 +3310,17 @@
  "10531501000158|11|Alteração de sua Diretoria estatutária.": {
   "fase": "operacional",
   "confianca": 0.94
+ },
+ "51218147000193|5|Transição CEO": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "44854238000150|6|Alteração de membro da diretoria da Comp": {
+  "fase": "operacional",
+  "confianca": 0.76
+ },
+ "51137031000120|3|EPR Litoral Pioneiro dá início às obras ": {
+  "fase": "transicao",
+  "confianca": 0.37
  }
 }
