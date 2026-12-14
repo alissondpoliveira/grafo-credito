@@ -549,6 +549,7 @@ body.gaveta-aberta .gaveta{transform:none}
 <h2>Gross value over time: backtest and simulation</h2>
 <div class="legenda" id="c-legenda"></div>
 <div class="grafico" id="c-grafico"></div>
+<p class="aviso" id="c-gu-nota" hidden></p>
 </section>
 </div>
 </div>
@@ -652,7 +653,7 @@ const TXT = {remover: 'Remove', isento: 'Tax-exempt', tipo: 'Type',
   parouEm: ': calculated through the end of ', semIndice: ' (latest published index). The chosen period goes beyond it.',
   semPeriodo: 'Choose a backtest period, a simulation period or both.', semAniversario: ': the period does not complete a month since the deposit; savings earn nothing.',
   isentoSim: 'Exempt', poupIsenta: 'Tax-exempt', melhor: 'Highest net value', liquido: 'Net value',
-  noPeriodo: 'Over the period', aoAno: 'Per year', aoMes: 'Per month', ir: 'Income tax', backtest: 'Backtest', simulacao: 'Simulation', du: ' business days', ano1: '1 year', anosN: '# years', mes1: '1 month', mesesN: '# months', diasN: '# days', semSim: 'No simulation for this index.', irIsento: 'Tax-exempt', irLiq: 'Net of income tax, rate ',
+  noPeriodo: 'Over the period', aoAno: 'Per year', aoMes: 'Per month', ir: 'Income tax', backtest: 'Backtest', simulacao: 'Simulation', du: ' business days', ano1: '1 year', anosN: '# years', mes1: '1 month', mesesN: '# months', diasN: '# days', semSim: 'No simulation for this index.', irIsento: 'Tax-exempt', comGu: ' (grossed up at #%)', guNota: 'For tax-exempt investments, the chart shows the equivalent gross value (gross-up): what a taxable investment would need to earn to reach the same net value, with #% income tax for the length of the period. The tables and cards show the actual value.', irLiq: 'Net of income tax, rate ',
   irSemGanho: 'No income tax: no gain', liquidoAte: 'net value up to ', hoje: 'Today', janela: 'Window: ', janelaSim: ' · partly simulated, scenario ', janelaSimToda: ' · simulated, scenario ', janelaAria: 'Rolling window: drag or use the arrow keys',
   acumulado: 'Cumulative', historico: 'History of windows of ', pior: 'worst ', melhorJ: 'best ', aoAnoSuf: ' per year',
   bruto: 'Gross', liquidoCurto: 'Net', valorBruto: 'Gross value', valorAplicado: 'Amount invested',
@@ -905,7 +906,13 @@ function atualizar() {
 
   // gráfico: período inteiro emendado, tracejado depois de hoje
   const i0 = idx(d0), i1 = Math.min(idx(d1), LIM);
-  const series = cenarios.map(c => ({c, f: calcular(c, i0, i1, d0, d1).f}));
+  // isentos com gross up (14/12/2026): bruto equivalente a um tributado, IR pela tabela regressiva no prazo do período,
+  // só sobre o ganho (perda não paga IR, não tem o que reverter)
+  const aliqG = aliquota(diasCorridos(d0, d1));
+  const series = cenarios.map(c => { const f = calcular(c, i0, i1, d0, d1).f;
+    return c.isento ? {c, gu: aliqG, f: f.map(v => v > 1 ? 1 + (v - 1) / (1 - aliqG) : v)} : {c, gu: 0, f}; });
+  const nota = document.getElementById('c-gu-nota');
+  nota.hidden = !series.some(s => s.gu); nota.textContent = nota.hidden ? '' : TXT.guNota.replace('#', fmtN(aliqG * 100, 1));
   desenharGrafico({i0, valor, series, kHoje: d1 > hoje ? HOJE - i0 : null});
 }
 
@@ -914,8 +921,10 @@ function desenharGrafico(g) {
   ultimoG = g;
   const box = document.getElementById('c-grafico'), leg = document.getElementById('c-legenda');
   box.textContent = ''; leg.textContent = '';
+  if (!g) document.getElementById('c-gu-nota').hidden = true;
   if (!g || !g.series.length) return;
-  g.series.forEach(s => { const sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')'; leg.append(el('span', {}, [sw, nome(s.c)])); });
+  const nomeG = s => nome(s.c) + (s.gu ? TXT.comGu.replace('#', fmtN(s.gu * 100, 1)) : '');
+  g.series.forEach(s => { const sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')'; leg.append(el('span', {}, [sw, nomeG(s)])); });
   const L = Math.max.apply(null, g.series.map(s => s.f.length));
   if (L < 2) return;
   const W = Math.max(300, Math.round(box.clientWidth || 960)), estreito = W < 600, H = estreito ? 260 : 380;
@@ -973,7 +982,7 @@ function desenharGrafico(g) {
     mira.setAttribute('x1', x(k)); mira.setAttribute('x2', x(k)); mira.setAttribute('visibility', 'visible');
     dica.textContent = ''; dica.append(el('b', {textContent: dataTxt(T[g.i0 + k])}));
     g.series.forEach(s => { const v = s.f[Math.min(k, s.f.length - 1)] * g.valor, sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')';
-      dica.append(el('div', {}, [el('span', {}, [sw, nome(s.c)]), fmtR(v)])); });
+      dica.append(el('div', {}, [el('span', {}, [sw, nomeG(s)]), fmtR(v)])); });
     dica.hidden = false;
     const bx = box.getBoundingClientRect(), esq = ev.clientX - bx.left;
     dica.style.left = (esq > bx.width / 2 ? esq - dica.offsetWidth - 12 : esq + 12) + 'px';

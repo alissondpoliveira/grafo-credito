@@ -549,6 +549,7 @@ body.gaveta-aberta .gaveta{transform:none}
 <h2>Evolução do valor bruto: backtest e simulação</h2>
 <div class="legenda" id="c-legenda"></div>
 <div class="grafico" id="c-grafico"></div>
+<p class="aviso" id="c-gu-nota" hidden></p>
 </section>
 </div>
 </div>
@@ -652,7 +653,7 @@ const TXT = {remover: 'Remover', isento: 'Isento de IR', tipo: 'Tipo',
   parouEm: ': calculado até o fim de ', semIndice: ' (último índice publicado). O período escolhido vai além.',
   semPeriodo: 'Escolha um período de backtest, de simulação ou os dois.', semAniversario: ': o período não completa um mês desde o depósito; a poupança não rende.',
   isentoSim: 'Isento', poupIsenta: 'Isenta', melhor: 'Maior valor líquido', liquido: 'Valor líquido',
-  noPeriodo: 'No período', aoAno: 'Ao ano', aoMes: 'Ao mês', ir: 'IR', backtest: 'Backtest', simulacao: 'Simulação', du: ' dias úteis', ano1: '1 ano', anosN: '# anos', mes1: '1 mês', mesesN: '# meses', diasN: '# dias', semSim: 'Sem simulação para este indexador.', irIsento: 'Isento de IR', irLiq: 'Líquido de IR, alíquota ',
+  noPeriodo: 'No período', aoAno: 'Ao ano', aoMes: 'Ao mês', ir: 'IR', backtest: 'Backtest', simulacao: 'Simulação', du: ' dias úteis', ano1: '1 ano', anosN: '# anos', mes1: '1 mês', mesesN: '# meses', diasN: '# dias', semSim: 'Sem simulação para este indexador.', irIsento: 'Isento de IR', comGu: ' (gross up de #%)', guNota: 'Nos isentos, o gráfico mostra o valor bruto equivalente (gross up): quanto um ativo tributado precisaria render para chegar ao mesmo valor líquido, com IR de #% pelo prazo do período. As tabelas e os cartões mostram o valor efetivo.', irLiq: 'Líquido de IR, alíquota ',
   irSemGanho: 'Sem IR: não houve ganho', liquidoAte: 'valor líquido até ', hoje: 'Hoje', janela: 'Janela: ', janelaSim: ' · parte em simulação, cenário ', janelaSimToda: ' · em simulação, cenário ', janelaAria: 'Janela móvel: arraste ou use as setas',
   acumulado: 'Acumulado', historico: 'Histórico de janelas de ', pior: 'pior ', melhorJ: 'melhor ', aoAnoSuf: ' ao ano',
   bruto: 'Bruto', liquidoCurto: 'Líquido', valorBruto: 'Valor bruto', valorAplicado: 'Valor aplicado',
@@ -905,7 +906,13 @@ function atualizar() {
 
   // gráfico: período inteiro emendado, tracejado depois de hoje
   const i0 = idx(d0), i1 = Math.min(idx(d1), LIM);
-  const series = cenarios.map(c => ({c, f: calcular(c, i0, i1, d0, d1).f}));
+  // isentos com gross up (14/12/2026): bruto equivalente a um tributado, IR pela tabela regressiva no prazo do período,
+  // só sobre o ganho (perda não paga IR, não tem o que reverter)
+  const aliqG = aliquota(diasCorridos(d0, d1));
+  const series = cenarios.map(c => { const f = calcular(c, i0, i1, d0, d1).f;
+    return c.isento ? {c, gu: aliqG, f: f.map(v => v > 1 ? 1 + (v - 1) / (1 - aliqG) : v)} : {c, gu: 0, f}; });
+  const nota = document.getElementById('c-gu-nota');
+  nota.hidden = !series.some(s => s.gu); nota.textContent = nota.hidden ? '' : TXT.guNota.replace('#', fmtN(aliqG * 100, 1));
   desenharGrafico({i0, valor, series, kHoje: d1 > hoje ? HOJE - i0 : null});
 }
 
@@ -914,8 +921,10 @@ function desenharGrafico(g) {
   ultimoG = g;
   const box = document.getElementById('c-grafico'), leg = document.getElementById('c-legenda');
   box.textContent = ''; leg.textContent = '';
+  if (!g) document.getElementById('c-gu-nota').hidden = true;
   if (!g || !g.series.length) return;
-  g.series.forEach(s => { const sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')'; leg.append(el('span', {}, [sw, nome(s.c)])); });
+  const nomeG = s => nome(s.c) + (s.gu ? TXT.comGu.replace('#', fmtN(s.gu * 100, 1)) : '');
+  g.series.forEach(s => { const sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')'; leg.append(el('span', {}, [sw, nomeG(s)])); });
   const L = Math.max.apply(null, g.series.map(s => s.f.length));
   if (L < 2) return;
   const W = Math.max(300, Math.round(box.clientWidth || 960)), estreito = W < 600, H = estreito ? 260 : 380;
@@ -973,7 +982,7 @@ function desenharGrafico(g) {
     mira.setAttribute('x1', x(k)); mira.setAttribute('x2', x(k)); mira.setAttribute('visibility', 'visible');
     dica.textContent = ''; dica.append(el('b', {textContent: dataTxt(T[g.i0 + k])}));
     g.series.forEach(s => { const v = s.f[Math.min(k, s.f.length - 1)] * g.valor, sw = el('span', {className: 'cor'}); sw.style.background = 'var(--s' + s.c.cor + ')';
-      dica.append(el('div', {}, [el('span', {}, [sw, nome(s.c)]), fmtR(v)])); });
+      dica.append(el('div', {}, [el('span', {}, [sw, nomeG(s)]), fmtR(v)])); });
     dica.hidden = false;
     const bx = box.getBoundingClientRect(), esq = ev.clientX - bx.left;
     dica.style.left = (esq > bx.width / 2 ? esq - dica.offsetWidth - 12 : esq + 12) + 'px';
