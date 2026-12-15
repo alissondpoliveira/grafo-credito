@@ -3322,5 +3322,113 @@
  "51137031000120|3|EPR Litoral Pioneiro dá início às obras ": {
   "fase": "transicao",
   "confianca": 0.37
+ },
+ "02919555000167|15|Alteração do Controle Autopista Regis Bi": {
+  "fase": "operacional",
+  "confianca": 0.76
+ },
+ "00001180000126|15|8ª operação de resgate ou conversão das ": {
+  "fase": "operacional",
+  "confianca": 0.62
+ },
+ "09346601000125|15|Guidance 2027": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "47508411000156|15|22ª Emissão de Debentures": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "08336783000190|4|Celesc (CLSC3; CLSC4) aprova empréstimo ": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "50746577000115|15|Alienação parcial da participação na Rum": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "88610126000129|15|Alterações na Estrutura de Governança Co": {
+  "fase": "operacional",
+  "confianca": 0.92
+ },
+ "02284062000106|1|Rede D’Or anuncia compra de 20% restante": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "16676520000159|15|Cancelamento de ações em Tesouraria": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "27093558000115|15|Celebração, Alteração ou Rescisão de Aco": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "12104241000402|15|Convocação AGE": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "08926302000105|7|Cisão parcial da PRIO Forte S.A": {
+  "fase": "operacional",
+  "confianca": 0.92
+ },
+ "61585865000151|15|Modificação de Projeções Divulgadas": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "89086144001198|3|Randoncorp (RAPT3): Goldman Sachs inform": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "43776517000180|15|Novo plano de Recompra de Ações": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "35764708000101|15|Fato Relevante - Guidance 2027": {
+  "fase": "operacional",
+  "confianca": 0.68
+ },
+ "33958695000178|15|Unipar Indupa Argentina": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "31748174000160|12|Eleição de Diretor": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "89637490000145|15|Modificação de Projeções Divulgadas": {
+  "fase": "operacional",
+  "confianca": 0.64
+ },
+ "49008174000190|1|EDF Power Solutions Inicia Energização d": {
+  "fase": "transicao",
+  "confianca": 0.3
+ },
+ "07401436000212|4|Moody's Ratings withdraws Eldorado Brasi": {
+  "fase": "transicao",
+  "confianca": 0.3
+ },
+ "12091809000155|15|Recomposição do Conselho de Administraçã": {
+  "fase": "operacional",
+  "confianca": 0.49
+ },
+ "51137031000120|2|EPR Litoral Pioneiro dá início às obras ": {
+  "fase": "transicao",
+  "confianca": 0.33
+ },
+ "33000167000101|15|Petrobras informa sobre a forma de distr": {
+  "fase": "operacional",
+  "confianca": 0.91
+ },
+ "48127008000140|2|EPR Sul de Minas lucra R$ 21,8 milhões n": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "02387241000160|15|Alienação parcial de participação acioná": {
+  "fase": "operacional",
+  "confianca": 0.7
+ },
+ "44067725000172|15|Processo Competitivo": {
+  "fase": "operacional",
+  "confianca": 0.52
  }
 }
