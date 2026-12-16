@@ -3430,5 +3430,13 @@
  "44067725000172|15|Processo Competitivo": {
   "fase": "operacional",
   "confianca": 0.52
+ },
+ "01417222000177|14|Celebração, Alteração ou Rescisão de Aco": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "39580673000101|4|Assinatura do Terceiro Termo Aditivo e d": {
+  "fase": "operacional",
+  "confianca": 0.88
  }
 }
