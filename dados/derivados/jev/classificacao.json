@@ -188810,5 +188810,120 @@
   "tokens": 895,
   "impacto": "neutro",
   "status": "a_revisar"
+ },
+ "04601397000128|noticia|2026-12-15|Brisanet assegura R$ 17,6 milhões no 5º leilão reverso 4G/5G": {
+  "evento": "aquisicao_venda",
+  "evento_confianca": 0.41,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.12,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.47,
+   "operacional": 0.28,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.13
+  },
+  "impacto_score": 1.87,
+  "impacto_confianca": 0.8,
+  "relevante": 0.87,
+  "modelo": "jev-1.14.0",
+  "tokens": 922,
+  "impacto": "positivo",
+  "status": "a_revisar"
+ },
+ "47508411000156|noticia|2026-12-16|Companhia Brasileira de Distribuição aprova 23ª emissão de d": {
+  "evento": "nova_divida",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 1.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 0.73,
+  "impacto_confianca": 0.3,
+  "relevante": 0.92,
+  "modelo": "jev-1.14.0",
+  "tokens": 916,
+  "impacto": "neutro",
+  "status": "automatico"
+ },
+ "88610126000129|noticia|2026-08-11|Lucro de Fras-Le salta 75,87% no segundo trimestre de 2026, ": {
+  "evento": "resultado",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 1.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.99,
+  "impacto_confianca": 0.98,
+  "relevante": 0.97,
+  "modelo": "jev-1.14.0",
+  "tokens": 911,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "88610126000129|noticia|2025-03-18|Lucro de Fras-Le salta 43,84% no quarto trimestre de 2024, p": {
+  "evento": "resultado",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 1.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.99,
+  "impacto_confianca": 0.98,
+  "relevante": 0.98,
+  "modelo": "jev-1.14.0",
+  "tokens": 912,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "02286479000108|noticia|2025-06-10|Localiza e Movida colocam emissão de dívida na rota": {
+  "evento": "nova_divida",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 1.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 0.73,
+  "impacto_confianca": 0.41,
+  "relevante": 0.73,
+  "modelo": "jev-1.14.0",
+  "tokens": 890,
+  "impacto": "neutro",
+  "status": "automatico"
  }
 }
