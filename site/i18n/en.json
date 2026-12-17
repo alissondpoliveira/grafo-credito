@@ -1760,5 +1760,6 @@
  "Pior ⟨0⟩% das trajetórias (líquido, ou menos)": "Worst ⟨0⟩% of the paths (net, or less)",
  "Na simulação, a linha do CDI parte do valor da carteira hoje.": "In the simulation, the CDI line starts from the portfolio value today.",
  "A linha do CDI passa pelo valor da carteira hoje, então os dois se encontram em \"Hoje\"; no backtest ela mostra o CDI que chegaria a esse mesmo valor.": "The CDI line passes through the portfolio value today, so the two meet at \"Today\"; in the backtest it shows the CDI that would arrive at that same value.",
- "CDI ancorado no valor de hoje": "CDI anchored to today's value"
+ "CDI ancorado no valor de hoje": "CDI anchored to today's value",
+ "No backtest, o CDI parte do valor aplicado; na simulação, ele recomeça no valor da carteira hoje, para a comparação do futuro começar do mesmo ponto.": "In the backtest, the CDI starts from the amount invested; in the simulation, it restarts at the portfolio value today, so the comparison of the future begins at the same point."
 }
