@@ -10,6 +10,8 @@ import aviso
 
 CSS = """
 .sim-li .ap-linha{flex-wrap:wrap}
+.sim-modo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin:0 0 14px}.sim-modo .campo{margin:0;min-width:200px}
+.sim-li .ap-valorw{display:flex;align-items:center;gap:6px;flex:1 1 150px}.sim-li .ap-valorw input.ap-pct{flex:none;width:112px}.ap-valorw span{font-size:.78rem;color:var(--ink-3);white-space:nowrap}
 .sim-li .ap-linha>*{min-width:0}
 .sim-li select,.sim-li input[type=text],.sim-li input[type=number]{width:auto;flex:1 1 130px}
 .sim-li .ap-valor{flex:1 1 120px}
@@ -85,18 +87,19 @@ CORPO = """<section class="parte" id="p-sim">
 <div class="calc-grid">
 <div class="calc-lado">
 <section class="painel">
+<h2>Ativos da carteira</h2>
+<div class="sim-modo"><div class="campo"><span class="rotulo">Valor de cada ativo</span><div class="chips" id="s-modos"></div></div><label class="campo" id="s-tot-pct-w" hidden>Valor total da carteira<input id="s-tot-pct" type="text" inputmode="numeric" autocomplete="off" value="R$ 500.000,00"></label></div>
+<ul class="aplicacoes" id="s-lista"></ul>
+<button type="button" class="adicionar" id="s-add">Adicionar ativo</button>
+<p class="sim-total" id="s-total"></p>
+</section>
+<section class="painel param">
 <h2>Período</h2>
 <div class="grupo-chips"><span class="sub">Backtest: anos até hoje</span><div class="chips" id="s-periodos"></div></div>
 <div class="grupo-chips" id="s-grupo-futuro"><span class="sub">Simulação: anos a partir de hoje</span><div class="chips" id="s-futuros"></div></div>
 <div class="campo" id="s-cenario" hidden><span class="rotulo">Cenário da simulação</span><div class="chips" id="s-cenarios"></div></div>
 <div class="campo" id="s-metodo" hidden><span class="rotulo">Método dos cenários</span><div class="chips" id="s-metodos"></div></div>
 <p class="aviso" id="s-intervalo"></p>
-</section>
-<section class="painel">
-<h2>Ativos da carteira</h2>
-<ul class="aplicacoes" id="s-lista"></ul>
-<button type="button" class="adicionar" id="s-add">Adicionar ativo</button>
-<p class="sim-total" id="s-total"></p>
 </section>
 </div>
 <div class="calc-resultados">
@@ -132,7 +135,7 @@ CORPO = """<section class="parte" id="p-sim">
 <li>Ações, FIIs, ETFs e índices: fechamento ajustado por dividendos e desdobramentos (Yahoo Finance), com os dividendos reinvestidos. Os índices vêm da B3, da ANBIMA e do Yahoo Finance: o Ibovespa é o índice de pontos, sem dividendos, enquanto IFIX, IDIV, IMA e S&amp;P 500 incluem os proventos. O S&amp;P 500 e o ouro estão convertidos em reais pela PTAX.</li>
 <li>Cenários de estresse: cada ativo tem um cenário pessimista, um base e um otimista, e a carteira é a soma dos ativos em cada cenário, pelo valor de cada um. Renda fixa atrelada ao CDI, à Selic, à poupança, ao IPCA ou ao IGP-M: o base é a curva de juros da ANBIMA ou o Focus; o pessimista e o otimista deslocam o CDI e o IPCA para baixo e para cima em um desvio-padrão da variação anual dos últimos 10 anos (o choque cresce ao longo dos primeiros 12 meses). Prefixados não mudam. Ações, FIIs, ETFs, índices e fundos sem histórico: o base rende o CDI projetado mais o prêmio médio histórico sobre o CDI (de até 10 anos, limitado a −3% e +5% ao ano, e zero com menos de 36 meses de histórico); pessimista e otimista ficam a um desvio-padrão da volatilidade histórica do ativo, que cresce com a raiz do tempo. Fundos de renda fixa e FIDCs: o % do CDI dos últimos 12 meses sobre o CDI de cada cenário, com o pior e o melhor % do CDI em janelas de 12 meses (sem 24 meses de histórico, 60% e 140% do base). Demais fundos: o retorno anualizado dos últimos 36 meses, com o pior e o melhor retorno de 12 meses.</li>
 <li>Cenários de Monte Carlo (padrão): mil trajetórias mensais com semente fixa, então os mesmos dados dão o mesmo resultado. Em cada trajetória, o CDI e o IPCA se afastam da curva com o desvio-padrão da variação anual dos últimos 10 anos (o choque cresce nos primeiros 12 meses, persiste de mês a mês e os dois têm a correlação histórica). Ações, FIIs, ETFs, índices e fundos repetem o excesso mensal sobre o CDI (ou o retorno, nos fundos com retorno próprio) de meses sorteados dos últimos 10 anos, em blocos de 3 meses; o mesmo mês vale para todos os ativos. As oscilações são centradas de modo que a mediana de cada ativo siga o mesmo retorno esperado do estresse. Fundos de renda fixa e FIDCs rendem o seu % do CDI sobre o CDI da trajetória, mais as oscilações do próprio fundo. Renda fixa usa o CDI e o IPCA da trajetória. Ativos com menos de 12 meses de histórico usam uma oscilação normal. O pessimista, o base e o otimista são os percentis 10, 50 e 90 da carteira, mês a mês, e as probabilidades contam as trajetórias.</li>
-<li>Testes de estresse históricos: aplicam à carteira de hoje, pelo valor de cada ativo hoje, o retorno que cada ativo teve em episódios do passado (pandemia de 2020, crise fiscal de 2015 e 2016, Joesley Day, alta de juros de 2021 e estresse fiscal de 2024), em valor bruto e sem rebalancear. A renda fixa é mantida até o vencimento, sem marcação a mercado, e ativos sem histórico no período rendem o CDI. Na tabela ativo por ativo, o pior mês é o pior retorno mensal do ativo nos últimos 10 anos e o pior 5% é o percentil 5 das trajetórias do Monte Carlo ao fim da simulação.</li>
+<li>Testes de estresse históricos: aplicam à carteira de hoje, pelo valor de cada ativo hoje, o retorno que cada ativo teve em episódios do passado (pandemia de 2020, crise fiscal de 2015 e 2016, Joesley Day, alta de juros de 2021, estresse fiscal de 2024 e eleição de 2026), em valor bruto e sem rebalancear. A renda fixa é mantida até o vencimento, sem marcação a mercado, e ativos sem histórico no período rendem o CDI. Na tabela ativo por ativo, o pior mês é o pior retorno mensal do ativo nos últimos 10 anos e o pior 5% é o percentil 5 das trajetórias do Monte Carlo ao fim da simulação.</li>
 <li>Benchmark da carteira e Information Ratio: o benchmark usa os pesos da própria carteira no início do backtest, rebalanceados todo mês, e dá a cada grupo o seu índice: renda fixa e fundos rendem o CDI, a renda variável do Brasil rende o Ibovespa (o ETF BOVA11 ajustado por dividendos, para o índice ter os proventos como as ações) e a renda variável do mundo rende o S&amp;P 500 em reais. ETFs internacionais, ouro e criptomoedas entram em mundo, e ETFs de renda fixa em renda fixa. O Information Ratio é o retorno bruto ao ano da carteira acima do benchmark, dividido pelo tracking error, o desvio-padrão anualizado da diferença mensal entre os dois. Como a alocação já está no benchmark, o indicador mede a escolha dos ativos dentro de cada grupo. Sem seis meses de backtest, ou com tracking error quase zero, o valor não é calculado. Fundos de qualquer estratégia são comparados ao CDI, então um fundo que busca mais que o CDI aparece com diferença positiva mesmo assumindo mais risco.</li>
 <li>Volatilidade e Sharpe: a volatilidade é a da carteira no backtest, a partir dos retornos mensais do valor bruto, anualizada. O Sharpe é o retorno bruto ao ano acima do CDI do mesmo período, dividido por essa volatilidade; na simulação usa a volatilidade do backtest no estresse e a volatilidade mediana das trajetórias no Monte Carlo. Sem seis meses de backtest, ou com volatilidade quase zero, o valor não é calculado.</li>
 <li>IR: valor líquido = aplicado + ganho × (1 − alíquota), pela alíquota do prazo desde o início (tabela regressiva) ou fixa, conforme o ativo. Não considera a isenção das vendas de ações até R$ 20 mil por mês, prejuízos compensáveis, IOF nem custos de corretagem.</li>
@@ -169,7 +172,7 @@ irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% so
   bmTit: 'Contra o benchmark da carteira', bmIR: 'Information Ratio', bmPesos: 'Benchmark com os pesos da carteira: CDI #1%, Ibovespa #2% e S&P 500 #3%, rebalanceado todo mês.',
   bmValor: 'Benchmark, valor bruto hoje', bmRet: 'Retorno do benchmark ao ano', bmCart: 'Retorno da carteira ao ano (bruto)', bmAlpha: 'Diferença ao ano', bmTE: 'Tracking error ao ano',
   bmGrupo: 'Grupo', bmCartA: 'Carteira ao ano', bmIdxA: 'Índice ao ano', bmDif: 'Diferença',
-  gRF: 'Renda fixa (CDI)', gFundo: 'Fundos (CDI)', gBR: 'Renda variável Brasil (Ibovespa)', gMU: 'Renda variável mundo (S&P 500)', estAte: ' – ', estSem: ': ', estSemTxt: 'Ativos sem histórico no período rendem o CDI',
+  gRF: 'Renda fixa (CDI)', gFundo: 'Fundos (CDI)', gBR: 'Renda variável Brasil (Ibovespa)', gMU: 'Renda variável mundo (S&P 500)', estAte: ' – ', modoBRL: 'Em R$', modoPct: 'Em % do total', pctCarteira: '% da carteira', alocado: ' · Alocado: ', estSem: ': ', estSemTxt: 'Ativos sem histórico no período rendem o CDI',
   pdfEst: 'Testes de estresse históricos', mMC: 'Monte Carlo', mEst: 'Estresse',
   pessMc: 'Pessimista (p10)', baseMc: 'Base (mediana)', otimMc: 'Otimista (p90)', legMed: 'Carteira, mediana',
   notaMC: 'Valores brutos, antes do IR (os valores líquidos estão nos cartões e na tabela). Linha tracejada: mediana da simulação; linhas pessimista e otimista: percentis 10 e 90 de mil trajetórias; faixa escura: percentis 25 a 75.',
@@ -204,6 +207,7 @@ const lerValor = s => { const v = parseFloat(String(s).replace(/[^\d,]/g, '').re
 const TIPOS_RF = ['pcdi', 'pre', 'cdimais', 'ipca', 'igpm', 'selic', 'poup'];
 const KINDS = [['rf', TXT.kRF], ['fundo', TXT.kFundo], ['bolsa', TXT.kBolsa], ['indice', TXT.kIndice]];
 const PER_BT = [1, 2, 3, 5, 10], PER_SIM = [0, 1, 2, 3, 5, 10];
+let modoPct = false, totalPct = 500000;
 let linhas = [], prox = 1, nbt = 5, nsim = 3, mostrarAtivos = false, metodo = 'mc', tmrCalc = 0;
 const agendar = () => { clearTimeout(tmrCalc); tmrCalc = setTimeout(recalcular, 250); };
 
@@ -492,7 +496,8 @@ const EPISODIOS = [
   {n: 'Crise fiscal e recessão (mai/2015 a jan/2016)', a: 201504, b: 201601},
   {n: 'Joesley Day (mai/2017)', a: 201704, b: 201705},
   {n: 'Alta de juros (jun a dez/2021)', a: 202105, b: 202112},
-  {n: 'Estresse fiscal (out a dez/2024)', a: 202409, b: 202412}];
+  {n: 'Estresse fiscal (out a dez/2024)', a: 202409, b: 202412},
+  {n: 'Eleição de 2026 (ago a nov/2026)', a: 202607, b: 202611}];
 function retEpisodio(a, ep) {  // retorno bruto do ativo na janela; null se não há histórico
   const l = a.l;
   if (l.kind === 'rf') { const iA = FIM_MES.get(ep.a), iB = FIM_MES.get(ep.b); if (iA == null || iB == null) return null;
@@ -532,6 +537,7 @@ function corLivre() { const u = new Set(linhas.map(l => l.cor)); for (let k = 1;
 function novaLinha(kind, extra) {
   if (linhas.length >= MAX_LINHAS) return;
   const l = Object.assign({id: prox++, kind, valor: 100000, cor: corLivre(), tipo: 'pcdi', taxa: 100, isento: false, ir: '15', premio: null, s: null}, extra || {});
+  if (modoPct) { l.pct = Math.max(0, Math.round((100 - linhas.reduce((t, x) => t + (x.pct || 0), 0)) * 1e4) / 1e4); l.valor = totalPct * l.pct / 100; }
   linhas.push(l); carregarSerie(l); return l;
 }
 
@@ -581,31 +587,38 @@ function desenharLista() {
     const cor = el('span', {className: 'cor'}); cor.style.background = corDe(l);
     const rm = el('button', {type: 'button', className: 'remover', textContent: '×', ariaLabel: TXT.remover, title: TXT.remover});
     rm.addEventListener('click', () => { linhas = linhas.filter(x => x !== l); desenharLista(); recalcular(); });
-    const li = el('li', {className: 'sim-li'}, [el('div', {className: 'ap-cab'}, [cor, sel, rm])]);
+    const li = el('li', {className: 'sim-li'}, [el('div', {className: 'ap-cab'}, [cor, sel])]);
     const linha = el('div', {className: 'ap-linha'});
     const valor = el('input', {type: 'text', inputMode: 'numeric', className: 'ap-valor', value: fmtR(l.valor), ariaLabel: TXT.aplicado});
     valor.addEventListener('input', () => { l.valor = lerValor(valor.value); agendar(); });
     valor.addEventListener('blur', () => { valor.value = fmtR(l.valor); });
+    let valorW = valor;
+    if (modoPct) {
+      const eq = el('span', {textContent: fmtR(l.valor)});
+      const pi = el('input', {type: 'number', step: 'any', min: 0, className: 'ap-pct', value: l.pct != null ? l.pct : 0, ariaLabel: TXT.pctCarteira, title: TXT.pctCarteira});
+      pi.addEventListener('input', () => { const v = parseFloat(pi.value); l.pct = isNaN(v) ? 0 : Math.max(0, v); l.valor = totalPct * l.pct / 100; eq.textContent = '% · ' + fmtR(l.valor); agendar(); });
+      eq.textContent = '% · ' + fmtR(l.valor); valorW = el('span', {className: 'ap-valorw'}, [pi, eq]);
+    }
     if (l.kind === 'rf') {
-      const nm = el('input', {type: 'text', className: 'ap-nome', value: l.nome || '', placeholder: TXT.nomeProduto, ariaLabel: TXT.nomeProduto, maxLength: 60}); nm.style.flex = '1 1 100%';
+      const nm = el('input', {type: 'text', className: 'ap-nome', value: l.nome || '', placeholder: TXT.nomeProduto, ariaLabel: TXT.nomeProduto, maxLength: 60}); nm.style.flex = '1 1 200px';
       nm.addEventListener('input', () => { l.nome = nm.value; agendar(); }); linha.append(nm);
       const tp = el('select', {ariaLabel: TXT.ativo}); TIPOS_RF.forEach(k => tp.append(el('option', {value: k, textContent: A.TIPOS[k].rot, selected: k === l.tipo})));
       tp.addEventListener('change', () => { l.tipo = tp.value; l.taxa = A.TIPOS[l.tipo].padrao; desenharLista(); recalcular(); });
       linha.append(tp);
       if (A.TIPOS[l.tipo].taxa) { const inp = el('input', {type: 'number', step: 'any', value: l.taxa, ariaLabel: A.TIPOS[l.tipo].taxa, title: A.TIPOS[l.tipo].taxa});
         inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (!isNaN(v)) { l.taxa = v; agendar(); } }); linha.append(inp); }
-      linha.append(valor);
+      linha.append(valorW);
       if (l.tipo !== 'poup') { const cb = el('input', {type: 'checkbox', checked: l.isento}); cb.addEventListener('change', () => { l.isento = cb.checked; recalcular(); }); linha.append(el('label', {className: 'isento'}, [cb, TXT.isento])); }
     } else if (l.kind === 'indice') {
       const ix = el('select', {ariaLabel: TXT.indice}); const meta = cache.get('/simulador/indices.json');
       if (!meta) carregar('/simulador/indices.json').then(() => desenharLista()).catch(() => {});
       else meta.then(j => { Object.keys(j.x).forEach(k => ix.append(el('option', {value: k, textContent: j.x[k].n, selected: k === l.indice}))); }).catch(() => {});
       ix.addEventListener('change', () => { l.indice = ix.value; l.premio = null; carregarSerie(l); recalcular(); });
-      linha.append(ix, valor, selectIR(l, ['15', 'isento']));
+      linha.append(ix, valorW, selectIR(l, ['15', 'isento']));
     } else {
-      linha.append(busca(l, l.kind), valor, selectIR(l, l.kind === 'fundo' ? ['reg', '15', 'isento'] : ['15', '20', 'isento']));
+      linha.append(busca(l, l.kind), valorW, selectIR(l, l.kind === 'fundo' ? ['reg', '15', 'isento'] : ['15', '20', 'isento']));
     }
-    li.append(linha);
+    li.append(linha, rm);
     if (l.erro) li.append(el('p', {className: 'sim-sel', textContent: TXT.falhaDados}));
     ul.append(li);
   });
@@ -676,7 +689,7 @@ function recalcular() {
   const resumo = document.getElementById('s-resumo'), av = document.getElementById('s-avisos'), tb = document.getElementById('s-tab').tBodies[0];
   resumo.textContent = ''; av.textContent = ''; tb.textContent = '';
   const tot = linhas.reduce((t, l) => t + (l.valor || 0), 0);
-  document.getElementById('s-total').textContent = linhas.length ? TXT.total + fmtR(tot) + TXT.soma + linhas.length + TXT.ativosN : '';
+  document.getElementById('s-total').textContent = linhas.length ? TXT.total + fmtR(tot) + TXT.soma + linhas.length + TXT.ativosN + (modoPct ? TXT.alocado + fmtN(linhas.reduce((t, l) => t + (l.pct || 0), 0), 2) + '%' : '') : '';
   const sg = document.getElementById('s-sec-graf'), st = document.getElementById('s-sec-tab'), se = document.getElementById('s-sec-est');
   const g = simular();
   if (!g || g.vazio) {
@@ -771,6 +784,7 @@ function marcar() {
   document.querySelectorAll('#s-periodos .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === nbt)));
   document.querySelectorAll('#s-futuros .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === nsim)));
   document.querySelectorAll('#s-cenarios .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cen === A.getCen())));
+  document.querySelectorAll('#s-modos .chip').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.modo === 'pct') === modoPct)));
   document.querySelectorAll('#s-metodos .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.met === metodo)));
 }
 PER_BT.forEach(n => { const b = el('button', {type: 'button', className: 'chip', textContent: n === 1 ? '1 ano' : n + ' anos'}); b.dataset.n = n;
@@ -785,6 +799,14 @@ if (P()) {
     b.addEventListener('click', () => { metodo = k; marcar(); recalcular(); }); document.getElementById('s-metodos').append(b); });
   document.getElementById('s-metodo').hidden = false;
 } else { document.getElementById('s-grupo-futuro').hidden = true; nsim = 0; }
+[['brl', TXT.modoBRL], ['pct', TXT.modoPct]].forEach(([k, r]) => { const b = el('button', {type: 'button', className: 'chip', textContent: r}); b.dataset.modo = k;
+  b.addEventListener('click', () => { const novo = k === 'pct'; if (novo === modoPct) return;
+    if (novo) { const tot = linhas.reduce((t, l) => t + (l.valor || 0), 0); totalPct = tot > 0 ? Math.round(tot * 100) / 100 : 500000; linhas.forEach(l => { l.pct = tot > 0 ? Math.round(l.valor / tot * 1e6) / 1e4 : 0; }); document.getElementById('s-tot-pct').value = fmtR(totalPct); }
+    modoPct = novo; document.getElementById('s-tot-pct-w').hidden = !modoPct; marcar(); desenharLista(); recalcular(); });
+  document.getElementById('s-modos').append(b); });
+const totPct = document.getElementById('s-tot-pct');
+totPct.addEventListener('input', () => { totalPct = lerValor(totPct.value); linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / 100; }); desenharLista(); agendar(); });
+totPct.addEventListener('blur', () => { totPct.value = fmtR(totalPct); });
 document.getElementById('s-add').addEventListener('click', () => { novaLinha('rf'); desenharLista(); recalcular(); });
 document.getElementById('s-por-ativo').addEventListener('change', e => { mostrarAtivos = e.target.checked; recalcular(); });
 document.getElementById('s-pdf-btn').addEventListener('click', gerarPDF);

@@ -45,8 +45,11 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 :root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}
 .calc-grid section,.calc-grid details{margin:0}
 .calc-topo{margin-bottom:22px}.calc-topo h1{margin-bottom:.4rem}
-.calc-grid{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:24px;align-items:start}
-.calc-lado{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.calc-lado{display:flex;flex-direction:column;gap:16px}
+.calc-lado .painel.param{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 28px;align-items:start}
+.calc-lado .painel.param>h2,.calc-lado .painel.param>.aviso,.calc-lado .painel.param>.intervalo{grid-column:1/-1}
+.calc-lado .painel.param .campo,.calc-lado .painel.param .datas{margin:0}
 .calc-resultados{display:flex;flex-direction:column;gap:16px;min-width:0}
 .calc-tabelas{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .calc-tabelas section,.calc-tabelas details{margin:0}
@@ -68,9 +71,11 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .aplicacoes{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:10px}
-.aplicacoes li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
-.ap-cab{display:flex;align-items:center;gap:8px}.ap-cab select{flex:1}
-.ap-linha{display:flex;align-items:center;gap:10px;margin-top:8px}.ap-linha input[type=number]{width:96px;flex:none}
+.aplicacoes li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.ap-cab{display:flex;align-items:center;gap:8px;flex:0 0 240px;max-width:100%}.ap-cab select{flex:1}
+.ap-linha{display:flex;align-items:center;gap:10px;flex:1 1 420px;min-width:0}
+.aplicacoes li>.remover{margin-left:auto}
+.aplicacoes li>.sim-sel{flex:1 1 100%;margin:0}.ap-linha input[type=number]{width:96px;flex:none}
 .ap-linha .unid{font-size:.8rem;color:var(--ink-3);flex:1}
 .cor{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
 .isento{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--ink-2);white-space:nowrap;cursor:pointer}
@@ -152,7 +157,7 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 .jr-pos{grid-area:pos}.jr-nome{grid-area:nome}.jr-trilho{grid-area:trilho;height:8px}.jr-ac{grid-area:ac}.jr-aa{grid-area:aa}
 .jr-hist{display:none}.jr-v{font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){.jr-linha,.jr-barra{transition:none}}
-@media (max-width:900px){.calc-grid{grid-template-columns:1fr}.calc-lado{position:static}}
+@media (max-width:900px){.ap-cab{flex:1 1 100%}}
 /* partes da página (11/12/2026): índice no topo e cada parte com número, título e uma linha de descrição */
 .calc-indice{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 32px}
 .calc-indice a{font-size:.82rem;font-weight:500;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;text-decoration:none}
@@ -189,6 +194,8 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 @media (prefers-reduced-motion:reduce){.usd-marca{transition:none}}
 
 .sim-li .ap-linha{flex-wrap:wrap}
+.sim-modo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin:0 0 14px}.sim-modo .campo{margin:0;min-width:200px}
+.sim-li .ap-valorw{display:flex;align-items:center;gap:6px;flex:1 1 150px}.sim-li .ap-valorw input.ap-pct{flex:none;width:112px}.ap-valorw span{font-size:.78rem;color:var(--ink-3);white-space:nowrap}
 .sim-li .ap-linha>*{min-width:0}
 .sim-li select,.sim-li input[type=text],.sim-li input[type=number]{width:auto;flex:1 1 130px}
 .sim-li .ap-valor{flex:1 1 120px}
@@ -621,6 +628,11 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <div class="calc-grid">
 <aside class="calc-lado">
 <section class="painel">
+<h2>Investments</h2>
+<ul class="aplicacoes" id="c-lista"></ul>
+<button type="button" class="adicionar" id="c-add">Add investment</button>
+</section>
+<section class="painel param">
 <h2>Simulation</h2>
 <label class="campo">Amount invested<input id="c-valor" type="text" inputmode="numeric" autocomplete="off" value="R$ 10.000,00"></label>
 <div class="campo"><span class="rotulo">Period</span>
@@ -634,11 +646,6 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <label class="campo">End date<input id="c-fim" type="date"></label>
 </div>
 <p class="aviso" id="c-base"></p>
-</section>
-<section class="painel">
-<h2>Investments</h2>
-<ul class="aplicacoes" id="c-lista"></ul>
-<button type="button" class="adicionar" id="c-add">Add investment</button>
 </section>
 </aside>
 <div class="calc-resultados">
@@ -671,18 +678,19 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <div class="calc-grid">
 <div class="calc-lado">
 <section class="painel">
+<h2>Portfolio assets</h2>
+<div class="sim-modo"><div class="campo"><span class="rotulo">Value of each asset</span><div class="chips" id="s-modos"></div></div><label class="campo" id="s-tot-pct-w" hidden>Total portfolio value<input id="s-tot-pct" type="text" inputmode="numeric" autocomplete="off" value="R$ 500.000,00"></label></div>
+<ul class="aplicacoes" id="s-lista"></ul>
+<button type="button" class="adicionar" id="s-add">Add asset</button>
+<p class="sim-total" id="s-total"></p>
+</section>
+<section class="painel param">
 <h2>Period</h2>
 <div class="grupo-chips"><span class="sub">Backtest: years up to today</span><div class="chips" id="s-periodos"></div></div>
 <div class="grupo-chips" id="s-grupo-futuro"><span class="sub">Simulation: years from today</span><div class="chips" id="s-futuros"></div></div>
 <div class="campo" id="s-cenario" hidden><span class="rotulo">Simulation scenario</span><div class="chips" id="s-cenarios"></div></div>
 <div class="campo" id="s-metodo" hidden><span class="rotulo">Scenario method</span><div class="chips" id="s-metodos"></div></div>
 <p class="aviso" id="s-intervalo"></p>
-</section>
-<section class="painel">
-<h2>Portfolio assets</h2>
-<ul class="aplicacoes" id="s-lista"></ul>
-<button type="button" class="adicionar" id="s-add">Add asset</button>
-<p class="sim-total" id="s-total"></p>
 </section>
 </div>
 <div class="calc-resultados">
@@ -725,7 +733,7 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <li>Stocks, REITs (FIIs), ETFs and indices: closing price adjusted for dividends and splits (Yahoo Finance), with dividends reinvested. The indices come from B3, ANBIMA and Yahoo Finance: the Ibovespa is the points index, without dividends, while IFIX, IDIV, IMA and S&amp;P 500 include distributions. The S&amp;P 500 and gold are converted into reais at the PTAX rate.</li>
 <li>Stress scenarios: each asset has a pessimistic, a base and an optimistic scenario, and the portfolio is the sum of the assets in each scenario, weighted by each one's amount. Fixed income tied to the CDI, Selic, savings, IPCA or IGP-M: the base is the ANBIMA yield curve or Focus; the pessimistic and optimistic shift the CDI and IPCA down and up by one standard deviation of the annual change over the last 10 years (the shock grows over the first 12 months). Fixed-rate assets do not change. Stocks, REITs, ETFs, indices and funds without history: the base earns the projected CDI plus the historical average premium over the CDI (up to 10 years, capped at −3% and +5% per year, and zero with less than 36 months of history); pessimistic and optimistic sit one standard deviation of the asset's historical volatility away, which grows with the square root of time. Fixed-income funds and FIDCs: the fund's % of the CDI over the last 12 months applied to the CDI of each scenario, with the worst and best % of the CDI in 12-month windows (without 24 months of history, 60% and 140% of the base). Other funds: the annualized return of the last 36 months, with the worst and best 12-month return.</li>
 <li>Monte Carlo scenarios (default): a thousand monthly paths with a fixed seed, so the same inputs give the same result. In each path, the CDI and IPCA move away from the curve by the standard deviation of the annual change over the last 10 years (the shock grows over the first 12 months, persists from month to month and the two have their historical correlation). Stocks, REITs, ETFs, indices and funds repeat the monthly excess over the CDI (or the return itself, for funds with their own return) of months drawn from the last 10 years, in blocks of 3 months; the same month applies to all assets. The fluctuations are centered so that each asset's median follows the same expected return as the stress method. Fixed-income funds and FIDCs earn their % of the CDI on the path's CDI, plus the fund's own fluctuations. Fixed income uses the path's CDI and IPCA. Assets with less than 12 months of history use a normal fluctuation. The pessimistic, base and optimistic are the 10th, 50th and 90th percentiles of the portfolio, month by month, and the probabilities count the paths.</li>
-<li>Historical stress tests: they apply to today's portfolio, at each asset's value today, the return each asset had in past episodes (the 2020 pandemic, the 2015 and 2016 fiscal crisis, Joesley Day, the 2021 rate hikes and the 2024 fiscal stress), in gross value and without rebalancing. Fixed income is held to maturity, with no mark-to-market, and assets without history in the period earn the CDI. In the asset-by-asset table, the worst month is the asset's worst monthly return in the last 10 years and the worst 5% is the 5th percentile of the Monte Carlo paths at the end of the simulation.</li>
+<li>Historical stress tests: they apply to today's portfolio, at each asset's value today, the return each asset had in past episodes (the 2020 pandemic, the 2015 and 2016 fiscal crisis, Joesley Day, the 2021 rate hikes, the 2024 fiscal stress and the 2026 election), in gross value and without rebalancing. Fixed income is held to maturity, with no mark-to-market, and assets without history in the period earn the CDI. In the asset-by-asset table, the worst month is the asset's worst monthly return in the last 10 years and the worst 5% is the 5th percentile of the Monte Carlo paths at the end of the simulation.</li>
 <li>Portfolio benchmark and Information Ratio: the benchmark uses the portfolio's own weights at the start of the backtest, rebalanced every month, and gives each group its own index: fixed income and funds earn the CDI, Brazil equities earn the Ibovespa (the BOVA11 ETF adjusted for dividends, so the index carries distributions like the stocks do) and world equities earn the S&amp;P 500 in reais. International ETFs, gold and cryptocurrencies go in world, and fixed-income ETFs in fixed income. The Information Ratio is the portfolio's gross annual return above the benchmark, divided by the tracking error, the annualized standard deviation of the monthly difference between the two. Since the allocation is already in the benchmark, the indicator measures the choice of assets within each group. Without six months of backtest, or with tracking error close to zero, the value is not calculated. Funds of any strategy are compared with the CDI, so a fund that seeks more than the CDI shows a positive difference even while taking more risk.</li>
 <li>Volatility and Sharpe: volatility is the portfolio's in the backtest, from the monthly returns of the gross value, annualized. Sharpe is the gross return per year above the CDI over the same period, divided by that volatility; in the simulation it uses the backtest volatility under stress and the median volatility of the paths under Monte Carlo. Without six months of backtest, or with near-zero volatility, the value is not calculated.</li>
 <li>Income tax: net value = invested amount + gain × (1 − tax rate), using the rate for the holding period since the start (regressive table) or a fixed rate, depending on the asset. It does not consider the exemption on stock sales up to R$ 20 thousand per month, tax-loss carryforwards, IOF or brokerage costs.</li>
@@ -815,7 +823,7 @@ irReg: 'Income tax: regressive table', ir15: 'Income tax: 15% on the gain', ir20
   bmTit: 'Against the portfolio benchmark', bmIR: 'Information Ratio', bmPesos: 'Benchmark with the portfolio weights: CDI #1%, Ibovespa #2% and S&P 500 #3%, rebalanced every month.',
   bmValor: 'Benchmark, gross value today', bmRet: 'Benchmark return per year', bmCart: 'Portfolio return per year (gross)', bmAlpha: 'Difference per year', bmTE: 'Tracking error per year',
   bmGrupo: 'Group', bmCartA: 'Portfolio per year', bmIdxA: 'Index per year', bmDif: 'Difference',
-  gRF: 'Fixed income (CDI)', gFundo: 'Funds (CDI)', gBR: 'Brazil equities (Ibovespa)', gMU: 'World equities (S&P 500)', estAte: ' – ', estSem: ': ', estSemTxt: 'Assets without history in the period earn the CDI',
+  gRF: 'Fixed income (CDI)', gFundo: 'Funds (CDI)', gBR: 'Brazil equities (Ibovespa)', gMU: 'World equities (S&P 500)', estAte: ' – ', modoBRL: 'In R$', modoPct: 'As % of the total', pctCarteira: '% of the portfolio', alocado: ' · Allocated: ', estSem: ': ', estSemTxt: 'Assets without history in the period earn the CDI',
   pdfEst: 'Historical stress tests', mMC: 'Monte Carlo', mEst: 'Stress',
   pessMc: 'Pessimistic (p10)', baseMc: 'Base (median)', otimMc: 'Optimistic (p90)', legMed: 'Portfolio, median',
   notaMC: 'Gross values, before income tax (net values are in the cards and the table). Dashed line: simulation median; pessimistic and optimistic lines: the 10th and 90th percentiles of a thousand paths; dark band: 25th to 75th percentiles.',
@@ -850,6 +858,7 @@ const lerValor = s => { const v = parseFloat(String(s).replace(/[^\d,]/g, '').re
 const TIPOS_RF = ['pcdi', 'pre', 'cdimais', 'ipca', 'igpm', 'selic', 'poup'];
 const KINDS = [['rf', TXT.kRF], ['fundo', TXT.kFundo], ['bolsa', TXT.kBolsa], ['indice', TXT.kIndice]];
 const PER_BT = [1, 2, 3, 5, 10], PER_SIM = [0, 1, 2, 3, 5, 10];
+let modoPct = false, totalPct = 500000;
 let linhas = [], prox = 1, nbt = 5, nsim = 3, mostrarAtivos = false, metodo = 'mc', tmrCalc = 0;
 const agendar = () => { clearTimeout(tmrCalc); tmrCalc = setTimeout(recalcular, 250); };
 
@@ -1138,7 +1147,8 @@ const EPISODIOS = [
   {n: 'Fiscal crisis and recession (May/2015 to Jan/2016)', a: 201504, b: 201601},
   {n: 'Joesley Day (May/2017)', a: 201704, b: 201705},
   {n: 'Rate hikes (Jun to Dec/2021)', a: 202105, b: 202112},
-  {n: 'Fiscal stress (Oct to Dec/2024)', a: 202409, b: 202412}];
+  {n: 'Fiscal stress (Oct to Dec/2024)', a: 202409, b: 202412},
+  {n: '2026 election (Aug to Nov/2026)', a: 202607, b: 202611}];
 function retEpisodio(a, ep) {  // retorno bruto do ativo na janela; null se não há histórico
   const l = a.l;
   if (l.kind === 'rf') { const iA = FIM_MES.get(ep.a), iB = FIM_MES.get(ep.b); if (iA == null || iB == null) return null;
@@ -1178,6 +1188,7 @@ function corLivre() { const u = new Set(linhas.map(l => l.cor)); for (let k = 1;
 function novaLinha(kind, extra) {
   if (linhas.length >= MAX_LINHAS) return;
   const l = Object.assign({id: prox++, kind, valor: 100000, cor: corLivre(), tipo: 'pcdi', taxa: 100, isento: false, ir: '15', premio: null, s: null}, extra || {});
+  if (modoPct) { l.pct = Math.max(0, Math.round((100 - linhas.reduce((t, x) => t + (x.pct || 0), 0)) * 1e4) / 1e4); l.valor = totalPct * l.pct / 100; }
   linhas.push(l); carregarSerie(l); return l;
 }
 
@@ -1227,31 +1238,38 @@ function desenharLista() {
     const cor = el('span', {className: 'cor'}); cor.style.background = corDe(l);
     const rm = el('button', {type: 'button', className: 'remover', textContent: '×', ariaLabel: TXT.remover, title: TXT.remover});
     rm.addEventListener('click', () => { linhas = linhas.filter(x => x !== l); desenharLista(); recalcular(); });
-    const li = el('li', {className: 'sim-li'}, [el('div', {className: 'ap-cab'}, [cor, sel, rm])]);
+    const li = el('li', {className: 'sim-li'}, [el('div', {className: 'ap-cab'}, [cor, sel])]);
     const linha = el('div', {className: 'ap-linha'});
     const valor = el('input', {type: 'text', inputMode: 'numeric', className: 'ap-valor', value: fmtR(l.valor), ariaLabel: TXT.aplicado});
     valor.addEventListener('input', () => { l.valor = lerValor(valor.value); agendar(); });
     valor.addEventListener('blur', () => { valor.value = fmtR(l.valor); });
+    let valorW = valor;
+    if (modoPct) {
+      const eq = el('span', {textContent: fmtR(l.valor)});
+      const pi = el('input', {type: 'number', step: 'any', min: 0, className: 'ap-pct', value: l.pct != null ? l.pct : 0, ariaLabel: TXT.pctCarteira, title: TXT.pctCarteira});
+      pi.addEventListener('input', () => { const v = parseFloat(pi.value); l.pct = isNaN(v) ? 0 : Math.max(0, v); l.valor = totalPct * l.pct / 100; eq.textContent = '% · ' + fmtR(l.valor); agendar(); });
+      eq.textContent = '% · ' + fmtR(l.valor); valorW = el('span', {className: 'ap-valorw'}, [pi, eq]);
+    }
     if (l.kind === 'rf') {
-      const nm = el('input', {type: 'text', className: 'ap-nome', value: l.nome || '', placeholder: TXT.nomeProduto, ariaLabel: TXT.nomeProduto, maxLength: 60}); nm.style.flex = '1 1 100%';
+      const nm = el('input', {type: 'text', className: 'ap-nome', value: l.nome || '', placeholder: TXT.nomeProduto, ariaLabel: TXT.nomeProduto, maxLength: 60}); nm.style.flex = '1 1 200px';
       nm.addEventListener('input', () => { l.nome = nm.value; agendar(); }); linha.append(nm);
       const tp = el('select', {ariaLabel: TXT.ativo}); TIPOS_RF.forEach(k => tp.append(el('option', {value: k, textContent: A.TIPOS[k].rot, selected: k === l.tipo})));
       tp.addEventListener('change', () => { l.tipo = tp.value; l.taxa = A.TIPOS[l.tipo].padrao; desenharLista(); recalcular(); });
       linha.append(tp);
       if (A.TIPOS[l.tipo].taxa) { const inp = el('input', {type: 'number', step: 'any', value: l.taxa, ariaLabel: A.TIPOS[l.tipo].taxa, title: A.TIPOS[l.tipo].taxa});
         inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (!isNaN(v)) { l.taxa = v; agendar(); } }); linha.append(inp); }
-      linha.append(valor);
+      linha.append(valorW);
       if (l.tipo !== 'poup') { const cb = el('input', {type: 'checkbox', checked: l.isento}); cb.addEventListener('change', () => { l.isento = cb.checked; recalcular(); }); linha.append(el('label', {className: 'isento'}, [cb, TXT.isento])); }
     } else if (l.kind === 'indice') {
       const ix = el('select', {ariaLabel: TXT.indice}); const meta = cache.get('/simulador/indices.json');
       if (!meta) carregar('/simulador/indices.json').then(() => desenharLista()).catch(() => {});
       else meta.then(j => { Object.keys(j.x).forEach(k => ix.append(el('option', {value: k, textContent: j.x[k].n, selected: k === l.indice}))); }).catch(() => {});
       ix.addEventListener('change', () => { l.indice = ix.value; l.premio = null; carregarSerie(l); recalcular(); });
-      linha.append(ix, valor, selectIR(l, ['15', 'isento']));
+      linha.append(ix, valorW, selectIR(l, ['15', 'isento']));
     } else {
-      linha.append(busca(l, l.kind), valor, selectIR(l, l.kind === 'fundo' ? ['reg', '15', 'isento'] : ['15', '20', 'isento']));
+      linha.append(busca(l, l.kind), valorW, selectIR(l, l.kind === 'fundo' ? ['reg', '15', 'isento'] : ['15', '20', 'isento']));
     }
-    li.append(linha);
+    li.append(linha, rm);
     if (l.erro) li.append(el('p', {className: 'sim-sel', textContent: TXT.falhaDados}));
     ul.append(li);
   });
@@ -1322,7 +1340,7 @@ function recalcular() {
   const resumo = document.getElementById('s-resumo'), av = document.getElementById('s-avisos'), tb = document.getElementById('s-tab').tBodies[0];
   resumo.textContent = ''; av.textContent = ''; tb.textContent = '';
   const tot = linhas.reduce((t, l) => t + (l.valor || 0), 0);
-  document.getElementById('s-total').textContent = linhas.length ? TXT.total + fmtR(tot) + TXT.soma + linhas.length + TXT.ativosN : '';
+  document.getElementById('s-total').textContent = linhas.length ? TXT.total + fmtR(tot) + TXT.soma + linhas.length + TXT.ativosN + (modoPct ? TXT.alocado + fmtN(linhas.reduce((t, l) => t + (l.pct || 0), 0), 2) + '%' : '') : '';
   const sg = document.getElementById('s-sec-graf'), st = document.getElementById('s-sec-tab'), se = document.getElementById('s-sec-est');
   const g = simular();
   if (!g || g.vazio) {
@@ -1417,6 +1435,7 @@ function marcar() {
   document.querySelectorAll('#s-periodos .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === nbt)));
   document.querySelectorAll('#s-futuros .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === nsim)));
   document.querySelectorAll('#s-cenarios .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cen === A.getCen())));
+  document.querySelectorAll('#s-modos .chip').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.modo === 'pct') === modoPct)));
   document.querySelectorAll('#s-metodos .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.met === metodo)));
 }
 PER_BT.forEach(n => { const b = el('button', {type: 'button', className: 'chip', textContent: n === 1 ? '1 year' : n + ' years'}); b.dataset.n = n;
@@ -1431,6 +1450,14 @@ if (P()) {
     b.addEventListener('click', () => { metodo = k; marcar(); recalcular(); }); document.getElementById('s-metodos').append(b); });
   document.getElementById('s-metodo').hidden = false;
 } else { document.getElementById('s-grupo-futuro').hidden = true; nsim = 0; }
+[['brl', TXT.modoBRL], ['pct', TXT.modoPct]].forEach(([k, r]) => { const b = el('button', {type: 'button', className: 'chip', textContent: r}); b.dataset.modo = k;
+  b.addEventListener('click', () => { const novo = k === 'pct'; if (novo === modoPct) return;
+    if (novo) { const tot = linhas.reduce((t, l) => t + (l.valor || 0), 0); totalPct = tot > 0 ? Math.round(tot * 100) / 100 : 500000; linhas.forEach(l => { l.pct = tot > 0 ? Math.round(l.valor / tot * 1e6) / 1e4 : 0; }); document.getElementById('s-tot-pct').value = fmtR(totalPct); }
+    modoPct = novo; document.getElementById('s-tot-pct-w').hidden = !modoPct; marcar(); desenharLista(); recalcular(); });
+  document.getElementById('s-modos').append(b); });
+const totPct = document.getElementById('s-tot-pct');
+totPct.addEventListener('input', () => { totalPct = lerValor(totPct.value); linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / 100; }); desenharLista(); agendar(); });
+totPct.addEventListener('blur', () => { totPct.value = fmtR(totalPct); });
 document.getElementById('s-add').addEventListener('click', () => { novaLinha('rf'); desenharLista(); recalcular(); });
 document.getElementById('s-por-ativo').addEventListener('change', e => { mostrarAtivos = e.target.checked; recalcular(); });
 document.getElementById('s-pdf-btn').addEventListener('click', gerarPDF);
@@ -1598,7 +1625,7 @@ function desenharLista() {
     const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + c.cor + ')';
     const rm = el('button', {type: 'button', className: 'remover', textContent: '×', ariaLabel: TXT.remover, title: TXT.remover});
     rm.addEventListener('click', () => { cenarios = cenarios.filter(x => x !== c); desenharLista(); atualizar(); });
-    const li = el('li', {}, [el('div', {className: 'ap-cab'}, [cor, sel, rm])]);
+    const li = el('li', {}, [el('div', {className: 'ap-cab'}, [cor, sel])]);
     const linha = el('div', {className: 'ap-linha'});
     if (TIPOS[c.tipo].taxa) {
       const inp = el('input', {type: 'number', step: 'any', value: c.taxa, ariaLabel: TIPOS[c.tipo].taxa});
@@ -1612,7 +1639,7 @@ function desenharLista() {
       cb.addEventListener('change', () => { c.isento = cb.checked; atualizar(); });
       linha.append(el('label', {className: 'isento'}, [cb, TXT.isento]));
     }
-    li.append(linha);
+    li.append(linha, rm);
     ul.append(li);
   });
   document.getElementById('c-add').disabled = cenarios.length >= 8;
