@@ -704,8 +704,14 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 </section>
 <section class="painel" id="s-sec-tab">
 <h2>Ativo por ativo</h2>
-<div class="tabela-wrap"><table id="s-tab"><thead><tr><th>Ativo</th><th>Valor aplicado</th><th>Peso</th><th>Valor líquido hoje</th><th>Backtest ao ano (líquido)</th><th>Valor líquido projetado (base)</th><th>Simulação ao ano (líquido, base)</th><th>Valor líquido pessimista</th><th>Valor líquido otimista</th></tr></thead><tbody></tbody></table></div>
+<div class="tabela-wrap"><table id="s-tab"><thead><tr><th>Ativo</th><th>Valor aplicado</th><th>Peso</th><th>Valor líquido hoje</th><th>Backtest ao ano (líquido)</th><th>Valor líquido projetado (base)</th><th>Simulação ao ano (líquido, base)</th><th>Valor líquido pessimista</th><th>Valor líquido otimista</th><th>Pior mês nos últimos 10 anos</th><th>Pior 5% ao fim da simulação (líquido, Monte Carlo)</th></tr></thead><tbody></tbody></table></div>
 <div id="s-avisos"></div>
+</section>
+<section class="painel" id="s-sec-est">
+<h2>Testes de estresse históricos</h2>
+<p class="sim-sel">Quanto a carteira de hoje teria rendido em episódios do passado, em valor bruto e sem rebalancear. A renda fixa é mantida até o vencimento, sem marcação a mercado, e os ativos sem histórico no período rendem o CDI.</p>
+<div class="tabela-wrap"><table id="s-est"><thead><tr><th>Episódio</th><th>Período</th><th>Carteira</th><th>Em R$</th><th>CDI no período</th><th>Pior ativo</th></tr></thead><tbody></tbody></table></div>
+<div id="s-est-notas"></div>
 </section>
 </div>
 </div>
@@ -718,6 +724,7 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <li>Ações, FIIs, ETFs e índices: fechamento ajustado por dividendos e desdobramentos (Yahoo Finance), com os dividendos reinvestidos. Os índices vêm da B3, da ANBIMA e do Yahoo Finance: o Ibovespa é o índice de pontos, sem dividendos, enquanto IFIX, IDIV, IMA e S&amp;P 500 incluem os proventos. O S&amp;P 500 e o ouro estão convertidos em reais pela PTAX.</li>
 <li>Cenários de estresse: cada ativo tem um cenário pessimista, um base e um otimista, e a carteira é a soma dos ativos em cada cenário, pelo valor de cada um. Renda fixa atrelada ao CDI, à Selic, à poupança, ao IPCA ou ao IGP-M: o base é a curva de juros da ANBIMA ou o Focus; o pessimista e o otimista deslocam o CDI e o IPCA para baixo e para cima em um desvio-padrão da variação anual dos últimos 10 anos (o choque cresce ao longo dos primeiros 12 meses). Prefixados não mudam. Ações, FIIs, ETFs, índices e fundos sem histórico: o base rende o CDI projetado mais o prêmio médio histórico sobre o CDI (de até 10 anos, limitado a −3% e +5% ao ano, e zero com menos de 36 meses de histórico); pessimista e otimista ficam a um desvio-padrão da volatilidade histórica do ativo, que cresce com a raiz do tempo. Fundos de renda fixa e FIDCs: o % do CDI dos últimos 12 meses sobre o CDI de cada cenário, com o pior e o melhor % do CDI em janelas de 12 meses (sem 24 meses de histórico, 60% e 140% do base). Demais fundos: o retorno anualizado dos últimos 36 meses, com o pior e o melhor retorno de 12 meses.</li>
 <li>Cenários de Monte Carlo (padrão): mil trajetórias mensais com semente fixa, então os mesmos dados dão o mesmo resultado. Em cada trajetória, o CDI e o IPCA se afastam da curva com o desvio-padrão da variação anual dos últimos 10 anos (o choque cresce nos primeiros 12 meses, persiste de mês a mês e os dois têm a correlação histórica). Ações, FIIs, ETFs, índices e fundos repetem o excesso mensal sobre o CDI (ou o retorno, nos fundos com retorno próprio) de meses sorteados dos últimos 10 anos, em blocos de 3 meses; o mesmo mês vale para todos os ativos. As oscilações são centradas de modo que a mediana de cada ativo siga o mesmo retorno esperado do estresse. Fundos de renda fixa e FIDCs rendem o seu % do CDI sobre o CDI da trajetória, mais as oscilações do próprio fundo. Renda fixa usa o CDI e o IPCA da trajetória. Ativos com menos de 12 meses de histórico usam uma oscilação normal. O pessimista, o base e o otimista são os percentis 10, 50 e 90 da carteira, mês a mês, e as probabilidades contam as trajetórias.</li>
+<li>Testes de estresse históricos: aplicam à carteira de hoje, pelo valor de cada ativo hoje, o retorno que cada ativo teve em episódios do passado (pandemia de 2020, crise fiscal de 2015 e 2016, Joesley Day, alta de juros de 2021 e estresse fiscal de 2024), em valor bruto e sem rebalancear. A renda fixa é mantida até o vencimento, sem marcação a mercado, e ativos sem histórico no período rendem o CDI. Na tabela ativo por ativo, o pior mês é o pior retorno mensal do ativo nos últimos 10 anos e o pior 5% é o percentil 5 das trajetórias do Monte Carlo ao fim da simulação.</li>
 <li>Volatilidade e Sharpe: a volatilidade é a da carteira no backtest, a partir dos retornos mensais do valor bruto, anualizada. O Sharpe é o retorno bruto ao ano acima do CDI do mesmo período, dividido por essa volatilidade; na simulação usa a volatilidade do backtest no estresse e a volatilidade mediana das trajetórias no Monte Carlo. Sem seis meses de backtest, ou com volatilidade quase zero, o valor não é calculado.</li>
 <li>IR: valor líquido = aplicado + ganho × (1 − alíquota), pela alíquota do prazo desde o início (tabela regressiva) ou fixa, conforme o ativo. Não considera a isenção das vendas de ações até R$ 20 mil por mês, prejuízos compensáveis, IOF nem custos de corretagem.</li>
 <li>Rentabilidade passada não garante rentabilidade futura. Conteúdo educacional, sem recomendação de investimento.</li>
@@ -802,7 +809,8 @@ irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% so
   total: 'Total aplicado: ', soma: ' em ', ativosN: ' ativos',
   backtest: 'Backtest', simulacao: 'Simulação', hoje: 'Hoje', curva: 'Curva de mercado', focus: 'Focus',
   titAplicado: 'Total aplicado', titHoje: 'Valor líquido · Backtest', titProj: 'Valor líquido projetado', faixa: 'Pessimista a otimista: ',
-  aoAno: ' ao ano', mMC: 'Monte Carlo', mEst: 'Estresse',
+  aoAno: ' ao ano', estAte: ' – ', estSem: ': ', estSemTxt: 'Ativos sem histórico no período rendem o CDI',
+  pdfEst: 'Testes de estresse históricos', mMC: 'Monte Carlo', mEst: 'Estresse',
   pessMc: 'Pessimista (p10)', baseMc: 'Base (mediana)', otimMc: 'Otimista (p90)', legMed: 'Carteira, mediana',
   notaMC: 'Valores brutos, antes do IR (os valores líquidos estão nos cartões e na tabela). Linha tracejada: mediana da simulação; linhas pessimista e otimista: percentis 10 e 90 de mil trajetórias; faixa escura: percentis 25 a 75.',
   notaCdi: 'No backtest, o CDI parte do valor aplicado; na simulação, ele recomeça no valor da carteira hoje, para a comparação do futuro começar do mesmo ponto.',
@@ -981,6 +989,7 @@ function monteCarlo(c) {
     const a = o.a, pre = a.V.base.slice(0, kH + 1), vs = {pess: pre.slice(), base: pre.slice(), otim: pre.slice()};
     for (let k = kH + 1; k < K; k++) { const q = pc(Ba[ai], k, [0.1, 0.5, 0.9]); vs.pess.push(q[0]); vs.base.push(q[1]); vs.otim.push(q[2]); }
     a.V = vs; a.N = {}; ESC.forEach(e => { a.N[e] = vs[e].map((v, k) => liquido(v, vs[e][0], a.ir, dc[k])); });
+    a.p5 = liquido(pc(Ba[ai], K - 1, [0.05])[0], vs.base[0], a.ir, dc[K - 1]);
   });
   let bate = 0, perde = 0;
   for (let j = 0; j < NS; j++) { if (Bt[j * K + K - 1] / B0 > cum[j]) bate++; if (Nt[j * K + K - 1] < N0) perde++; }
@@ -1086,6 +1095,38 @@ function simular() {
   if (metodo === 'mc' && temProj && K - 1 > kH) { mc = monteCarlo({ativos, gi, kH, K, dc, cdiR, rampa, expo, esc}); premissas.length = 0; mc.prem.forEach(x => premissas.push(x)); ESC.forEach(e => { cdiEsc[e] = cdiEsc.base; }); }
   else if (temProj) premissas.unshift(TXT.pJuros.replace('#1', fmtN(CHOQUE.cdi * 100, 1)).replace('#2', fmtN(CHOQUE.ipca * 100, 1)));
   return {gi, kH, K, dc, ativos, esc, central: esc.base.B, bruto: esc.base.B, total, faixa: {lo: esc.pess.B, hi: esc.otim.B}, faixa2: mc ? mc.faixa2 : null, mc, volProj: mc ? mc.vol : volBt, ref, refSim, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
+}
+
+// ---------- testes de estresse históricos: a carteira de hoje nos retornos de episódios do passado ----------
+const EPISODIOS = [
+  {n: 'Pandemia (fev e mar/2020)', a: 202001, b: 202003},
+  {n: 'Crise fiscal e recessão (mai/2015 a jan/2016)', a: 201504, b: 201601},
+  {n: 'Joesley Day (mai/2017)', a: 201704, b: 201705},
+  {n: 'Alta de juros (jun a dez/2021)', a: 202105, b: 202112},
+  {n: 'Estresse fiscal (out a dez/2024)', a: 202409, b: 202412}];
+function retEpisodio(a, ep) {  // retorno bruto do ativo na janela; null se não há histórico
+  const l = a.l;
+  if (l.kind === 'rf') { const iA = FIM_MES.get(ep.a), iB = FIM_MES.get(ep.b); if (iA == null || iB == null) return null;
+    const r = calcular({tipo: l.tipo, taxa: l.taxa}, iA, iB, T[iA], T[iB]); return r.f.length > iB - iA && r.f[iB - iA] > 0 ? r.f[iB - iA] - 1 : null; }
+  const s = l.s; if (!s || s.i > ep.a || ultimoYM(s) < ep.b) return null;
+  return nivel(s, ep.b) / nivel(s, ep.a) - 1;
+}
+function estresseHist(g) {
+  const exp0 = g.ativos.map(a => a.V.base[g.kH]), tot = exp0.reduce((t, x) => t + x, 0);
+  return EPISODIOS.map(ep => {
+    const iA = FIM_MES.get(ep.a), iB = FIM_MES.get(ep.b); if (iA == null || iB == null || !(tot > 0)) return null;
+    const rc = calcular({tipo: 'pcdi', taxa: 100}, iA, iB, T[iA], T[iB]); if (rc.f.length <= iB - iA) return null;
+    const cdi = rc.f[iB - iA] - 1; let soma = 0, pior = null; const sem = [];
+    g.ativos.forEach((a, i) => { let r = retEpisodio(a, ep);
+      if (r == null) { r = cdi; sem.push(nomeLinha(a.l)); } else if (pior == null || r < pior.r) pior = {r, n: nomeLinha(a.l)};
+      soma += exp0[i] * r; });
+    return {ep, ret: soma / tot, brl: soma, cdi, pior, sem};
+  }).filter(Boolean);
+}
+function piorMes(a) {  // pior retorno mensal do ativo nos últimos 10 anos
+  const l = a.l; if (l.kind === 'rf' || !l.s) return null; const s = l.s; let pior = null;
+  for (let m = somaYM(HOJE_YM, -120); m < HOJE_YM; m = somaYM(m, 1)) { if (m <= s.i || m > ultimoYM(s)) continue; const r = nivel(s, m) / nivel(s, somaYM(m, -1)) - 1; if (pior == null || r < pior.r) pior = {r, m}; }
+  return pior;
 }
 
 // ---------- tela ----------
@@ -1246,13 +1287,13 @@ function recalcular() {
   resumo.textContent = ''; av.textContent = ''; tb.textContent = '';
   const tot = linhas.reduce((t, l) => t + (l.valor || 0), 0);
   document.getElementById('s-total').textContent = linhas.length ? TXT.total + fmtR(tot) + TXT.soma + linhas.length + TXT.ativosN : '';
-  const sg = document.getElementById('s-sec-graf'), st = document.getElementById('s-sec-tab');
+  const sg = document.getElementById('s-sec-graf'), st = document.getElementById('s-sec-tab'), se = document.getElementById('s-sec-est');
   const g = simular();
   if (!g || g.vazio) {
-    sg.hidden = st.hidden = true; document.getElementById('s-acoes').hidden = true; resumo.append(el('p', {className: 'sim-vazio', textContent: g && g.semPeriodo ? TXT.semPeriodo : TXT.semAtivos}));
+    sg.hidden = st.hidden = se.hidden = true; document.getElementById('s-acoes').hidden = true; resumo.append(el('p', {className: 'sim-vazio', textContent: g && g.semPeriodo ? TXT.semPeriodo : TXT.semAtivos}));
     (g && g.avisos || []).forEach(a => av.append(el('p', {className: 'aviso', textContent: a}))); return;
   }
-  sg.hidden = st.hidden = false; document.getElementById('s-acoes').hidden = false;
+  sg.hidden = st.hidden = se.hidden = false; document.getElementById('s-acoes').hidden = false;
   const kH = g.kH, K = g.K, anual = (a, b, du) => du > 0 && a > 0 ? Math.pow(b / a, 252 / du) - 1 : 0, anualU = anual;
   const duBt = g.gi[kH] - g.gi[0], duSim = g.gi[K - 1] - g.gi[kH];
   const cards = el('div', {className: 'resumo-cards'});
@@ -1292,8 +1333,13 @@ function recalcular() {
     const cor = el('span', {className: 'cor'}); cor.style.background = corDe(a.l);
     const Nb = a.N.base, v0 = a.V.base[0];
     const cel = [el('td', {}, [cor, nomeLinha(a.l)]), fmtR(v0), fmtN(v0 / g.total * 100, 1) + '%', fmtR(Nb[kH]), g.comBt ? fmtP(anual(v0, Nb[kH], duBt)) : '–',
-      proj ? fmtR(Nb[K - 1]) : '–', proj ? fmtP(anual(Nb[kH], Nb[K - 1], duSim)) : '–', proj ? fmtR(a.N.pess[K - 1]) : '–', proj ? fmtR(a.N.otim[K - 1]) : '–'];
+      proj ? fmtR(Nb[K - 1]) : '–', proj ? fmtP(anual(Nb[kH], Nb[K - 1], duSim)) : '–', proj ? fmtR(a.N.pess[K - 1]) : '–', proj ? fmtR(a.N.otim[K - 1]) : '–', (() => { const pm = piorMes(a); return pm ? pc(pm.r) + ' (' + mesTxt(pm.m) + ')' : TXT.nd; })(), a.p5 != null ? fmtR(a.p5) : TXT.nd];
     tb.append(el('tr', {}, cel.map(v => v instanceof Node ? v : el('td', {textContent: v}))));
+  });
+  const tbE = document.getElementById('s-est').tBodies[0], nE = document.getElementById('s-est-notas'); tbE.textContent = ''; nE.textContent = '';
+  estresseHist(g).forEach(r => {
+    tbE.append(el('tr', {}, [r.ep.n, mesTxt(somaYM(r.ep.a, 1)) + TXT.estAte + mesTxt(r.ep.b), pc(r.ret), (r.brl > 0 ? '+' : '') + fmtR(r.brl), pc(r.cdi), r.pior ? r.pior.n + ' (' + pc(r.pior.r) + ')' : TXT.nd].map(v => el('td', {textContent: v}))));
+    if (r.sem.length) nE.append(el('p', {className: 'sim-sel', textContent: r.ep.n + TXT.estSem + TXT.estSemTxt + ': ' + r.sem.join(', ') + '.'}));
   });
   g.premissas.forEach(a => av.append(el('p', {className: 'sim-sel', textContent: a})));
   g.avisos.forEach(a => av.append(el('p', {className: 'aviso', textContent: a})));
@@ -1315,6 +1361,7 @@ function gerarPDF() {
   sec(TXT.pdfResumo, copia('s-resumo'));
   const graf = el('div'); graf.append(copia('s-legenda'), copia('s-grafico'), copia('s-nota-graf')); sec(TXT.pdfGraf, graf);
   sec(TXT.pdfAtivos, copia('s-tab'));
+  sec(TXT.pdfEst, copia('s-est'), copia('s-est-notas'));
   sec(TXT.pdfPremissas, copia('s-avisos'));
   const disc = document.getElementById('s-disc'); if (disc && !disc.hidden) { const d = copia('s-disc'); d.open = true; raiz.append(d); }
   raiz.append(el('p', {className: 'pdf-rodape', textContent: TXT.pdfRodape}));
