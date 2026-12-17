@@ -325,6 +325,20 @@ body.gaveta-aberta .gaveta{transform:none}
  .gav-cab h2{font-size:1.35rem}
  .tabela{max-height:none}
 }
+
+details.aviso-det{background:var(--surface-2);border:1px solid var(--line-2);border-left:3px solid var(--accent);border-radius:10px;padding:8px 12px;font-size:.82rem;color:var(--ink-2);margin:12px 0}
+details.aviso-det>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+details.aviso-det>summary::-webkit-details-marker{display:none}
+details.aviso-det .mais{color:var(--accent);white-space:nowrap}
+details.aviso-det .mais::after{content:' ▸';display:inline-block;transition:transform .15s}
+details[open].aviso-det .mais::after{transform:rotate(90deg)}
+details.aviso-det .menos{display:none}
+details[open].aviso-det .mais .rot-mais{display:none}
+details[open].aviso-det .mais .menos{display:inline}
+details.aviso-det .aviso-corpo{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+details.aviso-det .aviso-corpo p,details.aviso-det .aviso-corpo ul{margin:0 0 6px}
+details.aviso-det .aviso-corpo ul{padding-left:18px}
+details.aviso-det .aviso-corpo li{margin:4px 0}
 .idioma{position:fixed;top:12px;right:14px;z-index:60;font:600 .75rem/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:6px 9px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink-2);text-decoration:none}.idioma:hover{color:var(--accent);border-color:var(--accent)}</style>
 </head>
 <body>
@@ -333,7 +347,7 @@ body.gaveta-aberta .gaveta{transform:none}
 <header class="site-topo"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><nav class="site-menu" aria-label="Seções"><a href="/artigos">Artigos</a><a href="/grafo-credito" aria-current="page">Grafo de Crédito</a><a href="/qualidade/">Qualidade dos Lucros</a><a href="/calculadora">Calculadora</a><a href="/regimes">Regimes</a><a href="/mercado/">Mercado</a></nav><div class="site-acoes"><button id="tema" class="site-tema" type="button" aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">◐</button><script>document.getElementById('tema').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme)}catch(e){}})</script><a class="idioma" data-i18n-skip data-idioma href="/en/grafo-credito" hreflang="en" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax';this.href=this.getAttribute('href')+location.hash" title="View in English">EN</a></div></div></header>
 <header class="barra">
 <div class="barra-in">
-<a class="marca-site" href="#inicio" data-vista="inicio" title="Taxas ANBIMA do último dia útil coletado (qua. 16/12/2026); site atualizado em 17/12/2026 às 07:39 (horário de Brasília). Atualização automática todo dia útil à noite."><b>Grafo de Crédito</b><span>mercado de qua. 16/12/2026 · atualizado 17/12, 07:39 <em id="statusDados" class="status-dados">carregando…</em></span></a>
+<a class="marca-site" href="#inicio" data-vista="inicio" title="Taxas ANBIMA do último dia útil coletado (qua. 16/12/2026); site atualizado em 17/12/2026 às 10:55 (horário de Brasília). Atualização automática todo dia útil à noite."><b>Grafo de Crédito</b><span>mercado de qua. 16/12/2026 · atualizado 17/12, 10:55 <em id="statusDados" class="status-dados">carregando…</em></span></a>
 <div class="busca-caixa"><input id="busca" type="search" autocomplete="off" placeholder="Buscar código, ISIN, empresa ou grupo" aria-label="Buscar ativo, emissor ou grupo"><kbd class="atalho" aria-hidden="true">/</kbd>
 <ul id="resultados" role="listbox"></ul></div>
 </div>
@@ -343,7 +357,7 @@ body.gaveta-aberta .gaveta{transform:none}
 </header>
 
 <main class="app" id="conteudo">
-<div class="educ" role="note"><span aria-hidden="true">⚠</span><span>Projeto educacional e pessoal, sem fim comercial, feito com dados públicos. Os modelos são simplificados e podem conter erros. Nada aqui é recomendação de investimento.</span></div>
+<details class="aviso-det " role="note"><summary><span>Projeto educacional e pessoal. Nada aqui é recomendação de investimento.</span><span class="mais"><span class="rot-mais">Saiba mais</span><span class="menos">Fechar</span></span></summary><div class="aviso-corpo"><p>Projeto educacional e pessoal, sem fim comercial, feito com dados públicos. Os modelos são simplificados e podem conter erros. Nada aqui é recomendação de investimento.</p></div></details>
 
 <section class="vista" id="v-inicio">
 <div class="heroi">
@@ -1736,7 +1750,7 @@ body.gaveta-aberta .gaveta{transform:none}
 </ul>
 </section>
 
-<footer><p class="atualizacao">Dados de mercado de qua. 16/12/2026. Site atualizado em 17/12/2026 às 07:39 (horário de Brasília); a coleta roda automaticamente todo dia útil à noite.</p>Fontes: ANBIMA (taxas de debêntures e títulos públicos, ETTJ), SND/debentures.com.br (características e agenda), CVM (Formulário de Referência e IPE), agentes fiduciários (escrituras). Data de referência 16/12/2026. A taxa indicativa é referência de preço justo, não necessariamente negócio fechado. Conteúdo de pesquisa e educacional. Não constitui recomendação de investimento.</footer>
+<footer><p class="atualizacao">Dados de mercado de qua. 16/12/2026. Site atualizado em 17/12/2026 às 10:55 (horário de Brasília); a coleta roda automaticamente todo dia útil à noite.</p>Fontes: ANBIMA (taxas de debêntures e títulos públicos, ETTJ), SND/debentures.com.br (características e agenda), CVM (Formulário de Referência e IPE), agentes fiduciários (escrituras). Data de referência 16/12/2026. A taxa indicativa é referência de preço justo, não necessariamente negócio fechado. Conteúdo de pesquisa e educacional. Não constitui recomendação de investimento.</footer>
 </main>
 <footer class="site-rodape"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="https://alissonoliveiracfp.substack.com/">Assinar no Substack</a><a href="https://www.linkedin.com/newsletters/financial-syntax-7449592226130874368/">Assinar no LinkedIn</a></p><p class="aviso">Conteúdo de estudo e opinião pessoal, sem vínculo institucional. Nada aqui é recomendação de investimento.</p></div></footer>
 <div id="fundo" class="fundo"></div>

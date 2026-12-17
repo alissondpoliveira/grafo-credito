@@ -25,6 +25,20 @@
 .texto a{overflow-wrap:anywhere}
 .origem{margin-top:40px;padding:14px 16px;background:var(--surface-2);border-radius:10px;font-size:.875rem;color:var(--ink-2)}
 
+details.aviso-det{background:var(--surface-2);border:1px solid var(--line-2);border-left:3px solid var(--accent);border-radius:10px;padding:8px 12px;font-size:.82rem;color:var(--ink-2);margin:12px 0}
+details.aviso-det>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+details.aviso-det>summary::-webkit-details-marker{display:none}
+details.aviso-det .mais{color:var(--accent);white-space:nowrap}
+details.aviso-det .mais::after{content:' ▸';display:inline-block;transition:transform .15s}
+details[open].aviso-det .mais::after{transform:rotate(90deg)}
+details.aviso-det .menos{display:none}
+details[open].aviso-det .mais .rot-mais{display:none}
+details[open].aviso-det .mais .menos{display:inline}
+details.aviso-det .aviso-corpo{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+details.aviso-det .aviso-corpo p,details.aviso-det .aviso-corpo ul{margin:0 0 6px}
+details.aviso-det .aviso-corpo ul{padding-left:18px}
+details.aviso-det .aviso-corpo li{margin:4px 0}
+
 .reg{max-width:1200px}
 .reg nav{flex-wrap:wrap;gap:6px 16px}.reg nav .nav-dir a{margin:0 1.1rem 0 0;color:var(--ink-2);font-weight:400}.reg nav .nav-dir a:last-child{margin-right:0}
 :root{--s1:#257de0;--s2:#f47230;--s5:#ee7fac;--s6:#008a17;--s3:#00b894;--s4:#f2a600;--s7:#6a4ce2;--s8:#ec4647;--sombra:0 1px 2px rgba(16,16,15,.04),0 4px 16px rgba(16,16,15,.05)}
@@ -32,8 +46,6 @@
 :root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s5:#e24d8b;--s6:#0aac23;--s3:#00a888;--s4:#d28e05;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}
 .reg section,.reg details{margin:0 0 32px}
 .reg-topo{margin-bottom:22px}.reg-topo h1{margin-bottom:.4rem}
-.aviso-estudo{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:.88rem;color:var(--ink-2);margin-top:14px}
-.aviso-estudo b{color:var(--ink)}
 .painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sombra)}
 .reg h2{font-size:1.3rem;margin:0 0 .8rem}
 .painel h2,.painel h3{font-family:Inter,system-ui,sans-serif;letter-spacing:0}
@@ -547,6 +559,20 @@ body.gaveta-aberta .gaveta{transform:none}
  .gav-cab h2{font-size:1.35rem}
  .tabela{max-height:none}
 }
+
+details.aviso-det{background:var(--surface-2);border:1px solid var(--line-2);border-left:3px solid var(--accent);border-radius:10px;padding:8px 12px;font-size:.82rem;color:var(--ink-2);margin:12px 0}
+details.aviso-det>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+details.aviso-det>summary::-webkit-details-marker{display:none}
+details.aviso-det .mais{color:var(--accent);white-space:nowrap}
+details.aviso-det .mais::after{content:' ▸';display:inline-block;transition:transform .15s}
+details[open].aviso-det .mais::after{transform:rotate(90deg)}
+details.aviso-det .menos{display:none}
+details[open].aviso-det .mais .rot-mais{display:none}
+details[open].aviso-det .mais .menos{display:inline}
+details.aviso-det .aviso-corpo{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+details.aviso-det .aviso-corpo p,details.aviso-det .aviso-corpo ul{margin:0 0 6px}
+details.aviso-det .aviso-corpo ul{padding-left:18px}
+details.aviso-det .aviso-corpo li{margin:4px 0}
 .idioma{position:fixed;top:12px;right:14px;z-index:60;font:600 .75rem/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:6px 9px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink-2);text-decoration:none}.idioma:hover{color:var(--accent);border-color:var(--accent)}</style>
 </head>
 <body>
@@ -557,7 +583,7 @@ body.gaveta-aberta .gaveta{transform:none}
 <div class="kicker">Macro · study series</div>
 <h1>Interest rate and inflation regimes</h1>
 <p class="dek">A layered quantitative model with fixed rules and public data. The macro regime comes from two signals (the 1-year fixed rate against the Selic, and 12-month inflation against its 3-year trend); sentiment, from four measures of stock behavior; the micro layer crosses a company's accounting quality with the spread on its debentures.</p>
-<div class="aviso-estudo"><b>Personal study, not a recommendation.</b> The page describes the past with fixed, public rules. It does not say what to buy or sell, does not consider anyone's goals, horizon or profile, and does not forecast returns. The sample is small (21 rate cycles and 22 inflation cycles since 2005), and each regime groups very different episodes.</div>
+<details class="aviso-det " role="note"><summary><span><b>Personal study, not a recommendation.</b> The page describes the past and does not forecast returns.</span><span class="mais"><span class="rot-mais">Learn more</span><span class="menos">Close</span></span></summary><div class="aviso-corpo"><p>The page describes the past with fixed, public rules. It does not say what to buy or sell, does not consider anyone's goal, horizon or profile, and does not forecast returns. The sample is small (21 interest-rate cycles and 22 inflation cycles since 2005), and each regime groups together very different episodes.</p></div></details>
 </header>
 
 <section aria-labelledby="t-onde">

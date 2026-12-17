@@ -10,6 +10,7 @@ Uso: python site/gerar.py
 """
 
 import csv
+import shutil
 import html
 import re
 import unicodedata
@@ -18,7 +19,9 @@ import statistics
 from datetime import date, timedelta
 from pathlib import Path
 
+import aviso
 import calculadora
+import simulador
 import i18n
 import regimes
 
@@ -391,7 +394,7 @@ def pagina(titulo: str, descricao: str, corpo: str, head_extra: str = "", caminh
 {alternativas}
 {head_extra}
 {FONTES}
-<style>{CSS}{i18n.CSS_IDIOMA}</style>
+<style>{CSS}{aviso.CSS}{i18n.CSS_IDIOMA}</style>
 </head>
 <body>
 {link_idioma() if botao else ""}
@@ -2099,7 +2102,7 @@ def gerar_projeto() -> str:
 </header>
 
 <main class="app" id="conteudo">
-<div class="educ" role="note"><span aria-hidden="true">⚠</span><span>Projeto educacional e pessoal, sem fim comercial, feito com dados públicos. Os modelos são simplificados e podem conter erros. Nada aqui é recomendação de investimento.</span></div>
+{aviso.aviso('Projeto educacional e pessoal. Nada aqui é recomendação de investimento.', '<p>Projeto educacional e pessoal, sem fim comercial, feito com dados públicos. Os modelos são simplificados e podem conter erros. Nada aqui é recomendação de investimento.</p>')}
 
 <section class="vista" id="v-inicio">
 <div class="heroi">
@@ -2421,6 +2424,13 @@ def gerar_lista_artigos(artigos: list[dict]) -> str:
     return pagina("Artigos · Alisson Prata", desc, corpo, head, caminho="/artigos")
 
 
+AVISO_CALC = aviso.aviso("Ferramenta educacional: os resultados são simulações com dados públicos, não recomendação de investimento.",
+    "<ul><li>Os resultados do passado vêm de séries oficiais, mas rentabilidade passada não garante rentabilidade futura.</li>"
+    "<li>As projeções (cenário de curva, Focus e os cenários do simulador) são hipóteses, não previsões.</li>"
+    "<li>O IR e os demais custos são simplificados e podem diferir do que a instituição financeira cobra de fato.</li>"
+    "<li>Não considera objetivo, prazo ou perfil de ninguém. Os detalhes de cada cálculo estão em \"Como é calculado\".</li></ul>")
+
+
 def gerar_calculadora() -> str | None:
     """Calculadora de retornos históricos (02/12/2026); ver site/calculadora.py. Grava os dados em calculadora/series.json."""
     dados = calculadora.dados_series()
@@ -2428,13 +2438,17 @@ def gerar_calculadora() -> str | None:
         return None
     (PUBLICO / "calculadora").mkdir(parents=True, exist_ok=True)
     (PUBLICO / "calculadora" / "series.json").write_text(json.dumps(dados, separators=(",", ":")), encoding="utf-8")
+    # dados do simulador de carteiras (fundos, ações e índices): coletor/simulador_dados.py
+    origem = RAIZ / "dados" / "simulador"
+    if origem.is_dir():
+        shutil.copytree(origem, PUBLICO / "simulador", dirs_exist_ok=True)
     desc = ("Backtest e simulação de aplicações: prefixado, % do CDI, CDI +, IPCA +, IGP-M +, dólar, Selic e poupança, "
             "com dados do Banco Central, a curva de juros da ANBIMA e o Focus, em valor bruto e líquido de IR.")
     # tabela por ano: a mesma da página de Regimes (pedido do Alisson em 07/12/2026)
     r = regimes.calcular()
     c = regimes.classes(r) if r else None
     anos = (f"""<section class="parte" id="p-anos">
-<div class="parte-cab"><h2 class="parte-tit"><span class="parte-num">3</span>Ano a ano</h2>
+<div class="parte-cab"><h2 class="parte-tit"><span class="parte-num">4</span>Ano a ano</h2>
 <p class="parte-desc">A rentabilidade das classes de ativos em cada ano, com índices de mercado que não entram como aplicação na calculadora.</p></div>
 <section class="painel" id="c-sec-anos">
 <p class="intro-sec">Cada coluna é um ano, com as classes da maior para a menor rentabilidade. A cor diz o grupo da classe e o nome vai escrito em cada quadro; o IPCA aparece como referência, então tudo que fica acima dele ganhou da inflação naquele ano.</p>
@@ -2444,14 +2458,14 @@ def gerar_calculadora() -> str | None:
 </section>""" if c else "")
     corpo = f"""{topo("calculadora", tema=True)}
 <main class="calc">
-{calculadora.CORPO.replace("<!--TABELA_ANOS-->", anos)}
+{calculadora.CORPO.replace("<!--TABELA_ANOS-->", anos).replace("<!--SIMULADOR-->", simulador.CORPO).replace("<!--AVISO_CALC-->", AVISO_CALC)}
 </main>
 {rodape()}
-<script>{calculadora.JS}{regimes.JS_ANOS if c else ""}{"anos();" if c else ""}</script>"""
+<script>{simulador.JS}{calculadora.JS}{regimes.JS_ANOS if c else ""}{"anos();" if c else ""}</script>"""
     head = (f'<link rel="canonical" href="{SITE}/calculadora"><meta property="og:type" content="website">'
             f'<meta property="og:title" content="Calculadora de retornos · Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/calculadora">'
-            f'<style>{CSS_ARTIGOS}{calculadora.CSS}{regimes.CSS_ANOS}</style>')
+            f'<style>{CSS_ARTIGOS}{aviso.CSS}{calculadora.CSS}{simulador.CSS}{regimes.CSS_ANOS}</style>')
     return pagina("Calculadora de retornos · Alisson Prata", desc, corpo, head, caminho="/calculadora", estilo="terminal")
 
 
@@ -2475,7 +2489,7 @@ def gerar_regimes() -> str | None:
     head = (f'<link rel="canonical" href="{SITE}/regimes"><meta property="og:type" content="website">'
             f'<meta property="og:title" content="Regimes de juros e inflação · Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/regimes">'
-            f'<style>{CSS_ARTIGOS}{regimes.CSS}</style>')
+            f'<style>{CSS_ARTIGOS}{aviso.CSS}{regimes.CSS}</style>')
     return pagina("Regimes de juros e inflação · Alisson Prata", desc, corpo, head, caminho="/regimes", estilo="terminal")
 
 
