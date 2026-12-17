@@ -185,8 +185,8 @@ CSS = """
 .tile-datas{font-size:.72rem;color:var(--ink-3);margin:6px 0 0;font-variant-numeric:tabular-nums}
 .tile-ir{font-size:.72rem;color:var(--ink-2);margin-top:2px}
 .tile-linhas{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem}
-.tile-linhas div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.tile-linhas .tl-rot{color:var(--ink-3)}
-.tile-linhas .tl-v{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.tile-linhas div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.tile-linhas .tl-rot{color:var(--ink-3);flex:1 1 auto;min-width:0}
+.tile-linhas .tl-v{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;flex:none;white-space:nowrap;text-align:right}
 .tab-per{font-size:.82rem;font-weight:400;color:var(--ink-3);margin-left:8px}
 .tile-dados{display:grid;grid-template-columns:minmax(52px,auto) repeat(3,1fr);gap:8px 6px;align-items:center;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .tile-dados .td-cab{font-size:.68rem;color:var(--ink-3);text-align:center}.tile-dados .td-lin{font-size:.72rem;font-weight:600;color:var(--ink-3)}
@@ -199,6 +199,12 @@ CSS = """
 .calc th{font-size:.68rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line-2);vertical-align:bottom;line-height:1.3}
 .calc td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 .calc tbody tr:last-child td{border-bottom:0}
+.calc th{background:var(--surface);position:static;cursor:default}
+.calc th,.calc td{padding-left:10px;padding-right:10px}.calc th:first-child,.calc td:first-child{padding-left:6px}
+.calc tbody tr:hover td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.calc tbody tr:hover td:first-child{background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+#p-sim .pos{color:var(--alta)}#p-sim .neg{color:var(--queda)}
+.resumo-cards>.tile{min-width:0}@media(max-width:600px){.tile-linhas .tl-v{white-space:normal}}
 .calc th:first-child,.calc td:first-child{text-align:left}
 .calc td .cor{margin-right:8px}
 .legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--ink-2);margin:0 0 10px}
