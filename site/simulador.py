@@ -11,7 +11,7 @@ import aviso
 CSS = """
 .sim-li .ap-linha{flex-wrap:wrap}
 .sim-modo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin:0 0 14px}.sim-modo .campo{margin:0;min-width:200px}
-.sim-li .ap-valorw{display:flex;align-items:center;gap:6px;flex:1 1 150px}.sim-li .ap-valorw input.ap-pct{flex:none;width:112px}.ap-valorw span{font-size:.78rem;color:var(--ink-3);white-space:nowrap}
+.sim-li .ap-valorw{display:flex;align-items:center;gap:6px;flex:1 1 250px;min-width:240px}.sim-li .ap-valorw input.ap-pct{flex:none;width:112px}.ap-valorw span{font-size:.78rem;color:var(--ink-3);white-space:nowrap}
 .sim-li .ap-linha>*{min-width:0}
 .sim-li select,.sim-li input[type=text],.sim-li input[type=number]{width:auto;flex:1 1 130px}
 .sim-li .ap-valor{flex:1 1 120px}
