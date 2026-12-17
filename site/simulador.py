@@ -99,7 +99,7 @@ CORPO = """<section class="parte" id="p-sim">
 <div class="sim-acoes" id="s-acoes" hidden><button type="button" class="sim-pdf" id="s-pdf-btn">Gerar PDF</button></div>
 <section class="resumo" id="s-resumo" aria-live="polite"></section>
 <section class="painel" id="s-sec-graf">
-<h2>Evolução do valor líquido da carteira</h2>
+<h2>Evolução do valor bruto da carteira</h2>
 <label class="sim-opcoes"><input type="checkbox" id="s-por-ativo"> Mostrar cada ativo</label>
 <div class="legenda" id="s-legenda"></div>
 <div class="grafico" id="s-grafico"></div>
@@ -150,20 +150,20 @@ irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% so
   isento: 'Isento de IR', escolha: 'Escolha o ativo', indice: 'Índice',
   total: 'Total aplicado: ', soma: ' em ', ativosN: ' ativos',
   backtest: 'Backtest', simulacao: 'Simulação', hoje: 'Hoje', curva: 'Curva de mercado', focus: 'Focus',
-  titAplicado: 'Total aplicado', titHoje: 'Valor líquido hoje', titProj: 'Valor líquido projetado', faixa: 'Pessimista a otimista: ',
-  aoAno: ' ao ano', pctCdi: '% do CDI (bruto, ao ano)', pctCdiB: '% do CDI (bruto)', classe: 'Classe', aplic: 'Aplicado', peso: 'Peso', btAno: 'Backtest ao ano', simAno: 'Simulação ao ano (base)', clRF: 'Renda fixa', clFundo: 'Fundos', clRV: 'Renda variável', clTotal: 'Carteira', liqHoje: 'Líquido hoje', pdfTit: 'Simulador de carteiras', pdfGerado: 'Gerado em ', pdfCarteira: 'Carteira', pdfResumo: 'Resultados', pdfGraf: 'Evolução do valor líquido', pdfAtivos: 'Ativo por ativo', pdfPremissas: 'Premissas e avisos', pdfMetodo: 'Metodologia', pdfPeriodo: 'Backtest: ', pdfSim: 'Simulação: ', pdfAnos: ' anos', pdfRodape: 'alissonprata.io/calculadora · Conteúdo educacional, sem recomendação de investimento.', rentPeriodo: 'Rentabilidade no período', rentAno: 'Rentabilidade ao ano', rentMes: 'Rentabilidade ao mês', volat: 'Volatilidade ao ano', sharpe: 'Sharpe (sobre o CDI)', nd: '–',
+  titAplicado: 'Total aplicado', titHoje: 'Valor líquido · Backtest', titProj: 'Valor líquido projetado', faixa: 'Pessimista a otimista: ',
+  aoAno: ' ao ano', mes: ' mês', meses: ' meses', ano: ' ano', anos: ' anos', pctCdi: '% do CDI (bruto, ao ano)', pctCdiB: '% do CDI (bruto)', classe: 'Classe', aplic: 'Aplicado', peso: 'Peso', btAno: 'Backtest ao ano', simAno: 'Simulação ao ano (base)', clRF: 'Renda fixa', clFundo: 'Fundos', clRV: 'Renda variável', clTotal: 'Carteira', liqHoje: 'Líquido hoje', pdfTit: 'Simulador de carteiras', pdfGerado: 'Gerado em ', pdfCarteira: 'Carteira', pdfResumo: 'Resultados', pdfGraf: 'Evolução do valor bruto', pdfAtivos: 'Ativo por ativo', pdfPremissas: 'Premissas e avisos', pdfMetodo: 'Metodologia', pdfPeriodo: 'Backtest: ', pdfSim: 'Simulação: ', pdfAnos: ' anos', pdfRodape: 'alissonprata.io/calculadora · Conteúdo educacional, sem recomendação de investimento.', rentPeriodo: 'Rentabilidade no período', rentAno: 'Rentabilidade ao ano', rentMes: 'Rentabilidade ao mês', volat: 'Volatilidade ao ano', sharpe: 'Sharpe (bruto, sobre o CDI)', nd: '–',
   pJuros: 'Cenários de juros e inflação: o CDI e a Selic ficam #1 p.p. ao ano abaixo ou acima da curva, e o IPCA #2 p.p. (um desvio-padrão da variação anual nos últimos 10 anos), com o choque crescendo ao longo dos primeiros 12 meses.',
   pFundoRF: ': rende #1% do CDI (média dos últimos 12 meses); pior janela de 12 meses #2% do CDI e melhor #3%', pCurto: ' (histórico curto: 60% e 140% da base).',
   pFundo: ': retorno de #1% ao ano; pior janela de 12 meses #2% e melhor #3%', pCurtoVol: ' (histórico curto: base menos e mais 1 desvio-padrão).',
   pBolsa: ': CDI mais prêmio histórico de #1% ao ano; pessimista e otimista a 1 desvio-padrão (volatilidade de #2% ao ano)', pCurtoPremio: ' (histórico com menos de 36 meses: prêmio zero).', liquido: 'Valor líquido', bruto: 'Valor bruto', central: 'cenário base', pess: 'Pessimista', base: 'Base', otim: 'Otimista', legPess: 'Cenário pessimista (p10)', legOtim: 'Cenário otimista (p90)',
-  legTotal: 'Carteira, cenário base (líquido)', legCdi: '100% do CDI (líquido, mesmo valor)', legFaixa: 'Faixa entre pessimista e otimista',
+  legTotal: 'Carteira, cenário base', legCdi: 'CDI', legFaixa: 'Faixa entre pessimista e otimista',
   semAtivos: 'Adicione ao menos um ativo com valor para ver a carteira.', semPeriodo: 'Escolha um período de backtest, de simulação ou os dois.',
   inicioTarde: 'O backtest começa em #: é quando começa o histórico de $.',
   parou: ': renda fixa calculada até o fim de ', fundoAte: ': dados até ', fundoMensal: ' (os informes dos fundos saem com atraso; o último valor foi mantido até hoje).',
   rhoFundo: ': na simulação rende o CDI × #% (média dos últimos 12 meses do fundo).',
   semFaixa: 'Sem histórico suficiente para a faixa de incerteza dos ativos de renda variável.',
   faixaIndep: 'A faixa trata os ativos de renda variável como independentes, porque não há 24 meses de histórico em comum.',
-  nota: 'Valores líquidos de IR, com as simplificações descritas em "Como o simulador calcula". Linhas tracejadas: simulação nos cenários pessimista, base e otimista.',
+  nota: 'Valores brutos, antes do IR (os valores líquidos estão nos cartões e na tabela). Linhas tracejadas: simulação nos cenários pessimista, base e otimista.',
   falhaDados: 'Não foi possível carregar os dados. Tente recarregar a página.', add: 'Adicionar ativo', cdiRef: '100% do CDI'};
 const MAX_LINHAS = 12;
 const ymDe = d => Math.floor(d / 100);
@@ -329,22 +329,24 @@ function simular() {
   const soma = (campo, e) => gi.map((_, k) => ativos.reduce((t, a) => t + (campo === 'N' ? a.N[e][k] : a.V[e][k]), 0));
   const esc = {}; ESC.forEach(e => { esc[e] = {N: soma('N', e), B: soma('V', e)}; });
   const total = ativos.reduce((t, a) => t + a.V.base[0], 0);
-  // referência: 100% do CDI do mesmo valor total, líquido pela tabela regressiva
+  // referência: 100% do CDI do mesmo valor total, bruto (comparações sempre em bruto; o líquido só informa a rentabilidade e o valor da carteira)
   const cdiTodo = calcular({tipo: 'pcdi', taxa: 100}, i0, iEnd, T[i0], T[iEnd]).f, ultC = cdiTodo.length - 1;
-  const ref = gi.map((i, k) => liquido(total * cdiTodo[Math.min(i - i0, ultC)], total, 'reg', dc[k]));
+  const ref = gi.map(i => total * cdiTodo[Math.min(i - i0, ultC)]);  // 100% do CDI, bruto: referência de comparação
   // volatilidade da carteira no backtest: retornos do valor bruto, passo a passo, escalonados para o mês e anualizados
   let volBt = null;
   if (comBt && kH >= 6) { const z = []; for (let k = 1; k <= kH; k++) z.push((esc.base.B[k] / esc.base.B[k - 1] - 1) * Math.sqrt(21 / (gi[k] - gi[k - 1]))); volBt = desvio(z) * Math.sqrt(12); if (volBt < 0.005) volBt = null; }
   const cdiEsc = {}; if (iEnd > iHoje) ESC.forEach(e => { let c = 1; for (let k = kH + 1; k < K; k++) c *= cdiPasso[e][k]; cdiEsc[e] = anualU(1, c, iEnd - iHoje); });
   const cdiBt = comBt ? anualU(1, cdiTodo[iHoje - i0], iHoje - i0) : null, cdiProj = iEnd > iHoje ? anualU(1, cdiH[iEnd - iHoje], iEnd - iHoje) : null;
   if (temProj) premissas.unshift(TXT.pJuros.replace('#1', fmtN(CHOQUE.cdi * 100, 1)).replace('#2', fmtN(CHOQUE.ipca * 100, 1)));
-  return {gi, kH, K, dc, ativos, esc, central: esc.base.N, bruto: esc.base.B, total, faixa: {lo: esc.pess.N, hi: esc.otim.N}, ref, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
+  return {gi, kH, K, dc, ativos, esc, central: esc.base.B, bruto: esc.base.B, total, faixa: {lo: esc.pess.B, hi: esc.otim.B}, ref, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
 }
 
 // ---------- tela ----------
+const curto = (n, max) => { n = String(n || '').replace(/\s+/g, ' ').trim(); if (n.length <= max) return n; const c = n.slice(0, max), i = c.lastIndexOf(' '); return (i > max * 0.6 ? c.slice(0, i) : c).replace(/[\s,.\-/]+$/, '') + '…'; };
+const duracao = (a, b) => { const anos = diasCorridos(T[a], T[b]) / 365.25; if (anos < 0.9) { const m = Math.max(1, Math.round(anos * 12)); return m + (m === 1 ? TXT.mes : TXT.meses); } const r = Math.round(anos * 10) / 10; return fmtN(r, r % 1 ? 1 : 0) + (r === 1 ? TXT.ano : TXT.anos); };
 const nomeLinha = l => {
   if (l.kind === 'rf') { const t = A.TIPOS[l.tipo]; if (l.nome && l.nome.trim()) return l.nome.trim(); return l.tipo === 'pcdi' ? fmtN(l.taxa, l.taxa % 1 ? 2 : 0) + t.rot : l.tipo === 'selic' || l.tipo === 'poup' ? t.rot : t.rot + ' ' + fmtN(l.taxa, 2) + '%'; }
-  if (l.kind === 'fundo') return l.fundo ? l.fundo.nome : TXT.kFundo;
+  if (l.kind === 'fundo') return l.fundo ? curto(l.fundo.nome, 38) : TXT.kFundo;
   if (l.kind === 'bolsa') return l.bolsa && l.s ? l.bolsa + ' · ' + l.s.n : l.bolsa || TXT.kBolsa;
   return l.s ? l.s.n : TXT.kIndice;
 };
@@ -359,7 +361,7 @@ function novaLinha(kind, extra) {
 function busca(l, tipo) {
   const wrap = el('div', {className: 'busca'});
   const inp = el('input', {type: 'text', autocomplete: 'off', placeholder: tipo === 'fundo' ? TXT.buscaFundo : TXT.buscaBolsa,
-    value: tipo === 'fundo' ? (l.fundo ? l.fundo.nome : '') : (l.bolsa ? l.bolsa : ''), ariaLabel: tipo === 'fundo' ? TXT.buscaFundo : TXT.buscaBolsa});
+    value: tipo === 'fundo' ? (l.fundo ? curto(l.fundo.nome, 38) : '') : (l.bolsa ? l.bolsa : ''), title: tipo === 'fundo' && l.fundo ? l.fundo.nome : '', ariaLabel: tipo === 'fundo' ? TXT.buscaFundo : TXT.buscaBolsa});
   const res = el('div', {className: 'busca-res', hidden: true});
   const escolher = f => { res.hidden = true; if (tipo === 'fundo') { l.fundo = {key: f[0], nome: f[1], t: f[2], c: f[3]}; l.ir = /a[cç][oõ]es/i.test(f[3] || '') ? '15' : 'reg'; } else { l.bolsa = f; l.ir = '15'; }
     l.premio = null; carregarSerie(l); desenharLista(); recalcular(); };
@@ -377,7 +379,7 @@ function busca(l, tipo) {
       if (!lista.length) { res.append(el('div', {className: 'vazio', textContent: TXT.semResultado})); return; }
       lista.forEach(f => {
         const nome = tipo === 'fundo' ? f[1] : f, sub = tipo === 'fundo' ? f[0].split(/[#|]/)[0].replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5') + ' · ' + f[2] + (f[3] ? ' · ' + f[3] : '') : j.a[f].k + ' · ' + j.a[f].n;
-        const b = el('button', {type: 'button'}, [el('span', {textContent: nome}), el('small', {textContent: sub})]);
+        const b = el('button', {type: 'button', title: nome}, [el('span', {textContent: tipo === 'fundo' ? curto(nome, 38) : nome}), el('small', {textContent: sub})]);
         b.addEventListener('mousedown', e => { e.preventDefault(); escolher(f); }); b.addEventListener('click', () => escolher(f)); res.append(b);
       });
     }).catch(() => { res.textContent = ''; res.append(el('div', {className: 'vazio', textContent: TXT.falhaDados})); });
@@ -438,7 +440,7 @@ function desenharGraficoSim(g) {
   if (!g) return;
   const W = Math.max(300, Math.round(box.clientWidth || 960)), estreito = W < 600, H = estreito ? 260 : 380, m = estreito ? {t: 12, r: 8, b: 26, l: 52} : {t: 14, r: 12, b: 28, l: 74}, iw = W - m.l - m.r, ih = H - m.t - m.b;
   const linhasG = [{nome: TXT.legTotal, v: g.central, cls: 'total', cor: 'var(--ink)'}, {nome: TXT.legCdi, v: g.ref, cls: 'ref', cor: 'var(--ink-3)'}];
-  if (mostrarAtivos) g.ativos.forEach(a => linhasG.push({nome: nomeLinha(a.l), v: a.N.base, cls: 'fina', cor: corDe(a.l)}));
+  if (mostrarAtivos) g.ativos.forEach(a => linhasG.push({nome: nomeLinha(a.l), v: a.V.base, cls: 'fina', cor: corDe(a.l)}));
   let lo = Infinity, hi = -Infinity;
   linhasG.forEach(s => s.v.forEach(x => { lo = Math.min(lo, x); hi = Math.max(hi, x); }));
   if (g.faixa) for (let k = g.kH; k < g.K; k++) { lo = Math.min(lo, g.faixa.lo[k]); hi = Math.max(hi, g.faixa.hi[k]); }
@@ -527,11 +529,11 @@ function recalcular() {
   cards.append(tileTotal);
   const cards2 = el('div', {className: 'resumo-cards sim-tres'});
   if (g.comBt) { const N = g.esc.base.N, B = g.esc.base.B, an = anualU(g.total, N[kH], duBt), anB = anualU(g.total, B[kH], duBt);
-    cards.append(tile(TXT.titHoje, fmtR(N[kH]), TXT.backtest + ' · ' + dataTxt(T[g.gi[0]]) + ' – ' + dataTxt(T[g.gi[kH]]),
+    cards.append(tile(TXT.titHoje, fmtR(N[kH]), TXT.backtest + ' · ' + dataTxt(T[g.gi[0]]) + ' – ' + dataTxt(T[g.gi[kH]]) + ' · ' + duracao(g.gi[0], g.gi[kH]),
       [[TXT.bruto, fmtR(B[kH])], [TXT.rentPeriodo, pc(N[kH] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anB, g.cdiBt)], [TXT.volat, g.volBt ? fmtN(g.volBt * 100, 2) + '%' : TXT.nd], [TXT.sharpe, sh(anB, g.cdiBt, g.volBt)], [TXT.legCdi, fmtR(g.ref[kH])]])); }
   if (g.temProj && K - 1 > kH) [['pess', TXT.pess], ['base', TXT.base], ['otim', TXT.otim]].forEach(([e, nomeE]) => {
     const N = g.esc[e].N, B = g.esc[e].B, an = anualU(N[kH], N[K - 1], duSim), anB = anualU(B[kH], B[K - 1], duSim);
-    cards2.append(tile(TXT.titProj + ' · ' + nomeE, fmtR(N[K - 1]), TXT.simulacao + ' · ' + dataTxt(T[g.gi[kH]]) + ' – ' + dataTxt(T[g.gi[K - 1]]),
+    cards2.append(tile(TXT.titProj + ' · ' + nomeE, fmtR(N[K - 1]), TXT.simulacao + ' · ' + dataTxt(T[g.gi[kH]]) + ' – ' + dataTxt(T[g.gi[K - 1]]) + ' · ' + duracao(g.gi[kH], g.gi[K - 1]),
       [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / N[kH] - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anB, g.cdiEsc[e])], [TXT.sharpe, sh(anB, g.cdiProj, g.volBt)]].concat(e === 'base' ? [[TXT.legCdi, fmtR(g.ref[K - 1])]] : []))); });
   cards.classList.add('sim-topo'); resumo.append(cards); if (cards2.children.length) resumo.append(cards2);
   g.ativos.forEach(a => {

@@ -1722,5 +1722,14 @@
  "alissonprata.io/calculadora · Conteúdo educacional, sem recomendação de investimento.": "alissonprata.io/calculadora · Educational content, not investment advice.",
  "% do CDI (bruto)": "% of the CDI (gross)",
  "Nome do produto (opcional)": "Product name (optional)",
- "resumo-cards sim-tres": "resumo-cards sim-tres"
+ "resumo-cards sim-tres": "resumo-cards sim-tres",
+ "Sharpe (bruto, sobre o CDI)": "Sharpe (gross, over the CDI)",
+ "⟨0⟩% do CDI (bruto, mesmo valor)": "⟨0⟩% of the CDI (gross, same amount)",
+ "ano": "year",
+ "meses": "months",
+ "mês": "month",
+ "Carteira, cenário base": "Portfolio, base scenario",
+ "Evolução do valor bruto da carteira": "Gross portfolio value over time",
+ "Valores brutos, antes do IR (os valores líquidos estão nos cartões e na tabela). Linhas tracejadas: simulação nos cenários pessimista, base e otimista.": "Gross values, before income tax (net values are in the cards and the table). Dashed lines: simulation in the pessimistic, base and optimistic scenarios.",
+ "Valor líquido · Backtest": "Net value · Backtest"
 }
