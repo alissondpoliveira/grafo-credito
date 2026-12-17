@@ -50,6 +50,13 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 .calc-lado .painel.param{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 28px;align-items:start}
 .calc-lado .painel.param>h2,.calc-lado .painel.param>.aviso,.calc-lado .painel.param>.intervalo{grid-column:1/-1}
 .calc-lado .painel.param .campo,.calc-lado .painel.param .datas{margin:0}
+.calc-lado .painel.param{grid-auto-flow:dense}
+.param .campo:has(.grupo-chips),.param>.grupo-chips{grid-column:1/-1}
+.param .campo:has(.grupo-chips){display:flex;flex-direction:column;gap:8px}
+.param .grupo-chips{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0}
+.param .grupo-chips .sub{flex:0 0 190px;margin:0}
+.param .grupo-chips .chips{flex:1 1 0;min-width:0}
+@media (max-width:700px){.param .grupo-chips .sub{flex:1 1 100%}}
 .calc-resultados{display:flex;flex-direction:column;gap:16px;min-width:0}
 .calc-tabelas{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .calc-tabelas section,.calc-tabelas details{margin:0}
