@@ -35,7 +35,8 @@ CSS = """
 .grafico .faixa-sim2{fill:color-mix(in srgb,var(--accent) 24%,transparent);stroke:none}
 .resumo-cards.sim-mc{grid-template-columns:1fr;margin-top:12px}
 .resumo-cards.sim-bm{grid-template-columns:1fr;margin-bottom:16px}
-.resumo-cards.sim-risco{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:16px}
+.resumo-cards.sim-risco{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));margin-bottom:16px}
+.resumo-cards.sim-risco .tile.largo{grid-column:1/-1}
 .sim-vazio{font-size:.9rem;color:var(--ink-2);margin:0}
 .resumo-cards.sim-topo{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-bottom:16px}
 .resumo-cards.sim-tres{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -823,6 +824,16 @@ function riscoDia(g) {
   });
 }
 
+// cor por sinal: valores que começam com + ou − (retornos, diferenças, perdas) ficam verdes ou vermelhos
+const COR_SINAL = /^([+−-])\s?(R\$\s?)?\d/;
+function colorirSinais() {
+  document.querySelectorAll('#p-sim .tl-v, #p-sim .tile-valor, #p-sim .tabela-wrap td:not(:first-child), #p-sim .tile-classes td:not(:first-child)').forEach(e => {
+    const m = COR_SINAL.exec(e.textContent.trim()); e.classList.toggle('pos', !!m && m[1] === '+'); e.classList.toggle('neg', !!m && m[1] !== '+');
+  });
+}
+let tmrCor = 0; const obsCor = new MutationObserver(() => { clearTimeout(tmrCor); tmrCor = setTimeout(colorirSinais, 30); });
+['s-resumo', 's-tab', 's-est'].forEach(i => { const n = document.getElementById(i); if (n) obsCor.observe(i === 's-resumo' ? n : n.tBodies[0], {childList: true, subtree: true, characterData: true}); });
+
 function recalcular() {
   if (window.agendaMemSim) window.agendaMemSim();
   const resumo = document.getElementById('s-resumo'), av = document.getElementById('s-avisos'), tb = document.getElementById('s-tab').tBodies[0];
@@ -891,11 +902,11 @@ function recalcular() {
     const cb = el('tbody'); r.rows.forEach(x => cb.append(el('tr', {}, [nomeH[x.id], perc(x.v), perc(x.c), fmtP(x.p)].map(v => el('td', {textContent: v}))))); tt.append(cb);
     const t5 = tile(TXT.riscoSim, fmtR(Math.max(0, dest.v)), TXT.varDest + nomeH[dest.id] + ' · ' + TXT.riscoSimSub,
       [[TXT.cvarDest, perc(dest.c)], [TXT.ddMed, fmtP(-r.ddMed)], [TXT.ddP95, fmtP(-r.ddP95)]]);
-    t5.append(el('div', {className: 'tile-classes'}, [tt])); cards5.append(t5); }
+    t5.append(el('div', {className: 'tile-classes'}, [tt])); t5.classList.add('largo'); cards5.append(t5); }
   if (g.comBt) { const ph = tile(TXT.dTit, TXT.dCarregando, TXT.dSub, []); if (cards5.firstElementChild) cards5.firstElementChild.after(ph); else cards5.append(ph);
     riscoDia(g).then(d => {
       const pr = (x, tot) => x < 0 ? fmtR(-x * tot) + ' · ' + fmtP(x) : 'R$ 0,00 · 0,00% (' + TXT.pctil5 + fmtP(x) + ')';
-      const l = [[TXT.dCvarBt, pr(d.bt.c, d.tot)], [TXT.dPior, fmtR(-d.bt.min * d.tot) + ' · ' + fmtP(d.bt.min) + ' · ' + dataTxt(d.bt.dia)], [TXT.dDias, fmtN(d.bt.n, 0)]];
+      const l = [[TXT.dCvarBt, pr(d.bt.c, d.tot)], [TXT.dPior + ' (' + dataTxt(d.bt.dia) + ')', fmtR(-d.bt.min * d.tot) + ' · ' + fmtP(d.bt.min)], [TXT.dDias, fmtN(d.bt.n, 0)]];
       if (d.sim) l.push([TXT.dVarSim, pr(d.sim.v, d.tot)], [TXT.dCvarSim, pr(d.sim.c, d.tot)], [TXT.dPiorSim, pr(d.sim.pior, d.tot)]);
       if (d.semDia > 0.005) l.push([TXT.dFlat, fmtN(d.semDia * 100, 0) + '%']);
       const novo = tile(TXT.dTit, d.bt.v < 0 ? fmtR(-d.bt.v * d.tot) : 'R$ 0,00', TXT.dVarBt + ' · ' + TXT.dSub + (d.limite ? ' ' + TXT.dLimite : ''), l);
