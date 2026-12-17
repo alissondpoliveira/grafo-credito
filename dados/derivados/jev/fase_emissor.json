@@ -3454,5 +3454,21 @@
  "36619747000170|2|Telefônica Brasil anuncia incorporação d": {
   "fase": "operacional",
   "confianca": 0.83
+ },
+ "03467321000199|10|Acordo de Investimento e Outras Avenças ": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "01543032000104|7|COMUNICADO AO MERCADO REFERENTE À DIVULG": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "06981180000116|8|Comunicado ao Mercado - Liquidação das D": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "51218147000193|3|Transição CEO": {
+  "fase": "operacional",
+  "confianca": 0.98
  }
 }
