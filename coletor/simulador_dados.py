@@ -10,6 +10,9 @@ Tudo em séries mensais, que é o que o simulador usa. Grava em dados/simulador/
   com dividendos reinvestidos (fechamento ajustado). Grava acoes.json.
 - indices: Ibovespa, IFIX, IDIV, IMA, IHFA, IDA, S&P 500 com dividendos e ouro, convertidos para reais quando em dólar,
   a partir de dados/mercado e dados/bcb. Grava indices.json.
+- diario: séries diárias dos últimos ~5 anos (calendário do Ibovespa) para o VaR e o CVaR diários:
+  diario/cal.json (datas), diario/idx.json (índices e CDI) e diario/acoes/<TICKER>.json (ações, FIIs e ETFs).
+  Cada série é o retorno de cada dia em 0,01% (inteiro; o CDI em 1e-8); ações são gravadas junto com a coleta de ações.
 
 Uso:
     python coletor/simulador_dados.py                 # os três, completando só os últimos 3 meses dos fundos
@@ -283,6 +286,26 @@ def _yahoo_mensal(ticker: str) -> dict | None:
     return {"i": ini, "v": [round(x, 4) for x in seq]}
 
 
+def _yahoo_diario(ticker: str, cal: list) -> list | None:
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}.SA?range=5y&interval=1d&events=div"
+    dados = _baixar(url, tentativas=2, timeout=60)
+    if not dados:
+        return None
+    try:
+        r = json.loads(dados)["chart"]["result"][0]
+        ts, adj = r["timestamp"], r["indicators"]["adjclose"][0]["adjclose"]
+    except (KeyError, IndexError, TypeError):
+        return None
+    niv = {}
+    for t, v in zip(ts, adj):
+        if v:
+            d = datetime.fromtimestamp(t, timezone.utc)
+            niv[d.year * 10000 + d.month * 100 + d.day] = v
+    if len(niv) < 60:
+        return None
+    return _retornos_dia(cal, niv)
+
+
 def coletar_acoes() -> None:
     papeis = {}
     for ind in INDICES_B3:
@@ -294,10 +317,17 @@ def coletar_acoes() -> None:
     for cod, nome in ETFS.items():
         papeis.setdefault(cod, {"n": nome, "k": "ETF"})
     saida = {}
+    cal = _calendario()
+    (SAIDA / "diario" / "acoes").mkdir(parents=True, exist_ok=True)
+    _gravar(SAIDA / "diario" / "cal.json", {"gerado": date.today().isoformat(), "d": cal})
     for cod, info in sorted(papeis.items()):
         s = _yahoo_mensal(cod)
         if s:
             saida[cod] = {**info, **s}
+            time.sleep(0.4)
+            dia = _yahoo_diario(cod, cal) if cal else None
+            if dia:
+                _gravar(SAIDA / "diario" / "acoes" / f"{cod}.json", {"r": dia})
         time.sleep(0.4)
     if len(saida) < 100:
         raise RuntimeError(f"só {len(saida)} papéis com histórico; mantendo o arquivo anterior")
@@ -327,6 +357,79 @@ def _mensal(pares: list, ptax: dict | None = None) -> dict:
         if seq[k] is None:
             seq[k] = seq[k - 1]
     return {"i": ini, "v": [round(x, 4) for x in seq]}
+
+
+NDIAS = 1260  # ~5 anos de pregões
+
+
+def _calendario() -> list:
+    """Datas (aaaammdd) dos últimos NDIAS pregões, pelo Ibovespa."""
+    ds = [int(r["data"].replace("-", "")) for r in _csv_mercado("ibovespa") if r["fechamento"]]
+    return ds[-NDIAS:]
+
+
+def _retornos_dia(cal: list, serie: dict) -> list:
+    """{aaaammdd: nível} -> retorno de cada pregão do calendário (de 1 em diante), em 0,01%; sem dado, 0."""
+    ult, out = None, []
+    for d in cal:
+        v = serie.get(d)
+        if v is None:
+            v = ult
+        out.append(v)
+        if v is not None:
+            ult = v
+    r = []
+    for k in range(1, len(cal)):
+        a, b = out[k - 1], out[k]
+        r.append(round((b / a - 1) * 10000) if a and b else 0)
+    return r
+
+
+def coletar_diario_indices() -> None:
+    cal = _calendario()
+    ini = cal[0]
+    fx = {}
+    with open(RAIZ / "dados" / "bcb" / "ptax_venda.csv", encoding="utf-8", newline="") as f:
+        pt = [(int(r["data"].replace("-", "")), float(r["valor"])) for r in csv.DictReader(f)]
+    ult_fx, k = None, 0
+    pt.sort()
+    for d in cal:
+        while k < len(pt) and pt[k][0] <= d:
+            ult_fx = pt[k][1]
+            k += 1
+        fx[d] = ult_fx
+
+    def nivel(nome, coluna="fechamento", dolar=False):
+        o = {}
+        for r in _csv_mercado(nome):
+            if r[coluna] in ("", None):
+                continue
+            d = int(r["data"].replace("-", ""))
+            if d >= ini:
+                o[d] = float(r[coluna]) * (fx.get(d) or 1 if dolar else 1)
+        return o
+
+    series = {
+        "IBOV": nivel("ibovespa"), "IFIX": nivel("indices_b3", "IFIX"), "IDIV": nivel("indices_b3", "IDIV"),
+        "SMLL": nivel("smal11"), "SP500": nivel("sp500tr_usd", dolar=True), "OURO": nivel("ouro_usd", dolar=True),
+        "IRFM": nivel("ima", "IRF-M"), "IMAB5": nivel("ima", "IMA-B 5"), "IMAB5M": nivel("ima", "IMA-B 5+"),
+        "IMAB": nivel("ima", "IMA-B"), "IMAS": nivel("ima", "IMA-S"), "IHFA": nivel("ihfa", "IHFA"),
+        "IDADI": nivel("ida", "IDA-DI"), "IDAIPCA": nivel("ida", "IDA-IPCA"),
+    }
+    saida = {k: _retornos_dia(cal, v) for k, v in series.items() if len(v) > 100}
+    cdi = {}
+    with open(RAIZ / "dados" / "bcb" / "cdi_diario.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            cdi[int(r["data"].replace("-", ""))] = float(r["valor"])
+    ult_c, cd = 0.0, []
+    for d in cal[1:]:
+        ult_c = cdi.get(d, ult_c)  # dia ainda sem CDI publicado: repete o último
+        cd.append(round(ult_c * 1e6))
+    saida["CDI"] = cd
+    (SAIDA / "diario").mkdir(parents=True, exist_ok=True)
+    _gravar(SAIDA / "diario" / "cal.json", {"gerado": date.today().isoformat(), "d": cal})
+    _gravar(SAIDA / "diario" / "idx.json", {"gerado": date.today().isoformat(), "x": saida})
+    print(f"diario: {len(saida)} índices, {len(cal)} pregões")
 
 
 def coletar_indices() -> None:
@@ -384,6 +487,7 @@ if __name__ == "__main__":
                 coletar_acoes()
             elif parte == "indices":
                 coletar_indices()
+                coletar_diario_indices()
         except Exception as e:  # uma parte falhar não derruba as outras
             erros += 1
             print(f"ERRO em {parte}: {e}", file=sys.stderr)
