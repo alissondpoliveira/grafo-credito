@@ -113,6 +113,17 @@ jobs:
         continue-on-error: true
         run: python coletor/b3_sentimento.py
 
+      - name: Dados do simulador de carteiras (índices todo dia; fundos da CVM e ações do Yahoo às segundas)
+        continue-on-error: true
+        run: |
+          python coletor/simulador_dados.py indices
+          if [ "$(date -u +%u)" = "1" ] || [ ! -f dados/simulador/acoes.json ]; then
+            python coletor/simulador_dados.py acoes
+          fi
+          if [ "$(date -u +%u)" = "1" ] || [ ! -f dados/simulador/fundos_idx.json ]; then
+            python coletor/simulador_dados.py fundos
+          fi
+
       - name: Gerar site
         run: python site/gerar.py
 
