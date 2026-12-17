@@ -1757,5 +1757,6 @@
  "Trajetórias simuladas": "Simulated paths",
  "resumo-cards sim-mc": "resumo-cards sim-mc",
  "⟦0⟧Método dos cenários⟦1⟧": "⟦0⟧Scenario method⟦1⟧",
- "Pior ⟨0⟩% das trajetórias (líquido, ou menos)": "Worst ⟨0⟩% of the paths (net, or less)"
+ "Pior ⟨0⟩% das trajetórias (líquido, ou menos)": "Worst ⟨0⟩% of the paths (net, or less)",
+ "Na simulação, a linha do CDI parte do valor da carteira hoje.": "In the simulation, the CDI line starts from the portfolio value today."
 }

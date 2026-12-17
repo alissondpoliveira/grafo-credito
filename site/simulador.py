@@ -159,6 +159,7 @@ irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% so
   aoAno: ' ao ano', mMC: 'Monte Carlo', mEst: 'Estresse',
   pessMc: 'Pessimista (p10)', baseMc: 'Base (mediana)', otimMc: 'Otimista (p90)', legMed: 'Carteira, mediana',
   notaMC: 'Valores brutos, antes do IR (os valores líquidos estão nos cartões e na tabela). Linha tracejada: mediana da simulação; linhas pessimista e otimista: percentis 10 e 90 de mil trajetórias; faixa escura: percentis 25 a 75.',
+  notaCdi: 'Na simulação, a linha do CDI parte do valor da carteira hoje.',
   mcProb: 'Monte Carlo: probabilidades', pBater: 'Chance de render mais que o CDI na simulação', pPerda: 'Chance de terminar abaixo do valor de hoje (líquido)', pior5: 'Pior 5% das trajetórias (líquido, ou menos)', nTraj: 'Trajetórias simuladas',
   mcJuros: 'Monte Carlo, juros e inflação: o CDI e o IPCA são sorteados em torno da curva, com desvio-padrão de #1 p.p. (CDI) e #2 p.p. (IPCA) ao fim de 12 meses, correlação de #3 e persistência de mês a mês.',
   mcRV: ': CDI mais prêmio histórico de #1% ao ano, com as oscilações sorteadas do histórico do próprio ativo', mcRF: ': rende #1% do CDI, com as oscilações sorteadas do histórico do próprio fundo', mcFundo: ': retorno de #1% ao ano, com as oscilações sorteadas do histórico do próprio fundo',
@@ -429,6 +430,7 @@ function simular() {
   // referência: 100% do CDI do mesmo valor total, bruto (comparações sempre em bruto; o líquido só informa a rentabilidade e o valor da carteira)
   const cdiTodo = calcular({tipo: 'pcdi', taxa: 100}, i0, iEnd, T[i0], T[iEnd]).f, ultC = cdiTodo.length - 1;
   const ref = gi.map(i => total * cdiTodo[Math.min(i - i0, ultC)]);  // 100% do CDI, bruto: referência de comparação
+  const refHoje = cdiTodo[Math.min(iHoje - i0, ultC)], refSim = gi.map((i, k) => k >= kH ? esc.base.B[kH] * cdiTodo[Math.min(i - i0, ultC)] / refHoje : null);  // na simulação, o CDI parte do valor da carteira hoje
   // volatilidade da carteira no backtest: retornos do valor bruto, passo a passo, escalonados para o mês e anualizados
   let volBt = null;
   if (comBt && kH >= 6) { const z = []; for (let k = 1; k <= kH; k++) z.push((esc.base.B[k] / esc.base.B[k - 1] - 1) * Math.sqrt(21 / (gi[k] - gi[k - 1]))); volBt = desvio(z) * Math.sqrt(12); if (volBt < 0.005) volBt = null; }
@@ -437,7 +439,7 @@ function simular() {
   let mc = null;
   if (metodo === 'mc' && temProj && K - 1 > kH) { mc = monteCarlo({ativos, gi, kH, K, dc, cdiR, rampa, expo, esc}); premissas.length = 0; mc.prem.forEach(x => premissas.push(x)); ESC.forEach(e => { cdiEsc[e] = cdiEsc.base; }); }
   else if (temProj) premissas.unshift(TXT.pJuros.replace('#1', fmtN(CHOQUE.cdi * 100, 1)).replace('#2', fmtN(CHOQUE.ipca * 100, 1)));
-  return {gi, kH, K, dc, ativos, esc, central: esc.base.B, bruto: esc.base.B, total, faixa: {lo: esc.pess.B, hi: esc.otim.B}, faixa2: mc ? mc.faixa2 : null, mc, volProj: mc ? mc.vol : volBt, ref, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
+  return {gi, kH, K, dc, ativos, esc, central: esc.base.B, bruto: esc.base.B, total, faixa: {lo: esc.pess.B, hi: esc.otim.B}, faixa2: mc ? mc.faixa2 : null, mc, volProj: mc ? mc.vol : volBt, ref, refSim, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
 }
 
 // ---------- tela ----------
@@ -539,10 +541,11 @@ function desenharGraficoSim(g) {
   if (!g) return;
   const W = Math.max(300, Math.round(box.clientWidth || 960)), estreito = W < 600, H = estreito ? 260 : 380, m = estreito ? {t: 12, r: 8, b: 26, l: 52} : {t: 14, r: 12, b: 28, l: 74}, iw = W - m.l - m.r, ih = H - m.t - m.b;
   const nP = g.mc ? TXT.pessMc : TXT.pess, nO = g.mc ? TXT.otimMc : TXT.otim;
-  const linhasG = [{nome: g.mc ? TXT.legMed : TXT.legTotal, v: g.central, cls: 'total', cor: 'var(--ink)'}, {nome: TXT.legCdi, v: g.ref, cls: 'ref', cor: 'var(--ink-3)'}];
+  const linhasG = [{nome: g.mc ? TXT.legMed : TXT.legTotal, v: g.central, cls: 'total', cor: 'var(--ink)'}, {nome: TXT.legCdi, v: g.ref, vp: g.refSim, cls: 'ref', cor: 'var(--ink-3)'}];
   if (mostrarAtivos) g.ativos.forEach(a => linhasG.push({nome: nomeLinha(a.l), v: a.V.base, cls: 'fina', cor: corDe(a.l)}));
   let lo = Infinity, hi = -Infinity;
   linhasG.forEach(s => s.v.forEach(x => { lo = Math.min(lo, x); hi = Math.max(hi, x); }));
+  if (g.refSim) g.refSim.forEach(x => { if (x != null) { lo = Math.min(lo, x); hi = Math.max(hi, x); } });
   if (g.faixa) for (let k = g.kH; k < g.K; k++) { lo = Math.min(lo, g.faixa.lo[k]); hi = Math.max(hi, g.faixa.hi[k]); }
   const pad = (hi - lo) * 0.06 || hi * 0.05; lo = Math.max(0, lo - pad); hi += pad;
   const x0 = g.gi[0], x1 = g.gi[g.K - 1] || x0 + 1, X = i => m.l + (x1 > x0 ? (i - x0) / (x1 - x0) : 0.5) * iw, Y = v => m.t + (1 - (v - lo) / (hi - lo)) * ih;
@@ -562,10 +565,10 @@ function desenharGraficoSim(g) {
   if (g.faixa) { const ks = []; for (let k = g.kH; k < g.K; k++) ks.push(k);
     svg.append(mk('path', {class: 'faixa-sim', d: 'M' + ks.map(k => X(g.gi[k]) + ' ' + Y(g.faixa.hi[k])).join('L') + 'L' + ks.slice().reverse().map(k => X(g.gi[k]) + ' ' + Y(g.faixa.lo[k])).join('L') + 'Z'})); }
   linhasG.forEach(s => {
-    const caminho = (a, b) => { let d = ''; for (let k = a; k <= b; k++) d += (k === a ? 'M' : 'L') + X(g.gi[k]).toFixed(1) + ' ' + Y(s.v[k]).toFixed(1); return d; };
+    const caminho = (a, b, v) => { v = v || s.v; let d = ''; for (let k = a; k <= b; k++) d += (k === a ? 'M' : 'L') + X(g.gi[k]).toFixed(1) + ' ' + Y(v[k]).toFixed(1); return d; };
     const cls = 'linha ' + (s.cls || '');
     if (g.kH > 0) svg.append(mk('path', {class: cls, d: caminho(0, g.kH), style: 'stroke:' + s.cor}));
-    if (g.kH < g.K - 1) svg.append(mk('path', {class: cls + ' proj', d: caminho(g.kH, g.K - 1), style: 'stroke:' + s.cor}));
+    if (g.kH < g.K - 1) svg.append(mk('path', {class: cls + ' proj', d: caminho(g.kH, g.K - 1, s.vp), style: 'stroke:' + s.cor}));
     const sp = el('span'); const dot = el('span', {className: 'cor'}); dot.style.background = s.cor; sp.append(dot, s.nome); leg.append(sp);
   });
   if (g.faixa) {
@@ -585,7 +588,7 @@ function desenharGraficoSim(g) {
     mira.setAttribute('x1', X(g.gi[k])); mira.setAttribute('x2', X(g.gi[k])); mira.setAttribute('visibility', 'visible');
     dica.textContent = ''; dica.hidden = false; dica.append(el('b', {textContent: dataTxt(T[g.gi[k]])}));
     const lin = (cor, n, v) => { const d = el('div'); const c = el('span', {className: 'cor'}); c.style.background = cor; d.append(el('span', {}, [c, n]), el('span', {textContent: v})); dica.append(d); };
-    linhasG.forEach(s => lin(s.cor, s.nome, fmtR(s.v[k])));
+    linhasG.forEach(s => lin(s.cor, s.nome, fmtR(k > g.kH && s.vp ? s.vp[k] : s.v[k])));
     if (g.faixa && k >= g.kH) { lin('#e0675a', nP, fmtR(g.faixa.lo[k])); lin('#4cb782', nO, fmtR(g.faixa.hi[k])); }
     const lx = X(g.gi[k]) / W * r.width; dica.style.left = Math.min(Math.max(lx + 12, 0), r.width - 215) + 'px'; dica.style.top = '8px';
   });
@@ -636,7 +639,7 @@ function recalcular() {
   if (g.temProj && K - 1 > kH) (g.mc ? [['pess', TXT.pessMc], ['base', TXT.baseMc], ['otim', TXT.otimMc]] : [['pess', TXT.pess], ['base', TXT.base], ['otim', TXT.otim]]).forEach(([e, nomeE]) => {
     const N = g.esc[e].N, B = g.esc[e].B, an = anualU(N[kH], N[K - 1], duSim), anB = anualU(B[kH], B[K - 1], duSim);
     cards2.append(tile(TXT.titProj + ' · ' + nomeE, fmtR(N[K - 1]), TXT.simulacao + ' · ' + dataTxt(T[g.gi[kH]]) + ' – ' + dataTxt(T[g.gi[K - 1]]) + ' · ' + duracao(g.gi[kH], g.gi[K - 1]),
-      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / N[kH] - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anB, g.cdiEsc[e])], [TXT.sharpe, sh(anB, g.cdiProj, g.volProj)]].concat(e === 'base' ? [[TXT.legCdi, fmtR(g.ref[K - 1])]] : []))); });
+      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / N[kH] - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anB, g.cdiEsc[e])], [TXT.sharpe, sh(anB, g.cdiProj, g.volProj)]].concat(e === 'base' ? [[TXT.legCdi, fmtR(g.refSim[K - 1])]] : []))); });
   const cards3 = el('div', {className: 'resumo-cards sim-mc'});
   if (g.mc && proj) cards3.append(tile(TXT.mcProb, fmtN(g.mc.pBate * 100, 0) + '%', TXT.pBater, [[TXT.pPerda, fmtN(g.mc.pPerde * 100, 0) + '%'], [TXT.pior5, fmtR(g.mc.p5)], [TXT.nTraj, fmtN(g.mc.n, 0)]]));
   cards.classList.add('sim-topo'); resumo.append(cards); if (cards2.children.length) resumo.append(cards2); if (cards3.children.length) resumo.append(cards3);
@@ -649,7 +652,7 @@ function recalcular() {
   });
   g.premissas.forEach(a => av.append(el('p', {className: 'sim-sel', textContent: a})));
   g.avisos.forEach(a => av.append(el('p', {className: 'aviso', textContent: a})));
-  document.getElementById('s-nota-graf').textContent = g.temProj ? (g.mc ? TXT.notaMC : TXT.nota) : '';
+  document.getElementById('s-nota-graf').textContent = g.temProj ? (g.mc ? TXT.notaMC : TXT.nota) + ' ' + TXT.notaCdi : '';
   document.getElementById('s-disc').hidden = !(g.temProj && K - 1 > kH);
   desenharGraficoSim(g);
 }
