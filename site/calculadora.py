@@ -176,6 +176,7 @@ CSS = """
 .tile-dados .td-v{font-size:.85rem;font-weight:500;text-align:center;white-space:nowrap}
 .selo{align-self:flex-start;font-size:.68rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:999px;padding:2px 8px;margin-top:10px}
 .tabela-wrap{overflow-x:auto}
+.tabela-wrap th:first-child,.tabela-wrap td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
 .calc table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
 .calc th{font-size:.68rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line-2);vertical-align:bottom;line-height:1.3}
 .calc td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line);white-space:nowrap}

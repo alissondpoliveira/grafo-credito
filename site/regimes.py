@@ -1066,6 +1066,7 @@ CSS = """
 .dica b{display:block;margin-bottom:4px;font-weight:600}
 .dica div{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
 .tabela-wrap{overflow-x:auto}
+.tabela-wrap th:first-child,.tabela-wrap td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
 .reg table{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}
 .reg th{font-size:.68rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line-2);vertical-align:bottom;line-height:1.3}
 .reg td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
