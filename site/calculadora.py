@@ -164,6 +164,11 @@ CSS = """
 .isento{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--ink-2);white-space:nowrap;cursor:pointer}
 .remover{font:inherit;font-size:1.1rem;line-height:1;width:32px;height:32px;flex:none;border:1px solid transparent;background:transparent;color:var(--ink-3);border-radius:8px;cursor:pointer}
 .remover:hover{color:var(--ink);border-color:var(--line-2)}
+.hist{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;padding:10px 12px;border:1px dashed var(--line-2);border-radius:12px}
+.hist[hidden]{display:none}
+.hist .rotulo{font-size:.78rem;color:var(--ink-3);flex:1 1 100%}.hist .rotulo small{font-weight:400}
+.hist .chip{font-size:.76rem;min-height:30px}
+.hist-limpar{font:inherit;font-size:.76rem;color:var(--ink-3);background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px}
 .adicionar{font:inherit;font-size:.9rem;font-weight:500;width:100%;min-height:40px;border:1px dashed var(--line-2);background:transparent;color:var(--ink-2);border-radius:12px;cursor:pointer}
 .adicionar::before{content:"+ "}
 .adicionar:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.adicionar:disabled{opacity:.5;cursor:default}
@@ -292,6 +297,7 @@ CORPO = """<header class="calc-topo">
 <aside class="calc-lado">
 <section class="painel">
 <h2>Aplicações</h2>
+<div class="hist" id="c-hist" hidden><span class="rotulo">Seus últimos preenchimentos <small>(salvos só neste navegador, nada é enviado)</small></span><span class="chips" id="c-hist-lista"></span><button type="button" class="hist-limpar" id="c-hist-limpar">Limpar histórico</button></div>
 <ul class="aplicacoes" id="c-lista"></ul>
 <button type="button" class="adicionar" id="c-add">Adicionar aplicação</button>
 </section>
@@ -406,7 +412,7 @@ const ORDEM = ['pcdi','pre','cdimais','ipca','igpm','dolar','selic','poup'];
 const PERIODOS = [{n: 0, rot: '0'}, {n: 0.5, rot: '6 meses'}, {n: 1, rot: '1 ano'}, {n: 2, rot: '2 anos'}, {n: 3, rot: '3 anos'}, {n: 5, rot: '5 anos'},
   {n: 10, rot: '10 anos'}, {n: 15, rot: '15 anos'}, {n: 20, rot: '20 anos'}];
 const FUTUROS = [{n: 0, rot: '0'}, {n: 0.5, rot: '6 meses'}, {n: 1, rot: '1 ano'}, {n: 2, rot: '2 anos'}, {n: 3, rot: '3 anos'}, {n: 5, rot: '5 anos'}, {n: 10, rot: '10 anos'}];
-const TXT = {remover: 'Remover', isento: 'Isento de IR', tipo: 'Tipo',
+const TXT = {memAplic1: ' aplicação · ', memAplicN: ' aplicações · ', remover: 'Remover', isento: 'Isento de IR', tipo: 'Tipo',
   base: 'Dados do Banco Central de ', ate: ' até ', ultimoIpca: 'Último IPCA publicado: ', ultimoIgpm: 'último IGP-M: ',
   parouEm: ': calculado até o fim de ', semIndice: ' (último índice publicado). O período escolhido vai além.',
   semPeriodo: 'Escolha um período de backtest, de simulação ou os dois.', semAniversario: ': o período não completa um mês desde o depósito; a poupança não rende.',
@@ -522,6 +528,28 @@ function calcular(c, i0, i1, d0, d1) {
 
 const aliquota = dc => dc <= 180 ? 0.225 : dc <= 360 ? 0.2 : dc <= 720 ? 0.175 : 0.15;
 
+// memória do navegador (localStorage): último preenchimento e os 5 mais recentes; nada sai do navegador
+function criarMemoria(chave, resumoFn, ids, aplicar) {
+  const ler = () => { try { return JSON.parse(localStorage.getItem(chave)) || {}; } catch (e) { return {}; } };
+  const gravar = o => { try { localStorage.setItem(chave, JSON.stringify(o)); } catch (e) {} };
+  const quando = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return dataTxt(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
+  const desenhar = () => {
+    const h = ler().h || [], box = document.getElementById(ids + '-hist'), lista = document.getElementById(ids + '-hist-lista'); lista.textContent = ''; box.hidden = !h.length;
+    h.forEach(x => { const b = el('button', {type: 'button', className: 'chip', textContent: quando(x.t) + ' · ' + x.r}); b.addEventListener('click', () => aplicar(x.e)); lista.append(b); });
+  };
+  document.getElementById(ids + '-hist-limpar').addEventListener('click', () => { try { localStorage.removeItem(chave); } catch (e) {} desenhar(); });
+  return {
+    ultimo: () => ler().u || null,
+    desenhar,
+    salvar(e) {
+      const o = ler(), j = JSON.stringify(e); let h = o.h || [];
+      if (h[0] && JSON.stringify(h[0].e) === j) return;
+      const novo = {t: Date.now(), e, r: resumoFn(e)};
+      if (h[0] && Date.now() - h[0].t < 600000) h[0] = novo; else h.unshift(novo);
+      h = h.filter((x, i) => i === 0 || JSON.stringify(x.e) !== j).slice(0, 5); o.u = e; o.h = h; gravar(o); desenhar();
+    }
+  };
+}
 let cenarios = [], prox = 1, valorAplicado = 10000;
 function corLivre() { const usadas = new Set(cenarios.map(c => c.cor)); for (let k = 1; k <= 8; k++) if (!usadas.has(k)) return k; return 0; }
 function adicionar(tipo, taxa) { if (cenarios.length >= 8) return; cenarios.push({id: prox++, tipo, taxa: taxa != null ? taxa : TIPOS[tipo].padrao, isento: false, cor: corLivre()}); }
@@ -604,6 +632,7 @@ function preencher(id, dA, dB, linhas, valor, avisos) {
 
 function atualizar() {
   atualizarJanelas();
+  if (window.agendaMemCalc) window.agendaMemCalc();
   const valor = valorAplicado;
   const d0 = intDe(document.getElementById('c-ini').value), d1 = intDe(document.getElementById('c-fim').value);
   const avisos = document.getElementById('c-avisos'), resumo = document.getElementById('c-resumo');
@@ -951,7 +980,27 @@ const vInp = document.getElementById('c-valor');
 vInp.value = fmtR(valorAplicado);
 vInp.addEventListener('input', () => { valorAplicado = parseInt(vInp.value.replace(/\D/g, '') || '0', 10) / 100; vInp.value = fmtR(valorAplicado); atualizar(); });
 document.getElementById('c-add').addEventListener('click', () => { adicionar('pcdi', 100); desenharLista(); atualizar(); });
+const estadoCalc = () => ({valor: valorAplicado, c: cenarios.map(x => ({tipo: x.tipo, taxa: x.taxa, isento: x.isento})), cen: CEN, ini: ini.value, fim: fim.value,
+  iniN: (PERIODOS.find(p => anosAtras(p.n) === intDe(ini.value)) || {}).n, fimN: (FUTUROS.find(p => anosFrente(p.n) === intDe(fim.value)) || {}).n});
+function aplicarCalc(e) {
+  if (!e || !Array.isArray(e.c) || !e.c.length) return false;
+  const novos = []; e.c.slice(0, 8).forEach(x => { if (x && TIPOS[x.tipo]) novos.push(x); }); if (!novos.length) return false;
+  cenarios = []; prox = 1; novos.forEach(x => { adicionar(x.tipo, isFinite(x.taxa) && x.taxa !== null ? +x.taxa : undefined); cenarios[cenarios.length - 1].isento = !!x.isento && x.tipo !== 'poup'; });
+  valorAplicado = +e.valor > 0 ? +e.valor : 10000; vInp.value = fmtR(valorAplicado);
+  if (e.cen && PROJ[e.cen]) CEN = e.cen;
+  const lim = (v, a, b) => Math.min(Math.max(v, a), b), okIso = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
+  const dI = e.iniN != null && PERIODOS.some(p => p.n === e.iniN) ? anosAtras(e.iniN) : okIso(e.ini) ? intDe(e.ini) : anosAtras(5);
+  const dF = e.fimN != null && FUTUROS.some(p => p.n === e.fimN) ? anosFrente(e.fimN) : okIso(e.fim) ? intDe(e.fim) : anosFrente(1);
+  ini.value = isoDe(lim(dI, DIAS[0], ultimo)); fim.value = isoDe(lim(dF, DIAS[0], T[LIM]));
+  desenharLista(); atualizar(); if (window.simAtualizar) window.simAtualizar(); return true;
+}
+const memCalc = criarMemoria('ap-calc-v1', e => e.c.length + (e.c.length === 1 ? TXT.memAplic1 : TXT.memAplicN) + fmtR(e.valor), 'c', aplicarCalc);
+window.memoriaApp = criarMemoria;
 adicionar('pcdi', 100); adicionar('pre', 12); adicionar('ipca', 6); adicionar('poup');
+const salvo = memCalc.ultimo(); if (salvo) aplicarCalc(salvo);
+const estadoIniCalc = JSON.stringify(estadoCalc()); let tmrMem = 0;
+window.agendaMemCalc = () => { clearTimeout(tmrMem); tmrMem = setTimeout(() => { const e = estadoCalc(); if (JSON.stringify(e) !== estadoIniCalc) memCalc.salvar(e); }, 1500); };
+memCalc.desenhar();
 desenharLista(); atualizar();
 // dólar no funil: bandas de Bollinger sobre a PTAX (média móvel simples de n dias úteis ± 2 desvios), últimos 12 meses
 const USD_TAM = [{n: 20, rot: '20 dias úteis'}, {n: 50, rot: '50 dias úteis'}, {n: 100, rot: '100 dias úteis'}];
@@ -1056,7 +1105,7 @@ USD_TAM.forEach(t => {
 });
 desenharDolar();
 if (window.iniciarSim) iniciarSim({calcular, idx, T, N, HOJE, LIM, S, P, PROJ, TIPOS, aliquota, diasCorridos, fmtN, fmtR, fmtP, dataTxt, el, somaMes, mesTxt,
-  getCen: () => CEN, setCen: k => { CEN = k; }, atualizar});
+  getCen: () => CEN, setCen: k => { CEN = k; }, atualizar, criarMemoria});
 // tabelas largas: a rolagem para coluna a coluna, depois da primeira coluna fixa
 const ajustaSnap = w => { const c = w.querySelector('th:first-child'); if (c) w.style.scrollPaddingLeft = c.offsetWidth + 'px'; };
 if (window.ResizeObserver) { const ro = new ResizeObserver(es => es.forEach(e => ajustaSnap(e.target.closest('.tabela-wrap')))); document.querySelectorAll('.tabela-wrap table').forEach(t => ro.observe(t)); }
