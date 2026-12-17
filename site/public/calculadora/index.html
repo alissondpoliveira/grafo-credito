@@ -752,6 +752,7 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <li>Testes de estresse históricos: aplicam à carteira de hoje, pelo valor de cada ativo hoje, o retorno que cada ativo teve em episódios do passado (pandemia de 2020, crise fiscal de 2015 e 2016, Joesley Day, alta de juros de 2021, estresse fiscal de 2024 e eleição de 2026), em valor bruto e sem rebalancear. A renda fixa é mantida até o vencimento, sem marcação a mercado, e ativos sem histórico no período rendem o CDI. Na tabela ativo por ativo, o pior mês é o pior retorno mensal do ativo nos últimos 10 anos e o pior 5% é o percentil 5 das trajetórias do Monte Carlo ao fim da simulação.</li>
 <li>Benchmark da carteira e Information Ratio: o benchmark usa os pesos da própria carteira no início do backtest, rebalanceados todo mês, e dá a cada grupo o seu índice: renda fixa e fundos rendem o CDI, a renda variável do Brasil rende o Ibovespa (o ETF BOVA11 ajustado por dividendos, para o índice ter os proventos como as ações) e a renda variável do mundo rende o S&amp;P 500 em reais. ETFs internacionais, ouro e criptomoedas entram em mundo, e ETFs de renda fixa em renda fixa. O Information Ratio é o retorno bruto ao ano da carteira acima do benchmark, dividido pelo tracking error, o desvio-padrão anualizado da diferença mensal entre os dois. Como a alocação já está no benchmark, o indicador mede a escolha dos ativos dentro de cada grupo. Sem seis meses de backtest, ou com tracking error quase zero, o valor não é calculado. No Monte Carlo, o benchmark acompanha cada trajetória: o CDI é o da própria trajetória, e o Ibovespa (BOVA11) e o S&amp;P 500 sorteiam os mesmos meses do histórico dos ativos da carteira, com o prêmio sobre o CDI de cada um. Os pesos são os da carteira de hoje, rebalanceados todo mês, e o benchmark parte do valor da carteira hoje. A chance de superar o benchmark compara o valor bruto final, e o Information Ratio da simulação é a mediana dos valores das trajetórias. Fundos de qualquer estratégia são comparados ao CDI, então um fundo que busca mais que o CDI aparece com diferença positiva mesmo assumindo mais risco.</li>
 <li>Risco: no backtest, a queda máxima (drawdown) é a maior queda do valor bruto da carteira entre um pico e o fundo seguinte, medida na grade mensal, e por isso pode subestimar quedas dentro do mês; o VaR e o CVaR mensais usam os retornos mensais brutos do período (a partir de dois anos): o VaR a 5% é o retorno do percentil 5 dos meses, e o CVaR é a média dos 5% piores meses. Na simulação, o VaR a 5% é a perda do valor líquido da carteira, em relação ao valor de hoje, que só é superada em 5% das trajetórias, e o CVaR é a perda média nesses 5% piores casos; os dois são calculados em um mês, em um ano (quando a simulação é mais longa) e ao fim da simulação. Se o percentil 5 fica acima do valor de hoje, a perda é zero, e a coluna do percentil 5 mostra o resultado desse ponto, que é positivo: em horizontes longos, com juros positivos, isso é comum em carteiras de renda fixa. O VaR mede o valor ao fim do horizonte, e a queda máxima mede a maior queda ao longo do caminho, a partir do último pico; por isso uma carteira pode ter queda máxima mediana e, ainda assim, VaR zero: ela cai a partir de um pico, mas termina acima do valor de hoje. O drawdown da simulação é a mediana e o percentil 95 da queda máxima bruta das trajetórias.</li>
+<li>Risco diário: o VaR e o CVaR de 1 dia usam os retornos diários da carteira de hoje, com os pesos de hoje, nos últimos dias úteis do período do backtest (até cerca de 5 anos de histórico diário): o VaR a 5% é o retorno do percentil 5 dos dias, ou seja, em 5% dos dias a carteira rendeu menos que ele, e o CVaR é a média desses piores dias. Índices e ações, FIIs e ETFs entram com a cotação diária (ajustada por proventos), e fundos, renda fixa e ativos sem cotação diária entram com o retorno do mês dividido igualmente pelos dias do mês, o que subestima o risco deles: uma carteira só de renda fixa tem VaR diário perto de zero. Na simulação, as trajetórias (mil, de até três anos de dias úteis) sorteiam blocos de 20 dias consecutivos desses retornos diários, com a média trocada pela do cenário base, e o VaR e o CVaR saem de todos os dias de todas as trajetórias; o pior dia por trajetória é a mediana, entre as trajetórias, do pior dia de cada uma.</li>
 <li>Desempenho no backtest: o Sortino é o retorno bruto ao ano acima do CDI dividido pela volatilidade só dos meses em que a carteira rendeu menos que o CDI (desvio de baixa, anualizado); o Calmar é o retorno bruto ao ano dividido pela queda máxima. A parcela dos meses acima do CDI, o melhor e o pior mês e o melhor e o pior período de 12 meses usam o valor bruto na grade mensal. O beta e a correlação são calculados contra o Ibovespa (BOVA11, com dividendos) nos retornos mensais do backtest. A contribuição ao risco de cada ativo é a covariância entre a sua parcela do retorno mensal da carteira (variação do valor do ativo sobre o valor da carteira no mês anterior) e o retorno da carteira, dividida pela variância da carteira; a soma das contribuições é 100%, e um ativo pode ter contribuição negativa se reduz a oscilação do conjunto. Todos pedem pelo menos um ano de backtest.</li>
 <li>Volatilidade e Sharpe: a volatilidade é a da carteira no backtest, a partir dos retornos mensais do valor bruto, anualizada. O Sharpe é o retorno bruto ao ano acima do CDI do mesmo período, dividido por essa volatilidade; na simulação usa a volatilidade do backtest no estresse e a volatilidade mediana das trajetórias no Monte Carlo. Sem seis meses de backtest, ou com volatilidade quase zero, o valor não é calculado.</li>
 <li>IR: valor líquido = aplicado + ganho × (1 − alíquota), pela alíquota do prazo desde o início (tabela regressiva) ou fixa, conforme o ativo. Não considera a isenção das vendas de ações até R$ 20 mil por mês, prejuízos compensáveis, IOF nem custos de corretagem.</li>
@@ -844,6 +845,7 @@ irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% so
   riscoBt: 'Risco no backtest', riscoBtSub: 'Valor bruto, grade mensal.', riscoSim: 'Risco na simulação', riscoSimSub: 'perda do valor líquido em relação a hoje, entre as trajetórias.',
   ddMax: 'Queda máxima (drawdown)', ddPico: 'Pico', ddFundo: 'Fundo', ddRecup: 'Tempo para recuperar', ddNaoRec: 'ainda não recuperada', semQueda: 'Sem queda',
   varMes: 'VaR mensal a 5% (histórico)', cvarMes: 'CVaR mensal (média dos 5% piores)',
+  dTit: 'Risco diário', dSub: 'VaR e CVaR de 1 dia, a 5%: em 5% dos dias a carteira rendeu menos que o VaR; o CVaR é a média desses dias. Em reais, sobre o valor bruto da carteira hoje.', dVarBt: 'VaR diário a 5% no backtest', dCvarBt: 'CVaR diário a 5% no backtest', dPior: 'Pior dia do backtest', dDias: 'Dias no histórico', dVarSim: 'VaR diário a 5% na simulação', dCvarSim: 'CVaR diário a 5% na simulação', dPiorSim: 'Pior dia por trajetória (mediana)', dFlat: 'Carteira sem cotação diária (retorno do mês dividido pelos dias)', dCarregando: 'Carregando…', dIndisp: 'Dados diários indisponíveis.', dLimite: 'O histórico diário vai até cerca de 5 anos.',
   horM: '1 mês', horA: '1 ano', horF: 'Fim da simulação', cabHor: 'Horizonte', cabVar: 'VaR 5%', cabCvar: 'CVaR 5%', cabP5: 'Percentil 5', varDest: 'VaR a 5% em ', varRs: 'VaR a 5% em R$', cvarRs: 'CVaR a 5% em R$', pctil5: 'percentil 5: ', ddMed: 'Queda máxima mediana', ddP95: 'Queda máxima, pior 5%',
   bmSimTit: 'Contra o benchmark, na simulação', bmSimSub: 'Mediana das trajetórias, com os pesos de hoje: CDI #1%, Ibovespa #2% e S&P 500 #3%, rebalanceado todo mês.',
   bmPBate: 'Chance de superar o benchmark', bmDifMed: 'Diferença mediana ao ano (bruto)', bmTEMed: 'Tracking error mediano ao ano',
@@ -1439,6 +1441,53 @@ function desenharGraficoSim(g) {
   box.append(svg, dica);
 }
 
+// ---------- risco diário: VaR e CVaR de 1 dia, em dados diários (índices e ações) com o resto distribuído dentro do mês ----------
+const DIA_BLOCO = 20, DIA_N = 1000, DIA_MAXH = 756;
+function riscoDia(g) {
+  const lin = g.ativos.filter(a => a.V && a.V.base && a.V.base[g.kH] > 0);
+  const ps = [carregar('/simulador/diario/cal.json'), carregar('/simulador/diario/idx.json')];
+  lin.forEach(a => { if (a.l.kind === 'bolsa' && a.l.bolsa) ps.push(carregar('/simulador/diario/acoes/' + a.l.bolsa + '.json').catch(() => null)); });
+  return Promise.all(ps).then(res => {
+    const cal = res[0].d, ix = res[1].x, N = cal.length - 1, W = Math.min(N, 252 * Math.max(1, nbt)), j0 = N - W;
+    const ymJ = j => Math.floor(cal[j + 1] / 100), nm = {};
+    for (let j = j0; j < N; j++) nm[ymJ(j)] = (nm[ymJ(j)] || 0) + 1;
+    const pesos = lin.map(a => a.V.base[g.kH]), tot = pesos.reduce((t, v) => t + v, 0);
+    const p = new Float64Array(W); let semDia = 0, bi = 0;
+    lin.forEach((a, ai) => {
+      const w = pesos[ai] / tot, V = a.V.base, mm = {};
+      for (let k = 1; k <= g.kH; k++) mm[ymDe(T[g.gi[k]])] = V[k] / V[k - 1] - 1;
+      let sr = a.l.kind === 'indice' ? ix[a.l.indice] : a.l.kind === 'bolsa' ? (res[2 + bi++] || {}).r : null;
+      if (a.l.kind === 'bolsa' && !a.l.bolsa) bi++;
+      let f = 0; if (sr) { while (f < sr.length && sr[f] === 0) f++; if (f > 120) sr = null; }
+      if (!sr) semDia += w;
+      for (let j = j0; j < N; j++) {
+        let r;
+        if (sr && j >= f) r = sr[j] / 10000;
+        else { const m = ymJ(j), x = mm[m]; r = x != null && nm[m] ? Math.pow(1 + x, 1 / nm[m]) - 1 : ix.CDI[j] / 1e8; }
+        p[j - j0] += w * r;
+      }
+    });
+    const med = v => v.reduce((t, x) => t + x, 0) / v.length;
+    const cauda = arr => { const o = Float64Array.from(arr).sort(), n = o.length, kk = Math.floor(0.05 * n); let sm = 0; for (let i = 0; i <= kk; i++) sm += o[i]; return {v: o[kk], c: sm / (kk + 1), min: o[0], n}; };
+    const bt = cauda(p); let jp = 0; for (let j = 1; j < W; j++) if (p[j] < p[jp]) jp = j;
+    bt.dia = cal[j0 + jp + 1];
+    let sim = null; const H = g.gi[g.K - 1] - g.gi[g.kH];
+    if (g.temProj && H > 0 && g.bruto[g.kH] > 0) {
+      const mh = med(p), ms = Math.pow(g.bruto[g.K - 1] / g.bruto[g.kH], 1 / H) - 1, He = Math.min(H, DIA_MAXH), rnd = mulberry32(20261217);
+      const pool = new Float32Array(DIA_N * He), piores = new Float64Array(DIA_N), nb = Math.max(1, W - DIA_BLOCO + 1);
+      for (let t = 0; t < DIA_N; t++) {
+        let pior = 1, d = 0;
+        while (d < He) { const st = Math.floor(rnd() * nb); for (let q = 0; q < DIA_BLOCO && d < He; q++, d++) { const r = p[Math.min(W - 1, st + q)] - mh + ms; pool[t * He + d] = r; if (r < pior) pior = r; } }
+        piores[t] = pior;
+      }
+      const o = pool.sort(), n = o.length, kk = Math.floor(0.05 * n); let sm = 0; for (let i = 0; i <= kk; i++) sm += o[i];
+      const ps2 = Float64Array.from(piores).sort();
+      sim = {v: o[kk], c: sm / (kk + 1), pior: ps2[ps2.length >> 1], n, ms};
+    }
+    return {bt, sim, tot, semDia, W, limite: 252 * Math.max(1, nbt) > N};
+  });
+}
+
 function recalcular() {
   if (window.agendaMemSim) window.agendaMemSim();
   const resumo = document.getElementById('s-resumo'), av = document.getElementById('s-avisos'), tb = document.getElementById('s-tab').tBodies[0];
@@ -1508,6 +1557,15 @@ function recalcular() {
     const t5 = tile(TXT.riscoSim, perc(dest.v), TXT.varDest + nomeH[dest.id] + ' · ' + TXT.riscoSimSub,
       [[TXT.varRs, fmtR(Math.max(0, dest.v))], [TXT.cvarRs, fmtR(Math.max(0, dest.c))], [TXT.ddMed, fmtP(-r.ddMed)], [TXT.ddP95, fmtP(-r.ddP95)]]);
     t5.append(el('div', {className: 'tile-classes'}, [tt])); cards5.append(t5); }
+  if (g.comBt) { const ph = tile(TXT.dTit, TXT.dCarregando, TXT.dSub, []); cards5.append(ph);
+    riscoDia(g).then(d => {
+      const pr = (x, tot) => x < 0 ? fmtP(x) + ' · ' + fmtR(-x * tot) : '0,00% · R$ 0,00 (' + TXT.pctil5 + fmtP(x) + ')';
+      const l = [[TXT.dCvarBt, pr(d.bt.c, d.tot)], [TXT.dPior, fmtP(d.bt.min) + ' · ' + dataTxt(d.bt.dia)], [TXT.dDias, fmtN(d.bt.n, 0)]];
+      if (d.sim) l.push([TXT.dVarSim, pr(d.sim.v, d.tot)], [TXT.dCvarSim, pr(d.sim.c, d.tot)], [TXT.dPiorSim, pr(d.sim.pior, d.tot)]);
+      if (d.semDia > 0.005) l.push([TXT.dFlat, fmtN(d.semDia * 100, 0) + '%']);
+      const novo = tile(TXT.dTit, pr(d.bt.v, d.tot), TXT.dVarBt + ' · ' + TXT.dSub + (d.limite ? ' ' + TXT.dLimite : ''), l);
+      if (ph.isConnected) ph.replaceWith(novo);
+    }).catch(() => { if (ph.isConnected) ph.replaceWith(tile(TXT.dTit, TXT.nd, TXT.dIndisp, [])); }); }
   const cards3 = el('div', {className: 'resumo-cards sim-mc'});
   if (g.mc && proj) cards3.append(tile(TXT.mcProb, fmtN(g.mc.pBate * 100, 0) + '%', TXT.pBater, [[TXT.pPerda, fmtN(g.mc.pPerde * 100, 0) + '%'], [TXT.pior5, fmtR(g.mc.p5)], [TXT.nTraj, fmtN(g.mc.n, 0)]]));
   cards.classList.add('sim-topo'); resumo.append(cards); if (cards4.children.length) resumo.append(cards4); if (cards5.children.length) resumo.append(cards5); if (cards2.children.length) resumo.append(cards2); if (cards3.children.length) resumo.append(cards3);

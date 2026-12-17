@@ -1868,5 +1868,19 @@
  "VaR ⟨0⟩%": "VaR ⟨0⟩%",
  "percentil ⟨0⟩:": "percentile ⟨0⟩:",
  "perda do valor líquido em relação a hoje, entre as trajetórias.": "loss in net value relative to today, across the paths.",
- "Percentil ⟨0⟩": "Percentile ⟨0⟩"
+ "Percentil ⟨0⟩": "Percentile ⟨0⟩",
+ "Risco diário: o VaR e o CVaR de ⟨0⟩ dia usam os retornos diários da carteira de hoje, com os pesos de hoje, nos últimos dias úteis do período do backtest (até cerca de ⟨1⟩ anos de histórico diário): o VaR a ⟨2⟩% é o retorno do percentil ⟨3⟩ dos dias, ou seja, em ⟨4⟩% dos dias a carteira rendeu menos que ele, e o CVaR é a média desses piores dias. Índices e ações, FIIs e ETFs entram com a cotação diária (ajustada por proventos), e fundos, renda fixa e ativos sem cotação diária entram com o retorno do mês dividido igualmente pelos dias do mês, o que subestima o risco deles: uma carteira só de renda fixa tem VaR diário perto de zero. Na simulação, as trajetórias (mil, de até três anos de dias úteis) sorteiam blocos de ⟨5⟩ dias consecutivos desses retornos diários, com a média trocada pela do cenário base, e o VaR e o CVaR saem de todos os dias de todas as trajetórias; o pior dia por trajetória é a mediana, entre as trajetórias, do pior dia de cada uma.": "Daily risk: the 1-day VaR and CVaR use the daily returns of today's portfolio, with today's weights, over the last trading days of the backtest period (up to about 5 years of daily history): the VaR at ⟨0⟩% is the return at the ⟨1⟩th percentile of the days, that is, on ⟨2⟩% of the days the portfolio returned less than it, and the CVaR is the average of those worst days. Indices and stocks, REITs and ETFs enter with their daily price (adjusted for distributions), and funds, fixed income and assets without a daily price enter with the month's return split equally across the days of the month, which understates their risk: a fixed-income-only portfolio has a daily VaR close to zero. In the simulation, the paths (a thousand, of up to three years of trading days) draw blocks of 20 consecutive days of those daily returns, with the mean replaced by the base scenario's, and the VaR and CVaR come from all days of all paths; the worst day per path is the median, across paths, of each path's worst day.",
+ "CVaR diário a ⟨0⟩% na simulação": "Daily CVaR at ⟨0⟩% in the simulation",
+ "CVaR diário a ⟨0⟩% no backtest": "Daily CVaR at ⟨0⟩% in the backtest",
+ "Carregando…": "Loading…",
+ "Carteira sem cotação diária (retorno do mês dividido pelos dias)": "Portfolio without a daily price (month's return split across the days)",
+ "Dados diários indisponíveis.": "Daily data unavailable.",
+ "Dias no histórico": "Days in the history",
+ "O histórico diário vai até cerca de ⟨0⟩ anos.": "The daily history goes back about ⟨0⟩ years.",
+ "Pior dia do backtest": "Worst day in the backtest",
+ "Pior dia por trajetória (mediana)": "Worst day per path (median)",
+ "Risco diário": "Daily risk",
+ "VaR diário a ⟨0⟩% na simulação": "Daily VaR at ⟨0⟩% in the simulation",
+ "VaR diário a ⟨0⟩% no backtest": "Daily VaR at ⟨0⟩% in the backtest",
+ "VaR e CVaR de ⟨0⟩ dia, a ⟨1⟩%: em ⟨2⟩% dos dias a carteira rendeu menos que o VaR; o CVaR é a média desses dias. Em reais, sobre o valor bruto da carteira hoje.": "VaR and CVaR for ⟨0⟩ day, at ⟨1⟩%: on ⟨2⟩% of the days the portfolio returned less than the VaR; the CVaR is the average of those days. In reais, on the portfolio's gross value today."
 }
