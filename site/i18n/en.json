@@ -1758,5 +1758,7 @@
  "resumo-cards sim-mc": "resumo-cards sim-mc",
  "⟦0⟧Método dos cenários⟦1⟧": "⟦0⟧Scenario method⟦1⟧",
  "Pior ⟨0⟩% das trajetórias (líquido, ou menos)": "Worst ⟨0⟩% of the paths (net, or less)",
- "Na simulação, a linha do CDI parte do valor da carteira hoje.": "In the simulation, the CDI line starts from the portfolio value today."
+ "Na simulação, a linha do CDI parte do valor da carteira hoje.": "In the simulation, the CDI line starts from the portfolio value today.",
+ "A linha do CDI passa pelo valor da carteira hoje, então os dois se encontram em \"Hoje\"; no backtest ela mostra o CDI que chegaria a esse mesmo valor.": "The CDI line passes through the portfolio value today, so the two meet at \"Today\"; in the backtest it shows the CDI that would arrive at that same value.",
+ "CDI ancorado no valor de hoje": "CDI anchored to today's value"
 }
