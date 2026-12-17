@@ -967,7 +967,7 @@ function recalcular() {
     }).catch(() => { if (ph.isConnected) ph.replaceWith(tile(TXT.dTit, TXT.nd, TXT.dIndisp, [])); }); }
   const cards3 = el('div', {className: 'resumo-cards sim-mc'});
   if (g.mc && proj) cards3.append(tile(TXT.mcProb, fmtN(g.mc.pBate * 100, 0) + '%', TXT.pBater, [[TXT.pPerda, fmtN(g.mc.pPerde * 100, 0) + '%'], [TXT.pior5, fmtR(g.mc.p5)], [TXT.nTraj, fmtN(g.mc.n, 0)]]));
-  cards.classList.add('sim-topo'); resumo.append(cards); if (cards4.children.length) resumo.append(cards4); if (cards5.children.length) resumo.append(cards5); if (figDia) resumo.append(figDia); if (cards2.children.length) resumo.append(cards2); if (cards3.children.length) resumo.append(cards3);
+  cards.classList.add('sim-topo'); resumo.append(cards); if (cards2.children.length) resumo.append(cards2); if (cards3.children.length) resumo.append(cards3); if (cards4.children.length) resumo.append(cards4); if (cards5.children.length) resumo.append(cards5); if (figDia) resumo.append(figDia);
   g.ativos.forEach(a => {
     const cor = el('span', {className: 'cor'}); cor.style.background = corDe(a.l);
     const Nb = a.N.base, v0 = a.V.base[0];
