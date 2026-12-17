@@ -3438,5 +3438,21 @@
  "39580673000101|4|Assinatura do Terceiro Termo Aditivo e d": {
   "fase": "operacional",
   "confianca": 0.88
+ },
+ "40432544000147|10|Claro dá mais um passo para fechar o cap": {
+  "fase": "operacional",
+  "confianca": 0.43
+ },
+ "64904295000103|14|Aquisição de Ações de Emissão da Própria": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "07401436000212|5|Moody's Ratings withdraws Eldorado Brasi": {
+  "fase": "transicao",
+  "confianca": 0.26
+ },
+ "36619747000170|2|Telefônica Brasil anuncia incorporação d": {
+  "fase": "operacional",
+  "confianca": 0.83
  }
 }

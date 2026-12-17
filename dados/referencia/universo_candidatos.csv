@@ -14,7 +14,6 @@ AEGPB7,AEGEA SANEAMENTO E PARTICIPAÇÕES S/A,AEGEA SANEAMENTO E PARTICIPACOES S
 AERI11,AERIS INDUSTRIA E COMERCIO DE EQUIPAMENTOS PARA GERACAO DE ENERGIA S.A,AERIS INDUSTRIA E COMERCIO DE EQUIPAMENTOS PARA GERACAO DE ENERGIA S.A.,energia,geracao,nome do emissor,"Máquinas, Equipamentos, Veículos e Peças"
 AERI12,AERIS INDUSTRIA E COMERCIO DE EQUIPAMENTOS PARA GERACAO DE ENERGIA S.A,AERIS INDUSTRIA E COMERCIO DE EQUIPAMENTOS PARA GERACAO DE ENERGIA S.A.,energia,geracao,nome do emissor,"Máquinas, Equipamentos, Veículos e Peças"
 AESLA8,RGE SUL DISTRIBUIDORA DE ENERGIA S/A,RGE SUL DISTRIBUIDORA DE ENERGIA S/A,energia,distribuicao,CVM (CNPJ),Energia Elétrica
-ALGAA2,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,corporativo,telecom,CVM (CNPJ),Telecomunicações
 ALGTA5,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,corporativo,telecom,CVM (CNPJ),Telecomunicações
 ALGTA6,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,corporativo,telecom,CVM (CNPJ),Telecomunicações
 ALPA1D,ALPARGATAS S.A.,ALPARGATAS S.A.,corporativo,varejo,CVM (CNPJ),Têxtil e Vestuário
@@ -52,6 +51,8 @@ AZZA13,AZZAS 2154 S.A.,AZZAS 2154 S.A.,corporativo,varejo,CVM (CNPJ),Têxtil e V
 BCBF16,BCBF PARTICIPAÇÕES S/A,HAPVIDA PARTICIPACOES E INVESTIMENTOS S.A.,corporativo,saude,CVM (CNPJ),Serviços Médicos
 BCPSA4,CLARO S/A,CLARO S/A,corporativo,telecom,CVM (CNPJ),Telecomunicações
 BCPSA6,CLARO S/A,CLARO S/A,corporativo,telecom,CVM (CNPJ),Telecomunicações
+BHIAA0,GRUPO CASAS BAHIA S.A.,GRUPO CASAS BAHIA S.A,corporativo,varejo,CVM (CNPJ),Comércio (Atacado e Varejo)
+BHIAC0,GRUPO CASAS BAHIA S.A.,GRUPO CASAS BAHIA S.A,corporativo,varejo,CVM (CNPJ),Comércio (Atacado e Varejo)
 BKBR19,BK BRASIL OPERAÇÃO E ASSESSORIA A RESTAURANTES S/A,ZAMP S.A.,corporativo,alimentos_bebidas,CVM (CNPJ),Alimentos
 BRIT11,BRISANET PARTICIPACOES S.A.,BRISANET SERVICOS DE TELECOMUNICACOES S.A.,corporativo,telecom,CVM (CNPJ),Telecomunicações
 BRIT12,BRISANET PARTICIPACOES S.A.,BRISANET SERVICOS DE TELECOMUNICACOES S.A.,corporativo,telecom,CVM (CNPJ),Telecomunicações
@@ -59,9 +60,6 @@ BRKMA6,BRASKEM S/A,BRASKEM S/A,corporativo,quimica,CVM (CNPJ),Petroquímicos e B
 BRKMA8,BRASKEM S/A,BRASKEM S/A,corporativo,quimica,CVM (CNPJ),Petroquímicos e Borracha
 BRKMB6,BRASKEM S/A,BRASKEM S/A,corporativo,quimica,CVM (CNPJ),Petroquímicos e Borracha
 BRKMB8,BRASKEM S/A,BRASKEM S/A,corporativo,quimica,CVM (CNPJ),Petroquímicos e Borracha
-BRKPA0,BRK AMBIENTAL PARTICIPACOES S/A,BRK AMBIENTAL PARTICIPACOES S/A,saneamento_gas,saneamento,CVM (CNPJ),"Emp. Adm. Part. - Saneamento, Serv. Água e Gás"
-BRKPA2,BRK AMBIENTAL PARTICIPACOES S/A,BRK AMBIENTAL PARTICIPACOES S/A,saneamento_gas,saneamento,CVM (CNPJ),"Emp. Adm. Part. - Saneamento, Serv. Água e Gás"
-BRKPA3,BRK AMBIENTAL PARTICIPACOES S/A,BRK AMBIENTAL PARTICIPACOES S/A,saneamento_gas,saneamento,CVM (CNPJ),"Emp. Adm. Part. - Saneamento, Serv. Água e Gás"
 BRKPA4,BRK AMBIENTAL PARTICIPACOES S/A,BRK AMBIENTAL PARTICIPACOES S/A,saneamento_gas,saneamento,CVM (CNPJ),"Emp. Adm. Part. - Saneamento, Serv. Água e Gás"
 BRKPA5,BRK AMBIENTAL PARTICIPACOES S/A,BRK AMBIENTAL PARTICIPACOES S/A,saneamento_gas,saneamento,CVM (CNPJ),"Emp. Adm. Part. - Saneamento, Serv. Água e Gás"
 BRMLA1,BR MALLS PARTICIPAÇÕES S/A,BR MALLS PARTICIPACOES S/A,corporativo,varejo,CVM (CNPJ),Emp. Adm. Part. - Comércio (Atacado e Varejo)
@@ -221,7 +219,6 @@ ELTN26,CENTRAIS ELETRICAS DO NORTE DO BRASIL S/A - ELETRONORTE,CENTRAIS ELETRICA
 ENERB5,ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENERGIA S.A.,ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENERGIA S.A.,energia,distribuicao,CVM (CNPJ),Energia Elétrica
 ENERC3,ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENERGIA S.A.,ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENERGIA S.A.,energia,distribuicao,CVM (CNPJ),Energia Elétrica
 ENEV48,ENEVA S.A.,ENEVA S.A.,energia,geracao,CVM (CNPJ),Energia Elétrica
-ENEVA3,ENEVA S.A.,ENEVA S.A.,energia,geracao,CVM (CNPJ),Energia Elétrica
 ENEVD0,ENEVA S.A.,ENEVA S.A.,energia,geracao,CVM (CNPJ),Energia Elétrica
 ENGIA7,ENERGISA S/A,ENERGISA SA,energia,energia_diversificada,CVM (CNPJ),Emp. Adm. Part. - Energia Elétrica
 ENGIB1,ENERGISA S/A,ENERGISA SA,energia,energia_diversificada,CVM (CNPJ),Emp. Adm. Part. - Energia Elétrica
@@ -284,7 +281,6 @@ HBSA14,HIDROVIAS DO BRASIL S.A.,HIDROVIAS DO BRASIL S.A.,transporte,logistica,CV
 HBSA24,HIDROVIAS DO BRASIL S.A.,HIDROVIAS DO BRASIL S.A.,transporte,logistica,CVM (CNPJ),Serviços Transporte e Logística
 HGLB13,HIGHLINE DO BRASIL II INFRAESTRUTURA DE TELECOMUNICACOES S.A,HIGHLINE DO BRASIL II INFRAESTRUTURA DE TELECOMUNICACOES S.A,corporativo,telecom,nome do emissor,
 HSPE15,HOSPITAL ESPERANÇA S/A,HOSPITAL ESPERANCA S/A,corporativo,saude,nome do emissor,
-HYPEA7,HYPERA S/A,HYPERA S/A,corporativo,saude,CVM (CNPJ),Farmacêutico e Higiene
 HYPEA8,HYPERA S/A,HYPERA S/A,corporativo,saude,CVM (CNPJ),Farmacêutico e Higiene
 HYPEA9,HYPERA S/A,HYPERA S/A,corporativo,saude,CVM (CNPJ),Farmacêutico e Higiene
 HYPEB1,HYPERA S/A,HYPERA S/A,corporativo,saude,CVM (CNPJ),Farmacêutico e Higiene
@@ -568,8 +564,6 @@ YDUQA1,YDUQS PARTICIPACOES S.A,YDUQS PARTICIPACOES S.A,corporativo,educacao,CVM 
 YDUQA2,YDUQS PARTICIPACOES S.A,YDUQS PARTICIPACOES S.A,corporativo,educacao,CVM (CNPJ),Emp. Adm. Part. - Educação
 YDUQA3,YDUQS PARTICIPACOES S.A,YDUQS PARTICIPACOES S.A,corporativo,educacao,CVM (CNPJ),Emp. Adm. Part. - Educação
 ZAMPA3,BK BRASIL OPERAÇÃO E ASSESSORIA A RESTAURANTES S/A,ZAMP S.A.,corporativo,alimentos_bebidas,CVM (CNPJ),Alimentos
-BHIAA0,GRUPO CASAS BAHIA S.A.,GRUPO CASAS BAHIA S.A,corporativo,varejo,CVM (CNPJ),Comércio (Atacado e Varejo)
-BHIAC0,GRUPO CASAS BAHIA S.A.,GRUPO CASAS BAHIA S.A,corporativo,varejo,CVM (CNPJ),Comércio (Atacado e Varejo)
 KLBNA2,KLABIN S/A,KLABIN S/A,corporativo,papel_celulose,CVM (CNPJ),Papel e Celulose
 RADL14,RAIA DROGASIL S/A,RAIA DROGASIL S/A,corporativo,varejo,CVM (CNPJ),Comércio (Atacado e Varejo)
 UNDAC3,UNIDAS S/A,LOCALIZA RENT A CAR S/A,transporte,locacao,CVM (CNPJ),Serviços Transporte e Logística
