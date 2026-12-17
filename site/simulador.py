@@ -37,6 +37,14 @@ CSS = """
 .resumo-cards.sim-bm{grid-template-columns:1fr;margin-bottom:16px}
 .resumo-cards.sim-risco{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));margin-bottom:16px}
 .resumo-cards.sim-risco .tile.largo{grid-column:1/-1}
+.sim-dia-fig{margin:0 0 16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sim-dia-tit{font-weight:600;font-size:.95rem}.sim-dia-sub{font-size:.78rem;color:var(--ink-3);margin:2px 0 12px}
+.sim-dia-par{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:900px){.sim-dia-par{grid-template-columns:1fr}}
+.sim-dia-painel{margin:0;min-width:0}.sim-dia-painel figcaption{font-size:.8rem;font-weight:500;margin-bottom:4px}.sim-dia-painel svg{width:100%;height:auto;display:block}.sim-dia-painel .legenda{margin:6px 0 0}
+.sim-dia-painel .grade{stroke:var(--line);stroke-width:1}.sim-dia-painel .rot{font-size:10px;fill:var(--ink-3)}.sim-dia-painel .rot.neg{fill:var(--queda);font-weight:600}
+.sim-dia-painel .barra{fill:var(--accent);opacity:.55}.sim-dia-painel .bsim{fill:none;stroke:var(--ouro);stroke-width:2}
+.sim-dia-painel .lvar{stroke:var(--queda);stroke-width:1.5}.sim-dia-painel .lcvar{stroke:var(--queda);stroke-width:1.5;stroke-dasharray:4 3}
+.sim-dia-painel .pt{stroke:var(--ink-3);stroke-width:1;opacity:.5}.sim-dia-painel .pt.exc{stroke:var(--queda);opacity:1}
 .sim-vazio{font-size:.9rem;color:var(--ink-2);margin:0}
 .resumo-cards.sim-topo{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-bottom:16px}
 .resumo-cards.sim-tres{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -181,6 +189,7 @@ irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% so
   riscoBt: 'Risco no backtest', riscoBtSub: 'Valor bruto, grade mensal.', riscoSim: 'Risco na simulação', riscoSimSub: 'perda do valor líquido em relação a hoje, entre as trajetórias.',
   ddMax: 'Queda máxima (drawdown)', ddPico: 'Pico', ddFundo: 'Fundo', ddRecup: 'Tempo para recuperar', ddNaoRec: 'ainda não recuperada', semQueda: 'Sem queda',
   varMes: 'VaR mensal a 5% (histórico), sobre o valor de hoje', cvarMes: 'CVaR mensal (média dos 5% piores), sobre o valor de hoje',
+  dGrafTit: 'VaR diário em gráficos', dGrafSub: 'Quantos dias tiveram cada retorno, com o VaR e o CVaR do backtest, e o retorno de cada dia do backtest contra a linha do VaR.', dGrafHist: 'Distribuição dos retornos diários', dGrafTempo: 'Retorno de cada dia e o VaR', dLegBt: 'Backtest (dias)', dLegSim: 'Simulação (dias sorteados)', dLegVar: 'VaR a 5%', dLegExc: ' dias abaixo do VaR',
   dTit: 'Risco diário', dSub: 'VaR e CVaR de 1 dia, a 5%: em 5% dos dias a carteira rendeu menos que o VaR; o CVaR é a média desses dias. Em reais, sobre o valor bruto da carteira hoje.', dVarBt: 'VaR diário a 5% no backtest', dCvarBt: 'CVaR diário a 5% no backtest', dPior: 'Pior dia do backtest', dDias: 'Dias no histórico', dVarSim: 'VaR diário a 5% na simulação', dCvarSim: 'CVaR diário a 5% na simulação', dPiorSim: 'Pior dia por trajetória (mediana)', dFlat: 'Carteira sem cotação diária (retorno do mês dividido pelos dias)', dCarregando: 'Carregando…', dIndisp: 'Dados diários indisponíveis.', dLimite: 'O histórico diário vai até cerca de 5 anos.',
   horM: '1 mês', horA: '1 ano', horF: 'Fim da simulação', cabHor: 'Horizonte', cabVar: 'VaR 5%', cabCvar: 'CVaR 5%', cabP5: 'Percentil 5', varDest: 'VaR a 5% em ', cvarDest: 'CVaR a 5% no mesmo horizonte', pctil5: 'percentil 5: ', ddMed: 'Queda máxima mediana', ddP95: 'Queda máxima, pior 5%',
   bmSimTit: 'Contra o benchmark, na simulação', bmSimSub: 'Mediana das trajetórias, com os pesos de hoje: CDI #1%, Ibovespa #2% e S&P 500 #3%, rebalanceado todo mês.',
@@ -818,9 +827,9 @@ function riscoDia(g) {
       }
       const o = pool.sort(), n = o.length, kk = Math.floor(0.05 * n); let sm = 0; for (let i = 0; i <= kk; i++) sm += o[i];
       const ps2 = Float64Array.from(piores).sort();
-      sim = {v: o[kk], c: sm / (kk + 1), pior: ps2[ps2.length >> 1], n, ms};
+      sim = {v: o[kk], c: sm / (kk + 1), pior: ps2[ps2.length >> 1], n, ms, pool};
     }
-    return {bt, sim, tot, semDia, W, limite: 252 * Math.max(1, nbt) > N};
+    return {bt, sim, tot, semDia, W, limite: 252 * Math.max(1, nbt) > N, p, dts: cal.slice(j0 + 1, N + 1)};
   });
 }
 
@@ -833,6 +842,48 @@ function colorirSinais() {
 }
 let tmrCor = 0; const obsCor = new MutationObserver(() => { clearTimeout(tmrCor); tmrCor = setTimeout(colorirSinais, 30); });
 ['s-resumo', 's-tab', 's-est'].forEach(i => { const n = document.getElementById(i); if (n) obsCor.observe(i === 's-resumo' ? n : n.tBodies[0], {childList: true, subtree: true, characterData: true}); });
+
+// gráficos do risco diário: distribuição dos retornos diários (com o VaR e o CVaR) e retorno de cada dia contra o VaR
+function graficoDia(d) {
+  const ns = 'http://www.w3.org/2000/svg', mk = (t, at) => { const e = document.createElementNS(ns, t); Object.keys(at || {}).forEach(k => e.setAttribute(k, at[k])); return e; };
+  const W = 560, H = 240, m = {l: 46, r: 12, t: 22, b: 26}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const p = d.p, n = p.length, ord = Float64Array.from(p).sort(), q = f => ord[Math.min(n - 1, Math.max(0, Math.round(f * (n - 1))))];
+  let lo = Math.min(q(0.0025), d.bt.c * 1.1), hi = q(0.9975); if (hi - lo < 1e-5) { lo -= 0.001; hi += 0.001; }
+  const nice = (a, b) => { const bruto = (b - a) / 5, e = Math.pow(10, Math.floor(Math.log10(bruto))), r = bruto / e; return (r < 1.5 ? 1 : r < 3.5 ? 2 : r < 7.5 ? 5 : 10) * e; };
+  const pf = v => fmtN(v * 100, Math.abs(v) < 0.01 ? 2 : 1) + '%';
+  const eixoX = (svg, X, a, b, passo) => { for (let v = Math.ceil(a / passo) * passo; v <= b; v += passo) { const t = mk('text', {x: X(v), y: H - 8, 'text-anchor': 'middle', class: 'rot'}); t.textContent = pf(v); svg.append(t); } };
+  const rotulo = (svg, x, txt, cls, ancora) => { const t = mk('text', {x, y: m.t - 8, 'text-anchor': ancora || 'middle', class: 'rot ' + cls}); t.textContent = txt; svg.append(t); };
+  const caixa = (tit, svg, leg) => { const f = el('figure', {className: 'sim-dia-painel'}); f.append(el('figcaption', {textContent: tit}), svg, leg); return f; };
+  const legenda = itens => { const l = el('div', {className: 'legenda'}); itens.forEach(([cor, tx]) => { const sp = el('span'), dot = el('span', {className: 'cor'}); dot.style.background = cor; sp.append(dot, tx); l.append(sp); }); return l; };
+  // 1) distribuição
+  const NB = 41, bw = (hi - lo) / NB, bin = v => Math.min(NB - 1, Math.max(0, Math.floor((v - lo) / bw)));
+  const hb = new Float64Array(NB), hs = d.sim ? new Float64Array(NB) : null;
+  for (let i = 0; i < n; i++) hb[bin(p[i])]++;
+  if (hs) { const pl = d.sim.pool; for (let i = 0; i < pl.length; i++) hs[bin(pl[i])]++; }
+  for (let i = 0; i < NB; i++) { hb[i] /= n; if (hs) hs[i] /= d.sim.pool.length; }
+  const ymax = Math.max(...hb, ...(hs || [0])) * 1.08 || 1, X1 = v => m.l + (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * iw, Y1 = f => m.t + (1 - f / ymax) * ih;
+  const s1 = mk('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img'}); s1.append(mk('title')); s1.firstChild.textContent = TXT.dGrafHist;
+  s1.append(mk('line', {class: 'grade', x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b}));
+  for (let i = 0; i < NB; i++) s1.append(mk('rect', {class: 'barra', x: m.l + i * iw / NB + 0.5, y: Y1(hb[i]), width: Math.max(1, iw / NB - 1), height: H - m.b - Y1(hb[i])}));
+  if (hs) { let dd = ''; for (let i = 0; i < NB; i++) dd += (i ? 'L' : 'M') + (m.l + (i + 0.5) * iw / NB).toFixed(1) + ' ' + Y1(hs[i]).toFixed(1); s1.append(mk('path', {class: 'bsim', d: dd})); }
+  s1.append(mk('line', {class: 'lvar', x1: X1(d.bt.v), x2: X1(d.bt.v), y1: m.t, y2: H - m.b}), mk('line', {class: 'lcvar', x1: X1(d.bt.c), x2: X1(d.bt.c), y1: m.t, y2: H - m.b}));
+  const cv = X1(d.bt.c), vr = X1(d.bt.v); rotulo(s1, Math.min(cv, vr) - 2, cv < vr ? 'CVaR' : 'VaR', 'neg', 'end'); rotulo(s1, Math.max(cv, vr) + 2, cv < vr ? 'VaR' : 'CVaR', 'neg', 'start');
+  eixoX(s1, X1, lo, hi, nice(lo, hi));
+  const leg1 = [['var(--accent)', TXT.dLegBt], ['var(--ouro)', TXT.dLegSim]].filter((x, i) => i === 0 || hs);
+  // 2) cada dia contra o VaR
+  const a2 = Math.min(ord[0], d.bt.v) * 1.05, b2 = Math.max(ord[n - 1], 0.001) * 1.05, Y2 = v => m.t + (1 - (v - a2) / (b2 - a2)) * ih, X2 = i => m.l + i / Math.max(1, n - 1) * iw;
+  const s2 = mk('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img'}); s2.append(mk('title')); s2.firstChild.textContent = TXT.dGrafTempo;
+  for (let v = Math.ceil(a2 / nice(a2, b2)) * nice(a2, b2); v <= b2; v += nice(a2, b2)) { s2.append(mk('line', {class: 'grade', x1: m.l, x2: W - m.r, y1: Y2(v), y2: Y2(v)})); const t = mk('text', {x: m.l - 4, y: Y2(v) + 3, 'text-anchor': 'end', class: 'rot'}); t.textContent = pf(v); s2.append(t); }
+  let exc = 0; const y0 = Y2(0);
+  for (let i = 0; i < n; i++) { const e = p[i] < d.bt.v; if (e) exc++; s2.append(mk('line', {class: 'pt' + (e ? ' exc' : ''), x1: X2(i), x2: X2(i), y1: y0, y2: Y2(p[i])})); }
+  s2.append(mk('line', {class: 'lvar', x1: m.l, x2: W - m.r, y1: Y2(d.bt.v), y2: Y2(d.bt.v)}));
+  let anoAnt = null; d.dts.forEach((dt, i) => { const a = Math.floor(dt / 10000); if (a !== anoAnt && i > 0) { const t = mk('text', {x: X2(i), y: H - 8, 'text-anchor': 'middle', class: 'rot'}); t.textContent = a; s2.append(t); } anoAnt = a; });
+  const leg2 = [['var(--queda)', TXT.dLegVar + ' · ' + exc + TXT.dLegExc]];
+  const fig = el('div', {className: 'sim-dia-fig'});
+  fig.append(el('div', {className: 'sim-dia-tit', textContent: TXT.dGrafTit}), el('div', {className: 'sim-dia-sub', textContent: TXT.dGrafSub}));
+  const par = el('div', {className: 'sim-dia-par'}); par.append(caixa(TXT.dGrafHist, s1, legenda(leg1)), caixa(TXT.dGrafTempo, s2, legenda(leg2)));
+  fig.append(par); return fig;
+}
 
 function recalcular() {
   if (window.agendaMemSim) window.agendaMemSim();
@@ -903,7 +954,8 @@ function recalcular() {
     const t5 = tile(TXT.riscoSim, fmtR(Math.max(0, dest.v)), TXT.varDest + nomeH[dest.id] + ' · ' + TXT.riscoSimSub,
       [[TXT.cvarDest, perc(dest.c)], [TXT.ddMed, fmtP(-r.ddMed)], [TXT.ddP95, fmtP(-r.ddP95)]]);
     t5.append(el('div', {className: 'tile-classes'}, [tt])); t5.classList.add('largo'); cards5.append(t5); }
-  if (g.comBt) { const ph = tile(TXT.dTit, TXT.dCarregando, TXT.dSub, []); if (cards5.firstElementChild) cards5.firstElementChild.after(ph); else cards5.append(ph);
+  let figDia = null;
+  if (g.comBt) { figDia = el('div', {className: 'sim-dia-slot'}); const ph = tile(TXT.dTit, TXT.dCarregando, TXT.dSub, []); if (cards5.firstElementChild) cards5.firstElementChild.after(ph); else cards5.append(ph);
     riscoDia(g).then(d => {
       const pr = (x, tot) => x < 0 ? fmtR(-x * tot) + ' · ' + fmtP(x) : 'R$ 0,00 · 0,00% (' + TXT.pctil5 + fmtP(x) + ')';
       const l = [[TXT.dCvarBt, pr(d.bt.c, d.tot)], [TXT.dPior + ' (' + dataTxt(d.bt.dia) + ')', fmtR(-d.bt.min * d.tot) + ' · ' + fmtP(d.bt.min)], [TXT.dDias, fmtN(d.bt.n, 0)]];
@@ -911,10 +963,11 @@ function recalcular() {
       if (d.semDia > 0.005) l.push([TXT.dFlat, fmtN(d.semDia * 100, 0) + '%']);
       const novo = tile(TXT.dTit, d.bt.v < 0 ? fmtR(-d.bt.v * d.tot) : 'R$ 0,00', TXT.dVarBt + ' · ' + TXT.dSub + (d.limite ? ' ' + TXT.dLimite : ''), l);
       if (ph.isConnected) ph.replaceWith(novo);
+      if (figDia.isConnected) figDia.replaceWith(graficoDia(d));
     }).catch(() => { if (ph.isConnected) ph.replaceWith(tile(TXT.dTit, TXT.nd, TXT.dIndisp, [])); }); }
   const cards3 = el('div', {className: 'resumo-cards sim-mc'});
   if (g.mc && proj) cards3.append(tile(TXT.mcProb, fmtN(g.mc.pBate * 100, 0) + '%', TXT.pBater, [[TXT.pPerda, fmtN(g.mc.pPerde * 100, 0) + '%'], [TXT.pior5, fmtR(g.mc.p5)], [TXT.nTraj, fmtN(g.mc.n, 0)]]));
-  cards.classList.add('sim-topo'); resumo.append(cards); if (cards4.children.length) resumo.append(cards4); if (cards5.children.length) resumo.append(cards5); if (cards2.children.length) resumo.append(cards2); if (cards3.children.length) resumo.append(cards3);
+  cards.classList.add('sim-topo'); resumo.append(cards); if (cards4.children.length) resumo.append(cards4); if (cards5.children.length) resumo.append(cards5); if (figDia) resumo.append(figDia); if (cards2.children.length) resumo.append(cards2); if (cards3.children.length) resumo.append(cards3);
   g.ativos.forEach(a => {
     const cor = el('span', {className: 'cor'}); cor.style.background = corDe(a.l);
     const Nb = a.N.base, v0 = a.V.base[0];
