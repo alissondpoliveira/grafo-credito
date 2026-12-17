@@ -209,6 +209,49 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 .grafico .linha.total{stroke:var(--ink);stroke-width:2.6}
 .grafico .faixa-sim{fill:color-mix(in srgb,var(--accent) 14%,transparent);stroke:none}
 .sim-vazio{font-size:.9rem;color:var(--ink-2);margin:0}
+.resumo-cards.sim-topo{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-bottom:16px}
+.resumo-cards.sim-tres{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sim-tres .tile{padding:14px}.sim-tres .tile-nome{font-size:.8rem}.sim-tres .tile-valor{font-size:1.25rem}.sim-tres .tile-linhas{font-size:.78rem;gap:5px}.sim-tres .tile-linhas div{gap:6px}
+@media(max-width:900px){.resumo-cards.sim-topo,.resumo-cards.sim-tres{grid-template-columns:1fr}}
+.tile.sim-total-tile{padding:16px}.tile-classes{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);overflow-x:auto}
+.tile-classes table{width:100%;border-collapse:collapse;font-size:.74rem;font-variant-numeric:tabular-nums}
+.tile-classes th{font-size:.64rem;font-weight:500;color:var(--ink-3);text-align:right;padding:0 4px 6px;vertical-align:bottom}
+.tile-classes td{text-align:right;padding:5px 4px;border-top:1px solid var(--line);white-space:nowrap}
+.tile-classes th:first-child,.tile-classes td:first-child{text-align:left;padding-left:0;color:var(--ink-3)}
+.tile-classes td:last-child,.tile-classes th:last-child{font-weight:600}
+.sim-acoes{display:flex;justify-content:flex-end;margin:0 0 12px}
+.sim-pdf{font:inherit;font-size:.85rem;font-weight:500;min-height:38px;padding:0 16px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:10px;cursor:pointer}
+.sim-pdf:hover{border-color:var(--accent);color:var(--accent)}
+#s-pdf{display:none}
+@media print{
+body.imprimindo-sim>*:not(#s-pdf){display:none!important}
+body.imprimindo-sim #s-pdf{display:block;position:static;width:auto;margin:0;padding:0}
+}
+#s-pdf{--bg:#fff;--surface:#fff;--surface-2:#f4f4f5;--ink:#111;--ink-2:#333;--ink-3:#666;--line:#ddd;--line-2:#bbb;--accent:#0b6b5c;--sombra:none;background:#fff;color:#111;font-family:Inter,system-ui,sans-serif;font-size:11px;line-height:1.4}
+#s-pdf h1{font-size:20px;margin:0 0 2px}
+#s-pdf h2{font-size:13px;margin:16px 0 6px;break-after:avoid}
+#s-pdf .pdf-sub{color:#666;margin:0 0 10px}
+#s-pdf .resumo-cards{grid-template-columns:repeat(3,1fr);gap:8px}
+#s-pdf .tile{padding:10px;box-shadow:none;break-inside:avoid}
+#s-pdf .resumo-cards.sim-topo{grid-template-columns:1.7fr 1fr;margin-bottom:8px}
+#s-pdf .resumo-cards.sim-tres{grid-template-columns:repeat(3,1fr)}
+#s-pdf .tile-valor{font-size:15px}
+#s-pdf table{width:100%;border-collapse:collapse;font-size:9px}
+#s-pdf th{white-space:normal;vertical-align:bottom}
+#s-pdf .tabela-wrap{overflow:visible}
+#s-pdf th,#s-pdf td{border-bottom:1px solid #ddd;padding:3px 5px;text-align:right}
+#s-pdf th:first-child,#s-pdf td:first-child{text-align:left}
+#s-pdf .grafico{margin:4px 0}
+#s-pdf .grafico svg{width:100%;height:auto}
+#s-pdf .legenda{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10px;margin:0 0 4px}
+#s-pdf .legenda .cor,#s-pdf .tabela-wrap .cor{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+#s-pdf .dica{display:none}
+#s-pdf p.sim-sel,#s-pdf p.aviso{font-size:10px;color:#444;margin:3px 0}
+#s-pdf details{border:1px solid #ddd;border-radius:6px;padding:6px 10px;margin-top:10px}
+#s-pdf details summary a,#s-pdf details summary button{display:none}
+#s-pdf ul{margin:4px 0 0;padding-left:16px}
+#s-pdf .pdf-rodape{margin-top:14px;padding-top:6px;border-top:1px solid #ddd;color:#666;font-size:10px}
+@page{margin:14mm}
 
 .pt-legendas{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
 .pt-leg{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.78rem;color:var(--ink-2)}
@@ -638,6 +681,7 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 </section>
 </div>
 <div class="calc-resultados">
+<div class="sim-acoes" id="s-acoes" hidden><button type="button" class="sim-pdf" id="s-pdf-btn">Generate PDF</button></div>
 <section class="resumo" id="s-resumo" aria-live="polite"></section>
 <section class="painel" id="s-sec-graf">
 <h2>Evolution of the portfolio net value</h2>
@@ -744,15 +788,15 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 function iniciarSim(A) {
 const {calcular, idx, T, N, HOJE, LIM, S, P, aliquota, diasCorridos, fmtN, fmtR, fmtP, dataTxt, el, somaMes, mesTxt} = A;
 const TXT = {
-  aplicado: 'Amount invested', ativo: 'Asset', tipoAtivo: 'Asset type', remover: 'Remove',
-  kRF: 'Fixed income (create)', kFundo: 'Fund', kBolsa: 'Stock, REIT (FII) or ETF', kIndice: 'Index',
+  aplicado: 'Amount invested', nomeProduto: 'Product name (optional)', ativo: 'Asset', tipoAtivo: 'Asset type', remover: 'Remove',
+  kRF: 'Fixed income', kFundo: 'Fund', kBolsa: 'Stock, REIT (FII) or ETF', kIndice: 'Index',
   buscaFundo: 'Fund name or CNPJ', buscaBolsa: 'Ticker or name (PETR4, BOVA11...)', semResultado: 'Nothing found.', carregando: 'Loading...',
 irReg: 'Income tax: regressive table', ir15: 'Income tax: 15% on the gain', ir20: 'Income tax: 20% on the gain', irIsento: 'Tax-exempt',
   isento: 'Tax-exempt', escolha: 'Choose the asset', indice: 'Index',
   total: 'Total invested: ', soma: ' in ', ativosN: ' assets',
   backtest: 'Backtest', simulacao: 'Simulation', hoje: 'Today', curva: 'Market curve', focus: 'Focus',
   titAplicado: 'Total invested', titHoje: 'Net value today', titProj: 'Projected net value', faixa: 'Pessimistic to optimistic: ',
-  aoAno: ' per year', rentPeriodo: 'Return in the period', rentAno: 'Return per year', rentMes: 'Return per month', volat: 'Volatility per year', sharpe: 'Sharpe (over the CDI)', nd: '–',
+  aoAno: ' per year', pctCdi: '% of the CDI (gross, per year)', pctCdiB: '% of the CDI (gross)', classe: 'Class', aplic: 'Invested', peso: 'Weight', btAno: 'Backtest per year', simAno: 'Simulation per year (base)', clRF: 'Fixed income', clFundo: 'Funds', clRV: 'Variable income', clTotal: 'Portfolio', liqHoje: 'Net today', pdfTit: 'Portfolio simulator', pdfGerado: 'Generated on ', pdfCarteira: 'Portfolio', pdfResumo: 'Results', pdfGraf: 'Net value over time', pdfAtivos: 'Asset by asset', pdfPremissas: 'Assumptions and notices', pdfMetodo: 'Methodology', pdfPeriodo: 'Backtest: ', pdfSim: 'Simulation: ', pdfAnos: ' years', pdfRodape: 'alissonprata.io/calculadora · Educational content, not investment advice.', rentPeriodo: 'Return in the period', rentAno: 'Return per year', rentMes: 'Return per month', volat: 'Volatility per year', sharpe: 'Sharpe (over the CDI)', nd: '–',
   pJuros: 'Interest-rate and inflation scenarios: the CDI and Selic sit #1 p.p. per year below or above the curve, and the IPCA #2 p.p. (one standard deviation of the annual change over the last 10 years), with the shock growing over the first 12 months.',
   pFundoRF: ': earns #1% of the CDI (average of the last 12 months); worst 12-month window #2% of the CDI and best #3%', pCurto: ' (short history: 60% and 140% of the base).',
   pFundo: ': return of #1% per year; worst 12-month window #2% and best #3%', pCurtoVol: ' (short history: base minus and plus 1 standard deviation).',
@@ -856,6 +900,8 @@ const liquido = (v, v0, ir, dc) => v > v0 ? v0 + (v - v0) * (1 - irAliq(ir, dc))
 
 // ---------- simulação: três cenários por ativo (pessimista, base, otimista), somados pelo peso de cada um ----------
 const ESC = ['pess', 'base', 'otim'], SINAL = {pess: -1, base: 0, otim: 1};
+const IDX_RF = ['IRFM', 'IMAB5', 'IMAB5M', 'IMAB', 'IMAS', 'IDADI', 'IDAIPCA'];
+const classeDe = l => l.kind === 'rf' || (l.kind === 'indice' && IDX_RF.includes(l.indice)) ? 'rf' : l.kind === 'fundo' || (l.kind === 'indice' && l.indice === 'IHFA') ? 'fundo' : 'rv';
 function simular() {
   const prontos = linhas.filter(l => l.valor > 0 && (l.kind === 'rf' || l.s));
   const avisos = [], premissas = [];
@@ -934,14 +980,15 @@ function simular() {
   // volatilidade da carteira no backtest: retornos do valor bruto, passo a passo, escalonados para o mês e anualizados
   let volBt = null;
   if (comBt && kH >= 6) { const z = []; for (let k = 1; k <= kH; k++) z.push((esc.base.B[k] / esc.base.B[k - 1] - 1) * Math.sqrt(21 / (gi[k] - gi[k - 1]))); volBt = desvio(z) * Math.sqrt(12); if (volBt < 0.005) volBt = null; }
+  const cdiEsc = {}; if (iEnd > iHoje) ESC.forEach(e => { let c = 1; for (let k = kH + 1; k < K; k++) c *= cdiPasso[e][k]; cdiEsc[e] = anualU(1, c, iEnd - iHoje); });
   const cdiBt = comBt ? anualU(1, cdiTodo[iHoje - i0], iHoje - i0) : null, cdiProj = iEnd > iHoje ? anualU(1, cdiH[iEnd - iHoje], iEnd - iHoje) : null;
   if (temProj) premissas.unshift(TXT.pJuros.replace('#1', fmtN(CHOQUE.cdi * 100, 1)).replace('#2', fmtN(CHOQUE.ipca * 100, 1)));
-  return {gi, kH, K, dc, ativos, esc, central: esc.base.N, bruto: esc.base.B, total, faixa: {lo: esc.pess.N, hi: esc.otim.N}, ref, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj};
+  return {gi, kH, K, dc, ativos, esc, central: esc.base.N, bruto: esc.base.B, total, faixa: {lo: esc.pess.N, hi: esc.otim.N}, ref, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
 }
 
 // ---------- tela ----------
 const nomeLinha = l => {
-  if (l.kind === 'rf') { const t = A.TIPOS[l.tipo]; return l.tipo === 'pcdi' ? fmtN(l.taxa, l.taxa % 1 ? 2 : 0) + t.rot : l.tipo === 'selic' || l.tipo === 'poup' ? t.rot : t.rot + ' ' + fmtN(l.taxa, 2) + '%'; }
+  if (l.kind === 'rf') { const t = A.TIPOS[l.tipo]; if (l.nome && l.nome.trim()) return l.nome.trim(); return l.tipo === 'pcdi' ? fmtN(l.taxa, l.taxa % 1 ? 2 : 0) + t.rot : l.tipo === 'selic' || l.tipo === 'poup' ? t.rot : t.rot + ' ' + fmtN(l.taxa, 2) + '%'; }
   if (l.kind === 'fundo') return l.fundo ? l.fundo.nome : TXT.kFundo;
   if (l.kind === 'bolsa') return l.bolsa && l.s ? l.bolsa + ' · ' + l.s.n : l.bolsa || TXT.kBolsa;
   return l.s ? l.s.n : TXT.kIndice;
@@ -1006,6 +1053,8 @@ function desenharLista() {
     valor.addEventListener('input', () => { l.valor = lerValor(valor.value); recalcular(); });
     valor.addEventListener('blur', () => { valor.value = fmtR(l.valor); });
     if (l.kind === 'rf') {
+      const nm = el('input', {type: 'text', className: 'ap-nome', value: l.nome || '', placeholder: TXT.nomeProduto, ariaLabel: TXT.nomeProduto, maxLength: 60}); nm.style.flex = '1 1 100%';
+      nm.addEventListener('input', () => { l.nome = nm.value; recalcular(); }); linha.append(nm);
       const tp = el('select', {ariaLabel: TXT.ativo}); TIPOS_RF.forEach(k => tp.append(el('option', {value: k, textContent: A.TIPOS[k].rot, selected: k === l.tipo})));
       tp.addEventListener('change', () => { l.tipo = tp.value; l.taxa = A.TIPOS[l.tipo].padrao; desenharLista(); recalcular(); });
       linha.append(tp);
@@ -1093,28 +1142,46 @@ function recalcular() {
   const sg = document.getElementById('s-sec-graf'), st = document.getElementById('s-sec-tab');
   const g = simular();
   if (!g || g.vazio) {
-    sg.hidden = st.hidden = true; resumo.append(el('p', {className: 'sim-vazio', textContent: g && g.semPeriodo ? TXT.semPeriodo : TXT.semAtivos}));
+    sg.hidden = st.hidden = true; document.getElementById('s-acoes').hidden = true; resumo.append(el('p', {className: 'sim-vazio', textContent: g && g.semPeriodo ? TXT.semPeriodo : TXT.semAtivos}));
     (g && g.avisos || []).forEach(a => av.append(el('p', {className: 'aviso', textContent: a}))); return;
   }
-  sg.hidden = st.hidden = false;
+  sg.hidden = st.hidden = false; document.getElementById('s-acoes').hidden = false;
   const kH = g.kH, K = g.K, anual = (a, b, du) => du > 0 && a > 0 ? Math.pow(b / a, 252 / du) - 1 : 0, anualU = anual;
   const duBt = g.gi[kH] - g.gi[0], duSim = g.gi[K - 1] - g.gi[kH];
   const cards = el('div', {className: 'resumo-cards'});
   const tile = (tit, v, sub, linhasT) => el('article', {className: 'tile'}, [el('div', {className: 'tile-nome', textContent: tit}), el('div', {className: 'tile-valor', textContent: v})].concat(
     sub ? [el('div', {className: 'tile-ir', textContent: sub})] : [], [el('div', {className: 'tile-linhas'}, linhasT.map(([r, x]) => el('div', {}, [el('span', {className: 'tl-rot', textContent: r}), el('span', {className: 'tl-v', textContent: x})])))]));
   const mes = a => Math.pow(1 + a, 1 / 12) - 1, sh = (a, c, vol) => vol ? fmtN((a - c) / vol, 2) : TXT.nd, pc = v => fmtP(v);
-  cards.append(tile(TXT.titAplicado, fmtR(g.total), '', []));
+  const pcdi = (a, c) => c != null && c > 0.005 ? fmtN(a / c * 100, 0) + '%' : TXT.nd;
+  const proj = g.temProj && K - 1 > kH;
+  const CL = [['rf', TXT.clRF], ['fundo', TXT.clFundo], ['rv', TXT.clRV]].map(([c, nome]) => {
+    const as = g.ativos.filter(a => classeDe(a.l) === c); if (!as.length) return null;
+    const som = (e, campo, k) => as.reduce((t, a) => t + a[campo][e][k], 0);
+    return {nome, v0: som('base', 'V', 0), nH: g.comBt ? som('base', 'N', kH) : null, bH: g.comBt ? som('base', 'V', kH) : null, nF: proj ? som('base', 'N', K - 1) : null, nH2: som('base', 'N', kH), bH2: som('base', 'V', kH), bF: proj ? som('base', 'V', K - 1) : null};
+  }).filter(Boolean);
+  const totalCl = {nome: TXT.clTotal, v0: g.total, nH: g.comBt ? g.esc.base.N[kH] : null, bH: g.comBt ? g.esc.base.B[kH] : null, nF: proj ? g.esc.base.N[K - 1] : null, nH2: g.esc.base.N[kH], bH2: g.esc.base.B[kH], bF: proj ? g.esc.base.B[K - 1] : null};
+  const tbl = el('table'), cab = el('tr'), cols = CL.length > 1 ? CL.concat([totalCl]) : CL, corpo = el('tbody');
+  cab.append(el('th', {textContent: TXT.classe})); cols.forEach(c => cab.append(el('th', {textContent: c.nome})));
+  tbl.append(el('thead', {}, [cab]));
+  const linhaT = (rot, f, total) => { const tr = el('tr', {className: total ? 'cl-total' : ''}, [el('td', {textContent: rot})]); cols.forEach(c => tr.append(el('td', {textContent: f(c)}))); corpo.append(tr); };
+  linhaT(TXT.aplic, c => fmtR(c.v0)); linhaT(TXT.peso, c => fmtN(c.v0 / g.total * 100, 1) + '%');
+  if (g.comBt) { linhaT(TXT.btAno, c => pc(anual(c.v0, c.nH, duBt))); linhaT(TXT.pctCdiB, c => pcdi(anual(c.v0, c.bH, duBt), g.cdiBt)); }
+  if (proj) { linhaT(TXT.simAno, c => pc(anual(c.nH2, c.nF, duSim))); linhaT(TXT.pctCdiB, c => pcdi(anual(c.bH2, c.bF, duSim), g.cdiEsc.base)); }
+  tbl.append(corpo);
+  const tileTotal = tile(TXT.titAplicado, fmtR(g.total), '', []);  tileTotal.append(el('div', {className: 'tile-classes'}, [tbl]));
+  cards.append(tileTotal);
+  const cards2 = el('div', {className: 'resumo-cards sim-tres'});
   if (g.comBt) { const N = g.esc.base.N, B = g.esc.base.B, an = anualU(g.total, N[kH], duBt), anB = anualU(g.total, B[kH], duBt);
     cards.append(tile(TXT.titHoje, fmtR(N[kH]), TXT.backtest + ' · ' + dataTxt(T[g.gi[0]]) + ' – ' + dataTxt(T[g.gi[kH]]),
-      [[TXT.bruto, fmtR(B[kH])], [TXT.rentPeriodo, pc(N[kH] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.volat, g.volBt ? fmtN(g.volBt * 100, 2) + '%' : TXT.nd], [TXT.sharpe, sh(anB, g.cdiBt, g.volBt)], [TXT.legCdi, fmtR(g.ref[kH])]])); }
+      [[TXT.bruto, fmtR(B[kH])], [TXT.rentPeriodo, pc(N[kH] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anB, g.cdiBt)], [TXT.volat, g.volBt ? fmtN(g.volBt * 100, 2) + '%' : TXT.nd], [TXT.sharpe, sh(anB, g.cdiBt, g.volBt)], [TXT.legCdi, fmtR(g.ref[kH])]])); }
   if (g.temProj && K - 1 > kH) [['pess', TXT.pess], ['base', TXT.base], ['otim', TXT.otim]].forEach(([e, nomeE]) => {
     const N = g.esc[e].N, B = g.esc[e].B, an = anualU(N[kH], N[K - 1], duSim), anB = anualU(B[kH], B[K - 1], duSim);
-    cards.append(tile(TXT.titProj + ' · ' + nomeE, fmtR(N[K - 1]), TXT.simulacao + ' · ' + dataTxt(T[g.gi[kH]]) + ' – ' + dataTxt(T[g.gi[K - 1]]),
-      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / N[kH] - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.sharpe, sh(anB, g.cdiProj, g.volBt)]].concat(e === 'base' ? [[TXT.legCdi, fmtR(g.ref[K - 1])]] : []))); });
-  resumo.append(cards);
+    cards2.append(tile(TXT.titProj + ' · ' + nomeE, fmtR(N[K - 1]), TXT.simulacao + ' · ' + dataTxt(T[g.gi[kH]]) + ' – ' + dataTxt(T[g.gi[K - 1]]),
+      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / N[kH] - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anB, g.cdiEsc[e])], [TXT.sharpe, sh(anB, g.cdiProj, g.volBt)]].concat(e === 'base' ? [[TXT.legCdi, fmtR(g.ref[K - 1])]] : []))); });
+  cards.classList.add('sim-topo'); resumo.append(cards); if (cards2.children.length) resumo.append(cards2);
   g.ativos.forEach(a => {
     const cor = el('span', {className: 'cor'}); cor.style.background = corDe(a.l);
-    const Nb = a.N.base, v0 = a.V.base[0], proj = g.temProj && K - 1 > kH;
+    const Nb = a.N.base, v0 = a.V.base[0];
     const cel = [el('td', {}, [cor, nomeLinha(a.l)]), fmtR(v0), fmtN(v0 / g.total * 100, 1) + '%', fmtR(Nb[kH]), g.comBt ? fmtP(anual(v0, Nb[kH], duBt)) : '–',
       proj ? fmtR(Nb[K - 1]) : '–', proj ? fmtP(anual(Nb[kH], Nb[K - 1], duSim)) : '–', proj ? fmtR(a.N.pess[K - 1]) : '–', proj ? fmtR(a.N.otim[K - 1]) : '–'];
     tb.append(el('tr', {}, cel.map(v => v instanceof Node ? v : el('td', {textContent: v}))));
@@ -1124,6 +1191,26 @@ function recalcular() {
   document.getElementById('s-nota-graf').textContent = g.temProj ? TXT.nota : '';
   document.getElementById('s-disc').hidden = !(g.temProj && K - 1 > kH);
   desenharGraficoSim(g);
+}
+
+// ---------- PDF: monta um relatório só para impressão e abre o diálogo "Salvar como PDF" ----------
+function gerarPDF() {
+  const raiz = document.getElementById('s-pdf') || document.body.appendChild(el('div', {id: 's-pdf'})); raiz.textContent = '';
+  const copia = (id, extra) => { const n = document.getElementById(id).cloneNode(true); n.removeAttribute('id'); n.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); n.hidden = false; (extra || (() => {}))(n); return n; };
+  const sec = (tit, ...filhos) => { raiz.append(el('h2', {textContent: tit})); filhos.forEach(f => raiz.append(f)); };
+  const hoje = new Date(), cen = A.getCen && P() ? ' · ' + (A.getCen() === 'focus' ? TXT.focus : TXT.curva) : '';
+  raiz.append(el('h1', {textContent: TXT.pdfTit}), el('p', {className: 'pdf-sub', textContent: TXT.pdfGerado + hoje.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'en-US') + ' · ' + (nbt > 0 ? TXT.pdfPeriodo + nbt + TXT.pdfAnos : '') + (nsim > 0 && P() ? (nbt > 0 ? ' · ' : '') + TXT.pdfSim + nsim + TXT.pdfAnos + cen : '')}));
+  const lst = el('table'); lst.append(el('thead', {}, [el('tr', {}, [TXT.ativo, TXT.aplicado].map(t => el('th', {textContent: t})))]));
+  const tb = el('tbody'); linhas.filter(l => l.valor > 0).forEach(l => tb.append(el('tr', {}, [nomeLinha(l), fmtR(l.valor)].map(t => el('td', {textContent: t}))))); lst.append(tb);
+  sec(TXT.pdfCarteira, lst);
+  sec(TXT.pdfResumo, copia('s-resumo'));
+  const graf = el('div'); graf.append(copia('s-legenda'), copia('s-grafico'), copia('s-nota-graf')); sec(TXT.pdfGraf, graf);
+  sec(TXT.pdfAtivos, copia('s-tab'));
+  sec(TXT.pdfPremissas, copia('s-avisos'));
+  const disc = document.getElementById('s-disc'); if (disc && !disc.hidden) { const d = copia('s-disc'); d.open = true; raiz.append(d); }
+  raiz.append(el('p', {className: 'pdf-rodape', textContent: TXT.pdfRodape}));
+  const fim = () => { document.body.classList.remove('imprimindo-sim'); raiz.textContent = ''; window.removeEventListener('afterprint', fim); };
+  window.addEventListener('afterprint', fim); document.body.classList.add('imprimindo-sim'); window.print();
 }
 
 // ---------- controles ----------
@@ -1143,6 +1230,7 @@ if (P()) {
 } else { document.getElementById('s-grupo-futuro').hidden = true; nsim = 0; }
 document.getElementById('s-add').addEventListener('click', () => { novaLinha('rf'); desenharLista(); recalcular(); });
 document.getElementById('s-por-ativo').addEventListener('change', e => { mostrarAtivos = e.target.checked; recalcular(); });
+document.getElementById('s-pdf-btn').addEventListener('click', gerarPDF);
 window.simAtualizar = () => { marcar(); recalcular(); };
 
 // carteira de exemplo
