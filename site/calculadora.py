@@ -121,8 +121,11 @@ CSS = """
 :root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}
 .calc-grid section,.calc-grid details{margin:0}
 .calc-topo{margin-bottom:22px}.calc-topo h1{margin-bottom:.4rem}
-.calc-grid{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:24px;align-items:start}
-.calc-lado{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.calc-lado{display:flex;flex-direction:column;gap:16px}
+.calc-lado .painel.param{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 28px;align-items:start}
+.calc-lado .painel.param>h2,.calc-lado .painel.param>.aviso,.calc-lado .painel.param>.intervalo{grid-column:1/-1}
+.calc-lado .painel.param .campo,.calc-lado .painel.param .datas{margin:0}
 .calc-resultados{display:flex;flex-direction:column;gap:16px;min-width:0}
 .calc-tabelas{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .calc-tabelas section,.calc-tabelas details{margin:0}
@@ -144,9 +147,11 @@ CSS = """
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .aplicacoes{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:10px}
-.aplicacoes li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
-.ap-cab{display:flex;align-items:center;gap:8px}.ap-cab select{flex:1}
-.ap-linha{display:flex;align-items:center;gap:10px;margin-top:8px}.ap-linha input[type=number]{width:96px;flex:none}
+.aplicacoes li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.ap-cab{display:flex;align-items:center;gap:8px;flex:0 0 240px;max-width:100%}.ap-cab select{flex:1}
+.ap-linha{display:flex;align-items:center;gap:10px;flex:1 1 420px;min-width:0}
+.aplicacoes li>.remover{margin-left:auto}
+.aplicacoes li>.sim-sel{flex:1 1 100%;margin:0}.ap-linha input[type=number]{width:96px;flex:none}
 .ap-linha .unid{font-size:.8rem;color:var(--ink-3);flex:1}
 .cor{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
 .isento{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--ink-2);white-space:nowrap;cursor:pointer}
@@ -175,7 +180,8 @@ CSS = """
 .tile-dados .td-cab{font-size:.68rem;color:var(--ink-3);text-align:center}.tile-dados .td-lin{font-size:.72rem;font-weight:600;color:var(--ink-3)}
 .tile-dados .td-v{font-size:.85rem;font-weight:500;text-align:center;white-space:nowrap}
 .selo{align-self:flex-start;font-size:.68rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:999px;padding:2px 8px;margin-top:10px}
-.tabela-wrap{overflow-x:auto}
+.tabela-wrap{overflow-x:auto;scroll-snap-type:x mandatory}
+.tabela-wrap th:not(:first-child),.tabela-wrap td:not(:first-child){scroll-snap-align:start}
 .tabela-wrap th:first-child,.tabela-wrap td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
 .calc table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
 .calc th{font-size:.68rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line-2);vertical-align:bottom;line-height:1.3}
@@ -228,7 +234,7 @@ CSS = """
 .jr-pos{grid-area:pos}.jr-nome{grid-area:nome}.jr-trilho{grid-area:trilho;height:8px}.jr-ac{grid-area:ac}.jr-aa{grid-area:aa}
 .jr-hist{display:none}.jr-v{font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){.jr-linha,.jr-barra{transition:none}}
-@media (max-width:900px){.calc-grid{grid-template-columns:1fr}.calc-lado{position:static}}
+@media (max-width:900px){.ap-cab{flex:1 1 100%}}
 /* partes da página (11/12/2026): índice no topo e cada parte com número, título e uma linha de descrição */
 .calc-indice{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 32px}
 .calc-indice a{font-size:.82rem;font-weight:500;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;text-decoration:none}
@@ -278,6 +284,11 @@ CORPO = """<header class="calc-topo">
 <div class="calc-grid">
 <aside class="calc-lado">
 <section class="painel">
+<h2>Aplicações</h2>
+<ul class="aplicacoes" id="c-lista"></ul>
+<button type="button" class="adicionar" id="c-add">Adicionar aplicação</button>
+</section>
+<section class="painel param">
 <h2>Simulação</h2>
 <label class="campo">Valor aplicado<input id="c-valor" type="text" inputmode="numeric" autocomplete="off" value="R$ 10.000,00"></label>
 <div class="campo"><span class="rotulo">Período</span>
@@ -291,11 +302,6 @@ CORPO = """<header class="calc-topo">
 <label class="campo">Data final<input id="c-fim" type="date"></label>
 </div>
 <p class="aviso" id="c-base"></p>
-</section>
-<section class="painel">
-<h2>Aplicações</h2>
-<ul class="aplicacoes" id="c-lista"></ul>
-<button type="button" class="adicionar" id="c-add">Adicionar aplicação</button>
 </section>
 </aside>
 <div class="calc-resultados">
@@ -528,7 +534,7 @@ function desenharLista() {
     const cor = el('span', {className: 'cor'}); cor.style.background = 'var(--s' + c.cor + ')';
     const rm = el('button', {type: 'button', className: 'remover', textContent: '×', ariaLabel: TXT.remover, title: TXT.remover});
     rm.addEventListener('click', () => { cenarios = cenarios.filter(x => x !== c); desenharLista(); atualizar(); });
-    const li = el('li', {}, [el('div', {className: 'ap-cab'}, [cor, sel, rm])]);
+    const li = el('li', {}, [el('div', {className: 'ap-cab'}, [cor, sel])]);
     const linha = el('div', {className: 'ap-linha'});
     if (TIPOS[c.tipo].taxa) {
       const inp = el('input', {type: 'number', step: 'any', value: c.taxa, ariaLabel: TIPOS[c.tipo].taxa});
@@ -542,7 +548,7 @@ function desenharLista() {
       cb.addEventListener('change', () => { c.isento = cb.checked; atualizar(); });
       linha.append(el('label', {className: 'isento'}, [cb, TXT.isento]));
     }
-    li.append(linha);
+    li.append(linha, rm);
     ul.append(li);
   });
   document.getElementById('c-add').disabled = cenarios.length >= 8;
@@ -1044,6 +1050,9 @@ USD_TAM.forEach(t => {
 desenharDolar();
 if (window.iniciarSim) iniciarSim({calcular, idx, T, N, HOJE, LIM, S, P, PROJ, TIPOS, aliquota, diasCorridos, fmtN, fmtR, fmtP, dataTxt, el, somaMes, mesTxt,
   getCen: () => CEN, setCen: k => { CEN = k; }, atualizar});
+// tabelas largas: a rolagem para coluna a coluna, depois da primeira coluna fixa
+const ajustaSnap = w => { const c = w.querySelector('th:first-child'); if (c) w.style.scrollPaddingLeft = c.offsetWidth + 'px'; };
+if (window.ResizeObserver) { const ro = new ResizeObserver(es => es.forEach(e => ajustaSnap(e.target.closest('.tabela-wrap')))); document.querySelectorAll('.tabela-wrap table').forEach(t => ro.observe(t)); }
 // o índice abre o "Como é calculado", que é um <details> fechado
 document.querySelector('.calc-indice a[href="#p-metodo"]').addEventListener('click', () => { document.getElementById('p-metodo').open = true; });
 let espera; window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { desenharGrafico(ultimoG); desenharJanelas(); desenharDolar(); }, 150); });
