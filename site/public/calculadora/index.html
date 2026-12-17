@@ -844,7 +844,7 @@ irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% so
   melhorMes: 'Melhor mês', piorMes: 'Pior mês', melhor12: 'Melhor período de 12 meses', pior12: 'Pior período de 12 meses', beta: 'Beta contra o Ibovespa', correl: 'Correlação com o Ibovespa', contribRisco: 'Contribuição ao risco no backtest',
   riscoBt: 'Risco no backtest', riscoBtSub: 'Valor bruto, grade mensal.', riscoSim: 'Risco na simulação', riscoSimSub: 'perda do valor líquido em relação a hoje, entre as trajetórias.',
   ddMax: 'Queda máxima (drawdown)', ddPico: 'Pico', ddFundo: 'Fundo', ddRecup: 'Tempo para recuperar', ddNaoRec: 'ainda não recuperada', semQueda: 'Sem queda',
-  varMes: 'VaR mensal a 5% (histórico)', cvarMes: 'CVaR mensal (média dos 5% piores)',
+  varMes: 'VaR mensal a 5% (histórico), sobre o valor de hoje', cvarMes: 'CVaR mensal (média dos 5% piores), sobre o valor de hoje',
   dTit: 'Risco diário', dSub: 'VaR e CVaR de 1 dia, a 5%: em 5% dos dias a carteira rendeu menos que o VaR; o CVaR é a média desses dias. Em reais, sobre o valor bruto da carteira hoje.', dVarBt: 'VaR diário a 5% no backtest', dCvarBt: 'CVaR diário a 5% no backtest', dPior: 'Pior dia do backtest', dDias: 'Dias no histórico', dVarSim: 'VaR diário a 5% na simulação', dCvarSim: 'CVaR diário a 5% na simulação', dPiorSim: 'Pior dia por trajetória (mediana)', dFlat: 'Carteira sem cotação diária (retorno do mês dividido pelos dias)', dCarregando: 'Carregando…', dIndisp: 'Dados diários indisponíveis.', dLimite: 'O histórico diário vai até cerca de 5 anos.',
   horM: '1 mês', horA: '1 ano', horF: 'Fim da simulação', cabHor: 'Horizonte', cabVar: 'VaR 5%', cabCvar: 'CVaR 5%', cabP5: 'Percentil 5', varDest: 'VaR a 5% em ', varRs: 'VaR a 5% em R$', cvarRs: 'CVaR a 5% em R$', pctil5: 'percentil 5: ', ddMed: 'Queda máxima mediana', ddP95: 'Queda máxima, pior 5%',
   bmSimTit: 'Contra o benchmark, na simulação', bmSimSub: 'Mediana das trajetórias, com os pesos de hoje: CDI #1%, Ibovespa #2% e S&P 500 #3%, rebalanceado todo mês.',
@@ -1544,7 +1544,7 @@ function recalcular() {
     cards4.append(tile(TXT.bmSimTit, m.ir != null ? fmtN(m.ir, 2) : TXT.nd, TXT.bmIR + ' · ' + TXT.bmSimSub.replace('#1', fmtN(w.cdi * 100, 0)).replace('#2', fmtN(w.br * 100, 0)).replace('#3', fmtN(w.mu * 100, 0)),
       [[TXT.bmPBate, fmtN(m.pBate * 100, 0) + '%'], [TXT.bmDifMed, m.dif != null ? pp(m.dif) : TXT.nd], [TXT.bmTEMed, m.te != null ? fmtN(m.te * 100, 2) + '%' : TXT.nd]])); }
   const cards5 = el('div', {className: 'resumo-cards sim-risco'});
-  if (g.risco) { const r = g.risco, nomeM = k => mesTxt(ymDe(T[g.gi[k]])), perM = v => v == null ? TXT.nd : v > 0 ? fmtP(-v) : '0,00% (' + TXT.pctil5 + fmtP(-v) + ')';
+  if (g.risco) { const r = g.risco, nomeM = k => mesTxt(ymDe(T[g.gi[k]])), totApl = g.ativos.reduce((t, x) => t + (x.V.base[g.kH] || 0), 0), perM = v => v == null ? TXT.nd : v > 0 ? fmtP(-v) + ' · ' + fmtR(v * totApl) : '0,00% · R$ 0,00 (' + TXT.pctil5 + fmtP(-v) + ')';
     const linhasR = r.dd > 0 ? [[TXT.ddPico, nomeM(r.pk)], [TXT.ddFundo, nomeM(r.tr)], [TXT.ddRecup, r.rec != null ? (r.rec - r.tr) + (r.rec - r.tr === 1 ? TXT.mes : TXT.meses) : TXT.ddNaoRec]] : [];
     cards5.append(tile(TXT.riscoBt, r.dd > 0 ? fmtP(-r.dd) : TXT.semQueda, TXT.ddMax + ' · ' + TXT.riscoBtSub, linhasR.concat([[TXT.varMes, perM(r.varM)], [TXT.cvarMes, perM(r.cvarM)]]))); }
   if (g.desemp) { const d = g.desemp, nm = k => mesTxt(ymDe(T[g.gi[k]])), mm = x => fmtP(x.v) + ' (' + nm(x.k) + ')', nd = v => v == null ? TXT.nd : fmtN(v, 2);
