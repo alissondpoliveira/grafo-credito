@@ -6,6 +6,8 @@ em séries mensais. O motor da calculadora (calcular, curvas de juros, IR) é re
 iniciarSim() quando a página carrega.
 """
 
+import aviso
+
 CSS = """
 .sim-li .ap-linha{flex-wrap:wrap}
 .sim-li .ap-linha>*{min-width:0}
@@ -28,10 +30,6 @@ CSS = """
 .grafico .linha.fina{stroke-width:1.4}
 .grafico .linha.total{stroke:var(--ink);stroke-width:2.6}
 .grafico .faixa-sim{fill:color-mix(in srgb,var(--accent) 14%,transparent);stroke:none}
-.disclaimer{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);font-size:.82rem;color:var(--ink-2)}
-.disclaimer h3{font-size:.86rem;margin:0 0 6px;color:var(--ink)}
-.disclaimer ul{margin:0;padding-left:18px}
-.disclaimer li{margin:4px 0}
 .sim-vazio{font-size:.9rem;color:var(--ink-2);margin:0}
 """
 
@@ -62,15 +60,7 @@ CORPO = """<section class="parte" id="p-sim">
 <div class="legenda" id="s-legenda"></div>
 <div class="grafico" id="s-grafico"></div>
 <p class="aviso" id="s-nota-graf"></p>
-<div class="disclaimer" id="s-disc" hidden>
-<h3>Como são os cenários da simulação</h3>
-<ul>
-<li><b>Renda fixa:</b> a mesma nos três cenários, pela curva de juros da ANBIMA ou pelo Focus, conforme o cenário escolhido acima.</li>
-<li><b>Cenário base:</b> renda variável (ações, FIIs, ETFs, índices e fundos que não são de renda fixa) rende o CDI projetado mais um prêmio de risco ao ano. O prêmio parte do excesso médio histórico do próprio ativo sobre o CDI nos últimos 10 anos (no máximo), limitado a −3% e +5% ao ano, e pode ser alterado em cada linha.</li>
-<li><b>Cenários pessimista e otimista:</b> sorteamos 500 trajetórias combinando, mês a mês, os desvios que cada ativo teve em relação ao seu próprio prêmio médio no passado, mantendo a correlação entre eles. O pessimista é o percentil 10 do valor líquido da carteira e o otimista é o percentil 90: em 1 de cada 10 trajetórias parecidas com o passado o resultado foi pior que o pessimista, e em 1 de cada 10 foi melhor que o otimista.</li>
-<li><b>Limites:</b> o pessimista não é o pior caso possível, porque crises que não aparecem na amostra histórica ficam de fora. Os cenários não são previsões, a rentabilidade passada não garante a futura, o IR é simplificado e isto não é recomendação de investimento.</li>
-</ul>
-</div>
+<!--AVISO_SIM-->
 </section>
 <section class="painel" id="s-sec-tab">
 <h2>Ativo por ativo</h2>
@@ -93,6 +83,15 @@ CORPO = """<section class="parte" id="p-sim">
 </details>
 </section>
 """
+
+AVISO_SIM = aviso.aviso("Cenários são hipóteses calculadas a partir do passado, não previsões nem recomendação de investimento.",
+    '''<ul>
+<li><b>Renda fixa:</b> a mesma nos três cenários, pela curva de juros da ANBIMA ou pelo Focus, conforme o cenário escolhido acima.</li>
+<li><b>Cenário base:</b> renda variável (ações, FIIs, ETFs, índices e fundos que não são de renda fixa) rende o CDI projetado mais um prêmio de risco ao ano. O prêmio parte do excesso médio histórico do próprio ativo sobre o CDI nos últimos 10 anos (no máximo), limitado a −3% e +5% ao ano, e pode ser alterado em cada linha.</li>
+<li><b>Cenários pessimista e otimista:</b> sorteamos 500 trajetórias combinando, mês a mês, os desvios que cada ativo teve em relação ao seu próprio prêmio médio no passado, mantendo a correlação entre eles. O pessimista é o percentil 10 do valor líquido da carteira e o otimista é o percentil 90: em 1 de cada 10 trajetórias parecidas com o passado o resultado foi pior que o pessimista, e em 1 de cada 10 foi melhor que o otimista.</li>
+<li><b>Limites:</b> o pessimista não é o pior caso possível, porque crises que não aparecem na amostra histórica ficam de fora. Os cenários não são previsões, a rentabilidade passada não garante a futura, o IR é simplificado e isto não é recomendação de investimento.</li>
+</ul>''', id_="s-disc").replace('<details ', '<details hidden ', 1)
+CORPO = CORPO.replace("<!--AVISO_SIM-->", AVISO_SIM)
 
 JS = r"""
 function iniciarSim(A) {

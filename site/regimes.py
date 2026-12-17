@@ -32,6 +32,7 @@ e os fins de episódio da lista caem nas datas de divulgação do IPCA, como aqu
 """
 
 import bisect
+import aviso
 import csv
 import json
 import math
@@ -836,11 +837,14 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <div id="e-ficha"></div>
 </div>
 </section>""" if emp else ""
+    ciclos_j, ciclos_i = r["ciclos_juros"], r["ciclos_infl"]
+    aviso_estudo = aviso.aviso("<b>Estudo pessoal, não é recomendação.</b> A página descreve o passado e não prevê retorno.",
+        f"<p>A página descreve o passado com regras fixas e públicas. Ela não diz o que comprar ou vender, não considera objetivo, prazo ou perfil de ninguém e não prevê retorno. A amostra é pequena ({ciclos_j} ciclos de juros e {ciclos_i} de inflação desde 2005), e cada regime junta episódios muito diferentes entre si.</p>")
     return f"""<header class="reg-topo">
 <div class="kicker">Macro · linha de estudo</div>
 <h1>Regimes de juros e inflação</h1>
 <p class="dek">Um modelo quantitativo em camadas, com regras fixas e dados públicos. O regime macro vem de dois sinais (a taxa prefixada de 1 ano contra a Selic e a inflação de 12 meses contra a tendência de 3 anos); o sentimento, de quatro medidas de comportamento das ações; a camada micro cruza a qualidade contábil de uma empresa com o spread das suas debêntures.</p>
-<div class="aviso-estudo"><b>Estudo pessoal, não é recomendação.</b> A página descreve o passado com regras fixas e públicas. Ela não diz o que comprar ou vender, não considera objetivo, prazo ou perfil de ninguém e não prevê retorno. A amostra é pequena ({r['ciclos_juros']} ciclos de juros e {r['ciclos_infl']} de inflação desde 2005), e cada regime junta episódios muito diferentes entre si.</div>
+{aviso_estudo}
 </header>
 
 <section aria-labelledby="t-onde">
@@ -998,8 +1002,6 @@ CSS = """
 :root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s5:#e24d8b;--s6:#0aac23;--s3:#00a888;--s4:#d28e05;--s7:#9887ef;--s8:#eb6263;--sombra:0 1px 2px rgba(0,0,0,.3)}
 .reg section,.reg details{margin:0 0 32px}
 .reg-topo{margin-bottom:22px}.reg-topo h1{margin-bottom:.4rem}
-.aviso-estudo{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:.88rem;color:var(--ink-2);margin-top:14px}
-.aviso-estudo b{color:var(--ink)}
 .painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sombra)}
 .reg h2{font-size:1.3rem;margin:0 0 .8rem}
 .painel h2,.painel h3{font-family:Inter,system-ui,sans-serif;letter-spacing:0}

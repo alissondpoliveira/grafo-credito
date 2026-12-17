@@ -19,6 +19,7 @@ import statistics
 from datetime import date, timedelta
 from pathlib import Path
 
+import aviso
 import calculadora
 import simulador
 import i18n
@@ -393,7 +394,7 @@ def pagina(titulo: str, descricao: str, corpo: str, head_extra: str = "", caminh
 {alternativas}
 {head_extra}
 {FONTES}
-<style>{CSS}{i18n.CSS_IDIOMA}</style>
+<style>{CSS}{aviso.CSS}{i18n.CSS_IDIOMA}</style>
 </head>
 <body>
 {link_idioma() if botao else ""}
@@ -2101,7 +2102,7 @@ def gerar_projeto() -> str:
 </header>
 
 <main class="app" id="conteudo">
-<div class="educ" role="note"><span aria-hidden="true">⚠</span><span>Projeto educacional e pessoal, sem fim comercial, feito com dados públicos. Os modelos são simplificados e podem conter erros. Nada aqui é recomendação de investimento.</span></div>
+{aviso.aviso('Projeto educacional e pessoal. Nada aqui é recomendação de investimento.', '<p>Projeto educacional e pessoal, sem fim comercial, feito com dados públicos. Os modelos são simplificados e podem conter erros. Nada aqui é recomendação de investimento.</p>')}
 
 <section class="vista" id="v-inicio">
 <div class="heroi">
@@ -2423,6 +2424,13 @@ def gerar_lista_artigos(artigos: list[dict]) -> str:
     return pagina("Artigos · Alisson Prata", desc, corpo, head, caminho="/artigos")
 
 
+AVISO_CALC = aviso.aviso("Ferramenta educacional: os resultados são simulações com dados públicos, não recomendação de investimento.",
+    "<ul><li>Os resultados do passado vêm de séries oficiais, mas rentabilidade passada não garante rentabilidade futura.</li>"
+    "<li>As projeções (cenário de curva, Focus e os cenários do simulador) são hipóteses, não previsões.</li>"
+    "<li>O IR e os demais custos são simplificados e podem diferir do que a instituição financeira cobra de fato.</li>"
+    "<li>Não considera objetivo, prazo ou perfil de ninguém. Os detalhes de cada cálculo estão em \"Como é calculado\".</li></ul>")
+
+
 def gerar_calculadora() -> str | None:
     """Calculadora de retornos históricos (02/12/2026); ver site/calculadora.py. Grava os dados em calculadora/series.json."""
     dados = calculadora.dados_series()
@@ -2450,14 +2458,14 @@ def gerar_calculadora() -> str | None:
 </section>""" if c else "")
     corpo = f"""{topo("calculadora", tema=True)}
 <main class="calc">
-{calculadora.CORPO.replace("<!--TABELA_ANOS-->", anos).replace("<!--SIMULADOR-->", simulador.CORPO)}
+{calculadora.CORPO.replace("<!--TABELA_ANOS-->", anos).replace("<!--SIMULADOR-->", simulador.CORPO).replace("<!--AVISO_CALC-->", AVISO_CALC)}
 </main>
 {rodape()}
 <script>{simulador.JS}{calculadora.JS}{regimes.JS_ANOS if c else ""}{"anos();" if c else ""}</script>"""
     head = (f'<link rel="canonical" href="{SITE}/calculadora"><meta property="og:type" content="website">'
             f'<meta property="og:title" content="Calculadora de retornos · Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/calculadora">'
-            f'<style>{CSS_ARTIGOS}{calculadora.CSS}{simulador.CSS}{regimes.CSS_ANOS}</style>')
+            f'<style>{CSS_ARTIGOS}{aviso.CSS}{calculadora.CSS}{simulador.CSS}{regimes.CSS_ANOS}</style>')
     return pagina("Calculadora de retornos · Alisson Prata", desc, corpo, head, caminho="/calculadora", estilo="terminal")
 
 
@@ -2481,7 +2489,7 @@ def gerar_regimes() -> str | None:
     head = (f'<link rel="canonical" href="{SITE}/regimes"><meta property="og:type" content="website">'
             f'<meta property="og:title" content="Regimes de juros e inflação · Alisson Prata">'
             f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}/regimes">'
-            f'<style>{CSS_ARTIGOS}{regimes.CSS}</style>')
+            f'<style>{CSS_ARTIGOS}{aviso.CSS}{regimes.CSS}</style>')
     return pagina("Regimes de juros e inflação · Alisson Prata", desc, corpo, head, caminho="/regimes", estilo="terminal")
 
 

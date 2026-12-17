@@ -269,6 +269,7 @@ CORPO = """<header class="calc-topo">
 <h1>Calculadora de retornos</h1>
 <p class="dek">Quanto teria rendido uma aplicação entre duas datas, com os índices que de fato aconteceram: CDI, Selic, IPCA, IGP-M, dólar e poupança, a partir das séries do Banco Central. Compare até oito aplicações lado a lado, em valor bruto e líquido de IR: o backtest mostra como cada uma se comportou até hoje, e a simulação, como se comporta daqui para frente com o que a curva de juros precifica ou o que os economistas do Focus esperam.</p>
 </header>
+<!--AVISO_CALC-->
 <p class="calc-indice"><a href="#p-calc">Calculadora</a><a href="#p-sim">Simulador de carteiras</a><a href="#p-janelas">Janelas móveis</a><a href="#p-anos">Ano a ano</a><a href="#p-dolar">Dólar no funil</a><a href="#p-metodo">Como é calculado</a></p>
 <section class="parte" id="p-calc">
 <div class="parte-cab"><h2 class="parte-tit"><span class="parte-num">1</span>Calculadora</h2>
