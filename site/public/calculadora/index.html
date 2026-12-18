@@ -1305,7 +1305,7 @@ const EPISODIOS = [
   {n: 'Joesley Day (mai/2017)', a: 201704, b: 201705},
   {n: 'Alta de juros (jun a dez/2021)', a: 202105, b: 202112},
   {n: 'Estresse fiscal (out a dez/2024)', a: 202409, b: 202412},
-  {n: 'Eleição de 2026 (ago a nov/2026)', a: 202607, b: 202611}];
+  {n: 'Eleição de 2026 (out/2026)', a: 202609, b: 202610}];
 function retEpisodio(a, ep) {  // retorno bruto do ativo na janela; null se não há histórico
   const l = a.l;
   if (l.kind === 'rf') { const iA = FIM_MES.get(ep.a), iB = FIM_MES.get(ep.b); if (iA == null || iB == null) return null;

@@ -1807,7 +1807,6 @@
  "Índice ao ano": "Index per year",
  "Testes de estresse históricos: aplicam à carteira de hoje, pelo valor de cada ativo hoje, o retorno que cada ativo teve em episódios do passado (pandemia de ⟨0⟩, crise fiscal de ⟨1⟩ e ⟨2⟩, Joesley Day, alta de juros de ⟨3⟩, estresse fiscal de ⟨4⟩ e eleição de ⟨5⟩), em valor bruto e sem rebalancear. A renda fixa é mantida até o vencimento, sem marcação a mercado, e ativos sem histórico no período rendem o CDI. Na tabela ativo por ativo, o pior mês é o pior retorno mensal do ativo nos últimos ⟨6⟩ anos e o pior ⟨7⟩% é o percentil ⟨8⟩ das trajetórias do Monte Carlo ao fim da simulação.": "Historical stress tests: they apply to today's portfolio, at each asset's value today, the return each asset had in past episodes (the ⟨0⟩ pandemic, the ⟨1⟩ and ⟨2⟩ fiscal crisis, Joesley Day, the ⟨3⟩ rate hikes, the ⟨4⟩ fiscal stress and the ⟨5⟩ election), in gross value and without rebalancing. Fixed income is held to maturity, with no mark-to-market, and assets without history in the period earn the CDI. In the asset-by-asset table, the worst month is the asset's worst monthly return in the last ⟨6⟩ years and the worst ⟨7⟩% is the ⟨8⟩th percentile of the Monte Carlo paths at the end of the simulation.",
  "% da carteira": "% of the portfolio",
- "Eleição de ⟨0⟩ (ago a nov/⟨1⟩)": "⟨0⟩ election (Aug to Nov/⟨1⟩)",
  "Em % do total": "As % of the total",
  "Valor total da carteira": "Total portfolio value",
  "· Alocado:": "· Allocated:",
@@ -1932,5 +1931,6 @@
  "Rentabilidade bruta no período": "Gross return in the period",
  "Rentabilidade bruta ao ano": "Gross return per year",
  "Rentabilidade bruta ao mês": "Gross return per month",
- "Alíquota média do IR": "Average income tax rate"
+ "Alíquota média do IR": "Average income tax rate",
+ "Eleição de ⟨0⟩ (out/⟨1⟩)": "⟨0⟩ election (Oct/⟨1⟩)"
 }
