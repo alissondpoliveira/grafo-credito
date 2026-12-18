@@ -228,8 +228,11 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 .busca-res button:hover,.busca-res button:focus{background:var(--surface-2);outline:none}
 .busca-res small{color:var(--ink-3);font-size:.72rem}
 .busca-res .vazio{padding:10px;font-size:.82rem;color:var(--ink-3)}
-.sim-total{font-size:.85rem;color:var(--ink-2);margin:10px 0 0;font-variant-numeric:tabular-nums}
-.sim-total b{color:var(--ink);font-weight:600}
+.sim-total{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--ink-2);margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-variant-numeric:tabular-nums}
+.sim-total[hidden]{display:none}.sim-total .st-v{font-size:1rem;font-weight:600;color:var(--ink)}.sim-total .st-dica{font-size:.78rem;margin-left:10px;font-weight:500}.sim-total .st-ok{color:var(--alta)}.sim-total .st-alerta{color:var(--queda)}
+.param .campo.sim-desc{grid-column:1/-1;display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:8px 16px;margin:0}.param .campo.sim-desc[hidden]{display:none}
+.sim-desc .rotulo{flex:0 0 190px;margin:0}.sim-desc .chips{flex:0 0 auto}.sim-desc .desc-txt{flex:1 1 260px;min-width:0;font-size:.78rem;line-height:1.45;color:var(--ink-3)}.sim-desc .desc-txt p{margin:0 0 6px}.sim-desc .desc-txt p:last-child{margin:0}.sim-desc .desc-txt b{color:var(--ink-2);font-weight:600}
+@media (max-width:700px){.sim-desc .rotulo{flex:1 1 100%}}
 .sim-opcoes{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--ink-2);margin:0 0 10px}
 .grafico .linha.ref{stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:2 4}
 .grafico .linha.fina{stroke-width:1.4}
@@ -719,8 +722,8 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <h2>Período</h2>
 <div class="grupo-chips"><span class="sub">Backtest: anos até hoje</span><div class="chips" id="s-periodos"></div></div>
 <div class="grupo-chips" id="s-grupo-futuro"><span class="sub">Simulação: anos a partir de hoje</span><div class="chips" id="s-futuros"></div></div>
-<div class="campo" id="s-cenario" hidden><span class="rotulo">Cenário da simulação</span><div class="chips" id="s-cenarios"></div></div>
-<div class="campo" id="s-metodo" hidden><span class="rotulo">Método dos cenários</span><div class="chips" id="s-metodos"></div></div>
+<div class="campo sim-desc" id="s-cenario" hidden><span class="rotulo">Cenário da simulação</span><div class="chips" id="s-cenarios"></div><div class="desc-txt"><p><b>Curva de mercado:</b> juros e inflação pelas taxas a termo da curva da ANBIMA. Já embute prêmios, então tende a ficar acima do que o mercado espera.</p><p><b>Focus:</b> juros e inflação pelas medianas do boletim Focus, do Banco Central (Selic de fim de ano e IPCA); o CDI fica 0,10 ponto abaixo da Selic.</p></div></div>
+<div class="campo sim-desc" id="s-metodo" hidden><span class="rotulo">Método dos cenários</span><div class="chips" id="s-metodos"></div><div class="desc-txt"><p><b>Monte Carlo:</b> mil trajetórias sorteadas. Juros e inflação se afastam da curva e a renda variável repete meses reais dos últimos 10 anos. Pessimista, base e otimista são os percentis 10, 50 e 90.</p><p><b>Estresse:</b> cada ativo tem um cenário pessimista, base e otimista, e a carteira é a soma deles. Todos ficam pessimistas ou otimistas ao mesmo tempo, então é mais extremo.</p></div></div>
 <p class="aviso" id="s-intervalo"></p>
 </section>
 </div>
@@ -852,7 +855,7 @@ const TXT = {
   buscaFundo: 'Nome ou CNPJ do fundo', buscaBolsa: 'Código ou nome (PETR4, BOVA11...)', semResultado: 'Nada encontrado.', carregando: 'Carregando...',
 irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% sobre o ganho', irIsento: 'Isento de IR',
   isento: 'Isento de IR', escolha: 'Escolha o ativo', indice: 'Índice',
-  total: 'Total aplicado: ', soma: ' em ', ativosN: ' ativos',
+  totAplic: 'Total aplicado', totAloc: 'Total alocado', ativosN: ' ativos', ativoUm: ' ativo', pctOk: 'completo', pctFalta: 'faltam ', pctExcede: 'acima em ',
   backtest: 'Backtest', simulacao: 'Simulação', hoje: 'Hoje', curva: 'Curva de mercado', focus: 'Focus',
   titAplicado: 'Total aplicado', titHoje: 'Valor líquido · Backtest', titProj: 'Valor líquido projetado', faixa: 'Pessimista a otimista: ',
   aoAno: ' ao ano', legBench: 'Benchmark da carteira',
@@ -869,7 +872,7 @@ irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% so
   bmTit: 'Contra o benchmark da carteira', bmIR: 'Information Ratio', bmPesos: 'Benchmark com os pesos da carteira: CDI #1%, Ibovespa #2% e S&P 500 #3%, rebalanceado todo mês.',
   bmValor: 'Benchmark, valor bruto hoje', bmRet: 'Retorno do benchmark ao ano', bmCart: 'Retorno da carteira ao ano (bruto)', bmAlpha: 'Diferença ao ano', bmTE: 'Tracking error ao ano',
   bmGrupo: 'Grupo', bmCartA: 'Carteira ao ano', bmIdxA: 'Índice ao ano', bmDif: 'Diferença',
-  gRF: 'Renda fixa (CDI)', gFundo: 'Fundos (CDI)', gBR: 'Renda variável Brasil (Ibovespa)', gMU: 'Renda variável mundo (S&P 500)', estAte: ' – ', modoBRL: 'Em R$', modoPct: 'Em % do total', pctCarteira: '% da carteira', alocado: ' · Alocado: ', estSem: ': ', estSemTxt: 'Ativos sem histórico no período rendem o CDI',
+  gRF: 'Renda fixa (CDI)', gFundo: 'Fundos (CDI)', gBR: 'Renda variável Brasil (Ibovespa)', gMU: 'Renda variável mundo (S&P 500)', estAte: ' – ', modoBRL: 'Em R$', modoPct: 'Em % do total', pctCarteira: '% da carteira', estSem: ': ', estSemTxt: 'Ativos sem histórico no período rendem o CDI',
   pdfEst: 'Testes de estresse históricos', mMC: 'Monte Carlo', mEst: 'Estresse',
   pessMc: 'Pessimista (p10)', baseMc: 'Base (mediana)', otimMc: 'Otimista (p90)', legMed: 'Carteira, mediana',
   notaMC: 'Valores brutos, antes do IR (os valores líquidos estão nos cartões e na tabela). Linha tracejada: mediana da simulação; linhas pessimista e otimista: percentis 10 e 90 de mil trajetórias; faixa escura: percentis 25 a 75.',
@@ -1563,7 +1566,13 @@ function recalcular() {
   const resumo = document.getElementById('s-resumo'), av = document.getElementById('s-avisos'), tb = document.getElementById('s-tab').tBodies[0];
   resumo.textContent = ''; av.textContent = ''; tb.textContent = '';
   const tot = linhas.reduce((t, l) => t + (l.valor || 0), 0);
-  document.getElementById('s-total').textContent = linhas.length ? TXT.total + fmtR(tot) + TXT.soma + linhas.length + TXT.ativosN + (modoPct ? TXT.alocado + fmtN(linhas.reduce((t, l) => t + (l.pct || 0), 0), 2) + '%' : '') : '';
+  const stt = document.getElementById('s-total'); stt.textContent = ''; stt.hidden = !linhas.length;
+  if (linhas.length) {
+    const nA = linhas.length, pSoma = linhas.reduce((t, l) => t + (l.pct || 0), 0), dif = Math.round((100 - pSoma) * 100) / 100;
+    const v = el('span', {className: 'st-v', textContent: modoPct ? fmtN(pSoma, 2) + '% · ' + fmtR(tot) : fmtR(tot)});
+    if (modoPct) v.append(el('span', {className: 'st-dica ' + (dif === 0 ? 'st-ok' : 'st-alerta'), textContent: dif === 0 ? TXT.pctOk : dif > 0 ? TXT.pctFalta + fmtN(dif, 2) + '%' : TXT.pctExcede + fmtN(-dif, 2) + '%'}));
+    stt.append(el('span', {textContent: (modoPct ? TXT.totAloc : TXT.totAplic) + ' · ' + nA + (nA === 1 ? TXT.ativoUm : TXT.ativosN)}), v);
+  }
   const sg = document.getElementById('s-sec-graf'), st = document.getElementById('s-sec-tab'), se = document.getElementById('s-sec-est');
   const g = simular();
   if (!g || g.vazio) {
