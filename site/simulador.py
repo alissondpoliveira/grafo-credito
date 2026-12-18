@@ -966,7 +966,7 @@ function recalcular() {
   if (g.temProj && K - 1 > kH) (g.mc ? [['pess', TXT.pessMc], ['base', TXT.baseMc], ['otim', TXT.otimMc]] : [['pess', TXT.pess], ['base', TXT.base], ['otim', TXT.otim]]).forEach(([e, nomeE]) => {
     const N = g.esc[e].N, B = g.esc[e].B, an = anualU(g.total, N[K - 1], duSim), anB = anualU(g.total, B[K - 1], duSim), anG = anualU(g.total, g.G[e][K - 1], duSim);
     cards2.append(tile(TXT.titProj + ' · ' + nomeE, fmtR(N[K - 1]), TXT.simulacao + ' · ' + dataTxt(T[g.gi[kH]]) + ' – ' + dataTxt(T[g.gi[K - 1]]) + ' · ' + duracao(g.gi[kH], g.gi[K - 1]),
-      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anG, g.cdiEsc[e])], [TXT.sharpe, sh(anG, g.cdiEsc[e], g.volGProj)]].concat(e === 'base' ? [[TXT.legCdi, fmtR(g.mc ? g.total * Math.pow(1 + g.cdiEsc.base, duSim / 252) : g.refSim[K - 1])]] : []))); });
+      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anG, g.cdiEsc[e])], [TXT.sharpe, sh(anG, g.cdiEsc[e], g.volGProj)]].concat([[TXT.legCdi, fmtR(g.total * Math.pow(1 + g.cdiEsc[e], duSim / 252))]]))); });
   const cards4 = el('div', {className: 'resumo-cards sim-bm'}), pp = v => (v > 0 ? '+' : '') + fmtN(v * 100, 2) + ' p.p.';
   if (g.bench) { const b = g.bench, nomesG = {rf: TXT.gRF, fundo: TXT.gFundo, br: TXT.gBR, mu: TXT.gMU};
     const t = tile(TXT.bmTit, b.ir != null ? fmtN(b.ir, 2) : TXT.nd, TXT.bmIR + ' · ' + TXT.bmPesos.replace('#1', fmtN(b.w.cdi * 100, 0)).replace('#2', fmtN(b.w.br * 100, 0)).replace('#3', fmtN(b.w.mu * 100, 0)),
