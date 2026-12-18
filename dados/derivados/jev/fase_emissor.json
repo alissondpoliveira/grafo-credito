@@ -3470,5 +3470,13 @@
  "51218147000193|3|Transição CEO": {
   "fase": "operacional",
   "confianca": 0.98
+ },
+ "54846951000105|6|Compradora, Ferrari mais que dobra lucro": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "50376938000189|3|Raízen reestrutura R$ 40 bi em dívidas e": {
+  "fase": "operacional",
+  "confianca": 1.0
  }
 }
