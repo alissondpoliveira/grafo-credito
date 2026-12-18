@@ -1817,7 +1817,6 @@
  "Chance de superar o benchmark": "Chance of beating the benchmark",
  "Contra o benchmark, na simulação": "Against the benchmark, in the simulation",
  "Diferença mediana ao ano (bruto)": "Median difference per year (gross)",
- "Mediana das trajetórias, com os pesos de hoje: CDI #⟨0⟩%, Ibovespa #⟨1⟩% e S&P ⟨2⟩ #⟨3⟩%, rebalanceado todo mês.": "Median of the paths, with today's weights: CDI #⟨0⟩%, Ibovespa #⟨1⟩% and S&P ⟨2⟩ #⟨3⟩%, rebalanced every month.",
  "Tracking error mediano ao ano": "Median tracking error per year",
  "CVaR a ⟨0⟩% em ⟨1⟩ ano": "CVaR at ⟨0⟩% in ⟨1⟩ year",
  "CVaR a ⟨0⟩% no fim da simulação": "CVaR at ⟨0⟩% at the end of the simulation",
@@ -1897,5 +1896,8 @@
  "dias abaixo do VaR": "days below the VaR",
  "exc": "exc",
  "rot": "rot",
- "Quantos dias tiveram cada retorno, com o VaR e o CVaR do backtest, e o retorno de cada dia do backtest contra a linha do VaR.": "How many days had each return, with the backtest's VaR and CVaR, and each backtest day's return against the VaR line."
+ "Quantos dias tiveram cada retorno, com o VaR e o CVaR do backtest, e o retorno de cada dia do backtest contra a linha do VaR.": "How many days had each return, with the backtest's VaR and CVaR, and each backtest day's return against the VaR line.",
+ "A simulação parte do valor aplicado, e não do resultado do backtest: no gráfico, a projeção recomeça no valor aplicado a partir de “Hoje”, e o CDI de referência também.": "The simulation starts from the amount invested, not from the backtest result: on the chart, the projection restarts at the amount invested from “Today”, and so does the reference CDI.",
+ "Mediana das trajetórias, com os pesos aplicados: CDI #⟨0⟩%, Ibovespa #⟨1⟩% e S&P ⟨2⟩ #⟨3⟩%, rebalanceado todo mês.": "Median of the paths, with the invested weights: CDI #⟨0⟩%, Ibovespa #⟨1⟩% and S&P ⟨2⟩ #⟨3⟩%, rebalanced every month.",
+ "Ponto de partida: o backtest faz o valor aplicado crescer com a rentabilidade do período. A simulação não parte desse resultado: ela recomeça do valor aplicado (por exemplo, R$ ⟨0⟩ hoje viram R$ ⟨1⟩ vezes o retorno simulado), com o IR contado a partir de hoje.": "Starting point: the backtest grows the amount invested by the return of the period. The simulation does not start from that result: it restarts from the amount invested (for example, R$ ⟨0⟩ today becomes R$ ⟨1⟩ times the simulated return), with income tax counted from today."
 }

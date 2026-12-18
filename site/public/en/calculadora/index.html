@@ -767,6 +767,7 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <li>Historical stress tests: they apply to today's portfolio, at each asset's value today, the return each asset had in past episodes (the 2020 pandemic, the 2015 and 2016 fiscal crisis, Joesley Day, the 2021 rate hikes, the 2024 fiscal stress and the 2026 election), in gross value and without rebalancing. Fixed income is held to maturity, with no mark-to-market, and assets without history in the period earn the CDI. In the asset-by-asset table, the worst month is the asset's worst monthly return in the last 10 years and the worst 5% is the 5th percentile of the Monte Carlo paths at the end of the simulation.</li>
 <li>Portfolio benchmark and Information Ratio: the benchmark uses the portfolio's own weights at the start of the backtest, rebalanced every month, and gives each group its own index: fixed income and funds earn the CDI, Brazil equities earn the Ibovespa (the BOVA11 ETF adjusted for dividends, so the index carries distributions like the stocks do) and world equities earn the S&amp;P 500 in reais. International ETFs, gold and cryptocurrencies go in world, and fixed-income ETFs in fixed income. The Information Ratio is the portfolio's gross annual return above the benchmark, divided by the tracking error, the annualized standard deviation of the monthly difference between the two. Since the allocation is already in the benchmark, the indicator measures the choice of assets within each group. Without six months of backtest, or with tracking error close to zero, the value is not calculated. In the Monte Carlo, the benchmark follows each path: the CDI is the path's own, and the Ibovespa (BOVA11) and the S&amp;P 500 draw the same months of history as the portfolio's assets, with each one's premium over the CDI. The weights are today's portfolio weights, rebalanced every month, and the benchmark starts from the portfolio value today. The chance of beating the benchmark compares the final gross value, and the simulation's Information Ratio is the median of the paths' values. Funds of any strategy are compared with the CDI, so a fund that seeks more than the CDI shows a positive difference even while taking more risk.</li>
 <li>Risk: in the backtest, the maximum drawdown is the largest fall in the portfolio's gross value from a peak to the following trough, measured on the monthly grid, so it may understate falls within the month; the monthly VaR and CVaR use the period's gross monthly returns (from two years on): the VaR at 5% is the return at the 5th percentile of the months, and the CVaR is the average of the worst 5% of months. In the simulation, the VaR at 5% is the loss in the portfolio's net value, relative to today's value, that is exceeded in only 5% of the paths, and the CVaR is the average loss in those worst 5% of cases; both are calculated at one month, at one year (when the simulation is longer) and at the end of the simulation. If the 5th percentile is above today's value, the loss is zero, and the 5th-percentile column shows the result at that point, which is positive: over long horizons, with positive interest rates, this is common in fixed-income portfolios. The VaR measures the value at the end of the horizon, and the maximum drawdown measures the largest fall along the path, from the last peak; so a portfolio can have a median maximum drawdown and still a zero VaR: it falls from a peak but ends above today's value. The simulation's drawdown is the median and the 95th percentile of the paths' gross maximum drawdown.</li>
+<li>Starting point: the backtest grows the amount invested by the return of the period. The simulation does not start from that result: it restarts from the amount invested (for example, R$ 500 today becomes R$ 500 times the simulated return), with income tax counted from today.</li>
 <li>Risco diário: o VaR e o CVaR são valores em reais (a perda que a carteira de hoje teria), mostrados com o percentual ao lado, em todos os cartões de risco. O VaR e o CVaR de 1 dia usam os retornos diários da carteira de hoje, com os pesos de hoje, nos últimos dias úteis do período do backtest (até cerca de 5 anos de histórico diário): o VaR a 5% é o retorno do percentil 5 dos dias, ou seja, em 5% dos dias a carteira rendeu menos que ele, e o CVaR é a média desses piores dias. Índices e ações, FIIs e ETFs entram com a cotação diária (ajustada por proventos), e fundos, renda fixa e ativos sem cotação diária entram com o retorno do mês dividido igualmente pelos dias do mês, o que subestima o risco deles: uma carteira só de renda fixa tem VaR diário perto de zero. Na simulação, as trajetórias (mil, de até três anos de dias úteis) sorteiam blocos de 20 dias consecutivos desses retornos diários, com a média trocada pela do cenário base, e o VaR e o CVaR saem de todos os dias de todas as trajetórias; o pior dia por trajetória é a mediana, entre as trajetórias, do pior dia de cada uma.</li>
 <li>Performance in the backtest: the Sortino is the gross return per year above the CDI divided by the volatility of only the months in which the portfolio earned less than the CDI (downside deviation, annualized); the Calmar is the gross return per year divided by the maximum drawdown. The share of months above the CDI, the best and worst month and the best and worst 12-month period use the gross value on the monthly grid. The beta and the correlation are calculated against the Ibovespa (BOVA11, with dividends) on the backtest's monthly returns. Each asset's contribution to risk is the covariance between its share of the portfolio's monthly return (the change in the asset's value over the portfolio's value in the previous month) and the portfolio's return, divided by the portfolio's variance; the contributions add up to 100%, and an asset can have a negative contribution if it reduces the portfolio's swings. All of them need at least one year of backtest.</li>
 <li>Volatility and Sharpe: volatility is the portfolio's in the backtest, from the monthly returns of the gross value, annualized. Sharpe is the gross return per year above the CDI over the same period, divided by that volatility; in the simulation it uses the backtest volatility under stress and the median volatility of the paths under Monte Carlo. Without six months of backtest, or with near-zero volatility, the value is not calculated.</li>
@@ -863,7 +864,7 @@ irReg: 'Income tax: regressive table', ir15: 'Income tax: 15% on the gain', ir20
   dGrafTit: 'Daily VaR in charts', dGrafSub: 'How many days had each return, with the backtest\'s VaR and CVaR, and each backtest day\'s return against the VaR line.', dGrafHist: 'Distribution of daily returns', dGrafTempo: 'Each day\'s return and the VaR', dLegBt: 'Backtest (days)', dLegSim: 'Simulation (drawn days)', dLegVar: 'VaR at 5%', dLegExc: ' days below the VaR',
   dTit: 'Daily risk', dSub: 'VaR and CVaR for 1 day, at 5%: on 5% of the days the portfolio returned less than the VaR; the CVaR is the average of those days. In reais, on the portfolio\'s gross value today.', dVarBt: 'Daily VaR at 5% in the backtest', dCvarBt: 'Daily CVaR at 5% in the backtest', dPior: 'Worst day in the backtest', dDias: 'Days in the history', dVarSim: 'Daily VaR at 5% in the simulation', dCvarSim: 'Daily CVaR at 5% in the simulation', dPiorSim: 'Worst day per path (median)', dFlat: 'Portfolio without a daily price (month\'s return split across the days)', dCarregando: 'Loading…', dIndisp: 'Daily data unavailable.', dLimite: 'The daily history goes back about 5 years.',
   horM: '1 month', horA: '1 year', horF: 'End of the simulation', cabHor: 'Horizon', cabVar: 'VaR 5%', cabCvar: 'CVaR 5%', cabP5: 'Percentile 5', varDest: 'VaR at 5% in ', cvarDest: 'CVaR at 5% over the same horizon', pctil5: 'percentile 5: ', ddMed: 'Median maximum drawdown', ddP95: 'Maximum drawdown, worst 5%',
-  bmSimTit: 'Against the benchmark, in the simulation', bmSimSub: 'Median of the paths, with today\'s weights: CDI #1%, Ibovespa #2% and S&P 500 #3%, rebalanced every month.',
+  bmSimTit: 'Against the benchmark, in the simulation', bmSimSub: 'Median of the paths, with the invested weights: CDI #1%, Ibovespa #2% and S&P 500 #3%, rebalanced every month.',
   bmPBate: 'Chance of beating the benchmark', bmDifMed: 'Median difference per year (gross)', bmTEMed: 'Median tracking error per year',
   bmTit: 'Against the portfolio benchmark', bmIR: 'Information Ratio', bmPesos: 'Benchmark with the portfolio weights: CDI #1%, Ibovespa #2% and S&P 500 #3%, rebalanced every month.',
   bmValor: 'Benchmark, gross value today', bmRet: 'Benchmark return per year', bmCart: 'Portfolio return per year (gross)', bmAlpha: 'Difference per year', bmTE: 'Tracking error per year',
@@ -872,7 +873,7 @@ irReg: 'Income tax: regressive table', ir15: 'Income tax: 15% on the gain', ir20
   pdfEst: 'Historical stress tests', mMC: 'Monte Carlo', mEst: 'Stress',
   pessMc: 'Pessimistic (p10)', baseMc: 'Base (median)', otimMc: 'Optimistic (p90)', legMed: 'Portfolio, median',
   notaMC: 'Gross values, before income tax (net values are in the cards and the table). Dashed line: simulation median; pessimistic and optimistic lines: the 10th and 90th percentiles of a thousand paths; dark band: 25th to 75th percentiles.',
-  notaCdi: 'In the backtest, the CDI starts from the amount invested; in the simulation, it restarts at the portfolio value today, so the comparison of the future begins at the same point.',
+  notaCdi: 'The simulation starts from the amount invested, not from the backtest result: on the chart, the projection restarts at the amount invested from “Today”, and so does the reference CDI.',
   mcProb: 'Monte Carlo: probabilities', pBater: 'Chance of earning more than the CDI in the simulation', pPerda: 'Chance of ending below today\'s value (net)', pior5: 'Worst 5% of the paths (net, or less)', nTraj: 'Simulated paths',
   mcJuros: 'Monte Carlo, interest rates and inflation: the CDI and IPCA are drawn around the curve, with a standard deviation of #1 p.p. (CDI) and #2 p.p. (IPCA) after 12 months, a correlation of #3 and month-to-month persistence.',
   mcRV: ': CDI plus a historical premium of #1% per year, with the fluctuations drawn from the asset\'s own history', mcRF: ': earns #1% of the CDI, with the fluctuations drawn from the fund\'s own history', mcFundo: ': return of #1% per year, with the fluctuations drawn from the fund\'s own history',
@@ -1026,7 +1027,7 @@ function monteCarlo(c) {
   const hid = !bmc ? [] : [[bmc.w.br, bmc.sBr], [bmc.w.mu, bmc.sMu]].filter(x => x[0] > 0 && x[1]).map(([w, sr]) => ({w, o: rvMod(sr, premioPadrao(sr))}));
   const BMt = new Float32Array(bmc ? NS * K : 0);
   const Bt = new Float32Array(NS * K), Nt = new Float32Array(NS * K), Ba = ativos.map(() => new Float32Array(NS * K));
-  const dds = [], cum = new Float64Array(NS), vols = [], cdiP = new Float64Array(K), mC = new Float64Array(K), mI = new Float64Array(K), idx = new Int32Array(T), B0 = esc.base.B[kH], N0 = esc.base.N[kH];
+  const dds = [], cum = new Float64Array(NS), vols = [], cdiP = new Float64Array(K), mC = new Float64Array(K), mI = new Float64Array(K), idx = new Int32Array(T), B0 = ativos.reduce((t, a) => t + a.V.base[0], 0), N0 = B0;  // a simulação parte do valor aplicado, não do resultado do backtest
   for (let j = 0; j < NS; j++) {
     const o0 = j * K;
     let xc = nrm(), xi = RHO * xc + SQR * nrm(), cu = 1;
@@ -1038,7 +1039,7 @@ function monteCarlo(c) {
     cum[j] = cu;
     for (let t = 0; t < T;) { const ini = Math.floor(rnd() * (NM - MC_BLOCO + 1)); for (let b = 0; b < MC_BLOCO && t < T; b++, t++) idx[t] = ini + b; }
     mods.forEach((o, ai) => {
-      const V = o.a.V.base, arr = Ba[ai], m = o.m; let v = V[kH];
+      const V = o.a.V.base, arr = Ba[ai], m = o.m; let v = V[0];
       for (let k = kH + 1; k < K; k++) {
         if (m.t === 'rf') v *= o.rr[k] * (o.ix === 'i' ? mI[k] : o.ix === 'c' ? Math.pow(mC[k], o.ex) : 1);
         else {
@@ -1139,7 +1140,7 @@ function simular() {
   if (iEnd > iHoje) { for (let m = HOJE_YM; ; m = somaYM(m, 1)) { const i = FIM_MES.get(m); if (i === undefined || i > iEnd) break; if (i > gi[gi.length - 1]) gi.push(i); }
     if (gi[gi.length - 1] < iEnd) gi.push(iEnd); }
   const kH = gi.indexOf(iHoje), K = gi.length;
-  const dc = gi.map(i => diasCorridos(T[i0], T[i]));
+  const dc = gi.map((i, k) => diasCorridos(T[k > kH ? iHoje : i0], T[i]));  // IR: no backtest conta do início; na projeção, de hoje (parte do valor aplicado)
   const cdiH = iEnd > iHoje ? calcular({tipo: 'pcdi', taxa: 100}, iHoje, iEnd, T[iHoje], T[iEnd]).f : [1];
   const cdiR = k => cdiH[gi[k] - iHoje] / cdiH[gi[k - 1] - iHoje];
   const anualU = (a, b, du) => du > 0 && a > 0 ? Math.pow(b / a, 252 / du) - 1 : 0;
@@ -1163,7 +1164,7 @@ function simular() {
       if (r.fim < iEnd) avisos.push(nomeLinha(l) + TXT.parou + mesTxt(ymDe(T[Math.max(r.fim - 1, i0)])) + '.');
       ESC.forEach(e => { const v = base.slice(); for (let k = kH + 1; k < K; k++) {
         const ex = l.tipo === 'ipca' || l.tipo === 'igpm' ? mIpca[e][k] : expo[l.tipo] ? Math.pow(mCdi[e][k], expo[l.tipo](l)) : 1;
-        v[k] = v[k - 1] * (base[k] / base[k - 1]) * ex; } a.V[e] = v; });
+        v[k] = (k === kH + 1 ? v[0] : v[k - 1]) * (base[k] / base[k - 1]) * ex; } a.V[e] = v; });
       a.modelo = {t: 'rf', base};
       return a;
     }
@@ -1176,17 +1177,17 @@ function simular() {
       r.pess = Math.min(r.pess, rho); r.otim = Math.max(r.otim, rho);
       a.modelo = {t: 'rffund', rho};
       premissas.push(n + TXT.pFundoRF.replace('#1', fmtN(r.base * 100, 0)).replace('#2', fmtN(r.pess * 100, 0)).replace('#3', fmtN(r.otim * 100, 0)) + (longo ? '.' : TXT.pCurto));
-      ESC.forEach(e => { const v = base.slice(); for (let k = kH + 1; k < K; k++) v[k] = v[k - 1] * (1 + r[e] * (cdiPasso[e][k] - 1)); a.V[e] = v; });
+      ESC.forEach(e => { const v = base.slice(); for (let k = kH + 1; k < K; k++) v[k] = (k === kH + 1 ? v[0] : v[k - 1]) * (1 + r[e] * (cdiPasso[e][k] - 1)); a.V[e] = v; });
     } else if (l.kind === 'fundo' && nMes >= 12) {  // demais fundos: retorno anualizado do fundo; pior e melhor retorno de 12 meses
       const nm = Math.min(36, nMes), g = limita(Math.pow(nivel(s, fim) / nivel(s, somaYM(fim, -nm)), 12 / nm) - 1, -0.3, 0.4), longo = w.length >= 12;
       const rets = w.map(x => x.ret), pior = longo ? limita(Math.min.apply(null, rets), -0.3, 0.4) : g - vol, melhor = longo ? limita(Math.max.apply(null, rets), -0.3, 0.4) : g + vol;
       const gg = {pess: Math.min(pior, g), base: g, otim: Math.max(melhor, g)};
       a.modelo = {t: 'fundo', g};
       premissas.push(n + TXT.pFundo.replace('#1', fmtN(g * 100, 1)).replace('#2', fmtN(gg.pess * 100, 1)).replace('#3', fmtN(gg.otim * 100, 1)) + (longo ? '.' : TXT.pCurtoVol));
-      ESC.forEach(e => { const v = base.slice(); for (let k = kH + 1; k < K; k++) v[k] = v[k - 1] * Math.pow(1 + gg[e], (gi[k] - gi[k - 1]) / 252); a.V[e] = v; });
+      ESC.forEach(e => { const v = base.slice(); for (let k = kH + 1; k < K; k++) v[k] = (k === kH + 1 ? v[0] : v[k - 1]) * Math.pow(1 + gg[e], (gi[k] - gi[k - 1]) / 252); a.V[e] = v; });
     } else {  // ações, FIIs, ETFs, índices: CDI + prêmio histórico; pessimista e otimista a 1 desvio-padrão da volatilidade histórica
       const erp = l.premio || 0, v = base.slice(); a.modelo = {t: 'rv', erp};
-      for (let k = kH + 1; k < K; k++) v[k] = v[k - 1] * cdiR(k) * Math.pow(1 + erp / 100, (gi[k] - gi[k - 1]) / 252);
+      for (let k = kH + 1; k < K; k++) v[k] = (k === kH + 1 ? v[0] : v[k - 1]) * cdiR(k) * Math.pow(1 + erp / 100, (gi[k] - gi[k - 1]) / 252);
       premissas.push(n + TXT.pBolsa.replace('#1', fmtN(erp, 1)).replace('#2', fmtN(vol * 100, 1)) + (difYM(s.i, fim) >= 36 ? '.' : TXT.pCurtoPremio));
       ESC.forEach(e => { a.V[e] = v.map((x, k) => k > kH ? x * Math.exp(SINAL[e] * vol * Math.sqrt((gi[k] - iHoje) / 252)) : x); });
     }
@@ -1199,7 +1200,7 @@ function simular() {
   // referência: 100% do CDI do mesmo valor total, bruto (comparações sempre em bruto; o líquido só informa a rentabilidade e o valor da carteira)
   const cdiTodo = calcular({tipo: 'pcdi', taxa: 100}, i0, iEnd, T[i0], T[iEnd]).f, ultC = cdiTodo.length - 1;
   const ref = gi.map(i => total * cdiTodo[Math.min(i - i0, ultC)]);  // 100% do CDI, bruto: referência de comparação
-  const refHoje = cdiTodo[Math.min(iHoje - i0, ultC)], refSim = gi.map((i, k) => k >= kH ? esc.base.B[kH] * cdiTodo[Math.min(i - i0, ultC)] / refHoje : null);  // na simulação, o CDI parte do valor da carteira hoje
+  const refHoje = cdiTodo[Math.min(iHoje - i0, ultC)], refSim = gi.map((i, k) => k >= kH ? total * cdiTodo[Math.min(i - i0, ultC)] / refHoje : null);  // na simulação, o CDI recomeça do valor aplicado
   // volatilidade da carteira no backtest: retornos do valor bruto, passo a passo, escalonados para o mês e anualizados
   let volBt = null;
   if (comBt && kH >= 6) { const z = []; for (let k = 1; k <= kH; k++) z.push((esc.base.B[k] / esc.base.B[k - 1] - 1) * Math.sqrt(21 / (gi[k] - gi[k - 1]))); volBt = desvio(z) * Math.sqrt(12); if (volBt < 0.005) volBt = null; }
@@ -1254,7 +1255,7 @@ function simular() {
   }
   let mc = null;
   if (metodo === 'mc' && temProj && K - 1 > kH) { let bmIn = null;
-    if (BEN.pronto) { const gv = {rf: 0, fundo: 0, br: 0, mu: 0}; ativos.forEach(a => { gv[grupoBench(a.l)] += a.V.base[kH]; }); const tv = gv.rf + gv.fundo + gv.br + gv.mu;
+    if (BEN.pronto) { const gv = {rf: 0, fundo: 0, br: 0, mu: 0}; ativos.forEach(a => { gv[grupoBench(a.l)] += a.V.base[0]; }); const tv = gv.rf + gv.fundo + gv.br + gv.mu;
       if (tv > 0) bmIn = {w: {cdi: (gv.rf + gv.fundo) / tv, br: gv.br / tv, mu: gv.mu / tv}, sBr: BEN.br, sMu: BEN.mu}; }
     mc = monteCarlo({ativos, gi, kH, K, dc, cdiR, rampa, expo, esc, bm: bmIn}); if (mc.bm) mc.bmPesos = bmIn.w; premissas.length = 0; mc.prem.forEach(x => premissas.push(x)); ESC.forEach(e => { cdiEsc[e] = cdiEsc.base; }); }
   else if (temProj) premissas.unshift(TXT.pJuros.replace('#1', fmtN(CHOQUE.cdi * 100, 1)).replace('#2', fmtN(CHOQUE.ipca * 100, 1)));
@@ -1401,13 +1402,14 @@ function desenharGraficoSim(g) {
   if (!g) return;
   const W = Math.max(300, Math.round(box.clientWidth || 960)), estreito = W < 600, H = estreito ? 260 : 380, m = estreito ? {t: 12, r: 8, b: 26, l: 52} : {t: 14, r: 12, b: 28, l: 74}, iw = W - m.l - m.r, ih = H - m.t - m.b;
   const nP = g.mc ? TXT.pessMc : TXT.pess, nO = g.mc ? TXT.otimMc : TXT.otim;
-  const linhasG = [{nome: g.mc ? TXT.legMed : TXT.legTotal, v: g.central, cls: 'total', cor: 'var(--ink)'}, {nome: TXT.legCdi, v: g.ref, vp: g.refSim, cls: 'ref', cor: 'var(--ink-3)'}];
+  const ini = (v, v0) => v.map((x, k) => k === g.kH ? v0 : x), fx = g.faixa && {lo: ini(g.faixa.lo, g.total), hi: ini(g.faixa.hi, g.total)}, fx2 = g.faixa2 && {lo: ini(g.faixa2.lo, g.total), hi: ini(g.faixa2.hi, g.total)};
+  const linhasG = [{nome: g.mc ? TXT.legMed : TXT.legTotal, v: g.central, vp: ini(g.central, g.total), cls: 'total', cor: 'var(--ink)'}, {nome: TXT.legCdi, v: g.ref, vp: g.refSim, cls: 'ref', cor: 'var(--ink-3)'}];
   const bmM = g.mc && g.mc.bm ? g.mc.bm : null;
   if (g.bench || bmM) linhasG.push({nome: TXT.legBench, v: g.bench ? g.bench.v : [bmM.med[g.kH]], vp: bmM ? bmM.med : null, cls: 'fina', cor: '#d9a441', soBt: !bmM});
-  if (mostrarAtivos) g.ativos.forEach(a => linhasG.push({nome: nomeLinha(a.l), v: a.V.base, cls: 'fina', cor: corDe(a.l)}));
+  if (mostrarAtivos) g.ativos.forEach(a => linhasG.push({nome: nomeLinha(a.l), v: a.V.base, vp: ini(a.V.base, a.V.base[0]), cls: 'fina', cor: corDe(a.l)}));
   let lo = Infinity, hi = -Infinity;
   linhasG.forEach(s => s.v.forEach(x => { lo = Math.min(lo, x); hi = Math.max(hi, x); }));
-  if (g.faixa) for (let k = g.kH; k < g.K; k++) { lo = Math.min(lo, g.faixa.lo[k]); hi = Math.max(hi, g.faixa.hi[k]); }
+  if (fx) for (let k = g.kH; k < g.K; k++) { lo = Math.min(lo, fx.lo[k]); hi = Math.max(hi, fx.hi[k]); }
   const pad = (hi - lo) * 0.06 || hi * 0.05; lo = Math.max(0, lo - pad); hi += pad;
   const x0 = g.gi[0], x1 = g.gi[g.K - 1] || x0 + 1, X = i => m.l + (x1 > x0 ? (i - x0) / (x1 - x0) : 0.5) * iw, Y = v => m.t + (1 - (v - lo) / (hi - lo)) * ih;
   const passo = (() => { const bruto = (hi - lo) / 5, p = Math.pow(10, Math.floor(Math.log10(bruto))), r = bruto / p; return (r < 1.5 ? 1 : r < 3.5 ? 2 : r < 7.5 ? 5 : 10) * p; })();
@@ -1416,15 +1418,15 @@ function desenharGraficoSim(g) {
   const eixo = mk('g', {class: 'eixo'});
   for (let v = Math.ceil(lo / passo) * passo; v <= hi; v += passo) {
     svg.append(mk('line', {class: 'grade', x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v)}));
-    const t = mk('text', {x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end'}); t.textContent = v >= 1e6 ? fmtN(v / 1e6, 1) + ' mn' : fmtN(v / 1e3, 0) + ' k'; eixo.append(t);
+    const t = mk('text', {x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end'}); t.textContent = v >= 1e6 ? fmtN(v / 1e6, 1) + ' mn' : passo < 1000 ? fmtN(v, 0) : fmtN(v / 1e3, 0) + ' k'; eixo.append(t);
   }
   let anoAnt = null; const nAnos = (T[g.gi[g.K - 1]] - T[g.gi[0]]) / 10000, cada = nAnos > 12 ? 2 : 1;
   g.gi.forEach((i, k) => { const a = Math.floor(T[i] / 10000); if (a !== anoAnt && k > 0 && (a - Math.floor(T[g.gi[0]] / 10000)) % cada === 0) { const t = mk('text', {x: X(i), y: H - 8, 'text-anchor': 'middle'}); t.textContent = a; eixo.append(t); } anoAnt = a; });
   svg.append(eixo);
-  if (g.faixa2) { const ks2 = []; for (let k = g.kH; k < g.K; k++) ks2.push(k);
-    svg.append(mk('path', {class: 'faixa-sim2', d: 'M' + ks2.map(k => X(g.gi[k]) + ' ' + Y(g.faixa2.hi[k])).join('L') + 'L' + ks2.slice().reverse().map(k => X(g.gi[k]) + ' ' + Y(g.faixa2.lo[k])).join('L') + 'Z'})); }
-  if (g.faixa) { const ks = []; for (let k = g.kH; k < g.K; k++) ks.push(k);
-    svg.append(mk('path', {class: 'faixa-sim', d: 'M' + ks.map(k => X(g.gi[k]) + ' ' + Y(g.faixa.hi[k])).join('L') + 'L' + ks.slice().reverse().map(k => X(g.gi[k]) + ' ' + Y(g.faixa.lo[k])).join('L') + 'Z'})); }
+  if (fx2) { const ks2 = []; for (let k = g.kH; k < g.K; k++) ks2.push(k);
+    svg.append(mk('path', {class: 'faixa-sim2', d: 'M' + ks2.map(k => X(g.gi[k]) + ' ' + Y(fx2.hi[k])).join('L') + 'L' + ks2.slice().reverse().map(k => X(g.gi[k]) + ' ' + Y(fx2.lo[k])).join('L') + 'Z'})); }
+  if (fx) { const ks = []; for (let k = g.kH; k < g.K; k++) ks.push(k);
+    svg.append(mk('path', {class: 'faixa-sim', d: 'M' + ks.map(k => X(g.gi[k]) + ' ' + Y(fx.hi[k])).join('L') + 'L' + ks.slice().reverse().map(k => X(g.gi[k]) + ' ' + Y(fx.lo[k])).join('L') + 'Z'})); }
   linhasG.forEach(s => {
     const caminho = (a, b, v) => { v = v || s.v; let d = ''; for (let k = a; k <= b; k++) d += (k === a ? 'M' : 'L') + X(g.gi[k]).toFixed(1) + ' ' + Y(v[k]).toFixed(1); return d; };
     const cls = 'linha ' + (s.cls || '');
@@ -1432,8 +1434,8 @@ function desenharGraficoSim(g) {
     if (g.kH < g.K - 1 && !s.soBt) svg.append(mk('path', {class: cls + ' proj', d: caminho(g.kH, g.K - 1, s.vp), style: 'stroke:' + s.cor}));
     const sp = el('span'); const dot = el('span', {className: 'cor'}); dot.style.background = s.cor; sp.append(dot, s.nome); leg.append(sp);
   });
-  if (g.faixa) {
-    [[nP, g.faixa.lo, '#e0675a'], [nO, g.faixa.hi, '#4cb782']].forEach(([nome, v, cor]) => {
+  if (fx) {
+    [[nP, fx.lo, '#e0675a'], [nO, fx.hi, '#4cb782']].forEach(([nome, v, cor]) => {
       let d = ''; for (let k = g.kH; k < g.K; k++) d += (k === g.kH ? 'M' : 'L') + X(g.gi[k]).toFixed(1) + ' ' + Y(v[k]).toFixed(1);
       svg.append(mk('path', {class: 'linha fina proj', d, style: 'stroke:' + cor}));
       const sp = el('span'), dot = el('span', {className: 'cor'}); dot.style.background = cor; sp.append(dot, nome); leg.append(sp);
@@ -1450,7 +1452,7 @@ function desenharGraficoSim(g) {
     dica.textContent = ''; dica.hidden = false; dica.append(el('b', {textContent: dataTxt(T[g.gi[k]])}));
     const lin = (cor, n, v) => { const d = el('div'); const c = el('span', {className: 'cor'}); c.style.background = cor; d.append(el('span', {}, [c, n]), el('span', {textContent: v})); dica.append(d); };
     linhasG.forEach(s => { const val = k > g.kH && s.vp ? s.vp[k] : s.v[k]; if (val != null) lin(s.cor, s.nome, fmtR(val)); });
-    if (g.faixa && k >= g.kH) { lin('#e0675a', nP, fmtR(g.faixa.lo[k])); lin('#4cb782', nO, fmtR(g.faixa.hi[k])); }
+    if (fx && k >= g.kH) { lin('#e0675a', nP, fmtR(fx.lo[k])); lin('#4cb782', nO, fmtR(fx.hi[k])); }
     const lx = X(g.gi[k]) / W * r.width; dica.style.left = Math.min(Math.max(lx + 12, 0), r.width - 215) + 'px'; dica.style.top = '8px';
   });
   svg.addEventListener('pointerleave', () => { mira.setAttribute('visibility', 'hidden'); dica.hidden = true; });
@@ -1488,8 +1490,8 @@ function riscoDia(g) {
     const bt = cauda(p); let jp = 0; for (let j = 1; j < W; j++) if (p[j] < p[jp]) jp = j;
     bt.dia = cal[j0 + jp + 1];
     let sim = null; const H = g.gi[g.K - 1] - g.gi[g.kH];
-    if (g.temProj && H > 0 && g.bruto[g.kH] > 0) {
-      const mh = med(p), ms = Math.pow(g.bruto[g.K - 1] / g.bruto[g.kH], 1 / H) - 1, He = Math.min(H, DIA_MAXH), rnd = mulberry32(20261217);
+    if (g.temProj && H > 0 && g.total > 0) {
+      const mh = med(p), ms = Math.pow(g.bruto[g.K - 1] / g.total, 1 / H) - 1, He = Math.min(H, DIA_MAXH), rnd = mulberry32(20261217);
       const pool = new Float32Array(DIA_N * He), piores = new Float64Array(DIA_N), nb = Math.max(1, W - DIA_BLOCO + 1);
       for (let t = 0; t < DIA_N; t++) {
         let pior = 1, d = 0;
@@ -1500,7 +1502,7 @@ function riscoDia(g) {
       const ps2 = Float64Array.from(piores).sort();
       sim = {v: o[kk], c: sm / (kk + 1), pior: ps2[ps2.length >> 1], n, ms, pool};
     }
-    return {bt, sim, tot, semDia, W, limite: 252 * Math.max(1, nbt) > N, p, dts: cal.slice(j0 + 1, N + 1)};
+    return {bt, sim, tot, totSim: g.total, semDia, W, limite: 252 * Math.max(1, nbt) > N, p, dts: cal.slice(j0 + 1, N + 1)};
   });
 }
 
@@ -1580,9 +1582,9 @@ function recalcular() {
   const CL = [['rf', TXT.clRF], ['fundo', TXT.clFundo], ['rv', TXT.clRV]].map(([c, nome]) => {
     const as = g.ativos.filter(a => classeDe(a.l) === c); if (!as.length) return null;
     const som = (e, campo, k) => as.reduce((t, a) => t + a[campo][e][k], 0);
-    return {nome, v0: som('base', 'V', 0), nH: g.comBt ? som('base', 'N', kH) : null, bH: g.comBt ? som('base', 'V', kH) : null, nF: proj ? som('base', 'N', K - 1) : null, nH2: som('base', 'N', kH), bH2: som('base', 'V', kH), bF: proj ? som('base', 'V', K - 1) : null};
+    return {nome, v0: som('base', 'V', 0), nH: g.comBt ? som('base', 'N', kH) : null, bH: g.comBt ? som('base', 'V', kH) : null, nF: proj ? som('base', 'N', K - 1) : null, nH2: som('base', 'V', 0), bH2: som('base', 'V', 0), bF: proj ? som('base', 'V', K - 1) : null};
   }).filter(Boolean);
-  const totalCl = {nome: TXT.clTotal, v0: g.total, nH: g.comBt ? g.esc.base.N[kH] : null, bH: g.comBt ? g.esc.base.B[kH] : null, nF: proj ? g.esc.base.N[K - 1] : null, nH2: g.esc.base.N[kH], bH2: g.esc.base.B[kH], bF: proj ? g.esc.base.B[K - 1] : null};
+  const totalCl = {nome: TXT.clTotal, v0: g.total, nH: g.comBt ? g.esc.base.N[kH] : null, bH: g.comBt ? g.esc.base.B[kH] : null, nF: proj ? g.esc.base.N[K - 1] : null, nH2: g.total, bH2: g.total, bF: proj ? g.esc.base.B[K - 1] : null};
   const tbl = el('table'), cab = el('tr'), cols = CL.length > 1 ? CL.concat([totalCl]) : CL, corpo = el('tbody');
   cab.append(el('th', {textContent: TXT.classe})); cols.forEach(c => cab.append(el('th', {textContent: c.nome})));
   tbl.append(el('thead', {}, [cab]));
@@ -1598,9 +1600,9 @@ function recalcular() {
     cards.append(tile(TXT.titHoje, fmtR(N[kH]), TXT.backtest + ' · ' + dataTxt(T[g.gi[0]]) + ' – ' + dataTxt(T[g.gi[kH]]) + ' · ' + duracao(g.gi[0], g.gi[kH]),
       [[TXT.bruto, fmtR(B[kH])], [TXT.rentPeriodo, pc(N[kH] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anB, g.cdiBt)], [TXT.volat, g.volBt ? fmtN(g.volBt * 100, 2) + '%' : TXT.nd], [TXT.sharpe, sh(anB, g.cdiBt, g.volBt)], [TXT.legCdi, fmtR(g.ref[kH])]])); }
   if (g.temProj && K - 1 > kH) (g.mc ? [['pess', TXT.pessMc], ['base', TXT.baseMc], ['otim', TXT.otimMc]] : [['pess', TXT.pess], ['base', TXT.base], ['otim', TXT.otim]]).forEach(([e, nomeE]) => {
-    const N = g.esc[e].N, B = g.esc[e].B, an = anualU(N[kH], N[K - 1], duSim), anB = anualU(B[kH], B[K - 1], duSim);
+    const N = g.esc[e].N, B = g.esc[e].B, an = anualU(g.total, N[K - 1], duSim), anB = anualU(g.total, B[K - 1], duSim);
     cards2.append(tile(TXT.titProj + ' · ' + nomeE, fmtR(N[K - 1]), TXT.simulacao + ' · ' + dataTxt(T[g.gi[kH]]) + ' – ' + dataTxt(T[g.gi[K - 1]]) + ' · ' + duracao(g.gi[kH], g.gi[K - 1]),
-      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / N[kH] - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anB, g.cdiEsc[e])], [TXT.sharpe, sh(anB, g.cdiProj, g.volProj)]].concat(e === 'base' ? [[TXT.legCdi, fmtR(g.refSim[K - 1])]] : []))); });
+      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anB, g.cdiEsc[e])], [TXT.sharpe, sh(anB, g.cdiProj, g.volProj)]].concat(e === 'base' ? [[TXT.legCdi, fmtR(g.refSim[K - 1])]] : []))); });
   const cards4 = el('div', {className: 'resumo-cards sim-bm'}), pp = v => (v > 0 ? '+' : '') + fmtN(v * 100, 2) + ' p.p.';
   if (g.bench) { const b = g.bench, nomesG = {rf: TXT.gRF, fundo: TXT.gFundo, br: TXT.gBR, mu: TXT.gMU};
     const t = tile(TXT.bmTit, b.ir != null ? fmtN(b.ir, 2) : TXT.nd, TXT.bmIR + ' · ' + TXT.bmPesos.replace('#1', fmtN(b.w.cdi * 100, 0)).replace('#2', fmtN(b.w.br * 100, 0)).replace('#3', fmtN(b.w.mu * 100, 0)),
@@ -1630,7 +1632,7 @@ function recalcular() {
     riscoDia(g).then(d => {
       const pr = (x, tot) => x < 0 ? fmtR(-x * tot) + ' · ' + fmtP(x) : 'R$ 0,00 · 0,00% (' + TXT.pctil5 + fmtP(x) + ')';
       const l = [[TXT.dCvarBt, pr(d.bt.c, d.tot)], [TXT.dPior + ' (' + dataTxt(d.bt.dia) + ')', fmtR(-d.bt.min * d.tot) + ' · ' + fmtP(d.bt.min)], [TXT.dDias, fmtN(d.bt.n, 0)]];
-      if (d.sim) l.push([TXT.dVarSim, pr(d.sim.v, d.tot)], [TXT.dCvarSim, pr(d.sim.c, d.tot)], [TXT.dPiorSim, pr(d.sim.pior, d.tot)]);
+      if (d.sim) l.push([TXT.dVarSim, pr(d.sim.v, d.totSim)], [TXT.dCvarSim, pr(d.sim.c, d.totSim)], [TXT.dPiorSim, pr(d.sim.pior, d.totSim)]);
       if (d.semDia > 0.005) l.push([TXT.dFlat, fmtN(d.semDia * 100, 0) + '%']);
       const novo = tile(TXT.dTit, d.bt.v < 0 ? fmtR(-d.bt.v * d.tot) : 'R$ 0,00', TXT.dVarBt + ' · ' + TXT.dSub + (d.limite ? ' ' + TXT.dLimite : ''), l);
       if (ph.isConnected) ph.replaceWith(novo);
@@ -1643,7 +1645,7 @@ function recalcular() {
     const cor = el('span', {className: 'cor'}); cor.style.background = corDe(a.l);
     const Nb = a.N.base, v0 = a.V.base[0];
     const cel = [el('td', {}, [cor, nomeLinha(a.l)]), fmtR(v0), fmtN(v0 / g.total * 100, 1) + '%', fmtR(Nb[kH]), g.comBt ? fmtP(anual(v0, Nb[kH], duBt)) : '–',
-      proj ? fmtR(Nb[K - 1]) : '–', proj ? fmtP(anual(Nb[kH], Nb[K - 1], duSim)) : '–', proj ? fmtR(a.N.pess[K - 1]) : '–', proj ? fmtR(a.N.otim[K - 1]) : '–', (() => { const pm = piorMes(a); return pm ? pc(pm.r) + ' (' + mesTxt(pm.m) + ')' : TXT.nd; })(), a.p5 != null ? fmtR(a.p5) : TXT.nd, a.rc != null ? fmtN(a.rc * 100, 0) + '%' : TXT.nd];
+      proj ? fmtR(Nb[K - 1]) : '–', proj ? fmtP(anual(v0, Nb[K - 1], duSim)) : '–', proj ? fmtR(a.N.pess[K - 1]) : '–', proj ? fmtR(a.N.otim[K - 1]) : '–', (() => { const pm = piorMes(a); return pm ? pc(pm.r) + ' (' + mesTxt(pm.m) + ')' : TXT.nd; })(), a.p5 != null ? fmtR(a.p5) : TXT.nd, a.rc != null ? fmtN(a.rc * 100, 0) + '%' : TXT.nd];
     tb.append(el('tr', {}, cel.map(v => v instanceof Node ? v : el('td', {textContent: v}))));
   });
   const tbE = document.getElementById('s-est').tBodies[0], nE = document.getElementById('s-est-notas'); tbE.textContent = ''; nE.textContent = '';
