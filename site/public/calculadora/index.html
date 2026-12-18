@@ -227,6 +227,8 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 .sim-modo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin:0 0 14px}.sim-modo .campo{margin:0;min-width:200px}
 .sim-li .ap-valorw{display:flex;align-items:center;gap:6px;flex:1 1 250px;min-width:240px}.sim-li .ap-valorw input.ap-pct{flex:none;width:112px}.ap-valorw span{font-size:.78rem;color:var(--ink-3);white-space:nowrap}
 .sim-li .ap-linha>*{min-width:0}
+@media(min-width:600px) and (max-width:1179px){.sim-li .ap-linha{display:grid;grid-template-columns:minmax(0,1fr) 150px 96px;gap:8px;align-items:center;flex:1 1 auto}.sim-li .ap-linha>*{width:auto;flex:none}.sim-li .ap-nome,.sim-li .ap-idx,.sim-li .busca{grid-column:1;grid-row:1}.sim-li .ap-linha.ap-rf .ap-tipo{grid-column:2;grid-row:1}.sim-li .ap-linha.ap-rf .ap-taxa{grid-column:3;grid-row:1}.sim-li .ap-linha:not(.ap-rf) .ap-idx,.sim-li .ap-linha:not(.ap-rf) .busca{grid-column:1/4}.sim-li .ap-linha .ap-valor,.sim-li .ap-linha .ap-valorw{grid-column:1;grid-row:2}.sim-li .ap-linha>select.ap-ir{grid-column:2/4;grid-row:2}.sim-li .ap-linha>.isento{grid-column:2/4;grid-row:2;justify-self:start}.sim-li .busca input{width:100%}.sim-li .ap-linha .ap-valorw input.ap-pct{width:96px}}
+@media(min-width:1180px){.aplicacoes li.sim-li{display:grid;grid-template-columns:190px minmax(0,1fr) 32px;gap:8px 14px}.sim-li .ap-cab{flex:none;min-width:0}.sim-li>.sim-sel{grid-column:1/-1}.sim-li .ap-linha{display:grid;grid-template-columns:minmax(0,1.5fr) 150px 84px minmax(220px,1fr) 200px;gap:8px;align-items:center;flex:1 1 auto}.sim-li .ap-linha>*{width:auto;flex:none;grid-row:1}.sim-li .ap-nome,.sim-li .ap-idx,.sim-li .busca{grid-column:1}.sim-li .ap-linha.ap-rf .ap-tipo{grid-column:2}.sim-li .ap-linha.ap-rf .ap-taxa{grid-column:3}.sim-li .ap-linha:not(.ap-rf) .ap-idx,.sim-li .ap-linha:not(.ap-rf) .busca{grid-column:1/4}.sim-li .ap-linha .ap-valor,.sim-li .ap-linha .ap-valorw{grid-column:4}.sim-li .ap-linha .ap-valorw input.ap-pct{width:96px}.sim-li .busca input{width:100%}.sim-li .ap-linha>select.ap-ir,.sim-li .ap-linha>.isento{grid-column:5}.sim-li .ap-linha>.isento{justify-self:start}}
 .sim-li select,.sim-li input[type=text],.sim-li input[type=number]{width:auto;flex:1 1 130px}
 .sim-li .ap-valor{flex:1 1 120px}
 .sim-li input.ap-num{flex:none;width:84px}
@@ -1362,7 +1364,7 @@ function busca(l, tipo) {
 
 function selectIR(l, opcoes) {
   const rot = {reg: TXT.irReg, '15': TXT.ir15, '20': TXT.ir20, isento: TXT.irIsento};
-  const s = el('select', {ariaLabel: 'IR'}); opcoes.forEach(o => s.append(el('option', {value: o, textContent: rot[o], selected: l.ir === o})));
+  const s = el('select', {ariaLabel: 'IR', className: 'ap-ir'}); opcoes.forEach(o => s.append(el('option', {value: o, textContent: rot[o], selected: l.ir === o})));
   s.addEventListener('change', () => { l.ir = s.value; recalcular(); }); return s;
 }
 
@@ -1376,7 +1378,7 @@ function desenharLista() {
     const rm = el('button', {type: 'button', className: 'remover', textContent: '×', ariaLabel: TXT.remover, title: TXT.remover});
     rm.addEventListener('click', () => { linhas = linhas.filter(x => x !== l); desenharLista(); recalcular(); });
     const li = el('li', {className: 'sim-li'}, [el('div', {className: 'ap-cab'}, [cor, sel])]);
-    const linha = el('div', {className: 'ap-linha'});
+    const linha = el('div', {className: 'ap-linha' + (l.kind === 'rf' ? ' ap-rf' : '')});
     const valor = el('input', {type: 'text', inputMode: 'numeric', className: 'ap-valor', value: fmtR(l.valor), ariaLabel: TXT.aplicado});
     valor.addEventListener('input', () => { l.valor = lerValor(valor.value); agendar(); });
     valor.addEventListener('blur', () => { valor.value = fmtR(l.valor); });
@@ -1390,15 +1392,15 @@ function desenharLista() {
     if (l.kind === 'rf') {
       const nm = el('input', {type: 'text', className: 'ap-nome', value: l.nome || '', placeholder: TXT.nomeProduto, ariaLabel: TXT.nomeProduto, maxLength: 60}); nm.style.flex = '1 1 200px';
       nm.addEventListener('input', () => { l.nome = nm.value; agendar(); }); linha.append(nm);
-      const tp = el('select', {ariaLabel: TXT.ativo}); TIPOS_RF.forEach(k => tp.append(el('option', {value: k, textContent: A.TIPOS[k].rot, selected: k === l.tipo})));
+      const tp = el('select', {ariaLabel: TXT.ativo, className: 'ap-tipo'}); TIPOS_RF.forEach(k => tp.append(el('option', {value: k, textContent: A.TIPOS[k].rot, selected: k === l.tipo})));
       tp.addEventListener('change', () => { l.tipo = tp.value; l.taxa = A.TIPOS[l.tipo].padrao; desenharLista(); recalcular(); });
       linha.append(tp);
-      if (A.TIPOS[l.tipo].taxa) { const inp = el('input', {type: 'number', step: 'any', value: l.taxa, ariaLabel: A.TIPOS[l.tipo].taxa, title: A.TIPOS[l.tipo].taxa});
+      if (A.TIPOS[l.tipo].taxa) { const inp = el('input', {type: 'number', step: 'any', className: 'ap-taxa', value: l.taxa, ariaLabel: A.TIPOS[l.tipo].taxa, title: A.TIPOS[l.tipo].taxa});
         inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (!isNaN(v)) { l.taxa = v; agendar(); } }); linha.append(inp); }
       linha.append(valorW);
       if (l.tipo !== 'poup') { const cb = el('input', {type: 'checkbox', checked: l.isento}); cb.addEventListener('change', () => { l.isento = cb.checked; recalcular(); }); linha.append(el('label', {className: 'isento'}, [cb, TXT.isento])); }
     } else if (l.kind === 'indice') {
-      const ix = el('select', {ariaLabel: TXT.indice}); const meta = cache.get('/simulador/indices.json');
+      const ix = el('select', {ariaLabel: TXT.indice, className: 'ap-idx'}); const meta = cache.get('/simulador/indices.json');
       if (!meta) carregar('/simulador/indices.json').then(() => desenharLista()).catch(() => {});
       else meta.then(j => { Object.keys(j.x).forEach(k => ix.append(el('option', {value: k, textContent: j.x[k].n, selected: k === l.indice}))); }).catch(() => {});
       ix.addEventListener('change', () => { l.indice = ix.value; l.premio = null; carregarSerie(l); recalcular(); });
