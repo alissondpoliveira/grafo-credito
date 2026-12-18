@@ -1908,5 +1908,20 @@
  "⟦0⟧Curva de mercado:⟦1⟧ juros e inflação pelas taxas a termo da curva da ANBIMA. Já embute prêmios, então tende a ficar acima do que o mercado espera.": "⟦0⟧Market curve:⟦1⟧ interest rates and inflation from the forward rates of the ANBIMA curve. It already includes premiums, so it tends to sit above what the market expects.",
  "⟦0⟧Focus:⟦1⟧ juros e inflação pelas medianas do boletim Focus, do Banco Central (Selic de fim de ano e IPCA); o CDI fica ⟨0⟩ ponto abaixo da Selic.": "⟦0⟧Focus:⟦1⟧ interest rates and inflation from the medians of the Central Bank's Focus survey (year-end Selic and IPCA); the CDI sits ⟨0⟩ point below the Selic.",
  "⟦0⟧Monte Carlo:⟦1⟧ mil trajetórias sorteadas. Juros e inflação se afastam da curva e a renda variável repete meses reais dos últimos ⟨0⟩ anos. Pessimista, base e otimista são os percentis ⟨1⟩, ⟨2⟩ e ⟨3⟩.": "⟦0⟧Monte Carlo:⟦1⟧ a thousand simulated paths. Interest rates and inflation drift away from the curve and equities repeat real months from the last ⟨0⟩ years. Pessimistic, base and optimistic are the percentiles ⟨1⟩, ⟨2⟩ and ⟨3⟩.",
- "⟦0⟧Estresse:⟦1⟧ cada ativo tem um cenário pessimista, base e otimista, e a carteira é a soma deles. Todos ficam pessimistas ou otimistas ao mesmo tempo, então é mais extremo.": "⟦0⟧Stress:⟦1⟧ each asset has a pessimistic, base and optimistic scenario, and the portfolio is the sum of them. All assets turn pessimistic or optimistic at the same time, so it is more extreme."
+ "⟦0⟧Estresse:⟦1⟧ cada ativo tem um cenário pessimista, base e otimista, e a carteira é a soma deles. Todos ficam pessimistas ou otimistas ao mesmo tempo, então é mais extremo.": "⟦0⟧Stress:⟦1⟧ each asset has a pessimistic, base and optimistic scenario, and the portfolio is the sum of them. All assets turn pessimistic or optimistic at the same time, so it is more extreme.",
+ "A soma dos ativos precisa bater com o total da carteira (⟨0⟩% no modo percentual). Ajuste os valores para ver o resultado.": "The sum of the assets must match the portfolio total (⟨0⟩% in percentage mode). Adjust the values to see the result.",
+ "Ajustar para ⟨0⟩%": "Adjust to ⟨0⟩%",
+ "Mais ⟨0⟩ ano": "Add ⟨0⟩ year",
+ "Mais ⟨0⟩ mês": "Add ⟨0⟩ month",
+ "Menos ⟨0⟩ ano": "Remove ⟨0⟩ year",
+ "Menos ⟨0⟩ mês": "Remove ⟨0⟩ month",
+ "Soma dos ativos": "Sum of the assets",
+ "Usar a soma como total": "Use the sum as the total",
+ "bate com o total": "matches the total",
+ "dia": "day",
+ "sem backtest": "no backtest",
+ "sem simulação": "no simulation",
+ "⟦0⟧Backtest⟦1⟧": "⟦0⟧Backtest⟦1⟧",
+ "⟦0⟧Simulação⟦1⟧": "⟦0⟧Simulation⟦1⟧",
+ "soma completa": "sum complete"
 }

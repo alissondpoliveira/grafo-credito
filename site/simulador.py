@@ -26,10 +26,7 @@ CSS = """
 .busca-res small{color:var(--ink-3);font-size:.72rem}
 .busca-res .vazio{padding:10px;font-size:.82rem;color:var(--ink-3)}
 .sim-total{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--ink-2);margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-variant-numeric:tabular-nums}
-.sim-total[hidden]{display:none}.sim-total .st-v{font-size:1rem;font-weight:600;color:var(--ink)}.sim-total .st-dica{font-size:.78rem;margin-left:10px;font-weight:500}.sim-total .st-ok{color:var(--alta)}.sim-total .st-alerta{color:var(--queda)}
-.param .campo.sim-desc{grid-column:1/-1;display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:8px 16px;margin:0}.param .campo.sim-desc[hidden]{display:none}
-.sim-desc .rotulo{flex:0 0 190px;margin:0}.sim-desc .chips{flex:0 0 auto}.sim-desc .desc-txt{flex:1 1 260px;min-width:0;font-size:.78rem;line-height:1.45;color:var(--ink-3)}.sim-desc .desc-txt p{margin:0 0 6px}.sim-desc .desc-txt p:last-child{margin:0}.sim-desc .desc-txt b{color:var(--ink-2);font-weight:600}
-@media (max-width:700px){.sim-desc .rotulo{flex:1 1 100%}}
+.sim-total[hidden]{display:none}.sim-total .st-v{font-size:1rem;font-weight:600;color:var(--ink)}.sim-total .st-dica{font-size:.78rem;margin-left:10px;font-weight:500}.sim-total .st-ok{color:var(--alta)}.sim-total .st-alerta{color:var(--queda)}.sim-total .st-btn{font:inherit;font-size:.74rem;font-weight:500;margin-left:10px;padding:3px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink-2);cursor:pointer}.sim-total .st-btn:hover{border-color:var(--accent);color:var(--accent)}
 .sim-opcoes{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--ink-2);margin:0 0 10px}
 .grafico .linha.ref{stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:2 4}
 .grafico .linha.fina{stroke-width:1.4}
@@ -102,17 +99,23 @@ CORPO = """<section class="parte" id="p-sim">
 <section class="painel">
 <h2>Ativos da carteira</h2>
 <div class="hist" id="s-hist" hidden><span class="rotulo">Seus últimos preenchimentos <small>(salvos só neste navegador, nada é enviado)</small></span><span class="chips" id="s-hist-lista"></span><button type="button" class="hist-limpar" id="s-hist-limpar">Limpar histórico</button></div>
-<div class="sim-modo"><div class="campo"><span class="rotulo">Valor de cada ativo</span><div class="chips" id="s-modos"></div></div><label class="campo" id="s-tot-pct-w" hidden>Valor total da carteira<input id="s-tot-pct" type="text" inputmode="numeric" autocomplete="off" value="R$ 500.000,00"></label></div>
+<div class="sim-modo"><div class="campo"><span class="rotulo">Valor de cada ativo</span><div class="chips" id="s-modos"></div></div><label class="campo" id="s-tot-pct-w">Valor total da carteira<input id="s-tot-pct" type="text" inputmode="numeric" autocomplete="off" value="R$ 500.000,00"></label></div>
 <ul class="aplicacoes" id="s-lista"></ul>
 <button type="button" class="adicionar" id="s-add">Adicionar ativo</button>
 <p class="sim-total" id="s-total"></p>
 </section>
 <section class="painel param">
 <h2>Período</h2>
-<div class="grupo-chips"><span class="sub">Backtest: anos até hoje</span><div class="chips" id="s-periodos"></div></div>
-<div class="grupo-chips" id="s-grupo-futuro"><span class="sub">Simulação: anos a partir de hoje</span><div class="chips" id="s-futuros"></div></div>
-<div class="campo sim-desc" id="s-cenario" hidden><span class="rotulo">Cenário da simulação</span><div class="chips" id="s-cenarios"></div><div class="desc-txt"><p><b>Curva de mercado:</b> juros e inflação pelas taxas a termo da curva da ANBIMA. Já embute prêmios, então tende a ficar acima do que o mercado espera.</p><p><b>Focus:</b> juros e inflação pelas medianas do boletim Focus, do Banco Central (Selic de fim de ano e IPCA); o CDI fica 0,10 ponto abaixo da Selic.</p></div></div>
-<div class="campo sim-desc" id="s-metodo" hidden><span class="rotulo">Método dos cenários</span><div class="chips" id="s-metodos"></div><div class="desc-txt"><p><b>Monte Carlo:</b> mil trajetórias sorteadas. Juros e inflação se afastam da curva e a renda variável repete meses reais dos últimos 10 anos. Pessimista, base e otimista são os percentis 10, 50 e 90.</p><p><b>Estresse:</b> cada ativo tem um cenário pessimista, base e otimista, e a carteira é a soma deles. Todos ficam pessimistas ou otimistas ao mesmo tempo, então é mais extremo.</p></div></div>
+<div class="linhas-param">
+<div class="lp"><span class="rotulo">Backtest</span><div class="passo" id="s-passo-bt"></div><label class="campo lp-extra">Data inicial<input id="s-ini" type="date"></label></div>
+<div class="lp" id="s-grupo-futuro"><span class="rotulo">Simulação</span><div class="passo" id="s-passo-sim"></div><label class="campo lp-extra">Data final<input id="s-fim" type="date"></label></div>
+<div class="lp" id="s-cenario" hidden><span class="rotulo">Cenário da simulação</span><div class="chips" id="s-cenarios"></div>
+<div class="desc-txt lp-extra"><p><b>Curva de mercado:</b> juros e inflação pelas taxas a termo da curva da ANBIMA. Já embute prêmios, então tende a ficar acima do que o mercado espera.</p>
+<p><b>Focus:</b> juros e inflação pelas medianas do boletim Focus, do Banco Central (Selic de fim de ano e IPCA); o CDI fica 0,10 ponto abaixo da Selic.</p></div></div>
+<div class="lp" id="s-metodo" hidden><span class="rotulo">Método dos cenários</span><div class="chips" id="s-metodos"></div>
+<div class="desc-txt lp-extra"><p><b>Monte Carlo:</b> mil trajetórias sorteadas. Juros e inflação se afastam da curva e a renda variável repete meses reais dos últimos 10 anos. Pessimista, base e otimista são os percentis 10, 50 e 90.</p>
+<p><b>Estresse:</b> cada ativo tem um cenário pessimista, base e otimista, e a carteira é a soma deles. Todos ficam pessimistas ou otimistas ao mesmo tempo, então é mais extremo.</p></div></div>
+</div>
 <p class="aviso" id="s-intervalo"></p>
 </section>
 </div>
@@ -184,7 +187,8 @@ const TXT = {
   buscaFundo: 'Nome ou CNPJ do fundo', buscaBolsa: 'Código ou nome (PETR4, BOVA11...)', semResultado: 'Nada encontrado.', carregando: 'Carregando...',
 irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% sobre o ganho', irIsento: 'Isento de IR',
   isento: 'Isento de IR', escolha: 'Escolha o ativo', indice: 'Índice',
-  totAplic: 'Total aplicado', totAloc: 'Total alocado', ativosN: ' ativos', ativoUm: ' ativo', pctOk: 'completo', pctFalta: 'faltam ', pctExcede: 'acima em ',
+  totSoma: 'Soma dos ativos', totAloc: 'Total alocado', brlOk: 'bate com o total', btnIgualar: 'Usar a soma como total', btnNorm: 'Ajustar para 100%',
+  somaErro: 'A soma dos ativos precisa bater com o total da carteira (100% no modo percentual). Ajuste os valores para ver o resultado.', semBt: 'sem backtest', semSim: 'sem simulação', ativosN: ' ativos', ativoUm: ' ativo', pctOk: 'soma completa', pctFalta: 'faltam ', pctExcede: 'acima em ',
   backtest: 'Backtest', simulacao: 'Simulação', hoje: 'Hoje', curva: 'Curva de mercado', focus: 'Focus',
   titAplicado: 'Total aplicado', titHoje: 'Valor líquido · Backtest', titProj: 'Valor líquido projetado', faixa: 'Pessimista a otimista: ',
   aoAno: ' ao ano', legBench: 'Benchmark da carteira',
@@ -235,9 +239,9 @@ const lerValor = s => { const v = parseFloat(String(s).replace(/[^\d,]/g, '').re
 
 const TIPOS_RF = ['pcdi', 'pre', 'cdimais', 'ipca', 'igpm', 'selic', 'poup'];
 const KINDS = [['rf', TXT.kRF], ['fundo', TXT.kFundo], ['bolsa', TXT.kBolsa], ['indice', TXT.kIndice]];
-const PER_BT = [1, 2, 3, 5, 10], PER_SIM = [0, 1, 2, 3, 5, 10];
-let modoPct = false, totalPct = 500000;
-let linhas = [], prox = 1, nbt = 5, nsim = 3, mostrarAtivos = false, metodo = 'mc', tmrCalc = 0;
+const MAX_BT = 120;  // meses de backtest (10 anos)
+let modoPct = false, totalPct = 350000;
+let linhas = [], prox = 1, nbtM = 60, fimD = A.deslocaMes(T[HOJE], 36), mostrarAtivos = false, metodo = 'mc', tmrCalc = 0;
 const agendar = () => { clearTimeout(tmrCalc); tmrCalc = setTimeout(recalcular, 250); };
 
 // ---------- dados sob demanda ----------
@@ -458,13 +462,13 @@ function simular() {
   const prontos = linhas.filter(l => l.valor > 0 && (l.kind === 'rf' || l.s));
   const avisos = [], premissas = [];
   if (!prontos.length) return {vazio: true, avisos};
-  const temProj = nsim > 0 && !!P();
+  const temProj = fimD > T[HOJE] && !!P();
   const iHoje = HOJE;
-  let ymIni = nbt > 0 ? somaYM(HOJE_YM, -12 * nbt) : HOJE_YM;
+  let ymIni = nbtM > 0 ? somaYM(HOJE_YM, -nbtM) : HOJE_YM;
   prontos.forEach(l => { if (l.s && l.s.i > ymIni) { ymIni = l.s.i; avisos.push(TXT.inicioTarde.replace('#', mesTxt(ymIni)).replace('$', nomeLinha(l))); } });
-  const comBt = nbt > 0 && ymIni < HOJE_YM;
+  const comBt = nbtM > 0 && ymIni < HOJE_YM;
   const i0 = comBt ? FIM_MES.get(ymIni) : iHoje;
-  const iEnd = temProj ? Math.min(LIM, idx(somaMes(T[HOJE], 12 * nsim))) : iHoje;
+  const iEnd = temProj ? Math.min(LIM, idx(fimD)) : iHoje;
   if (i0 >= iEnd && !comBt) return {vazio: true, avisos, semPeriodo: true};
   const gi = [];
   if (comBt) for (let m = ymIni; m < HOJE_YM; m = somaYM(m, 1)) gi.push(FIM_MES.get(m));
@@ -640,7 +644,7 @@ const corDe = l => 'var(--s' + l.cor + ')';
 function corLivre() { const u = new Set(linhas.map(l => l.cor)); for (let k = 1; k <= 8; k++) if (!u.has(k)) return k; return 1 + linhas.length % 8; }
 function novaLinha(kind, extra) {
   if (linhas.length >= MAX_LINHAS) return;
-  const l = Object.assign({id: prox++, kind, valor: 100000, cor: corLivre(), tipo: 'pcdi', taxa: 100, isento: false, ir: '15', premio: null, s: null}, extra || {});
+  const l = Object.assign({id: prox++, kind, valor: Math.max(0, Math.round((totalPct - linhas.reduce((t, x) => t + (x.valor || 0), 0)) * 100) / 100), cor: corLivre(), tipo: 'pcdi', taxa: 100, isento: false, ir: '15', premio: null, s: null}, extra || {});
   if (modoPct) { l.pct = Math.max(0, Math.round((100 - linhas.reduce((t, x) => t + (x.pct || 0), 0)) * 1e4) / 1e4); l.valor = totalPct * l.pct / 100; }
   linhas.push(l); carregarSerie(l); return l;
 }
@@ -798,7 +802,7 @@ function riscoDia(g) {
   const ps = [carregar('/simulador/diario/cal.json'), carregar('/simulador/diario/idx.json')];
   lin.forEach(a => { if (a.l.kind === 'bolsa' && a.l.bolsa) ps.push(carregar('/simulador/diario/acoes/' + a.l.bolsa + '.json').catch(() => null)); });
   return Promise.all(ps).then(res => {
-    const cal = res[0].d, ix = res[1].x, N = cal.length - 1, W = Math.min(N, 252 * Math.max(1, nbt)), j0 = N - W;
+    const cal = res[0].d, ix = res[1].x, N = cal.length - 1, W = Math.min(N, Math.max(252, Math.round(21 * nbtM))), j0 = N - W;
     const ymJ = j => Math.floor(cal[j + 1] / 100), nm = {};
     for (let j = j0; j < N; j++) nm[ymJ(j)] = (nm[ymJ(j)] || 0) + 1;
     const pesos = lin.map(a => a.V.base[g.kH]), tot = pesos.reduce((t, v) => t + v, 0);
@@ -834,7 +838,7 @@ function riscoDia(g) {
       const ps2 = Float64Array.from(piores).sort();
       sim = {v: o[kk], c: sm / (kk + 1), pior: ps2[ps2.length >> 1], n, ms, pool};
     }
-    return {bt, sim, tot, totSim: g.total, semDia, W, limite: 252 * Math.max(1, nbt) > N, p, dts: cal.slice(j0 + 1, N + 1)};
+    return {bt, sim, tot, totSim: g.total, semDia, W, limite: Math.max(252, Math.round(21 * nbtM)) > N, p, dts: cal.slice(j0 + 1, N + 1)};
   });
 }
 
@@ -894,18 +898,26 @@ function recalcular() {
   if (window.agendaMemSim) window.agendaMemSim();
   const resumo = document.getElementById('s-resumo'), av = document.getElementById('s-avisos'), tb = document.getElementById('s-tab').tBodies[0];
   resumo.textContent = ''; av.textContent = ''; tb.textContent = '';
-  const tot = linhas.reduce((t, l) => t + (l.valor || 0), 0);
-  const stt = document.getElementById('s-total'); stt.textContent = ''; stt.hidden = !linhas.length;
-  if (linhas.length) {
-    const nA = linhas.length, pSoma = linhas.reduce((t, l) => t + (l.pct || 0), 0), dif = Math.round((100 - pSoma) * 100) / 100;
-    const v = el('span', {className: 'st-v', textContent: modoPct ? fmtN(pSoma, 2) + '% · ' + fmtR(tot) : fmtR(tot)});
-    if (modoPct) v.append(el('span', {className: 'st-dica ' + (dif === 0 ? 'st-ok' : 'st-alerta'), textContent: dif === 0 ? TXT.pctOk : dif > 0 ? TXT.pctFalta + fmtN(dif, 2) + '%' : TXT.pctExcede + fmtN(-dif, 2) + '%'}));
-    stt.append(el('span', {textContent: (modoPct ? TXT.totAloc : TXT.totAplic) + ' · ' + nA + (nA === 1 ? TXT.ativoUm : TXT.ativosN)}), v);
+  const nA = linhas.length, pSoma = linhas.reduce((t, l) => t + (l.pct || 0), 0), dif = Math.round((100 - pSoma) * 100) / 100;
+  if (modoPct && pSoma > 0 && Math.abs(dif) < 0.005) linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / pSoma; });  // fecha a conta em reais
+  const tot = linhas.reduce((t, l) => t + (l.valor || 0), 0), difR = Math.round((totalPct - tot) * 100) / 100;
+  const bate = !nA || (modoPct ? Math.abs(dif) < 0.005 : Math.abs(difR) < 0.005);
+  const stt = document.getElementById('s-total'); stt.textContent = ''; stt.hidden = !nA;
+  if (nA) {
+    const v = el('span', {className: 'st-v', textContent: modoPct ? fmtN(pSoma, 2) + '% · ' + fmtR(tot) : fmtR(tot)}), q = modoPct ? dif : difR, f = modoPct ? x => fmtN(x, 2) + '%' : fmtR;
+    v.append(el('span', {className: 'st-dica ' + (bate ? 'st-ok' : 'st-alerta'), textContent: bate ? (modoPct ? TXT.pctOk : TXT.brlOk) : q > 0 ? TXT.pctFalta + f(q) : TXT.pctExcede + f(-q)}));
+    if (!bate) { const b = el('button', {type: 'button', className: 'st-btn', textContent: modoPct ? TXT.btnNorm : TXT.btnIgualar});
+      b.addEventListener('click', () => {
+        if (modoPct) { if (!(pSoma > 0)) return; let acc = 0; linhas.forEach((l, k) => { l.pct = k < nA - 1 ? Math.round(l.pct / pSoma * 1e6) / 1e4 : Math.round((100 - acc) * 1e4) / 1e4; acc += l.pct; }); }
+        else { totalPct = Math.round(tot * 100) / 100; document.getElementById('s-tot-pct').value = fmtR(totalPct); }
+        desenharLista(); recalcular(); });
+      v.append(b); }
+    stt.append(el('span', {textContent: (modoPct ? TXT.totAloc : TXT.totSoma) + ' · ' + nA + (nA === 1 ? TXT.ativoUm : TXT.ativosN)}), v);
   }
   const sg = document.getElementById('s-sec-graf'), st = document.getElementById('s-sec-tab'), se = document.getElementById('s-sec-est');
-  const g = simular();
+  const g = bate ? simular() : {vazio: true, soma: true, avisos: []};
   if (!g || g.vazio) {
-    sg.hidden = st.hidden = se.hidden = true; document.getElementById('s-acoes').hidden = true; resumo.append(el('p', {className: 'sim-vazio', textContent: g && g.semPeriodo ? TXT.semPeriodo : TXT.semAtivos}));
+    sg.hidden = st.hidden = se.hidden = true; document.getElementById('s-acoes').hidden = true; resumo.append(el('p', {className: 'sim-vazio', textContent: g && g.soma ? TXT.somaErro : g && g.semPeriodo ? TXT.semPeriodo : TXT.semAtivos}));
     (g && g.avisos || []).forEach(a => av.append(el('p', {className: 'aviso', textContent: a}))); return;
   }
   sg.hidden = st.hidden = se.hidden = false; document.getElementById('s-acoes').hidden = false;
@@ -1004,7 +1016,7 @@ function gerarPDF() {
   const copia = (id, extra) => { const n = document.getElementById(id).cloneNode(true); n.removeAttribute('id'); n.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); n.hidden = false; (extra || (() => {}))(n); return n; };
   const sec = (tit, ...filhos) => { raiz.append(el('h2', {textContent: tit})); filhos.forEach(f => raiz.append(f)); };
   const hoje = new Date(), cen = A.getCen && P() ? ' · ' + (A.getCen() === 'focus' ? TXT.focus : TXT.curva) : '';
-  raiz.append(el('h1', {textContent: TXT.pdfTit}), el('p', {className: 'pdf-sub', textContent: TXT.pdfGerado + hoje.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'pt-BR') + ' · ' + (nbt > 0 ? TXT.pdfPeriodo + nbt + TXT.pdfAnos : '') + (nsim > 0 && P() ? (nbt > 0 ? ' · ' : '') + TXT.pdfSim + nsim + TXT.pdfAnos + cen + ' · ' + (metodo === 'mc' ? TXT.mMC : TXT.mEst) : '')}));
+  raiz.append(el('h1', {textContent: TXT.pdfTit}), el('p', {className: 'pdf-sub', textContent: TXT.pdfGerado + hoje.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'pt-BR') + ' · ' + (nbtM > 0 ? TXT.pdfPeriodo + A.durTxt({m: nbtM, d: 0}, '') : '') + (fimD > T[HOJE] && P() ? (nbtM > 0 ? ' · ' : '') + TXT.pdfSim + A.durTxt(A.mesesEntre(T[HOJE], fimD), '') + cen + ' · ' + (metodo === 'mc' ? TXT.mMC : TXT.mEst) : '')}));
   const lst = el('table'); lst.append(el('thead', {}, [el('tr', {}, [TXT.ativo, TXT.aplicado].map(t => el('th', {textContent: t})))]));
   const tb = el('tbody'); linhas.filter(l => l.valor > 0).forEach(l => tb.append(el('tr', {}, [nomeLinha(l), fmtR(l.valor)].map(t => el('td', {textContent: t}))))); lst.append(tb);
   sec(TXT.pdfCarteira, lst);
@@ -1020,48 +1032,61 @@ function gerarPDF() {
 }
 
 // ---------- controles ----------
+const iso = d => A.isoDe(d);
+const limFim = () => T[LIM];
+const iniEfetivo = () => nbtM > 0 ? T[FIM_MES.get(somaYM(HOJE_YM, -nbtM)) !== undefined ? FIM_MES.get(somaYM(HOJE_YM, -nbtM)) : HOJE] : T[HOJE];
 function marcar() {
-  document.querySelectorAll('#s-periodos .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === nbt)));
-  document.querySelectorAll('#s-futuros .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === nsim)));
+  passoBt(); passoSim();
+  const di = document.getElementById('s-ini'), df = document.getElementById('s-fim');
+  di.value = iso(iniEfetivo()); df.value = iso(fimD > T[HOJE] ? fimD : T[HOJE]);
   document.querySelectorAll('#s-cenarios .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cen === A.getCen())));
   document.querySelectorAll('#s-modos .chip').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.modo === 'pct') === modoPct)));
   document.querySelectorAll('#s-metodos .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.met === metodo)));
 }
-PER_BT.forEach(n => { const b = el('button', {type: 'button', className: 'chip', textContent: n === 1 ? '1 ano' : n + ' anos'}); b.dataset.n = n;
-  b.addEventListener('click', () => { nbt = n; marcar(); recalcular(); }); document.getElementById('s-periodos').append(b); });
+const passoBt = A.criarPasso(document.getElementById('s-passo-bt'), () => A.durTxt(nbtM > 0 ? {m: nbtM, d: 0} : null, TXT.semBt),
+  d => { nbtM = Math.min(Math.max(nbtM + d, 0), MAX_BT); marcar(); recalcular(); }, d => d > 0 ? nbtM < MAX_BT : nbtM > 0);
+const passoSim = A.criarPasso(document.getElementById('s-passo-sim'), () => fimD > T[HOJE] ? A.durTxt(A.mesesEntre(T[HOJE], fimD), TXT.semSim) : TXT.semSim,
+  d => { const n = Math.min(Math.max(A.deslocaMes(fimD > T[HOJE] ? fimD : T[HOJE], d), T[HOJE]), limFim()); fimD = n > T[HOJE] ? n : 0; marcar(); recalcular(); },
+  d => d > 0 ? fimD < limFim() : fimD > T[HOJE]);
+const dIni = document.getElementById('s-ini'), dFim = document.getElementById('s-fim');
+dIni.max = iso(T[HOJE]); dFim.min = iso(T[HOJE]); dFim.max = iso(limFim());
+dIni.addEventListener('change', () => { const d = A.intDe(dIni.value); if (!d) { marcar(); return; } nbtM = d >= T[HOJE] ? 0 : Math.min(Math.max(difYM(Math.floor(d / 100), HOJE_YM), 0), MAX_BT); marcar(); recalcular(); });
+dFim.addEventListener('change', () => { const d = A.intDe(dFim.value); if (!d) { marcar(); return; } fimD = d <= T[HOJE] ? 0 : Math.min(d, limFim()); marcar(); recalcular(); });
 if (P()) {
-  PER_SIM.forEach(n => { const b = el('button', {type: 'button', className: 'chip', textContent: n === 0 ? '0' : n === 1 ? '1 ano' : n + ' anos'}); b.dataset.n = n;
-    b.addEventListener('click', () => { nsim = n; marcar(); recalcular(); }); document.getElementById('s-futuros').append(b); });
   ['curva', 'focus'].filter(k => A.PROJ[k]).forEach(k => { const b = el('button', {type: 'button', className: 'chip', textContent: TXT[k]}); b.dataset.cen = k;
     b.addEventListener('click', () => { A.setCen(k); marcar(); recalcular(); A.atualizar(); }); document.getElementById('s-cenarios').append(b); });
   document.getElementById('s-cenario').hidden = false;
   [['mc', TXT.mMC], ['est', TXT.mEst]].forEach(([k, r]) => { const b = el('button', {type: 'button', className: 'chip', textContent: r}); b.dataset.met = k;
     b.addEventListener('click', () => { metodo = k; marcar(); recalcular(); }); document.getElementById('s-metodos').append(b); });
   document.getElementById('s-metodo').hidden = false;
-} else { document.getElementById('s-grupo-futuro').hidden = true; nsim = 0; }
+} else { document.getElementById('s-grupo-futuro').hidden = true; fimD = 0; }
 [['brl', TXT.modoBRL], ['pct', TXT.modoPct]].forEach(([k, r]) => { const b = el('button', {type: 'button', className: 'chip', textContent: r}); b.dataset.modo = k;
   b.addEventListener('click', () => { const novo = k === 'pct'; if (novo === modoPct) return;
-    if (novo) { const tot = linhas.reduce((t, l) => t + (l.valor || 0), 0); totalPct = tot > 0 ? Math.round(tot * 100) / 100 : 500000; linhas.forEach(l => { l.pct = tot > 0 ? Math.round(l.valor / tot * 1e6) / 1e4 : 0; }); document.getElementById('s-tot-pct').value = fmtR(totalPct); }
-    modoPct = novo; document.getElementById('s-tot-pct-w').hidden = !modoPct; marcar(); desenharLista(); recalcular(); });
+    if (novo) { if (!(totalPct > 0)) totalPct = Math.round(linhas.reduce((t, l) => t + (l.valor || 0), 0) * 100) / 100 || 350000; linhas.forEach(l => { l.pct = Math.round((l.valor || 0) / totalPct * 1e6) / 1e4; }); document.getElementById('s-tot-pct').value = fmtR(totalPct); }
+    modoPct = novo; marcar(); desenharLista(); recalcular(); });
   document.getElementById('s-modos').append(b); });
 const totPct = document.getElementById('s-tot-pct');
-totPct.addEventListener('input', () => { totalPct = lerValor(totPct.value); linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / 100; }); desenharLista(); agendar(); });
+totPct.addEventListener('input', () => { totalPct = lerValor(totPct.value); if (modoPct) linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / 100; }); desenharLista(); agendar(); });
 totPct.addEventListener('blur', () => { totPct.value = fmtR(totalPct); });
 document.getElementById('s-add').addEventListener('click', () => { novaLinha('rf'); desenharLista(); recalcular(); });
+document.getElementById('s-tot-pct').value = fmtR(totalPct);
 document.getElementById('s-por-ativo').addEventListener('change', e => { mostrarAtivos = e.target.checked; recalcular(); });
 document.getElementById('s-pdf-btn').addEventListener('click', gerarPDF);
 window.simAtualizar = () => { marcar(); recalcular(); };
 
 carregarBench();
-const estadoSim = () => ({nbt, nsim, metodo, modoPct, totalPct, cen: A.getCen(),
+const estadoSim = () => ({v: 2, nbtM, fimM: fimD > T[HOJE] ? (m => A.deslocaMes(T[HOJE], m) === fimD ? m : undefined)(A.mesesEntre(T[HOJE], fimD).m) : 0, fimD: fimD > T[HOJE] ? fimD : 0, metodo, modoPct, totalPct, cen: A.getCen(),
   linhas: linhas.map(l => ({kind: l.kind, valor: l.valor, pct: l.pct, tipo: l.tipo, taxa: l.taxa, isento: l.isento, ir: l.ir, nome: l.nome, fundo: l.fundo, bolsa: l.bolsa, indice: l.indice}))});
 function aplicarSim(e) {
   if (!e || !Array.isArray(e.linhas) || !e.linhas.length) return false;
   const ok = x => x && ['rf', 'fundo', 'bolsa', 'indice'].includes(x.kind) && (x.kind !== 'rf' || TIPOS_RF.includes(x.tipo)) && (x.kind !== 'fundo' || (x.fundo && x.fundo.key)) && (x.kind !== 'bolsa' || typeof x.bolsa === 'string');
   const lst = e.linhas.filter(ok).slice(0, MAX_LINHAS); if (!lst.length) return false;
   linhas = []; prox = 1;
-  if (PER_BT.includes(e.nbt)) nbt = e.nbt;
-  if (!document.getElementById('s-grupo-futuro').hidden && PER_SIM.includes(e.nsim)) nsim = e.nsim;
+  if (Number.isInteger(e.nbtM) && e.nbtM >= 0) nbtM = Math.min(e.nbtM, MAX_BT); else if (typeof e.nbt === 'number' && e.nbt >= 0) nbtM = Math.min(Math.round(e.nbt * 12), MAX_BT);
+  if (!document.getElementById('s-grupo-futuro').hidden) {
+    const c = d => d > T[HOJE] ? Math.min(d, limFim()) : 0;
+    if (Number.isInteger(e.fimM) && e.fimM >= 0) fimD = e.fimM ? c(A.deslocaMes(T[HOJE], e.fimM)) : 0; else if (Number.isInteger(e.fimD) && e.fimD > 0) fimD = c(e.fimD);
+    else if (typeof e.nsim === 'number' && e.nsim >= 0) fimD = e.nsim ? c(A.deslocaMes(T[HOJE], Math.round(e.nsim * 12))) : 0; }
   if (e.metodo === 'mc' || e.metodo === 'est') metodo = e.metodo;
   if (e.cen && A.PROJ[e.cen]) A.setCen(e.cen);
   const mp = !!e.modoPct; modoPct = false; totalPct = +e.totalPct > 0 ? +e.totalPct : 500000; document.getElementById('s-tot-pct').value = fmtR(totalPct);
@@ -1069,7 +1094,7 @@ function aplicarSim(e) {
     if (x.kind === 'rf') { extra.tipo = x.tipo; extra.taxa = isFinite(x.taxa) && x.taxa !== null ? +x.taxa : A.TIPOS[x.tipo].padrao; }
     if (x.kind === 'fundo') extra.fundo = x.fundo; if (x.kind === 'bolsa') extra.bolsa = x.bolsa; if (x.kind === 'indice') extra.indice = typeof x.indice === 'string' ? x.indice : 'IBOV';
     novaLinha(x.kind, extra); });
-  modoPct = mp; document.getElementById('s-tot-pct-w').hidden = !mp; if (mp) linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / 100; });
+  modoPct = mp; if (mp) linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / 100; }); else if (!(e.v >= 2)) { totalPct = Math.round(linhas.reduce((t, l) => t + (l.valor || 0), 0) * 100) / 100; document.getElementById('s-tot-pct').value = fmtR(totalPct); }
   marcar(); desenharLista(); recalcular(); A.atualizar(); return true;
 }
 const memSim = criarMemoria('ap-sim-v1', e => e.linhas.length + (e.linhas.length === 1 ? TXT.memAtivo1 : TXT.memAtivoN) + fmtR(e.linhas.reduce((t, x) => t + (+x.valor || 0), 0)), 's', aplicarSim);
