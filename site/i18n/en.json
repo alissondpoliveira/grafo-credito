@@ -1923,5 +1923,7 @@
  "sem simulação": "no simulation",
  "⟦0⟧Backtest⟦1⟧": "⟦0⟧Backtest⟦1⟧",
  "⟦0⟧Simulação⟦1⟧": "⟦0⟧Simulation⟦1⟧",
- "soma completa": "sum complete"
+ "soma completa": "sum complete",
+ "Ativos isentos entram com gross-up: o ganho é dividido por (⟨0⟩ − IR) e vira o equivalente tributável, comparável ao CDI bruto (tabela regressiva na renda fixa e ⟨1⟩% nos demais).": "Tax-exempt assets enter grossed-up: the gain is divided by (⟨0⟩ − tax) to become the taxable equivalent, comparable to the gross CDI (regressive table for fixed income and ⟨1⟩% for the rest).",
+ "ap-rf": "ap-rf"
 }

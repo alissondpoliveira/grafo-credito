@@ -895,7 +895,7 @@ irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% so
   mcProb: 'Monte Carlo: probabilidades', pBater: 'Chance de render mais que o CDI na simulação', pPerda: 'Chance de terminar abaixo do valor de hoje (líquido)', pior5: 'Pior 5% das trajetórias (líquido, ou menos)', nTraj: 'Trajetórias simuladas',
   mcJuros: 'Monte Carlo, juros e inflação: o CDI e o IPCA são sorteados em torno da curva, com desvio-padrão de #1 p.p. (CDI) e #2 p.p. (IPCA) ao fim de 12 meses, correlação de #3 e persistência de mês a mês.',
   mcRV: ': CDI mais prêmio histórico de #1% ao ano, com as oscilações sorteadas do histórico do próprio ativo', mcRF: ': rende #1% do CDI, com as oscilações sorteadas do histórico do próprio fundo', mcFundo: ': retorno de #1% ao ano, com as oscilações sorteadas do histórico do próprio fundo',
-  mcCurto: ' (histórico com menos de 12 meses: oscilação normal, com volatilidade de #1% ao ano).', mes: ' mês', meses: ' meses', ano: ' ano', anos: ' anos', pctCdi: '% do CDI (bruto, ao ano)', pctCdiB: '% do CDI (bruto)', classe: 'Classe', aplic: 'Aplicado', peso: 'Peso', btAno: 'Backtest ao ano', simAno: 'Simulação ao ano (base)', clRF: 'Renda fixa', clFundo: 'Fundos', clRV: 'Renda variável', clTotal: 'Carteira', liqHoje: 'Líquido hoje', pdfTit: 'Simulador de carteiras', pdfGerado: 'Gerado em ', pdfCarteira: 'Carteira', pdfResumo: 'Resultados', pdfGraf: 'Evolução do valor bruto', pdfAtivos: 'Ativo por ativo', pdfPremissas: 'Premissas e avisos', pdfMetodo: 'Metodologia', pdfPeriodo: 'Backtest: ', pdfSim: 'Simulação: ', pdfAnos: ' anos', pdfRodape: 'alissonprata.io/calculadora · Conteúdo educacional, sem recomendação de investimento.', rentPeriodo: 'Rentabilidade no período', rentAno: 'Rentabilidade ao ano', rentMes: 'Rentabilidade ao mês', volat: 'Volatilidade ao ano', sharpe: 'Sharpe (bruto, sobre o CDI)', nd: '–',
+  mcCurto: ' (histórico com menos de 12 meses: oscilação normal, com volatilidade de #1% ao ano).', mes: ' mês', meses: ' meses', ano: ' ano', anos: ' anos', grossNota: 'Ativos isentos entram com gross-up: o ganho é dividido por (1 − IR) e vira o equivalente tributável, comparável ao CDI bruto (tabela regressiva na renda fixa e 15% nos demais).', pctCdi: '% do CDI (bruto, ao ano)', pctCdiB: '% do CDI (bruto)', classe: 'Classe', aplic: 'Aplicado', peso: 'Peso', btAno: 'Backtest ao ano', simAno: 'Simulação ao ano (base)', clRF: 'Renda fixa', clFundo: 'Fundos', clRV: 'Renda variável', clTotal: 'Carteira', liqHoje: 'Líquido hoje', pdfTit: 'Simulador de carteiras', pdfGerado: 'Gerado em ', pdfCarteira: 'Carteira', pdfResumo: 'Resultados', pdfGraf: 'Evolução do valor bruto', pdfAtivos: 'Ativo por ativo', pdfPremissas: 'Premissas e avisos', pdfMetodo: 'Metodologia', pdfPeriodo: 'Backtest: ', pdfSim: 'Simulação: ', pdfAnos: ' anos', pdfRodape: 'alissonprata.io/calculadora · Conteúdo educacional, sem recomendação de investimento.', rentPeriodo: 'Rentabilidade no período', rentAno: 'Rentabilidade ao ano', rentMes: 'Rentabilidade ao mês', volat: 'Volatilidade ao ano', sharpe: 'Sharpe (bruto, sobre o CDI)', nd: '–',
   pJuros: 'Cenários de juros e inflação: o CDI e a Selic ficam #1 p.p. ao ano abaixo ou acima da curva, e o IPCA #2 p.p. (um desvio-padrão da variação anual nos últimos 10 anos), com o choque crescendo ao longo dos primeiros 12 meses.',
   pFundoRF: ': rende #1% do CDI (média dos últimos 12 meses); pior janela de 12 meses #2% do CDI e melhor #3%', pCurto: ' (histórico curto: 60% e 140% da base).',
   pFundo: ': retorno de #1% ao ano; pior janela de 12 meses #2% e melhor #3%', pCurtoVol: ' (histórico curto: base menos e mais 1 desvio-padrão).',
@@ -1277,7 +1277,11 @@ function simular() {
       if (tv > 0) bmIn = {w: {cdi: (gv.rf + gv.fundo) / tv, br: gv.br / tv, mu: gv.mu / tv}, sBr: BEN.br, sMu: BEN.mu}; }
     mc = monteCarlo({ativos, gi, kH, K, dc, cdiR, rampa, expo, esc, bm: bmIn}); if (mc.bm) mc.bmPesos = bmIn.w; premissas.length = 0; mc.prem.forEach(x => premissas.push(x)); ESC.forEach(e => { cdiEsc[e] = cdiEsc.base; }); }
   else if (temProj) premissas.unshift(TXT.pJuros.replace('#1', fmtN(CHOQUE.cdi * 100, 1)).replace('#2', fmtN(CHOQUE.ipca * 100, 1)));
-  return {gi, kH, K, dc, ativos, esc, central: esc.base.B, bruto: esc.base.B, total, faixa: {lo: esc.pess.B, hi: esc.otim.B}, faixa2: mc ? mc.faixa2 : null, mc, bench, risco: riscoBt, desemp, volProj: mc ? mc.vol : volBt, ref, refSim, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
+  // gross-up: o ativo isento entra, nas comparações com o CDI bruto, pelo retorno tributável equivalente (ganho / (1 - IR); renda fixa pela tabela regressiva e os demais a 15%)
+  const temIsento = ativos.some(a => a.ir === 'isento'), G = {};
+  ativos.forEach(a => { a.G = {}; ESC.forEach(e => { a.G[e] = a.V[e].map((v, k) => a.ir === 'isento' && v > a.V[e][0] ? a.V[e][0] + (v - a.V[e][0]) / (1 - (a.l.kind === 'rf' ? aliquota(dc[k]) : 0.15)) : v); }); });
+  ESC.forEach(e => { G[e] = gi.map((_, k) => ativos.reduce((t, a) => t + a.G[e][k], 0)); });
+  return {gi, kH, K, dc, ativos, esc, G, temIsento, central: esc.base.B, bruto: esc.base.B, total, faixa: {lo: esc.pess.B, hi: esc.otim.B}, faixa2: mc ? mc.faixa2 : null, mc, bench, risco: riscoBt, desemp, volProj: mc ? mc.vol : volBt, ref, refSim, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
 }
 
 // ---------- testes de estresse históricos: a carteira de hoje nos retornos de episódios do passado ----------
@@ -1614,9 +1618,9 @@ function recalcular() {
   const CL = [['rf', TXT.clRF], ['fundo', TXT.clFundo], ['rv', TXT.clRV]].map(([c, nome]) => {
     const as = g.ativos.filter(a => classeDe(a.l) === c); if (!as.length) return null;
     const som = (e, campo, k) => as.reduce((t, a) => t + a[campo][e][k], 0);
-    return {nome, v0: som('base', 'V', 0), nH: g.comBt ? som('base', 'N', kH) : null, bH: g.comBt ? som('base', 'V', kH) : null, nF: proj ? som('base', 'N', K - 1) : null, nH2: som('base', 'V', 0), bH2: som('base', 'V', 0), bF: proj ? som('base', 'V', K - 1) : null};
+    return {nome, v0: som('base', 'V', 0), nH: g.comBt ? som('base', 'N', kH) : null, bH: g.comBt ? som('base', 'G', kH) : null, nF: proj ? som('base', 'N', K - 1) : null, nH2: som('base', 'V', 0), bH2: som('base', 'V', 0), bF: proj ? som('base', 'G', K - 1) : null};
   }).filter(Boolean);
-  const totalCl = {nome: TXT.clTotal, v0: g.total, nH: g.comBt ? g.esc.base.N[kH] : null, bH: g.comBt ? g.esc.base.B[kH] : null, nF: proj ? g.esc.base.N[K - 1] : null, nH2: g.total, bH2: g.total, bF: proj ? g.esc.base.B[K - 1] : null};
+  const totalCl = {nome: TXT.clTotal, v0: g.total, nH: g.comBt ? g.esc.base.N[kH] : null, bH: g.comBt ? g.G.base[kH] : null, nF: proj ? g.esc.base.N[K - 1] : null, nH2: g.total, bH2: g.total, bF: proj ? g.G.base[K - 1] : null};
   const tbl = el('table'), cab = el('tr'), cols = CL.length > 1 ? CL.concat([totalCl]) : CL, corpo = el('tbody');
   cab.append(el('th', {textContent: TXT.classe})); cols.forEach(c => cab.append(el('th', {textContent: c.nome})));
   tbl.append(el('thead', {}, [cab]));
@@ -1625,16 +1629,16 @@ function recalcular() {
   if (g.comBt) { linhaT(TXT.btAno, c => pc(anual(c.v0, c.nH, duBt))); linhaT(TXT.pctCdiB, c => pcdi(anual(c.v0, c.bH, duBt), g.cdiBt)); }
   if (proj) { linhaT(TXT.simAno, c => pc(anual(c.nH2, c.nF, duSim))); linhaT(TXT.pctCdiB, c => pcdi(anual(c.bH2, c.bF, duSim), g.cdiEsc.base)); }
   tbl.append(corpo);
-  const tileTotal = tile(TXT.titAplicado, fmtR(g.total), '', []);  tileTotal.append(el('div', {className: 'tile-classes'}, [tbl]));
+  const tileTotal = tile(TXT.titAplicado, fmtR(g.total), '', []);  tileTotal.append(el('div', {className: 'tile-classes'}, [tbl])); if (g.temIsento) tileTotal.append(el('p', {className: 'sim-sel', textContent: TXT.grossNota}));
   cards.append(tileTotal);
   const cards2 = el('div', {className: 'resumo-cards sim-tres'});
-  if (g.comBt) { const N = g.esc.base.N, B = g.esc.base.B, an = anualU(g.total, N[kH], duBt), anB = anualU(g.total, B[kH], duBt);
+  if (g.comBt) { const N = g.esc.base.N, B = g.esc.base.B, an = anualU(g.total, N[kH], duBt), anB = anualU(g.total, B[kH], duBt), anG = anualU(g.total, g.G.base[kH], duBt);
     cards.append(tile(TXT.titHoje, fmtR(N[kH]), TXT.backtest + ' · ' + dataTxt(T[g.gi[0]]) + ' – ' + dataTxt(T[g.gi[kH]]) + ' · ' + duracao(g.gi[0], g.gi[kH]),
-      [[TXT.bruto, fmtR(B[kH])], [TXT.rentPeriodo, pc(N[kH] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anB, g.cdiBt)], [TXT.volat, g.volBt ? fmtN(g.volBt * 100, 2) + '%' : TXT.nd], [TXT.sharpe, sh(anB, g.cdiBt, g.volBt)], [TXT.legCdi, fmtR(g.ref[kH])]])); }
+      [[TXT.bruto, fmtR(B[kH])], [TXT.rentPeriodo, pc(N[kH] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anG, g.cdiBt)], [TXT.volat, g.volBt ? fmtN(g.volBt * 100, 2) + '%' : TXT.nd], [TXT.sharpe, sh(anB, g.cdiBt, g.volBt)], [TXT.legCdi, fmtR(g.ref[kH])]])); }
   if (g.temProj && K - 1 > kH) (g.mc ? [['pess', TXT.pessMc], ['base', TXT.baseMc], ['otim', TXT.otimMc]] : [['pess', TXT.pess], ['base', TXT.base], ['otim', TXT.otim]]).forEach(([e, nomeE]) => {
-    const N = g.esc[e].N, B = g.esc[e].B, an = anualU(g.total, N[K - 1], duSim), anB = anualU(g.total, B[K - 1], duSim);
+    const N = g.esc[e].N, B = g.esc[e].B, an = anualU(g.total, N[K - 1], duSim), anB = anualU(g.total, B[K - 1], duSim), anG = anualU(g.total, g.G[e][K - 1], duSim);
     cards2.append(tile(TXT.titProj + ' · ' + nomeE, fmtR(N[K - 1]), TXT.simulacao + ' · ' + dataTxt(T[g.gi[kH]]) + ' – ' + dataTxt(T[g.gi[K - 1]]) + ' · ' + duracao(g.gi[kH], g.gi[K - 1]),
-      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anB, g.cdiEsc[e])], [TXT.sharpe, sh(anB, g.cdiProj, g.volProj)]].concat(e === 'base' ? [[TXT.legCdi, fmtR(g.refSim[K - 1])]] : []))); });
+      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anG, g.cdiEsc[e])], [TXT.sharpe, sh(anB, g.cdiProj, g.volProj)]].concat(e === 'base' ? [[TXT.legCdi, fmtR(g.refSim[K - 1])]] : []))); });
   const cards4 = el('div', {className: 'resumo-cards sim-bm'}), pp = v => (v > 0 ? '+' : '') + fmtN(v * 100, 2) + ' p.p.';
   if (g.bench) { const b = g.bench, nomesG = {rf: TXT.gRF, fundo: TXT.gFundo, br: TXT.gBR, mu: TXT.gMU};
     const t = tile(TXT.bmTit, b.ir != null ? fmtN(b.ir, 2) : TXT.nd, TXT.bmIR + ' · ' + TXT.bmPesos.replace('#1', fmtN(b.w.cdi * 100, 0)).replace('#2', fmtN(b.w.br * 100, 0)).replace('#3', fmtN(b.w.mu * 100, 0)),
