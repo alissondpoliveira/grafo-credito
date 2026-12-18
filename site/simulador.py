@@ -124,6 +124,12 @@ CORPO = """<section class="parte" id="p-sim">
 <div class="calc-resultados">
 <div class="sim-acoes" id="s-acoes" hidden><button type="button" class="sim-pdf" id="s-pdf-btn">Gerar PDF</button></div>
 <section class="resumo" id="s-resumo" aria-live="polite"></section>
+<section class="painel" id="s-sec-tab">
+<h2>Ativo por ativo</h2>
+<div class="tabela-wrap"><table id="s-tab"><thead><tr><th>Ativo</th><th>Valor aplicado</th><th>Peso</th><th>Valor líquido hoje</th><th>Backtest ao ano (líquido)</th><th>Valor líquido projetado (base)</th><th>Simulação ao ano (líquido, base)</th><th>Valor líquido pessimista</th><th>Valor líquido otimista</th><th>Pior mês nos últimos 10 anos</th><th>Pior 5% ao fim da simulação (líquido, Monte Carlo)</th><th>Contribuição ao risco no backtest</th></tr></thead><tbody></tbody></table></div>
+<div id="s-avisos"></div>
+</section>
+<section class="resumo" id="s-resumo2" aria-live="polite"></section>
 <section class="painel" id="s-sec-graf">
 <h2>Evolução do valor bruto da carteira</h2>
 <label class="sim-opcoes"><input type="checkbox" id="s-por-ativo"> Mostrar cada ativo</label>
@@ -131,11 +137,6 @@ CORPO = """<section class="parte" id="p-sim">
 <div class="grafico" id="s-grafico"></div>
 <p class="aviso" id="s-nota-graf"></p>
 <!--AVISO_SIM-->
-</section>
-<section class="painel" id="s-sec-tab">
-<h2>Ativo por ativo</h2>
-<div class="tabela-wrap"><table id="s-tab"><thead><tr><th>Ativo</th><th>Valor aplicado</th><th>Peso</th><th>Valor líquido hoje</th><th>Backtest ao ano (líquido)</th><th>Valor líquido projetado (base)</th><th>Simulação ao ano (líquido, base)</th><th>Valor líquido pessimista</th><th>Valor líquido otimista</th><th>Pior mês nos últimos 10 anos</th><th>Pior 5% ao fim da simulação (líquido, Monte Carlo)</th><th>Contribuição ao risco no backtest</th></tr></thead><tbody></tbody></table></div>
-<div id="s-avisos"></div>
 </section>
 <section class="painel" id="s-sec-est">
 <h2>Testes de estresse históricos</h2>
@@ -856,7 +857,7 @@ function colorirSinais() {
   });
 }
 let tmrCor = 0; const obsCor = new MutationObserver(() => { clearTimeout(tmrCor); tmrCor = setTimeout(colorirSinais, 30); });
-['s-resumo', 's-tab', 's-est'].forEach(i => { const n = document.getElementById(i); if (n) obsCor.observe(i === 's-resumo' ? n : n.tBodies[0], {childList: true, subtree: true, characterData: true}); });
+['s-resumo', 's-resumo2', 's-tab', 's-est'].forEach(i => { const n = document.getElementById(i); if (n) obsCor.observe(i === 's-resumo' || i === 's-resumo2' ? n : n.tBodies[0], {childList: true, subtree: true, characterData: true}); });
 
 // gráficos do risco diário: distribuição dos retornos diários (com o VaR e o CVaR) e retorno de cada dia contra o VaR
 function graficoDia(d) {
@@ -902,8 +903,8 @@ function graficoDia(d) {
 
 function recalcular() {
   if (window.agendaMemSim) window.agendaMemSim();
-  const resumo = document.getElementById('s-resumo'), av = document.getElementById('s-avisos'), tb = document.getElementById('s-tab').tBodies[0];
-  resumo.textContent = ''; av.textContent = ''; tb.textContent = '';
+  const resumo = document.getElementById('s-resumo'), resumo2 = document.getElementById('s-resumo2'), av = document.getElementById('s-avisos'), tb = document.getElementById('s-tab').tBodies[0];
+  resumo.textContent = ''; resumo2.textContent = ''; av.textContent = ''; tb.textContent = '';
   const nA = linhas.length, pSoma = linhas.reduce((t, l) => t + (l.pct || 0), 0), dif = Math.round((100 - pSoma) * 100) / 100;
   if (modoPct && pSoma > 0 && Math.abs(dif) < 0.005) linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / pSoma; });  // fecha a conta em reais
   const tot = linhas.reduce((t, l) => t + (l.valor || 0), 0), difR = Math.round((totalPct - tot) * 100) / 100;
@@ -996,7 +997,7 @@ function recalcular() {
     }).catch(() => { if (ph.isConnected) ph.replaceWith(tile(TXT.dTit, TXT.nd, TXT.dIndisp, [])); }); }
   const cards3 = el('div', {className: 'resumo-cards sim-mc'});
   if (g.mc && proj) cards3.append(tile(TXT.mcProb, fmtN(g.mc.pBate * 100, 0) + '%', TXT.pBater, [[TXT.pPerda, fmtN(g.mc.pPerde * 100, 0) + '%'], [TXT.pior5, fmtR(g.mc.p5)], [TXT.nTraj, fmtN(g.mc.n, 0)]]));
-  cards.classList.add('sim-topo'); resumo.append(cards); if (cards2.children.length) resumo.append(cards2); if (cards3.children.length) resumo.append(cards3); if (cards4.children.length) resumo.append(cards4); if (cards5.children.length) resumo.append(cards5); if (figDia) resumo.append(figDia);
+  cards.classList.add('sim-topo'); resumo.append(cards); if (cards2.children.length) resumo.append(cards2); if (cards3.children.length) resumo2.append(cards3); if (cards4.children.length) resumo2.append(cards4); if (cards5.children.length) resumo2.append(cards5); if (figDia) resumo2.append(figDia);
   g.ativos.forEach(a => {
     const cor = el('span', {className: 'cor'}); cor.style.background = corDe(a.l);
     const Nb = a.N.base, v0 = a.V.base[0];
@@ -1026,7 +1027,7 @@ function gerarPDF() {
   const lst = el('table'); lst.append(el('thead', {}, [el('tr', {}, [TXT.ativo, TXT.aplicado].map(t => el('th', {textContent: t})))]));
   const tb = el('tbody'); linhas.filter(l => l.valor > 0).forEach(l => tb.append(el('tr', {}, [nomeLinha(l), fmtR(l.valor)].map(t => el('td', {textContent: t}))))); lst.append(tb);
   sec(TXT.pdfCarteira, lst);
-  sec(TXT.pdfResumo, copia('s-resumo'));
+  sec(TXT.pdfResumo, copia('s-resumo'), copia('s-resumo2'));
   const graf = el('div'); graf.append(copia('s-legenda'), copia('s-grafico'), copia('s-nota-graf')); sec(TXT.pdfGraf, graf);
   sec(TXT.pdfAtivos, copia('s-tab'));
   sec(TXT.pdfEst, copia('s-est'), copia('s-est-notas'));
