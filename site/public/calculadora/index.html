@@ -1046,13 +1046,13 @@ function monteCarlo(c) {
   const hid = !bmc ? [] : [[bmc.w.br, bmc.sBr], [bmc.w.mu, bmc.sMu]].filter(x => x[0] > 0 && x[1]).map(([w, sr]) => ({w, o: rvMod(sr, premioPadrao(sr))}));
   const BMt = new Float32Array(bmc ? NS * K : 0);
   const Bt = new Float32Array(NS * K), Nt = new Float32Array(NS * K), Ba = ativos.map(() => new Float32Array(NS * K));
-  const dds = [], cum = new Float64Array(NS), vols = [], volsG = [], Gt = new Float32Array(NS * K), cdiP = new Float64Array(K), mC = new Float64Array(K), mI = new Float64Array(K), idx = new Int32Array(T), B0 = ativos.reduce((t, a) => t + a.V.base[0], 0), N0 = B0;  // a simulação parte do valor aplicado, não do resultado do backtest
+  const dds = [], cum = new Float64Array(NS), vols = [], volsG = [], Gt = new Float32Array(NS * K), Ct = new Float32Array(NS * K), cdiP = new Float64Array(K), mC = new Float64Array(K), mI = new Float64Array(K), idx = new Int32Array(T), B0 = ativos.reduce((t, a) => t + a.V.base[0], 0), N0 = B0;  // a simulação parte do valor aplicado, não do resultado do backtest
   for (let j = 0; j < NS; j++) {
     const o0 = j * K;
     let xc = nrm(), xi = RHO * xc + SQR * nrm(), cu = 1;
     for (let k = kH + 1; k < K; k++) {
       const ec = nrm(), ei = RHO * ec + SQR * nrm(); xc = MC_PHI * xc + SQP * ec; xi = MC_PHI * xi + SQP * ei;
-      cdiP[k] = Math.pow(1 + Math.max(0, rb[k] + CHOQUE.cdi * rmp[k] * xc), du[k] / 252); cu *= cdiP[k]; mC[k] = cdiP[k] / rk[k];
+      cdiP[k] = Math.pow(1 + Math.max(0, rb[k] + CHOQUE.cdi * rmp[k] * xc), du[k] / 252); cu *= cdiP[k]; Ct[o0 + k] = cu; mC[k] = cdiP[k] / rk[k];
       mI[k] = Math.pow(Math.max(0.5, 1 + CHOQUE.ipca * rmp[k] * xi), du[k] / 252);
     }
     cum[j] = cu;
@@ -1132,7 +1132,8 @@ function monteCarlo(c) {
     bm = {pBate: bt / NS, dif: md(difs), ir: md(irs), te: md(tes), med};
   }
   const cs = Float64Array.from(cum).sort(), qc = p => cs[Math.min(NS - 1, Math.floor(p * (NS - 1)))], cdiPct = {pess: qc(0.1), base: qc(0.5), otim: qc(0.9)};  // CDI acumulado nas trajetórias: cada cenário se compara com o CDI do próprio percentil
-  return {prem, cdiPct, volG, faixa2: f2, n: NS, pBate: bate / NS, pPerde: perde / NS, p5: pc(Nt, K - 1, [0.05])[0], vol, bm, risco};
+  const cdiSer = {pess: [], base: [], otim: []}; for (let k = 0; k < K; k++) { if (k <= kH) { ESC.forEach(e => cdiSer[e].push(1)); continue; } const q = pc(Ct, k, [0.1, 0.5, 0.9]); cdiSer.pess.push(q[0]); cdiSer.base.push(q[1]); cdiSer.otim.push(q[2]); }
+  return {prem, cdiPct, cdiSer, volG, faixa2: f2, n: NS, pBate: bate / NS, pPerde: perde / NS, p5: pc(Nt, K - 1, [0.05])[0], vol, bm, risco};
 }
 
 // ---------- simulação: três cenários por ativo (pessimista, base, otimista), somados pelo peso de cada um ----------
@@ -1234,6 +1235,7 @@ function simular() {
   if (comBt && kH >= 6) { const z = []; for (let k = 1; k <= kH; k++) z.push((esc.base.B[k] / esc.base.B[k - 1] - 1) * Math.sqrt(21 / (gi[k] - gi[k - 1]))); volBt = desvio(z) * Math.sqrt(12); if (volBt < 0.005) volBt = null;
     const zg = []; for (let k = 1; k <= kH; k++) zg.push((G.base[k] / G.base[k - 1] - 1) * Math.sqrt(21 / (gi[k] - gi[k - 1]))); volGBt = desvio(zg) * Math.sqrt(12); if (volGBt < 0.005) volGBt = null; }
   const cdiEsc = {}; if (iEnd > iHoje) ESC.forEach(e => { let c = 1; for (let k = kH + 1; k < K; k++) c *= cdiPasso[e][k]; cdiEsc[e] = anualU(1, c, iEnd - iHoje); });
+  const refE = {}; ESC.forEach(e => { refE[e] = []; let c = 1; for (let k = 0; k < K; k++) { if (k > kH) c *= cdiPasso[e][k]; refE[e].push(k >= kH ? total * c : null); } });
   const cdiBt = comBt ? anualU(1, cdiTodo[iHoje - i0], iHoje - i0) : null, cdiProj = iEnd > iHoje ? anualU(1, cdiH[iEnd - iHoje], iEnd - iHoje) : null;
   // benchmark da carteira (backtest): pesos da carteira, CDI para renda fixa e fundos, Ibovespa (BOVA11 ajustado) e S&P 500 em reais para renda variável
   let bench = null;
@@ -1286,10 +1288,10 @@ function simular() {
   if (metodo === 'mc' && temProj && K - 1 > kH) { let bmIn = null;
     if (BEN.pronto) { const gv = {rf: 0, fundo: 0, br: 0, mu: 0}; ativos.forEach(a => { gv[grupoBench(a.l)] += a.V.base[0]; }); const tv = gv.rf + gv.fundo + gv.br + gv.mu;
       if (tv > 0) bmIn = {w: {cdi: (gv.rf + gv.fundo) / tv, br: gv.br / tv, mu: gv.mu / tv}, sBr: BEN.br, sMu: BEN.mu}; }
-    mc = monteCarlo({ativos, gi, kH, K, dc, cdiR, rampa, expo, esc, bm: bmIn}); if (mc.bm) mc.bmPesos = bmIn.w; premissas.length = 0; mc.prem.forEach(x => premissas.push(x)); ESC.forEach(e => { cdiEsc[e] = anualU(1, mc.cdiPct[e], iEnd - iHoje); }); }
+    mc = monteCarlo({ativos, gi, kH, K, dc, cdiR, rampa, expo, esc, bm: bmIn}); if (mc.bm) mc.bmPesos = bmIn.w; premissas.length = 0; mc.prem.forEach(x => premissas.push(x)); ESC.forEach(e => { cdiEsc[e] = anualU(1, mc.cdiPct[e], iEnd - iHoje); refE[e] = mc.cdiSer[e].map((f, k) => k >= kH ? total * f : null); }); }
   else if (temProj) premissas.unshift(TXT.pJuros.replace('#1', fmtN(CHOQUE.cdi * 100, 1)).replace('#2', fmtN(CHOQUE.ipca * 100, 1)));
   montaG();
-  return {gi, kH, K, dc, ativos, esc, G, temIsento, central: esc.base.B, bruto: esc.base.B, total, faixa: {lo: esc.pess.B, hi: esc.otim.B}, faixa2: mc ? mc.faixa2 : null, mc, bench, risco: riscoBt, desemp, volProj: mc ? mc.vol : volBt, volGBt, volGProj: mc ? mc.volG : volGBt, ref, refSim, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
+  return {gi, kH, K, dc, ativos, esc, G, temIsento, central: esc.base.B, bruto: esc.base.B, total, faixa: {lo: esc.pess.B, hi: esc.otim.B}, faixa2: mc ? mc.faixa2 : null, mc, bench, risco: riscoBt, desemp, volProj: mc ? mc.vol : volBt, volGBt, volGProj: mc ? mc.volG : volGBt, refE, ref, refSim, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
 }
 
 // ---------- testes de estresse históricos: a carteira de hoje nos retornos de episódios do passado ----------
@@ -1433,12 +1435,14 @@ function desenharGraficoSim(g) {
   const W = Math.max(300, Math.round(box.clientWidth || 960)), estreito = W < 600, H = estreito ? 260 : 380, m = estreito ? {t: 12, r: 8, b: 26, l: 52} : {t: 14, r: 12, b: 28, l: 74}, iw = W - m.l - m.r, ih = H - m.t - m.b;
   const nP = g.mc ? TXT.pessMc : TXT.pess, nO = g.mc ? TXT.otimMc : TXT.otim;
   const ini = (v, v0) => v.map((x, k) => k === g.kH ? v0 : x), fx = g.faixa && {lo: ini(g.faixa.lo, g.total), hi: ini(g.faixa.hi, g.total)}, fx2 = g.faixa2 && {lo: ini(g.faixa2.lo, g.total), hi: ini(g.faixa2.hi, g.total)};
-  const linhasG = [{nome: g.mc ? TXT.legMed : TXT.legTotal, v: g.central, vp: ini(g.central, g.total), cls: 'total', cor: 'var(--ink)'}, {nome: TXT.legCdi, v: g.ref, vp: g.refSim, cls: 'ref', cor: 'var(--ink-3)'}];
+  const linhasG = [{nome: g.mc ? TXT.legMed : TXT.legTotal, v: g.central, vp: ini(g.central, g.total), cls: 'total', cor: 'var(--ink)'}, {nome: TXT.legCdi, v: g.ref, vp: g.mc && g.refE ? g.refE.base : g.refSim, cls: 'ref', cor: 'var(--ink-3)'}];
   const bmM = g.mc && g.mc.bm ? g.mc.bm : null;
   if (g.bench || bmM) linhasG.push({nome: TXT.legBench, v: g.bench ? g.bench.v : [bmM.med[g.kH]], vp: bmM ? bmM.med : null, cls: 'fina', cor: '#d9a441', soBt: !bmM});
   if (mostrarAtivos) g.ativos.forEach(a => linhasG.push({nome: nomeLinha(a.l), v: a.V.base, vp: ini(a.V.base, a.V.base[0]), cls: 'fina', cor: corDe(a.l)}));
+  const cdiCen = fx && g.refE ? [[TXT.legCdi + ' · ' + nP, g.refE.pess, '#e0675a'], [TXT.legCdi + ' · ' + nO, g.refE.otim, '#4cb782']] : [];
   let lo = Infinity, hi = -Infinity;
   linhasG.forEach(s => s.v.forEach(x => { lo = Math.min(lo, x); hi = Math.max(hi, x); }));
+  cdiCen.forEach(([, v]) => { for (let k = g.kH; k < g.K; k++) { lo = Math.min(lo, v[k]); hi = Math.max(hi, v[k]); } });
   if (fx) for (let k = g.kH; k < g.K; k++) { lo = Math.min(lo, fx.lo[k]); hi = Math.max(hi, fx.hi[k]); }
   const pad = (hi - lo) * 0.06 || hi * 0.05; lo = Math.max(0, lo - pad); hi += pad;
   const x0 = g.gi[0], x1 = g.gi[g.K - 1] || x0 + 1, X = i => m.l + (x1 > x0 ? (i - x0) / (x1 - x0) : 0.5) * iw, Y = v => m.t + (1 - (v - lo) / (hi - lo)) * ih;
@@ -1471,6 +1475,11 @@ function desenharGraficoSim(g) {
       const sp = el('span'), dot = el('span', {className: 'cor'}); dot.style.background = cor; sp.append(dot, nome); leg.append(sp);
     });
   }
+  cdiCen.forEach(([nome, v, cor]) => {
+    let d = ''; for (let k = g.kH; k < g.K; k++) d += (k === g.kH ? 'M' : 'L') + X(g.gi[k]).toFixed(1) + ' ' + Y(v[k]).toFixed(1);
+    svg.append(mk('path', {class: 'linha ref proj', d, style: 'stroke:' + cor + ';stroke-dasharray:1.5 3.5;stroke-width:1.6'}));
+    const sp = el('span'), dot = el('span', {className: 'cor'}); dot.style.background = cor; sp.append(dot, nome); leg.append(sp);
+  });
   if (g.kH > 0 && g.kH < g.K - 1) { svg.append(mk('line', {class: 'hoje', x1: X(g.gi[g.kH]), x2: X(g.gi[g.kH]), y1: m.t, y2: H - m.b}));
     const t = mk('text', {class: 'hoje-rot', x: X(g.gi[g.kH]) + 4, y: m.t + 10}); t.textContent = TXT.hoje; svg.append(t); }
   const mira = mk('line', {class: 'mira', y1: m.t, y2: H - m.b, visibility: 'hidden'}); svg.append(mira);
@@ -1482,7 +1491,7 @@ function desenharGraficoSim(g) {
     dica.textContent = ''; dica.hidden = false; dica.append(el('b', {textContent: dataTxt(T[g.gi[k]])}));
     const lin = (cor, n, v) => { const d = el('div'); const c = el('span', {className: 'cor'}); c.style.background = cor; d.append(el('span', {}, [c, n]), el('span', {textContent: v})); dica.append(d); };
     linhasG.forEach(s => { const val = k > g.kH && s.vp ? s.vp[k] : s.v[k]; if (val != null) lin(s.cor, s.nome, fmtR(val)); });
-    if (fx && k >= g.kH) { lin('#e0675a', nP, fmtR(fx.lo[k])); lin('#4cb782', nO, fmtR(fx.hi[k])); }
+    if (fx && k >= g.kH) { lin('#e0675a', nP, fmtR(fx.lo[k])); lin('#4cb782', nO, fmtR(fx.hi[k])); cdiCen.forEach(([nome, v, cor]) => lin(cor, nome, fmtR(v[k]))); }
     const lx = X(g.gi[k]) / W * r.width; dica.style.left = Math.min(Math.max(lx + 12, 0), r.width - 215) + 'px'; dica.style.top = '8px';
   });
   svg.addEventListener('pointerleave', () => { mira.setAttribute('visibility', 'hidden'); dica.hidden = true; });
