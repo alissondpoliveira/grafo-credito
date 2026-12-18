@@ -800,7 +800,7 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <p class="parte-desc">How the investments chosen in the calculator performed over fixed-length windows across the whole history, and in the future under the simulation scenario.</p></div>
 <section class="painel" id="c-sec-jan">
 <h2>Gross annualized return in rolling windows</h2>
-<p class="intro-sec">Choose the window length and drag the highlight on the chart, or use the slider below it. Each point on a line is the gross annualized return of one window and sits inside it, where the dot is in the highlight; after today, under the simulation scenario. Below, the ranking of the investments in the window, which reorders as it moves.</p>
+<p class="intro-sec">Choose the window length and drag the highlight on the chart, or use the slider below it. Each point on a line is the gross annualized return of one window and sits inside it, where the dot is in the highlight; after today, under the simulation scenario. Below, the ranking of the investments in the window, which reorders as it moves. For tax-exempt investments, the return is the gross equivalent of a taxed one (gross-up), with income tax from the regressive table for the window's term.</p>
 <div class="chips jan-tam" id="c-jan-tam"></div>
 <div class="legenda" id="c-jan-leg"></div>
 <div class="grafico" id="c-jan-graf"></div>
@@ -2208,6 +2208,11 @@ const TAMANHOS = [{du: 126, rot: '6 months'}, {du: 252, rot: '1 year'}, {du: 504
 let janTam = 252, janFim = HOJE, janSeries = [], janG = null;
 // fator de s até e (índices de T) para uma aplicação; null onde a série não chega
 function indiceTotal(c) {
+  const f = indiceBruto(c);
+  // isentos com gross up: bruto equivalente a um tributado, IR pela tabela regressiva no prazo da janela, só sobre o ganho
+  return c.isento ? (a, b) => { const v = f(a, b); return v != null && v > 1 ? 1 + (v - 1) / (1 - aliquota(diasCorridos(T[a], T[b]))) : v; } : f;
+}
+function indiceBruto(c) {
   if (c.tipo === 'poup') {
     const i2 = idx(20120504), fa = calcular(c, 0, LIM, T[0], T[LIM]).f, fn = calcular(c, i2, LIM, T[i2], T[LIM]).f;
     return (a, b) => a < i2 ? (b < fa.length ? fa[b] / fa[a] : null) : (b - i2 < fn.length ? fn[b - i2] / fn[a - i2] : null);

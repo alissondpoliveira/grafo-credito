@@ -800,7 +800,7 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <p class="parte-desc">Como as aplicações escolhidas na calculadora se comportaram em janelas de tamanho fixo ao longo de toda a história, e no futuro pelo cenário da simulação.</p></div>
 <section class="painel" id="c-sec-jan">
 <h2>Retorno bruto ao ano em janelas móveis</h2>
-<p class="intro-sec">Escolha o tamanho da janela e arraste o destaque no gráfico, ou use a barra abaixo dele. Cada ponto da linha é o retorno bruto ao ano de uma janela e fica dentro dela, onde está a bolinha no destaque; depois de hoje, pelo cenário da simulação. Embaixo, o ranking das aplicações na janela, que se reordena enquanto ela se move.</p>
+<p class="intro-sec">Escolha o tamanho da janela e arraste o destaque no gráfico, ou use a barra abaixo dele. Cada ponto da linha é o retorno bruto ao ano de uma janela e fica dentro dela, onde está a bolinha no destaque; depois de hoje, pelo cenário da simulação. Embaixo, o ranking das aplicações na janela, que se reordena enquanto ela se move. Nos isentos, o retorno é o bruto equivalente a um tributado (gross up), com o IR pela tabela regressiva no prazo da janela.</p>
 <div class="chips jan-tam" id="c-jan-tam"></div>
 <div class="legenda" id="c-jan-leg"></div>
 <div class="grafico" id="c-jan-graf"></div>
@@ -2208,6 +2208,11 @@ const TAMANHOS = [{du: 126, rot: '6 meses'}, {du: 252, rot: '1 ano'}, {du: 504, 
 let janTam = 252, janFim = HOJE, janSeries = [], janG = null;
 // fator de s até e (índices de T) para uma aplicação; null onde a série não chega
 function indiceTotal(c) {
+  const f = indiceBruto(c);
+  // isentos com gross up: bruto equivalente a um tributado, IR pela tabela regressiva no prazo da janela, só sobre o ganho
+  return c.isento ? (a, b) => { const v = f(a, b); return v != null && v > 1 ? 1 + (v - 1) / (1 - aliquota(diasCorridos(T[a], T[b]))) : v; } : f;
+}
+function indiceBruto(c) {
   if (c.tipo === 'poup') {
     const i2 = idx(20120504), fa = calcular(c, 0, LIM, T[0], T[LIM]).f, fn = calcular(c, i2, LIM, T[i2], T[LIM]).f;
     return (a, b) => a < i2 ? (b < fa.length ? fa[b] / fa[a] : null) : (b - i2 < fn.length ? fn[b - i2] / fn[a - i2] : null);
