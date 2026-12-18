@@ -328,6 +328,10 @@ const CHOQUE = (() => {
 })();
 
 // ---------- IR ----------
+// prazo em anos pelo calendário (aniversários): exatamente 1 ano entre 16/12/2026 e 16/12/2027, mesmo com feriados ou ano bissexto; os "ao ano" usam 252 dias úteis por ano sobre esse prazo
+const anosEntre = (a, b) => { const d = x => new Date(Math.floor(x / 10000), Math.floor(x / 100) % 100 - 1, x % 100), A0 = d(a), B0 = d(b), an = n => new Date(A0.getFullYear() + n, A0.getMonth(), A0.getDate());
+  let y = B0.getFullYear() - A0.getFullYear(); while (y > 0 && an(y) > B0) y--; const i0 = an(y), i1 = an(y + 1); return y + (B0 - i0) / (i1 - i0); };
+const duEq = (iA, iB) => anosEntre(T[iA], T[iB]) * 252;
 const irAliq = (ir, dc) => ir === 'reg' ? aliquota(dc) : ir === 'isento' ? 0 : +ir / 100;
 const irDe = l => l.kind === 'rf' ? (l.isento || l.tipo === 'poup' ? 'isento' : 'reg') : l.ir;
 const liquido = (v, v0, ir, dc) => v > v0 ? v0 + (v - v0) * (1 - irAliq(ir, dc)) : v;
@@ -554,9 +558,9 @@ function simular() {
   let volBt = null, volGBt = null;
   if (comBt && kH >= 6) { const z = []; for (let k = 1; k <= kH; k++) z.push((esc.base.B[k] / esc.base.B[k - 1] - 1) * Math.sqrt(21 / (gi[k] - gi[k - 1]))); volBt = desvio(z) * Math.sqrt(12); if (volBt < 0.005) volBt = null;
     const zg = []; for (let k = 1; k <= kH; k++) zg.push((G.base[k] / G.base[k - 1] - 1) * Math.sqrt(21 / (gi[k] - gi[k - 1]))); volGBt = desvio(zg) * Math.sqrt(12); if (volGBt < 0.005) volGBt = null; }
-  const cdiEsc = {}; if (iEnd > iHoje) ESC.forEach(e => { let c = 1; for (let k = kH + 1; k < K; k++) c *= cdiPasso[e][k]; cdiEsc[e] = anualU(1, c, iEnd - iHoje); });
+  const cdiEsc = {}; if (iEnd > iHoje) ESC.forEach(e => { let c = 1; for (let k = kH + 1; k < K; k++) c *= cdiPasso[e][k]; cdiEsc[e] = anualU(1, c, duEq(iHoje, iEnd)); });
   const refE = {}; ESC.forEach(e => { refE[e] = []; let c = 1; for (let k = 0; k < K; k++) { if (k > kH) c *= cdiPasso[e][k]; refE[e].push(k >= kH ? total * c : null); } });
-  const cdiBt = comBt ? anualU(1, cdiTodo[iHoje - i0], iHoje - i0) : null, cdiProj = iEnd > iHoje ? anualU(1, cdiH[iEnd - iHoje], iEnd - iHoje) : null;
+  const cdiBt = comBt ? anualU(1, cdiTodo[iHoje - i0], duEq(i0, iHoje)) : null, cdiProj = iEnd > iHoje ? anualU(1, cdiH[iEnd - iHoje], duEq(iHoje, iEnd)) : null;
   // benchmark da carteira (backtest): pesos da carteira, CDI para renda fixa e fundos, Ibovespa (BOVA11 ajustado) e S&P 500 em reais para renda variável
   let bench = null;
   if (comBt && kH >= 1 && BEN.pronto && BEN.br.i <= ymIni && BEN.mu.i <= ymIni) {
@@ -564,7 +568,7 @@ function simular() {
     const gr = {rf: [], fundo: [], br: [], mu: []}; ativos.forEach(a => gr[grupoBench(a.l)].push(a));
     const v0g = id => gr[id].reduce((t, a) => t + a.V.base[0], 0), vHg = id => gr[id].reduce((t, a) => t + a.V.base[kH], 0);
     const w = {cdi: (v0g('rf') + v0g('fundo')) / total, br: v0g('br') / total, mu: v0g('mu') / total};
-    const lc = k => cdiTodo[Math.min(gi[k] - i0, ultC)], duB = gi[kH] - gi[0], an = (x, y) => x > 0 && y > 0 ? Math.pow(y / x, 252 / duB) - 1 : 0;
+    const lc = k => cdiTodo[Math.min(gi[k] - i0, ultC)], duB = duEq(gi[0], gi[kH]), an = (x, y) => x > 0 && y > 0 ? Math.pow(y / x, 252 / duB) - 1 : 0;
     const bv = [total], ex = [];
     for (let k = 1; k <= kH; k++) {
       const rb = w.cdi * (lc(k) / lc(k - 1) - 1) + w.br * (lv(BEN.br, k) / lv(BEN.br, k - 1) - 1) + w.mu * (lv(BEN.mu, k) / lv(BEN.mu, k - 1) - 1);
@@ -588,7 +592,7 @@ function simular() {
   }
   let desemp = null;
   if (comBt && kH >= 12) {
-    const B = esc.base.B, rs = [], cs = [], duB = gi[kH] - gi[0], ann = (x, y) => Math.pow(y / x, 252 / duB) - 1;
+    const B = esc.base.B, rs = [], cs = [], duB = duEq(gi[0], gi[kH]), ann = (x, y) => Math.pow(y / x, 252 / duB) - 1;
     const rsG = []; for (let k = 1; k <= kH; k++) { rs.push(B[k] / B[k - 1] - 1); rsG.push(G.base[k] / G.base[k - 1] - 1); cs.push(ref[k] / ref[k - 1] - 1); }
     const media = a => a.reduce((t, x) => t + x, 0) / a.length, cov = (a, b) => { const ma = media(a), mb = media(b); return a.reduce((t, x, i) => t + (x - ma) * (b[i] - mb), 0) / (a.length - 1); };
     const retP = ann(total, B[kH]), retPG = ann(total, G.base[kH]), retC = ann(ref[0], ref[kH]), n = rs.length;
@@ -945,7 +949,7 @@ function recalcular() {
   }
   sg.hidden = st.hidden = se.hidden = false; document.getElementById('s-acoes').hidden = false;
   const kH = g.kH, K = g.K, anual = (a, b, du) => du > 0 && a > 0 ? Math.pow(b / a, 252 / du) - 1 : 0, anualU = anual;
-  const duBt = g.gi[kH] - g.gi[0], duSim = g.gi[K - 1] - g.gi[kH];
+  const duBt = duEq(g.gi[0], g.gi[kH]), duSim = duEq(g.gi[kH], g.gi[K - 1]);
   const cards = el('div', {className: 'resumo-cards'});
   const tile = (tit, v, sub, linhasT) => el('article', {className: 'tile'}, [el('div', {className: 'tile-nome', textContent: tit}), el('div', {className: 'tile-valor', textContent: v})].concat(
     sub ? [el('div', {className: 'tile-ir', textContent: sub})] : [], [el('div', {className: 'tile-linhas'}, linhasT.map(([r, x]) => el('div', {}, [el('span', {className: 'tl-rot', textContent: r}), el('span', {className: 'tl-v', textContent: x})])))]));
