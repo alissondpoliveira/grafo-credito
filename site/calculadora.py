@@ -133,6 +133,17 @@ CSS = """
 .param .grupo-chips .sub{flex:0 0 190px;margin:0}
 .param .grupo-chips .chips{flex:1 1 0;min-width:0}
 @media (max-width:700px){.param .grupo-chips .sub{flex:1 1 100%}}
+.linhas-param{grid-column:1/-1;display:flex;flex-direction:column;gap:14px}
+.lp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.lp[hidden]{display:none}
+.lp>.rotulo{flex:0 0 150px;margin:0;font-size:.8rem;font-weight:500;color:var(--ink-3)}
+.lp>.passo,.lp>.chips{flex:0 0 300px;max-width:100%;min-width:0}
+.lp>.lp-extra{flex:1 1 220px;min-width:0;margin:0}.lp>.campo.lp-extra input{max-width:220px}
+.lp>.desc-txt{font-size:.78rem;line-height:1.45;color:var(--ink-3)}.desc-txt p{margin:0 0 6px}.desc-txt p:last-child{margin:0}.desc-txt b{color:var(--ink-2);font-weight:600}
+.passo{display:flex;align-items:center;gap:6px}.passo[hidden]{display:none}
+.passo button{font:inherit;font-weight:600;flex:0 0 38px;height:36px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);cursor:pointer;line-height:1;padding:0}
+.passo button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.passo button:disabled{opacity:.35;cursor:default}
+.passo output{flex:1 1 0;min-width:0;text-align:center;font-size:.84rem;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--ink)}
+@media (max-width:700px){.lp>.rotulo{flex:1 1 100%}.lp>.passo,.lp>.chips{flex:1 1 100%}}
 .calc-resultados{display:flex;flex-direction:column;gap:16px;min-width:0}
 .calc-tabelas{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .calc-tabelas section,.calc-tabelas details{margin:0}
@@ -310,16 +321,14 @@ CORPO = """<header class="calc-topo">
 <section class="painel param">
 <h2>Simulação</h2>
 <label class="campo">Valor aplicado<input id="c-valor" type="text" inputmode="numeric" autocomplete="off" value="R$ 10.000,00"></label>
-<div class="campo"><span class="rotulo">Período</span>
-<div class="grupo-chips"><span class="sub">Backtest: anos até hoje</span><div class="chips" id="c-periodos"></div></div>
-<div class="grupo-chips" id="c-grupo-futuro"><span class="sub">Simulação: anos a partir de hoje</span><div class="chips" id="c-futuros"></div></div>
+<div class="linhas-param">
+<div class="lp"><span class="rotulo">Backtest</span><div class="passo" id="c-passo-bt"></div><label class="campo lp-extra">Data inicial<input id="c-ini" type="date"></label></div>
+<div class="lp"><span class="rotulo" id="c-rot-fim">Simulação</span><div class="passo" id="c-passo-sim"></div><label class="campo lp-extra">Data final<input id="c-fim" type="date"></label></div>
+<div class="lp" id="c-cenario" hidden><span class="rotulo">Cenário da simulação</span><div class="chips" id="c-cenarios"></div>
+<div class="desc-txt lp-extra"><p><b>Curva de mercado:</b> juros e inflação pelas taxas a termo da curva da ANBIMA. Já embute prêmios, então tende a ficar acima do que o mercado espera.</p>
+<p><b>Focus:</b> juros e inflação pelas medianas do boletim Focus, do Banco Central (Selic de fim de ano e IPCA); o CDI fica 0,10 ponto abaixo da Selic.</p></div></div>
 </div>
 <div class="intervalo" id="c-intervalo" aria-live="polite" hidden></div>
-<div class="campo" id="c-cenario" hidden><span class="rotulo">Cenário da simulação</span><div class="chips" id="c-cenarios"></div></div>
-<div class="datas">
-<label class="campo">Data inicial<input id="c-ini" type="date"></label>
-<label class="campo">Data final<input id="c-fim" type="date"></label>
-</div>
 <p class="aviso" id="c-base"></p>
 </section>
 </aside>
@@ -415,10 +424,8 @@ const TIPOS = {
   poup: {rot: 'Poupança', taxa: null, padrao: 0}
 };
 const ORDEM = ['pcdi','pre','cdimais','ipca','igpm','dolar','selic','poup'];
-const PERIODOS = [{n: 0, rot: '0'}, {n: 0.5, rot: '6 meses'}, {n: 1, rot: '1 ano'}, {n: 2, rot: '2 anos'}, {n: 3, rot: '3 anos'}, {n: 5, rot: '5 anos'},
-  {n: 10, rot: '10 anos'}, {n: 15, rot: '15 anos'}, {n: 20, rot: '20 anos'}];
-const FUTUROS = [{n: 0, rot: '0'}, {n: 0.5, rot: '6 meses'}, {n: 1, rot: '1 ano'}, {n: 2, rot: '2 anos'}, {n: 3, rot: '3 anos'}, {n: 5, rot: '5 anos'}, {n: 10, rot: '10 anos'}];
-const TXT = {memAplic1: ' aplicação · ', memAplicN: ' aplicações · ', remover: 'Remover', isento: 'Isento de IR', tipo: 'Tipo',
+const TXT = {pAno: ' ano', pAnos: ' anos', pMes: ' mês', pMeses: ' meses', pDia: ' dia', pDias: ' dias', zeroBt: 'sem backtest', zeroSim: 'sem simulação', dataFinal: 'Data final',
+  maisMes: 'Mais 1 mês', menosMes: 'Menos 1 mês', maisAno: 'Mais 1 ano', menosAno: 'Menos 1 ano', memAplic1: ' aplicação · ', memAplicN: ' aplicações · ', remover: 'Remover', isento: 'Isento de IR', tipo: 'Tipo',
   base: 'Dados do Banco Central de ', ate: ' até ', ultimoIpca: 'Último IPCA publicado: ', ultimoIgpm: 'último IGP-M: ',
   parouEm: ': calculado até o fim de ', semIndice: ' (último índice publicado). O período escolhido vai além.',
   semPeriodo: 'Escolha um período de backtest, de simulação ou os dois.', semAniversario: ': o período não completa um mês desde o depósito; a poupança não rende.',
@@ -950,20 +957,39 @@ const deslocaMes = (d, k) => { const t = Math.floor(d / 10000) * 12 + Math.floor
   return a * 10000 + m * 100 + Math.min(d % 100, new Date(a, m, 0).getDate()); };
 const anosAtras = n => !n ? ultimo : Math.max(deslocaMes(ultimo, -Math.round(n * 12)), DIAS[0]);
 const anosFrente = n => !n ? ultimo : Math.min(deslocaMes(ultimo, Math.round(n * 12)), T[LIM]);
+// meses inteiros e dias restantes entre duas datas (a <= b)
+const mesesEntre = (a, b) => {
+  let m = (Math.floor(b / 10000) - Math.floor(a / 10000)) * 12 + Math.floor(b / 100) % 100 - Math.floor(a / 100) % 100;
+  if (m > 0 && deslocaMes(a, m) > b) m--;
+  const r = deslocaMes(a, Math.max(m, 0)), dt = x => new Date(Math.floor(x / 10000), Math.floor(x / 100) % 100 - 1, x % 100).getTime();
+  return {m: Math.max(m, 0), d: Math.max(0, Math.round((dt(b) - dt(r)) / 864e5))};
+};
+const durTxt = (x, zero) => {
+  if (!x || (!x.m && !x.d)) return zero;
+  const a = Math.floor(x.m / 12), m = x.m % 12, ps = [];
+  if (a) ps.push(a + (a === 1 ? TXT.pAno : TXT.pAnos)); if (m) ps.push(m + (m === 1 ? TXT.pMes : TXT.pMeses)); if (x.d) ps.push(x.d + (x.d === 1 ? TXT.pDia : TXT.pDias));
+  return ps.join(', ');
+};
+// seletor de prazo: -- e ++ mexem um ano, - e + um mês; texto() mostra o prazo, mover(meses) aplica e pode(meses) diz se o passo é permitido
+function criarPasso(raiz, texto, mover, pode) {
+  const out = el('output', {}), bs = [[-12, '−−', TXT.menosAno], [-1, '−', TXT.menosMes], [1, '+', TXT.maisMes], [12, '++', TXT.maisAno]].map(([d, t, r]) => {
+    const b = el('button', {type: 'button', textContent: t, title: r, ariaLabel: r}); b.dataset.d = d; b.addEventListener('click', () => mover(d)); return b; });
+  raiz.append(bs[0], bs[1], out, bs[2], bs[3]);
+  return () => { out.textContent = texto(); bs.forEach(b => { b.disabled = !pode(+b.dataset.d); }); };
+}
+const passoBt = criarPasso(document.getElementById('c-passo-bt'), () => durTxt(intDe(ini.value) < ultimo ? mesesEntre(intDe(ini.value), ultimo) : null, TXT.zeroBt),
+  d => { const a = intDe(ini.value), n = Math.min(Math.max(deslocaMes(a < ultimo ? a : ultimo, -d), DIAS[0]), ultimo);  // + volta o início um mês; - avança
+    ini.value = isoDe(n); if (intDe(fim.value) < ultimo) fim.value = isoDe(ultimo); atualizar(); },
+  d => d > 0 ? intDe(ini.value) > DIAS[0] : intDe(ini.value) < ultimo);
+const passoSim = criarPasso(document.getElementById('c-passo-sim'), () => durTxt(intDe(fim.value) > ultimo ? mesesEntre(ultimo, intDe(fim.value)) : null, TXT.zeroSim),
+  d => { const f = intDe(fim.value), n = Math.min(Math.max(deslocaMes(f > ultimo ? f : ultimo, d), ultimo), T[LIM]);
+    fim.value = isoDe(n); if (intDe(ini.value) > ultimo) ini.value = isoDe(ultimo); atualizar(); },
+  d => d > 0 ? intDe(fim.value) < T[LIM] : intDe(fim.value) > ultimo);
 function marcarPeriodo() {
-  document.querySelectorAll('#c-periodos .chip').forEach(b => b.setAttribute('aria-pressed',
-    String(intDe(fim.value) >= ultimo && intDe(ini.value) === anosAtras(+b.dataset.anos))));
-  document.querySelectorAll('#c-futuros .chip').forEach(b => b.setAttribute('aria-pressed',
-    String(intDe(ini.value) <= ultimo && intDe(fim.value) === anosFrente(+b.dataset.anos))));
+  passoBt(); passoSim();
   document.querySelectorAll('#c-cenarios .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cen === CEN)));
 }
 if (CEN) {
-  FUTUROS.forEach(p => {
-    const b = el('button', {type: 'button', className: 'chip', textContent: p.rot});
-    b.dataset.anos = p.n;
-    b.addEventListener('click', () => { fim.value = isoDe(anosFrente(p.n)); if (intDe(ini.value) > ultimo) ini.value = isoDe(ultimo); atualizar(); });
-    document.getElementById('c-futuros').append(b);
-  });
   ['curva', 'focus'].filter(k => PROJ[k]).forEach(k => {
     const b = el('button', {type: 'button', className: 'chip', textContent: TXT[k]});
     b.dataset.cen = k;
@@ -971,14 +997,8 @@ if (CEN) {
     document.getElementById('c-cenarios').append(b);
   });
 } else {
-  document.getElementById('c-grupo-futuro').hidden = true;
+  document.getElementById('c-passo-sim').hidden = true; document.getElementById('c-rot-fim').textContent = TXT.dataFinal;
 }
-PERIODOS.forEach(p => {
-  const b = el('button', {type: 'button', className: 'chip', textContent: p.rot});
-  b.dataset.anos = p.n;
-  b.addEventListener('click', () => { ini.value = isoDe(anosAtras(p.n)); if (intDe(fim.value) < ultimo) fim.value = isoDe(ultimo); atualizar(); });
-  document.getElementById('c-periodos').append(b);
-});
 ini.value = isoDe(anosAtras(5)); fim.value = isoDe(CEN ? anosFrente(1) : ultimo);
 [ini, fim].forEach(e => e.addEventListener('input', atualizar));
 // valor aplicado com máscara em reais: os dígitos digitados são centavos (1 → R$ 0,01; 1000000 → R$ 10.000,00)
@@ -987,7 +1007,7 @@ vInp.value = fmtR(valorAplicado);
 vInp.addEventListener('input', () => { valorAplicado = parseInt(vInp.value.replace(/\D/g, '') || '0', 10) / 100; vInp.value = fmtR(valorAplicado); atualizar(); });
 document.getElementById('c-add').addEventListener('click', () => { adicionar('pcdi', 100); desenharLista(); atualizar(); });
 const estadoCalc = () => ({valor: valorAplicado, c: cenarios.map(x => ({tipo: x.tipo, taxa: x.taxa, isento: x.isento})), cen: CEN, ini: ini.value, fim: fim.value,
-  iniN: (PERIODOS.find(p => anosAtras(p.n) === intDe(ini.value)) || {}).n, fimN: (FUTUROS.find(p => anosFrente(p.n) === intDe(fim.value)) || {}).n});
+  iniM: (m => deslocaMes(ultimo, -m) === intDe(ini.value) ? m : undefined)(mesesEntre(intDe(ini.value), ultimo).m), fimM: (m => deslocaMes(ultimo, m) === intDe(fim.value) ? m : undefined)(mesesEntre(ultimo, intDe(fim.value)).m)});
 function aplicarCalc(e) {
   if (!e || !Array.isArray(e.c) || !e.c.length) return false;
   const novos = []; e.c.slice(0, 8).forEach(x => { if (x && TIPOS[x.tipo]) novos.push(x); }); if (!novos.length) return false;
@@ -995,8 +1015,8 @@ function aplicarCalc(e) {
   valorAplicado = +e.valor > 0 ? +e.valor : 10000; vInp.value = fmtR(valorAplicado);
   if (e.cen && PROJ[e.cen]) CEN = e.cen;
   const lim = (v, a, b) => Math.min(Math.max(v, a), b), okIso = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
-  const dI = e.iniN != null && PERIODOS.some(p => p.n === e.iniN) ? anosAtras(e.iniN) : okIso(e.ini) ? intDe(e.ini) : anosAtras(5);
-  const dF = e.fimN != null && FUTUROS.some(p => p.n === e.fimN) ? anosFrente(e.fimN) : okIso(e.fim) ? intDe(e.fim) : anosFrente(1);
+  const dI = Number.isInteger(e.iniM) && e.iniM >= 0 ? deslocaMes(ultimo, -e.iniM) : typeof e.iniN === 'number' ? anosAtras(e.iniN) : okIso(e.ini) ? intDe(e.ini) : anosAtras(5);
+  const dF = Number.isInteger(e.fimM) && e.fimM >= 0 ? deslocaMes(ultimo, e.fimM) : typeof e.fimN === 'number' ? anosFrente(e.fimN) : okIso(e.fim) ? intDe(e.fim) : anosFrente(1);
   ini.value = isoDe(lim(dI, DIAS[0], ultimo)); fim.value = isoDe(lim(dF, DIAS[0], T[LIM]));
   desenharLista(); atualizar(); if (window.simAtualizar) window.simAtualizar(); return true;
 }
@@ -1111,7 +1131,7 @@ USD_TAM.forEach(t => {
 });
 desenharDolar();
 if (window.iniciarSim) iniciarSim({calcular, idx, T, N, HOJE, LIM, S, P, PROJ, TIPOS, aliquota, diasCorridos, fmtN, fmtR, fmtP, dataTxt, el, somaMes, mesTxt,
-  getCen: () => CEN, setCen: k => { CEN = k; }, atualizar, criarMemoria});
+  getCen: () => CEN, setCen: k => { CEN = k; }, atualizar, criarMemoria, criarPasso, durTxt, mesesEntre, deslocaMes, isoDe, intDe});
 // tabelas largas: a rolagem para coluna a coluna, depois da primeira coluna fixa
 const ajustaSnap = w => { const c = w.querySelector('th:first-child'); if (c) w.style.scrollPaddingLeft = c.offsetWidth + 'px'; };
 if (window.ResizeObserver) { const ro = new ResizeObserver(es => es.forEach(e => ajustaSnap(e.target.closest('.tabela-wrap')))); document.querySelectorAll('.tabela-wrap table').forEach(t => ro.observe(t)); }
