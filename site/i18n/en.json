@@ -1927,5 +1927,6 @@
  "Ativos isentos entram com gross-up: o ganho é dividido por (⟨0⟩ − IR) e vira o equivalente tributável, comparável ao CDI bruto (tabela regressiva na renda fixa e ⟨1⟩% nos demais).": "Tax-exempt assets enter grossed-up: the gain is divided by (⟨0⟩ − tax) to become the taxable equivalent, comparable to the gross CDI (regressive table for fixed income and ⟨1⟩% for the rest).",
  "ap-rf": "ap-rf",
  "linha ref proj": "linha ref proj",
- ";stroke-dasharray:⟨0⟩ ⟨1⟩;stroke-width:⟨2⟩": ";stroke-dasharray:⟨0⟩ ⟨1⟩;stroke-width:⟨2⟩"
+ ";stroke-dasharray:⟨0⟩ ⟨1⟩;stroke-width:⟨2⟩": ";stroke-dasharray:⟨0⟩ ⟨1⟩;stroke-width:⟨2⟩",
+ "CDI ao ano": "CDI per year"
 }

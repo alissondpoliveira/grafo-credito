@@ -221,7 +221,7 @@ irReg: 'IR: tabela regressiva', ir15: 'IR: 15% sobre o ganho', ir20: 'IR: 20% so
   pFundoRF: ': rende #1% do CDI (média dos últimos 12 meses); pior janela de 12 meses #2% do CDI e melhor #3%', pCurto: ' (histórico curto: 60% e 140% da base).',
   pFundo: ': retorno de #1% ao ano; pior janela de 12 meses #2% e melhor #3%', pCurtoVol: ' (histórico curto: base menos e mais 1 desvio-padrão).',
   pBolsa: ': CDI mais prêmio histórico de #1% ao ano; pessimista e otimista a 1 desvio-padrão (volatilidade de #2% ao ano)', pCurtoPremio: ' (histórico com menos de 36 meses: prêmio zero).', liquido: 'Valor líquido', bruto: 'Valor bruto', central: 'cenário base', pess: 'Pessimista', base: 'Base', otim: 'Otimista', legPess: 'Cenário pessimista (p10)', legOtim: 'Cenário otimista (p90)',
-  legTotal: 'Carteira, cenário base', legCdi: 'CDI', legFaixa: 'Faixa entre pessimista e otimista',
+  legTotal: 'Carteira, cenário base', legCdi: 'CDI', cdiNoPeriodo: 'CDI no período', cdiAoAno: 'CDI ao ano', legFaixa: 'Faixa entre pessimista e otimista',
   semAtivos: 'Adicione ao menos um ativo com valor para ver a carteira.', semPeriodo: 'Escolha um período de backtest, de simulação ou os dois.',
   inicioTarde: 'O backtest começa em #: é quando começa o histórico de $.',
   parou: ': renda fixa calculada até o fim de ', fundoAte: ': dados até ', fundoMensal: ' (os informes dos fundos saem com atraso; o último valor foi mantido até hoje).',
@@ -971,11 +971,11 @@ function recalcular() {
   const cards2 = el('div', {className: 'resumo-cards sim-tres'});
   if (g.comBt) { const N = g.esc.base.N, B = g.esc.base.B, an = anualU(g.total, N[kH], duBt), anB = anualU(g.total, B[kH], duBt), anG = anualU(g.total, g.G.base[kH], duBt);
     cards.append(tile(TXT.titHoje, fmtR(N[kH]), TXT.backtest + ' · ' + dataTxt(T[g.gi[0]]) + ' – ' + dataTxt(T[g.gi[kH]]) + ' · ' + duracao(g.gi[0], g.gi[kH]),
-      [[TXT.bruto, fmtR(B[kH])], [TXT.rentPeriodo, pc(N[kH] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anG, g.cdiBt)], [TXT.volat, g.volBt ? fmtN(g.volBt * 100, 2) + '%' : TXT.nd], [TXT.sharpe, sh(anG, g.cdiBt, g.volGBt)], [TXT.legCdi, fmtR(g.ref[kH])]])); }
+      [[TXT.bruto, fmtR(B[kH])], [TXT.rentPeriodo, pc(N[kH] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anG, g.cdiBt)], [TXT.volat, g.volBt ? fmtN(g.volBt * 100, 2) + '%' : TXT.nd], [TXT.sharpe, sh(anG, g.cdiBt, g.volGBt)], [TXT.cdiNoPeriodo, pc(Math.pow(1 + g.cdiBt, duBt / 252) - 1)], [TXT.cdiAoAno, pc(g.cdiBt)]])); }
   if (g.temProj && K - 1 > kH) (g.mc ? [['pess', TXT.pessMc], ['base', TXT.baseMc], ['otim', TXT.otimMc]] : [['pess', TXT.pess], ['base', TXT.base], ['otim', TXT.otim]]).forEach(([e, nomeE]) => {
     const N = g.esc[e].N, B = g.esc[e].B, an = anualU(g.total, N[K - 1], duSim), anB = anualU(g.total, B[K - 1], duSim), anG = anualU(g.total, g.G[e][K - 1], duSim);
     cards2.append(tile(TXT.titProj + ' · ' + nomeE, fmtR(N[K - 1]), TXT.simulacao + ' · ' + dataTxt(T[g.gi[kH]]) + ' – ' + dataTxt(T[g.gi[K - 1]]) + ' · ' + duracao(g.gi[kH], g.gi[K - 1]),
-      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anG, g.cdiEsc[e])], [TXT.sharpe, sh(anG, g.cdiEsc[e], g.volGProj)]].concat([[TXT.legCdi, fmtR(g.total * Math.pow(1 + g.cdiEsc[e], duSim / 252))]]))); });
+      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentPeriodo, pc(N[K - 1] / g.total - 1)], [TXT.rentAno, pc(an)], [TXT.rentMes, pc(mes(an))], [TXT.pctCdi, pcdi(anG, g.cdiEsc[e])], [TXT.sharpe, sh(anG, g.cdiEsc[e], g.volGProj)]].concat([[TXT.cdiNoPeriodo, pc(Math.pow(1 + g.cdiEsc[e], duSim / 252) - 1)], [TXT.cdiAoAno, pc(g.cdiEsc[e])]]))); });
   const cards4 = el('div', {className: 'resumo-cards sim-bm'}), pp = v => (v > 0 ? '+' : '') + fmtN(v * 100, 2) + ' p.p.';
   if (g.bench) { const b = g.bench, nomesG = {rf: TXT.gRF, fundo: TXT.gFundo, br: TXT.gBR, mu: TXT.gMU};
     const t = tile(TXT.bmTit, b.ir != null ? fmtN(b.ir, 2) : TXT.nd, TXT.bmIR + ' · ' + TXT.bmPesos.replace('#1', fmtN(b.w.cdi * 100, 0)).replace('#2', fmtN(b.w.br * 100, 0)).replace('#3', fmtN(b.w.mu * 100, 0)),
