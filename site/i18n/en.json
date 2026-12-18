@@ -1928,5 +1928,10 @@
  "ap-rf": "ap-rf",
  "linha ref proj": "linha ref proj",
  ";stroke-dasharray:⟨0⟩ ⟨1⟩;stroke-width:⟨2⟩": ";stroke-dasharray:⟨0⟩ ⟨1⟩;stroke-width:⟨2⟩",
- "CDI ao ano": "CDI per year"
+ "CDI ao ano": "CDI per year",
+ "Rentabilidade líquida no período": "Net return in the period",
+ "Rentabilidade líquida ao ano": "Net return per year",
+ "Rentabilidade líquida ao mês": "Net return per month",
+ "Rentabilidade bruta no período": "Gross return in the period",
+ "Rentabilidade bruta ao ano": "Gross return per year"
 }
