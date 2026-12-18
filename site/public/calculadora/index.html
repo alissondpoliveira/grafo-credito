@@ -1130,7 +1130,8 @@ function monteCarlo(c) {
     const med = new Array(K).fill(null); med[kH] = B0; for (let k = kH + 1; k < K; k++) med[k] = pc(BMt, k, [0.5])[0];
     bm = {pBate: bt / NS, dif: md(difs), ir: md(irs), te: md(tes), med};
   }
-  return {prem, faixa2: f2, n: NS, pBate: bate / NS, pPerde: perde / NS, p5: pc(Nt, K - 1, [0.05])[0], vol, bm, risco};
+  const cs = Float64Array.from(cum).sort(), qc = p => cs[Math.min(NS - 1, Math.floor(p * (NS - 1)))], cdiPct = {pess: qc(0.1), base: qc(0.5), otim: qc(0.9)};  // CDI acumulado nas trajetórias: cada cenário se compara com o CDI do próprio percentil
+  return {prem, cdiPct, faixa2: f2, n: NS, pBate: bate / NS, pPerde: perde / NS, p5: pc(Nt, K - 1, [0.05])[0], vol, bm, risco};
 }
 
 // ---------- simulação: três cenários por ativo (pessimista, base, otimista), somados pelo peso de cada um ----------
@@ -1276,7 +1277,7 @@ function simular() {
   if (metodo === 'mc' && temProj && K - 1 > kH) { let bmIn = null;
     if (BEN.pronto) { const gv = {rf: 0, fundo: 0, br: 0, mu: 0}; ativos.forEach(a => { gv[grupoBench(a.l)] += a.V.base[0]; }); const tv = gv.rf + gv.fundo + gv.br + gv.mu;
       if (tv > 0) bmIn = {w: {cdi: (gv.rf + gv.fundo) / tv, br: gv.br / tv, mu: gv.mu / tv}, sBr: BEN.br, sMu: BEN.mu}; }
-    mc = monteCarlo({ativos, gi, kH, K, dc, cdiR, rampa, expo, esc, bm: bmIn}); if (mc.bm) mc.bmPesos = bmIn.w; premissas.length = 0; mc.prem.forEach(x => premissas.push(x)); ESC.forEach(e => { cdiEsc[e] = cdiEsc.base; }); }
+    mc = monteCarlo({ativos, gi, kH, K, dc, cdiR, rampa, expo, esc, bm: bmIn}); if (mc.bm) mc.bmPesos = bmIn.w; premissas.length = 0; mc.prem.forEach(x => premissas.push(x)); ESC.forEach(e => { cdiEsc[e] = anualU(1, mc.cdiPct[e], iEnd - iHoje); }); }
   else if (temProj) premissas.unshift(TXT.pJuros.replace('#1', fmtN(CHOQUE.cdi * 100, 1)).replace('#2', fmtN(CHOQUE.ipca * 100, 1)));
   // gross-up: o ativo isento entra, nas comparações com o CDI bruto, pelo retorno tributável equivalente (ganho / (1 - IR); renda fixa pela tabela regressiva e os demais a 15%)
   const temIsento = ativos.some(a => a.ir === 'isento'), G = {};
