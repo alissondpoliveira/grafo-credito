@@ -3498,5 +3498,17 @@
  "34622881000102|1|Winity emitirá R$ 160 milhões em debêntu": {
   "fase": "transicao",
   "confianca": 0.14
+ },
+ "08336783000190|4|Demarest assessora Banco Votorantim e Sa": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "07037123000146|1|Orizon (ORVR3) anuncia compra de 5,85% a": {
+  "fase": "operacional",
+  "confianca": 0.66
+ },
+ "51137031000120|4|EPR Litoral Pioneiro lucra R$ 114,1 milh": {
+  "fase": "operacional",
+  "confianca": 0.26
  }
 }
