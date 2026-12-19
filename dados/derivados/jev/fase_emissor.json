@@ -3478,5 +3478,25 @@
  "50376938000189|3|Raízen reestrutura R$ 40 bi em dívidas e": {
   "fase": "operacional",
   "confianca": 1.0
+ },
+ "10923227000162|3|BTG Pactual (BPAC3)": {
+  "fase": "operacional",
+  "confianca": 0.56
+ },
+ "04973790000142|2|CPFL (CPFE3) vence leilão de baterias da": {
+  "fase": "operacional",
+  "confianca": 0.79
+ },
+ "18593815000197|15|Cancelamento do Aumento de Capital Priva": {
+  "fase": "transicao",
+  "confianca": 0.19
+ },
+ "08322396000103|14|Ingresso/Saída de Sócio c/ Contrato ou C": {
+  "fase": "operacional",
+  "confianca": 0.79
+ },
+ "34622881000102|1|Winity emitirá R$ 160 milhões em debêntu": {
+  "fase": "transicao",
+  "confianca": 0.14
  }
 }
