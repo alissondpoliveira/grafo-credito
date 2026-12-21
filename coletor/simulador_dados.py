@@ -186,6 +186,35 @@ def _carregar_existente() -> dict:
     return saida
 
 
+def _familia(nome: str) -> str:
+    n = nome.lower()
+    for f in ("senior", "sênior", "mezanino", "subordinad"):
+        if f in n:
+            return f.replace("sênior", "senior")
+    return ""
+
+
+def _emendar_series_renomeadas(retornos: dict) -> None:
+    """FIDC que renomeia a série (ex.: "Subclasse Senior" vira "Subclasse Senior Subclasse 1") quebra a série em duas:
+    a antiga para e a nova começa curta. Junta as duas quando a nova começa no mês seguinte ao fim da antiga,
+    no mesmo CNPJ e na mesma família (sênior, mezanino ou subordinada), com um único par possível."""
+    grupos = {}
+    for chave in retornos:
+        if "|" in chave and "#" not in chave:
+            cnpj, nome = chave.split("|", 1)
+            if _familia(nome):
+                grupos.setdefault((cnpj, _familia(nome)), []).append(chave)
+    for chaves in grupos.values():
+        for nova in chaves:
+            if nova not in retornos or not retornos[nova]:
+                continue
+            ini = min(retornos[nova])
+            antigas = [c for c in chaves if c != nova and c in retornos and retornos[c] and max(retornos[c]) == _mes_ant(ini)]
+            novas = [c for c in chaves if c in retornos and retornos[c] and min(retornos[c]) == ini]
+            if len(antigas) == 1 and len(novas) == 1:
+                retornos[antigas[0]].update(retornos.pop(nova))
+
+
 def coletar_fundos(completo: bool) -> None:
     uni = _universo()
     hoje = date.today()
@@ -213,6 +242,7 @@ def coletar_fundos(completo: bool) -> None:
         for chave, pct in rent.items():
             retornos.setdefault(chave, {})[ym] = round(pct * 100)
 
+    _emendar_series_renomeadas(retornos)
     # série contínua até o último mês com dado; descarta o que tem pouco histórico, está parado ou tem retorno absurdo
     ultimo = max((max(s) for s in retornos.values() if s), default=0)
     indice, shards = [], {}
