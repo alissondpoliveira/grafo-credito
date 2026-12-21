@@ -382,6 +382,8 @@ def pagina(titulo: str, descricao: str, corpo: str, head_extra: str = "", caminh
     if caminho is not None:
         alternativas = (f'<link rel="alternate" hreflang="pt-BR" href="{SITE}{caminho}"><link rel="alternate" hreflang="en" href="{SITE}/en{caminho}">'
                         f'<link rel="alternate" hreflang="x-default" href="{SITE}{caminho}"><meta name="caminho" content="{caminho}">')
+        if 'rel="canonical"' not in head_extra:  # páginas sem canonical próprio (ex.: Grafo de Crédito) declaram o endereço sem barra final
+            alternativas += f'<link rel="canonical" href="{SITE}{caminho}">'
     return f"""<!doctype html>
 <html lang="pt-BR" data-estilo="{estilo}">
 <head>

@@ -127,6 +127,56 @@
       "source": "/en/mercado/:p(.*)",
       "destination": "/mercado/en/:p",
       "permanent": true
+    },
+    {
+      "source": "/calculadora/",
+      "destination": "/calculadora",
+      "permanent": true
+    },
+    {
+      "source": "/en/calculadora/",
+      "destination": "/en/calculadora",
+      "permanent": true
+    },
+    {
+      "source": "/regimes/",
+      "destination": "/regimes",
+      "permanent": true
+    },
+    {
+      "source": "/en/regimes/",
+      "destination": "/en/regimes",
+      "permanent": true
+    },
+    {
+      "source": "/grafo-credito/",
+      "destination": "/grafo-credito",
+      "permanent": true
+    },
+    {
+      "source": "/en/grafo-credito/",
+      "destination": "/en/grafo-credito",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/",
+      "destination": "/artigos",
+      "permanent": true
+    },
+    {
+      "source": "/en/artigos/",
+      "destination": "/en/artigos",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/:slug/",
+      "destination": "/artigos/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/artigos/:slug/",
+      "destination": "/en/artigos/:slug",
+      "permanent": true
     }
   ],
   "rewrites": [
