@@ -194121,5 +194121,28 @@
   "tokens": 910,
   "impacto": "neutro",
   "status": "automatico"
+ },
+ "02328280000197|noticia|2024-04-26|Neoenergia Elektro planeja investir R$ 5,5 bilhões entre 202": {
+  "evento": "operacional",
+  "evento_confianca": 0.52,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.05,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.57,
+   "societario_governanca": 0.0,
+   "resultado": 0.23,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.15
+  },
+  "impacto_score": 1.16,
+  "impacto_confianca": 0.37,
+  "relevante": 0.91,
+  "modelo": "jev-1.14.0",
+  "tokens": 900,
+  "impacto": "neutro",
+  "status": "a_revisar"
  }
 }
