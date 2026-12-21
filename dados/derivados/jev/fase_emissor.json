@@ -3510,5 +3510,121 @@
  "51137031000120|4|EPR Litoral Pioneiro lucra R$ 114,1 milh": {
   "fase": "operacional",
   "confianca": 0.26
+ },
+ "61067901000195|3|Alteração de membro da diretoria da Comp": {
+  "fase": "operacional",
+  "confianca": 0.92
+ },
+ "06057223000171|15|Comunicação sobre juros sobre capital pr": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "33041260065290|15|Alteração da composição de sua Diretoria": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "04601397000128|15|Contratação BNB - Expansão 5G": {
+  "fase": "operacional",
+  "confianca": 0.61
+ },
+ "82508433000117|13|Financiamento com a Agence Française de ": {
+  "fase": "operacional",
+  "confianca": 0.82
+ },
+ "47508411000156|15|23ª Emissão de Debêntures": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "08336783000190|3|Demarest assessora Banco Votorantim e Sa": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "12420164000157|15|Alterações na Diretoria": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "|1|Tauil & Chequer Advogados assessora Sant": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "60840055000131|15|Renúncia de Membro do Conselho de Admini": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "88610126000129|15|Juros sobre o Capital Próprio": {
+  "fase": "operacional",
+  "confianca": 0.92
+ },
+ "58070452000120|15|Iguá Sergipe realiza o pagamento da 3ª p": {
+  "fase": "operacional",
+  "confianca": 0.37
+ },
+ "08294224000165|15|Conclusão da transação de venda de estoq": {
+  "fase": "transicao",
+  "confianca": 0.31
+ },
+ "00389481000179|13|Aporte de Capital": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "21314559000166|15|JCP e Aumento de Capital": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "06626253000151|15|Distribuição de JCP e Aumento de Capital": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "02382073000110|6|Alteração de membro da diretoria da Comp": {
+  "fase": "operacional",
+  "confianca": 0.92
+ },
+ "01616929000102|11|Planejamento Estratégico 2027-2031": {
+  "fase": "operacional",
+  "confianca": 0.33
+ },
+ "16404287000155|15|Estimativas de Capex para 2026/2027": {
+  "fase": "operacional",
+  "confianca": 0.77
+ },
+ "33958695000178|15|Aditamento e Consolidação do Acordo de A": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "20223016000170|1|BNDES aprova financiamento para linha de": {
+  "fase": "construcao",
+  "confianca": 0.42
+ },
+ "02846056000197|15|Termo Aditivo ViaRio": {
+  "fase": "operacional",
+  "confianca": 0.74
+ },
+ "44330975000153|5|Colombo Agroindústria terá assembleia ex": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "12091809000155|15|Reapresentação de Fato Relevante sobre a": {
+  "fase": "operacional",
+  "confianca": 0.37
+ },
+ "51137031000120|3|EPR Litoral Pioneiro lucra R$ 114,1 milh": {
+  "fase": "operacional",
+  "confianca": 0.74
+ },
+ "08159965000133|15|5ª emissão de debentures da Iguá Sergipe": {
+  "fase": "transicao",
+  "confianca": 0.52
+ },
+ "42644220000106|9|Fato Relevante DFs": {
+  "fase": "operacional",
+  "confianca": 0.62
+ },
+ "39580673000101|4|Sexto Termo Aditivo ao Contrato de Conce": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "51466860000156|15|Encerramento do período de moagem - Safr": {
+  "fase": "operacional",
+  "confianca": 0.72
  }
 }
