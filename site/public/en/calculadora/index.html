@@ -760,6 +760,7 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <li><b>Monte Carlo (default):</b> a thousand monthly paths. In each one, the CDI and IPCA are drawn around the curve, and equities and funds repeat real months from the last 10 years, in blocks of 3 months and with the same month for all assets, which preserves the correlation between them. The pessimistic, base and optimistic are the 10th, 50th (median) and 90th percentiles of the portfolio. Each asset's expected return is the same as in the stress method; only the dispersion comes from history.</li>
 <li><b>Stress, how it is built:</b> each asset has a pessimistic, a base and an optimistic scenario, and the portfolio is the sum of the assets in each scenario, weighted by each one's amount.</li>
 <li><b>Fixed income:</b> the base uses the ANBIMA yield curve or Focus. In the pessimistic and optimistic, the CDI and IPCA sit below and above the curve by one standard deviation of the annual change over the last 10 years. Fixed-rate assets do not change.</li>
+<li><b>Dollar +:</b> the Central Bank PTAX selling rate plus the contracted rate. There is no FX projection: in the base case the dollar stays at the latest PTAX and only the rate accrues. In the pessimistic and optimistic cases the dollar falls and rises by one standard deviation of the annual change over the last 10 years, and Monte Carlo draws monthly dollar changes from that period. No FX IOF tax.</li>
 <li><b>Stocks, REITs, ETFs and indices:</b> the base earns the projected CDI plus the historical average premium over the CDI (up to 10 years, capped at −3% and +5% per year). The pessimistic and optimistic sit one standard deviation of the historical volatility away.</li>
 <li><b>Funds:</b> fixed-income funds and FIDCs earn the fund's % of the CDI over the last 12 months, with the worst and best % of the CDI in 12-month windows. The others use the annualized return, with the worst and best 12-month return. With a short history, the ranges are approximate and flagged.</li>
 <li><b>Limits:</b> under stress, because all assets turn pessimistic or optimistic at the same time, the scenarios are more extreme than a diversified portfolio usually is. Under Monte Carlo, the fluctuations come from Brazil's last 10 years: what did not happen in that period does not appear, and assets with less than 12 months of history use an estimated normal fluctuation. The pessimistic is not the worst possible case. Past returns do not guarantee future ones, income tax is simplified and this is not investment advice.</li>
@@ -777,7 +778,7 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <summary>How the simulator calculates</summary>
 <ul>
 <li>Every asset starts with the amount you entered, at the first month-end of the backtest, and the portfolio is the sum of the assets. The chart points are month-ends and the last one is today. If an asset only has history from a certain date, the backtest starts then, so all assets share the same starting point.</li>
-<li>Fixed income: the same calculation as the Calculator (CDI, Selic, IPCA, IGP-M, fixed rate and savings), with the ANBIMA yield curve or Focus in the simulation.</li>
+<li>Fixed income: the same calculation as the Calculator (CDI, Selic, IPCA, IGP-M, dollar +, fixed rate and savings), with the ANBIMA yield curve or Focus in the simulation.</li>
 <li>Funds: units from the CVM open data (daily fund reports and monthly FIDC reports), as monthly returns; FIDCs appear by series (senior, mezzanine, subordinated). Income tax follows the regressive table (stocks: 15%) on the gain, as if everything were redeemed on the date, with no come-cotas. FIDC data comes out one to two months late.</li>
 <li>Stocks, REITs (FIIs), ETFs and indices: closing price adjusted for dividends and splits (Yahoo Finance), with dividends reinvested. The indices come from B3, ANBIMA and Yahoo Finance: the Ibovespa is the points index, without dividends, while IFIX, IDIV, IMA and S&amp;P 500 include distributions. The S&amp;P 500 and gold are converted into reais at the PTAX rate.</li>
 <li>Stress scenarios: each asset has a pessimistic, a base and an optimistic scenario, and the portfolio is the sum of the assets in each scenario, weighted by each one's amount. Fixed income tied to the CDI, Selic, savings, IPCA or IGP-M: the base is the ANBIMA yield curve or Focus; the pessimistic and optimistic shift the CDI and IPCA down and up by one standard deviation of the annual change over the last 10 years (the shock grows over the first 12 months). Fixed-rate assets do not change. Stocks, REITs, ETFs, indices and funds without history: the base earns the projected CDI plus the historical average premium over the CDI (up to 10 years, capped at −3% and +5% per year, and zero with less than 36 months of history); pessimistic and optimistic sit one standard deviation of the asset's historical volatility away, which grows with the square root of time. Fixed-income funds and FIDCs: the fund's % of the CDI over the last 12 months applied to the CDI of each scenario, with the worst and best % of the CDI in 12-month windows (without 24 months of history, 60% and 140% of the base). Other funds: the annualized return of the last 36 months, with the worst and best 12-month return.</li>
@@ -900,11 +901,14 @@ irReg: 'Income tax: regressive table', ir15: 'Income tax: 15% on the gain', ir20
   pJuros: 'Interest-rate and inflation scenarios: the CDI and Selic sit #1 p.p. per year below or above the curve, and the IPCA #2 p.p. (one standard deviation of the annual change over the last 10 years), with the shock growing over the first 12 months.',
   pFundoRF: ': earns #1% of the CDI (average of the last 12 months); worst 12-month window #2% of the CDI and best #3%', pCurto: ' (short history: 60% and 140% of the base).',
   pFundo: ': return of #1% per year; worst 12-month window #2% and best #3%', pCurtoVol: ' (short history: base minus and plus 1 standard deviation).',
+  pDolar: ': dollar held at the latest PTAX (R$ #1) plus the contracted rate; pessimistic and optimistic at 1 standard deviation (volatility of #2% per year)',
+  mcDolar: ': dollar at the latest PTAX (R$ #1) plus the contracted rate, with monthly dollar changes drawn from the last 10 years (volatility of #2% per year).',
   pBolsa: ': CDI plus a historical premium of #1% per year; pessimistic and optimistic at 1 standard deviation (volatility of #2% per year)', pCurtoPremio: ' (history shorter than 36 months: zero premium).', liquido: 'Net value', bruto: 'Gross value', central: 'base scenario', pess: 'Pessimistic', base: 'Base', otim: 'Optimistic', legPess: 'Pessimistic scenario (p10)', legOtim: 'Optimistic scenario (p90)',
   legTotal: 'Portfolio, base scenario', legCdi: 'CDI', cdiNoPeriodo: 'CDI in the period', cdiAoAno: 'CDI per year', legFaixa: 'Range between pessimistic and optimistic',
   semAtivos: 'Add at least one asset with an amount to see the portfolio.', semPeriodo: 'Choose a backtest period, a simulation period or both.',
   inicioTarde: 'The backtest starts in #: that is when the history of $ begins.',
   parou: ': fixed income calculated up to the end of ', fundoAte: ': data up to ', fundoMensal: ' (fund reports come out with a delay; the last value was held until today).',
+  fundoZero: ': the CVM reports no unit-value change for this fund (a return of 0% in every month). The amount counts in the portfolio but earns nothing; to give it a rate, enter it as fixed income (% of CDI, CDI + or fixed rate).',
   rhoFundo: ': in the simulation it earns the CDI × #% (average of the fund\'s last 12 months).',
   semFaixa: 'Not enough history for the uncertainty range of the equity assets.',
   faixaIndep: 'The range treats the equity assets as independent, because there are not 24 months of shared history.',
@@ -920,7 +924,7 @@ const HOJE_YM = ymDe(T[HOJE]);
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const lerValor = s => { const v = parseFloat(String(s).replace(/[^\d,]/g, '').replace(',', '.')); return isNaN(v) ? 0 : v; };
 
-const TIPOS_RF = ['pcdi', 'pre', 'cdimais', 'ipca', 'igpm', 'selic', 'poup'];
+const TIPOS_RF = ['pcdi', 'pre', 'cdimais', 'ipca', 'igpm', 'dolar', 'selic', 'poup'];
 const KINDS = [['rf', TXT.kRF], ['fundo', TXT.kFundo], ['bolsa', TXT.kBolsa], ['indice', TXT.kIndice]];
 const MAX_BT = 120;  // meses de backtest (10 anos)
 let modoPct = false, totalPct = 350000;
@@ -1007,6 +1011,12 @@ const CHOQUE = (() => {
   return {cdi: A1.sd, ipca: B1.sd, corr: Math.max(-0.95, Math.min(0.95, corr))};
 })();
 
+// dólar: variação mensal (log) da PTAX de venda nos últimos 10 anos; o desvio anualizado é o choque dos cenários de Dólar +
+const DOL = (() => { const r = {}, av = [];
+  for (let m = somaYM(HOJE_YM, -120); m < HOJE_YM; m = somaYM(m, 1)) { const a = FIM_MES.get(somaYM(m, -1)), b = FIM_MES.get(m);
+    if (a != null && b != null && b < N && S.ptax[a] > 0 && S.ptax[b] > 0) { const v = Math.log(S.ptax[b] / S.ptax[a]); r[m] = v; av.push(v); } }
+  return {r, av, mu: av.length ? av.reduce((t, x) => t + x, 0) / av.length : 0, vol: av.length >= 12 ? desvio(av) * Math.sqrt(12) : 0.15}; })();
+
 // ---------- IR ----------
 // prazo em anos pelo calendário (aniversários): exatamente 1 ano entre 16/12/2026 e 16/12/2027, mesmo com feriados ou ano bissexto; os "ao ano" usam 252 dias úteis por ano sobre esse prazo
 const anosEntre = (a, b) => { const d = x => new Date(Math.floor(x / 10000), Math.floor(x / 100) % 100 - 1, x % 100), A0 = d(a), B0 = d(b), an = n => new Date(A0.getFullYear() + n, A0.getMonth(), A0.getDate());
@@ -1029,7 +1039,9 @@ function monteCarlo(c) {
   for (let k = 1; k < K; k++) { du.push(gi[k] - gi[k - 1]); raiz.push(Math.sqrt(du[k] / 21)); if (k > kH) { rk.push(cdiR(k)); rb.push(Math.pow(rk[k], 252 / du[k]) - 1); rmp.push(rampa(k)); } else { rk.push(1); rb.push(0); rmp.push(0); } }
   const mods = ativos.map(a => {
     const m = a.modelo, s = a.l.s, o = {m, a, al: gi.map((_, k) => irAliq(a.ir, dc[k])), gf: gi.map((_, k) => a.ir === 'isento' ? 1 / (1 - (a.l.kind === 'rf' ? aliquota(dc[k]) : 0.15)) : 1)};
-    if (m.t === 'rf') { o.rr = gi.map((_, k) => k > 0 ? m.base[k] / m.base[k - 1] : 1); o.ix = a.l.tipo === 'ipca' || a.l.tipo === 'igpm' ? 'i' : expo[a.l.tipo] ? 'c' : 'n'; o.ex = expo[a.l.tipo] ? expo[a.l.tipo](a.l) : 1; return o; }
+    if (m.t === 'rf') { o.rr = gi.map((_, k) => k > 0 ? m.base[k] / m.base[k - 1] : 1); o.ix = a.l.tipo === 'ipca' || a.l.tipo === 'igpm' ? 'i' : a.l.tipo === 'dolar' ? 'd' : expo[a.l.tipo] ? 'c' : 'n'; o.ex = expo[a.l.tipo] ? expo[a.l.tipo](a.l) : 1;
+      if (o.ix === 'd') { o.ys = new Float64Array(NM).fill(NaN); MESES.forEach((mm, i) => { if (DOL.r[mm] != null) o.ys[i] = DOL.r[mm]; }); o.av = DOL.av; o.mu = DOL.mu; o.param = DOL.av.length < 12; o.sig = DOL.vol / Math.sqrt(12); }
+      return o; }
     const f = m.t === 'rv' ? (x, y, cc) => Math.log(y / x / cc) : m.t === 'fundo' ? (x, y) => Math.log(y / x) : (x, y, cc) => Math.log(y / x / (1 + m.rho * (cc - 1)));
     const ys = new Float64Array(NM).fill(NaN), av = [];
     MESES.forEach((mm, i) => { if (mm <= s.i || mm > ultimoYM(s)) return; const x = nivel(s, somaYM(mm, -1)), y = nivel(s, mm), cc = CDI_MES.get(mm);
@@ -1064,7 +1076,11 @@ function monteCarlo(c) {
     mods.forEach((o, ai) => {
       const V = o.a.V.base, arr = Ba[ai], m = o.m; let v = V[0];
       for (let k = kH + 1; k < K; k++) {
-        if (m.t === 'rf') v *= o.rr[k] * (o.ix === 'i' ? mI[k] : o.ix === 'c' ? Math.pow(mC[k], o.ex) : 1);
+        if (m.t === 'rf') {
+          let mul = o.ix === 'i' ? mI[k] : o.ix === 'c' ? Math.pow(mC[k], o.ex) : 1;
+          if (o.ix === 'd') { let y = o.ys[idx[k - kH - 1]]; if (o.param) y = o.sig * nrm(); else { if (y !== y) y = o.av[Math.floor(rnd() * o.av.length)]; y -= o.mu; } mul = Math.exp(y * raiz[k]); }
+          v *= o.rr[k] * mul;
+        }
         else {
           let y = o.ys[idx[k - kH - 1]];
           if (o.param) y = o.sig * nrm(); else { if (y !== y) y = o.av[Math.floor(rnd() * o.av.length)]; y -= o.mu; }
@@ -1107,7 +1123,7 @@ function monteCarlo(c) {
   vols.sort((x, y) => x - y); let vol = vols.length ? vols[vols.length >> 1] : null; if (vol != null && vol < 0.005) vol = null;
   const prem = [TXT.mcJuros.replace('#1', fmtN(CHOQUE.cdi * 100, 1)).replace('#2', fmtN(CHOQUE.ipca * 100, 1)).replace('#3', fmtN(RHO, 2))];
   mods.forEach(o => {
-    if (o.m.t === 'rf') return;
+    if (o.m.t === 'rf') { if (o.ix === 'd') prem.push(nomeLinha(o.a.l) + TXT.mcDolar.replace('#1', fmtN(S.ptax[HOJE], 4)).replace('#2', fmtN(DOL.vol * 100, 1))); return; }
     const n = nomeLinha(o.a.l), t = o.m.t === 'rv' ? TXT.mcRV.replace('#1', fmtN(o.m.erp, 1)) : o.m.t === 'rffund' ? TXT.mcRF.replace('#1', fmtN(o.m.rho * 100, 0)) : TXT.mcFundo.replace('#1', fmtN(o.m.g * 100, 1));
     prem.push(n + t + (o.param ? TXT.mcCurto.replace('#1', fmtN(o.sig * Math.sqrt(12) * 100, 1)) : '.'));
   });
@@ -1186,16 +1202,19 @@ function simular() {
     const a = {l, V: {}, ir: irDe(l)}, base = [];
     if (l.kind === 'rf') {
       const r = calcular({tipo: l.tipo, taxa: l.taxa}, i0, iEnd, T[i0], T[iEnd]), ult = r.f.length - 1;
-      gi.forEach(i => base.push(l.valor * r.f[Math.min(i - i0, ult)]));
-      if (r.fim < iEnd) avisos.push(nomeLinha(l) + TXT.parou + mesTxt(ymDe(T[Math.max(r.fim - 1, i0)])) + '.');
+      const ext = l.tipo === 'dolar' ? Math.pow(1 + l.taxa / 100, 1 / 252) : 1;  // Dólar +: sem projeção do câmbio, o dólar fica na última PTAX e a taxa contratada segue rendendo
+      gi.forEach(i => base.push(l.valor * r.f[Math.min(i - i0, ult)] * Math.pow(ext, Math.max(0, i - i0 - ult))));
+      if (l.tipo === 'dolar') premissas.push(nomeLinha(l) + TXT.pDolar.replace('#1', fmtN(S.ptax[HOJE], 4)).replace('#2', fmtN(DOL.vol * 100, 1)));
+      if (r.fim < iEnd && l.tipo !== 'dolar') avisos.push(nomeLinha(l) + TXT.parou + mesTxt(ymDe(T[Math.max(r.fim - 1, i0)])) + '.');
       ESC.forEach(e => { const v = base.slice(); for (let k = kH + 1; k < K; k++) {
-        const ex = l.tipo === 'ipca' || l.tipo === 'igpm' ? mIpca[e][k] : expo[l.tipo] ? Math.pow(mCdi[e][k], expo[l.tipo](l)) : 1;
+        const ex = l.tipo === 'ipca' || l.tipo === 'igpm' ? mIpca[e][k] : l.tipo === 'dolar' ? Math.exp(SINAL[e] * DOL.vol * (Math.sqrt(Math.max(0, (gi[k] - iHoje) / 252)) - Math.sqrt(Math.max(0, (gi[k - 1] - iHoje) / 252)))) : expo[l.tipo] ? Math.pow(mCdi[e][k], expo[l.tipo](l)) : 1;
         v[k] = (k === kH + 1 ? v[0] : v[k - 1]) * (base[k] / base[k - 1]) * ex; } a.V[e] = v; });
       a.modelo = {t: 'rf', base};
       return a;
     }
     const s = l.s, ref = comBt ? ymIni : HOJE_YM, b0 = nivel(s, ref), fim = fimDados(s), nMes = difYM(s.i, fim);
     for (let k = 0; k < K; k++) base.push(gi[k] <= iHoje ? l.valor * nivel(s, gi[k] === iHoje ? HOJE_YM : ymDe(T[gi[k]])) / b0 : null);
+    if (l.kind === 'fundo' && s.v.length > 12 && s.v.every(x => x === 1)) avisos.push(nomeLinha(l) + TXT.fundoZero);
     if (l.kind === 'fundo' && ultimoYM(s) < somaYM(HOJE_YM, -1)) avisos.push(nomeLinha(l) + TXT.fundoAte + mesTxt(ultimoYM(s)) + TXT.fundoMensal);
     const rho = ehRF(l) ? rhoCdi(s) : null, w = janelas12(s), rhos = w.filter(x => x.rho != null).map(x => x.rho), vol = volAnual(s), n = nomeLinha(l);
     if (rho != null) {  // fundo de renda fixa e FIDC: % do CDI do fundo (base: 12 meses; pior e melhor: janelas de 12 meses) sobre o CDI de cada cenário
@@ -1364,7 +1383,7 @@ function busca(l, tipo) {
     fonte.then(j => {
       if (norm(inp.value).trim() !== q) return;
       const tk = q.split(/\s+/), dig = q.replace(/\D/g, ''), lista = [];
-      if (tipo === 'fundo') { for (let n = 0; n < j.f.length && lista.length < 12; n++) if (dig.length >= 4 && dig.length === q.replace(/[.\/-]/g, '').length ? j.f[n][0].split(/[#|]/)[0].includes(dig) : tk.every(t => j._n[n].includes(t))) lista.push(j.f[n]); }
+      if (tipo === 'fundo') { for (let n = 0; n < j.f.length && lista.length < 12; n++) if (dig.length >= 8 || (dig.length >= 4 && dig.length === q.replace(/[.\/-]/g, '').length) ? j.f[n][0].split(/[#|]/)[0].includes(dig) : tk.every(t => j._n[n].includes(t))) lista.push(j.f[n]); }
       else { Object.keys(j.a).forEach(c => { if (lista.length < 12 && (norm(c).startsWith(q) || tk.every(t => norm(c + ' ' + j.a[c].n).includes(t)))) lista.push(c); }); }
       res.textContent = '';
       if (!lista.length) { res.append(el('div', {className: 'vazio', textContent: TXT.semResultado})); return; }
