@@ -194052,5 +194052,74 @@
   "tokens": 902,
   "impacto": "neutro",
   "status": "automatico"
+ },
+ "51218147000193|noticia|2021-11-19|Units do Iguatemi começam a ser negociadas na B3 na próxima ": {
+  "evento": "nova_divida",
+  "evento_confianca": 0.58,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.62,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.02,
+   "operacional": 0.01,
+   "societario_governanca": 0.09,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.26
+  },
+  "impacto_score": 1.07,
+  "impacto_confianca": 0.68,
+  "relevante": 0.56,
+  "modelo": "jev-1.14.0",
+  "tokens": 897,
+  "impacto": "neutro",
+  "status": "a_revisar"
+ },
+ "31748174000160|noticia|2023-04-26|Vero avança em projeto nacional e discute fusão com provedor": {
+  "evento": "aquisicao_venda",
+  "evento_confianca": 0.83,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.02,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.85,
+   "operacional": 0.07,
+   "societario_governanca": 0.03,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.03
+  },
+  "impacto_score": 1.52,
+  "impacto_confianca": 0.29,
+  "relevante": 0.89,
+  "modelo": "jev-1.14.0",
+  "tokens": 890,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "08170849000115|noticia|2025-06-06|Rápidas: Petrobras, Vale, PetroReconcavo; Brava, Vale, Casas": {
+  "evento": "nova_divida",
+  "evento_confianca": 0.88,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.89,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.01,
+   "operacional": 0.01,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.09
+  },
+  "impacto_score": 1.02,
+  "impacto_confianca": 0.88,
+  "relevante": 0.12,
+  "modelo": "jev-1.14.0",
+  "tokens": 910,
+  "impacto": "neutro",
+  "status": "automatico"
  }
 }

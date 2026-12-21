@@ -3626,5 +3626,17 @@
  "51466860000156|15|Encerramento do período de moagem - Safr": {
   "fase": "operacional",
   "confianca": 0.72
+ },
+ "04973790000142|3|CPFL (CPFE3) vence leilão de baterias da": {
+  "fase": "operacional",
+  "confianca": 0.83
+ },
+ "54846951000105|3|Compradora, Ferrari mais que dobra lucro": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "42310775000103|10|Fato Relevante DFs": {
+  "fase": "operacional",
+  "confianca": 0.52
  }
 }
