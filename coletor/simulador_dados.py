@@ -257,6 +257,8 @@ def coletar_fundos(completo: bool) -> None:
         if len(r) < MIN_MESES or max(abs(x) for x in r) > 10000:
             continue
         cnpj = chave.split("#")[0].split("|")[0]
+        if cnpj not in uni["classes"] or ("#" in chave and chave.split("#")[1] not in uni["subs"]):
+            continue  # fundo que saiu do cadastro (encerrado ou exclusivo): não entra mais
         info = uni["classes"][cnpj]
         nome = info["n"]
         if "#" in chave:
