@@ -145,7 +145,7 @@ cnpj,emissor,grupo_risco,segmento,estrutura,n_contratos_aneel,fase,fonte_fase,fa
 18080368000172,OZN HEALTH SPE S.A,Ozn Health,saude,project_finance,0,operacional,regra (ANEEL),operacional,,grande_grupo
 33050196000188,COMPANHIA PAULISTA DE FORCA E LUZ,State Grid,distribuicao,project_finance,0,operacional,JEV (comunicados e notícias),operacional,1.0,grande_grupo
 21389501000181,COMPASS GAS E ENERGIA S.A,Compass,distribuicao_gas,corporativa,0,operacional,JEV (comunicados e notícias),operacional,0.98,grande_grupo
-08926302000105,PRIO FORTE S.A.,Prio Forte,oleo_gas,project_finance,0,operacional,JEV (comunicados e notícias),operacional,0.88,grande_grupo
+08926302000105,PRIO FORTE S.A.,Prio Forte,oleo_gas,project_finance,0,operacional,JEV (comunicados e notícias),operacional,0.8,grande_grupo
 06626253000151,EMPREENDIMENTOS PAGUE MENOS S/A,Empreendimentos Pague,varejo,corporativa,0,operacional,JEV (comunicados e notícias),operacional,1.0,grupo_inferido
 09313969000197,AUTOPISTA LITORAL SUL S/A.,Isolada (a identificar),rodovias,project_finance,0,operacional,regra (ANEEL),operacional,,nao_identificado
 02382073000110,PROLAGOS S/A - CONCESSIONARIA DE SERVICOS PUBLICOS DE AGUA E ESGOTO,Aegea,saneamento,project_finance,0,operacional,JEV (comunicados e notícias),operacional,0.92,grande_grupo
@@ -294,7 +294,7 @@ cnpj,emissor,grupo_risco,segmento,estrutura,n_contratos_aneel,fase,fonte_fase,fa
 54846951000105,FERRARI AGROINDUSTRIA S/A,Ferrari Agroindustria,agro_acucar_etanol,project_finance,0,operacional,JEV (comunicados e notícias),operacional,0.98,grupo_inferido
 46710597000169,FS I INDUSTRIA DE ETANOL S.A,Fs I,agro_acucar_etanol,project_finance,0,operacional,regra (ANEEL),operacional,,grupo_inferido
 23274194000119,FURNAS CENTRAIS ELETRICAS S/A,Axia (ex-Eletrobras),integrada_gt,project_finance,0,operacional,JEV (comunicados e notícias),operacional,0.98,grupo_inferido
-02502844000166,RUMO MALHA PAULISTA S/A,Rumo,ferrovias,project_finance,0,operacional,JEV (comunicados e notícias),operacional,0.99,grande_grupo
+02502844000166,RUMO MALHA PAULISTA S/A,Rumo,ferrovias,project_finance,0,operacional,JEV (comunicados e notícias),operacional,0.96,grande_grupo
 27157474000106,AGUAS DE TERESINA SANEAMENTO  SPE  S.A.,Aegea,saneamento,project_finance,0,operacional,JEV (comunicados e notícias),operacional,0.96,grande_grupo
 18903785000178,HOLDING DO ARAGUAIA S.A.,EcoRodovias,rodovias,project_finance,0,operacional,regra (ANEEL),operacional,,grande_grupo
 32431519000110,HELIO VALGAS SOLAR PARTICIPACOES S.A.,Isolada (a identificar),geracao,project_finance,0,operacional,regra (ANEEL),operacional,,nao_identificado
@@ -314,7 +314,7 @@ cnpj,emissor,grupo_risco,segmento,estrutura,n_contratos_aneel,fase,fonte_fase,fa
 01417222000177,MRS LOGISTICA S/A,MRS,ferrovias,corporativa,0,operacional,JEV (comunicados e notícias),operacional,0.98,grande_grupo
 19699063000106,MATA DE SANTA GENEBRA TRANSMISSAO S/A,Mata de Santa Genebra (Copel + Furnas),transmissao,project_finance,1,operacional,regra (ANEEL),operacional,,grande_grupo
 01083200000118,NEOENERGIA S/A,Neoenergia,energia_diversificada,project_finance,0,operacional,JEV (comunicados e notícias),operacional,0.98,grande_grupo
-28438834000100,NEOENERGIA MORRO DO CHAPEU TRANSMISSAO E ENERGIA S.A.,Neoenergia,transmissao,project_finance,1,transicao,regra (ANEEL),transicao,,grupo_inferido
+28438834000100,NEOENERGIA MORRO DO CHAPEU TRANSMISSAO E ENERGIA S.A.,Neoenergia,transmissao,project_finance,1,operacional,JEV (comunicados e notícias),transicao,0.8,grupo_inferido
 48710127000120,SPE NOVO NORTE AEROPORTOS S.A.,Isolada (a identificar),aeroportos,project_finance,0,operacional,regra (ANEEL),operacional,,nao_identificado
 12300288000107,NORTE ENERGIA S/A,Axia (ex-Eletrobras),geracao,corporativa,0,operacional,JEV (comunicados e notícias),operacional,0.98,grande_grupo
 14797436000168,DELTA 3 ENERGIA S.A,Isolada (a identificar),energia_diversificada,project_finance,0,operacional,regra (ANEEL),operacional,,nao_identificado

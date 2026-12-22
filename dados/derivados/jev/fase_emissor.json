@@ -3650,5 +3650,13 @@
  "04739720000124|6|Alteração do Diretor Presidente": {
   "fase": "operacional",
   "confianca": 0.98
+ },
+ "08926302000105|10|Cisão parcial da PRIO Forte S.A": {
+  "fase": "operacional",
+  "confianca": 0.8
+ },
+ "28438834000100|2|Neoenergia vende 49% de sete ativos de t": {
+  "fase": "operacional",
+  "confianca": 0.8
  }
 }
