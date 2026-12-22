@@ -245,7 +245,7 @@ CLASSES = [("cdi", "CDI"), ("imas", "IMA-S (títulos pós-fixados)"), ("irfm", "
            ("idadi", "IDA-DI (debêntures em CDI)"), ("idaipca", "IDA-IPCA (debêntures em IPCA+)"),
            ("ihfa", "IHFA (multimercados)"), ("ibov", "Ibovespa"), ("smal", "Small caps (SMAL11)"), ("idiv", "IDIV (dividendos)"), ("ifix", "IFIX (fundos imobiliários)"),
            ("dolar", "Dólar (PTAX)"), ("ouro", "Ouro em reais"), ("sp500", "S&amp;P 500 em reais")]
-CURTO = {"poup": "Poupança", "cdi": "CDI", "imas": "IMA-S", "irfm": "IRF-M", "imab5": "IMA-B 5", "imab": "IMA-B", "imab5p": "IMA-B 5+", "idadi": "IDA-DI", "idaipca": "IDA-IPCA", "ihfa": "IHFA", "ibov": "Ibovespa",
+CURTO = {"ipca45": "IPCA+4,5%", "poup": "Poupança", "cdi": "CDI", "imas": "IMA-S", "irfm": "IRF-M", "imab5": "IMA-B 5", "imab": "IMA-B", "imab5p": "IMA-B 5+", "idadi": "IDA-DI", "idaipca": "IDA-IPCA", "ihfa": "IHFA", "ibov": "Ibovespa",
          "smal": "SMAL11", "idiv": "IDIV", "ifix": "IFIX", "dolar": "Dólar", "ouro": "Ouro", "sp500": "S&amp;P 500", "ipca": "IPCA"}
 # classes da tabela por ano, na ordem da legenda: os índices que o mercado costuma usar nesse tipo de tabela
 ANO_CLASSES = ["cdi", "poup", "irfm", "imab", "ihfa", "ibov", "smal", "idiv", "ifix", "dolar", "ouro", "sp500"]
@@ -411,6 +411,9 @@ def _por_ano(r: dict, series: dict, ipca_l: dict) -> list:
                 ret[k] = v1 / v0 - 1
         meses = [ipca_l[(ano, m)] for m in range(1, 13) if (ano, m) in ipca_l]
         ret["ipca"] = math.prod(1 + x for x in meses) - 1 if meses else None
+        # meta de retorno: IPCA + 4,5% ao ano, proporcional aos dias no ano em curso
+        frac = (fim - ini).days / (date(ano, 12, 31) - ini).days
+        ret["ipca45"] = (1 + ret["ipca"]) * 1.045 ** frac - 1 if ret["ipca"] is not None else None
         regs = [x["reg"] for x in r["dias"] if x["d"].year == ano and x["reg"]]
         dom = max(REGIMES, key=regs.count) if regs else None
         out.append({"ano": ano, "ret": ret, "reg": dom, "fr": regs.count(dom) / len(regs) if regs else None,
@@ -426,7 +429,7 @@ def _acumulado(anos: list) -> list:
         if len(ult) < n:
             continue
         ret = {}
-        for k in ANO_CLASSES + ["ipca"]:
+        for k in ANO_CLASSES + ["ipca", "ipca45"]:
             vs = [a["ret"].get(k) for a in ult]
             if any(v is None for v in vs):
                 continue
@@ -705,7 +708,7 @@ def _conclusao(r: dict, c: dict, reg: str) -> str:
 def _ano_a_ano(r: dict, c: dict) -> str:
     """Tabela por ano civil: classes da maior para a menor rentabilidade nominal, com o regime dominante do ano.
     Os anos rolam na horizontal; as colunas de 10 e 20 anos ficam fixas à direita, no mesmo quadro."""
-    nomes = dict(CLASSES, ipca="IPCA (inflação)", poup="Poupança")
+    nomes = dict(CLASSES, ipca="IPCA (inflação)", poup="Poupança", ipca45="IPCA + 4,5% ao ano (meta de retorno)")
     anos = ""
     for a in c["anos"]:
         cel = ""
@@ -727,14 +730,14 @@ def _ano_a_ano(r: dict, c: dict) -> str:
                  f'<div class="pt-reg pt-per">{ac["de"]} a {fim_ac}</div><ol>{cel}</ol></div>')
     ult = c["anos"][-1]
     leg_c = "".join(f'<li><span class="pt-amostra c-{k}"></span>{CURTO[k]}</li>' for k in ANO_CLASSES) + \
-        '<li><span class="pt-amostra c-ipca"></span>IPCA (inflação do ano)</li>'
+        '<li><span class="pt-amostra c-ipca"></span>IPCA (inflação do ano)</li><li><span class="pt-amostra c-ipca45"></span>IPCA+4,5% (meta de retorno)</li>'
     leg_r = "".join(f'<li><span class="cor" style="background:var({COR[k]})"></span>{NOME[k]}</li>' for k in REGIMES)
     parcial = (f'<p class="nota">* {ult["ano"]} até {_br(ult["ate"])}; o IPCA do ano soma os {ult["meses_ipca"]} meses já publicados.</p>'
                if ult["parcial"] else "")
     return f"""<div class="pt-legendas"><ul class="pt-leg">{leg_c}</ul><ul class="pt-leg">{leg_r}</ul></div>
 <div class="pt-wrap" id="pt-grade"><div class="pt-rolar">{anos}</div><div class="pt-fixo">{acum}</div></div>
 {parcial}
-<p class="nota">Retorno nominal no ano civil, do último pregão do ano anterior ao último do ano. Abaixo de cada ano, o regime em que ele mais ficou e a fração do ano. Passe o mouse ou toque numa classe para seguir a posição dela nos outros anos. Uma classe só entra a partir do primeiro ano completo da série. As duas últimas colunas somam os últimos 10 e 20 anos da tabela (os retornos anuais compostos, com o ano em curso até a data), com a taxa ao ano embaixo; só entram as classes com a série inteira, por isso o IHFA, o SMAL11 e o IFIX ficam fora dos 20 anos. Poupança: regra oficial do Banco Central, creditada pela taxa do dia 1 de cada mês.</p>"""
+<p class="nota">Retorno nominal no ano civil, do último pregão do ano anterior ao último do ano. Abaixo de cada ano, o regime em que ele mais ficou e a fração do ano. Passe o mouse ou toque numa classe para seguir a posição dela nos outros anos. Uma classe só entra a partir do primeiro ano completo da série. As duas últimas colunas somam os últimos 10 e 20 anos da tabela (os retornos anuais compostos, com o ano em curso até a data), com a taxa ao ano embaixo; só entram as classes com a série inteira, por isso o IHFA, o SMAL11 e o IFIX ficam fora dos 20 anos. Poupança: regra oficial do Banco Central, creditada pela taxa do dia 1 de cada mês. IPCA+4,5% é uma meta de retorno, não um ativo: a inflação do ano mais 4,5% ao ano, proporcional aos dias no ano em curso.</p>"""
 
 
 def _depois(c: dict, reg: str) -> str:
@@ -1029,7 +1032,7 @@ CSS_ANOS = """
 .c-cdi{--cc:#546E7A}.c-poup{--cc:#00796B}.c-irfm{--cc:#3F51B5}.c-imab{--cc:#1565C0}.c-ihfa{--cc:#7B1FA2}.c-ibov{--cc:#2E7D32}
 .c-smal{--cc:#9CCC65}.c-idiv{--cc:#FFA726}.c-ifix{--cc:#C2185B}.c-dolar{--cc:#D84315}.c-ouro{--cc:#FBC02D}.c-sp500{--cc:#00838F}
 .c-smal,.c-idiv,.c-ouro{color:#1b1b1b}
-.pt.c-ipca,.pt-amostra.c-ipca{background:var(--surface);color:var(--ink);outline:2px dashed var(--ink);outline-offset:-2px}
+.pt.c-ipca,.pt-amostra.c-ipca,.pt.c-ipca45,.pt-amostra.c-ipca45{background:var(--surface);color:var(--ink);outline:2px dashed var(--ink);outline-offset:-2px}
 .pt-wrap.foco .pt{opacity:.2}.pt-wrap.foco .pt.on{opacity:1;box-shadow:0 0 0 3px var(--ink)}
 """
 
