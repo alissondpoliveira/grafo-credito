@@ -246,10 +246,13 @@ CLASSES = [("cdi", "CDI"), ("imas", "IMA-S (títulos pós-fixados)"), ("irfm", "
            ("ihfa", "IHFA (multimercados)"), ("ibov", "Ibovespa"), ("smal", "Small caps (SMAL11)"), ("idiv", "IDIV (dividendos)"), ("ifix", "IFIX (fundos imobiliários)"),
            ("dolar", "Dólar (PTAX)"), ("ouro", "Ouro em reais"), ("sp500", "S&amp;P 500 em reais")]
 # grupo de cada classe na tabela por ano (a cor é do grupo; o nome vai escrito em cada célula)
-GRUPO = {"cdi": "caixa", "imas": "caixa", "irfm": "pre", "imab5": "infl", "imab": "infl", "imab5p": "infl", "idadi": "caixa", "idaipca": "infl", "ihfa": "multi",
+GRUPO = {"poup": "caixa", "cdi": "caixa", "imas": "caixa", "irfm": "pre", "imab5": "infl", "imab": "infl", "imab5p": "infl", "idadi": "caixa", "idaipca": "infl", "ihfa": "multi",
          "ibov": "bolsa", "smal": "bolsa", "idiv": "bolsa", "ifix": "bolsa", "dolar": "fora", "ouro": "fora", "sp500": "fora"}
-CURTO = {"cdi": "CDI", "imas": "IMA-S", "irfm": "IRF-M", "imab5": "IMA-B 5", "imab": "IMA-B", "imab5p": "IMA-B 5+", "idadi": "IDA-DI", "idaipca": "IDA-IPCA", "ihfa": "IHFA", "ibov": "Ibovespa",
+CURTO = {"poup": "Poupança", "cdi": "CDI", "imas": "IMA-S", "irfm": "IRF-M", "imab5": "IMA-B 5", "imab": "IMA-B", "imab5p": "IMA-B 5+", "idadi": "IDA-DI", "idaipca": "IDA-IPCA", "ihfa": "IHFA", "ibov": "Ibovespa",
          "smal": "SMAL11", "idiv": "IDIV", "ifix": "IFIX", "dolar": "Dólar", "ouro": "Ouro", "sp500": "S&amp;P 500", "ipca": "IPCA"}
+# classes da tabela por ano, na ordem da legenda: os índices que o mercado costuma usar nesse tipo de tabela
+ANO_CLASSES = ["cdi", "poup", "irfm", "imab", "ihfa", "ibov", "smal", "idiv", "ifix", "dolar", "ouro", "sp500"]
+ACUM_ANOS = (10, 20)  # colunas de retorno acumulado no fim da tabela
 JANELAS = [(63, "3 meses"), (126, "6 meses"), (252, "12 meses")]
 
 # lógica econômica de cada regime (o que se espera), separada do que a amostra mostrou
@@ -264,6 +267,23 @@ LOGICA = {
 def _serie_csv(caminho: Path, col: str) -> tuple[list, list]:
     linhas = [(_d(r["data"]), float(r[col])) for r in _csv(caminho) if r.get(col)]
     return [d for d, _ in linhas], [v for _, v in linhas]
+
+
+def _poupanca() -> tuple[list, list]:
+    """Número-índice da poupança nos fins de mês. Cada mês rende a taxa do dia 1 (séries 25 e 195 do SGS, regra antiga
+    até 03/05/2012 e a nova depois), aproximando o aniversário mensal por um único dia."""
+    ant, nov = _csv(BCB / "poupanca_antiga.csv"), _csv(BCB / "poupanca_nova.csv")
+    mudanca = _d(nov[0]["data"])
+    taxa = {}
+    for x in [y for y in ant if _d(y["data"]) < mudanca] + nov:
+        d = _d(x["data"])
+        taxa.setdefault((d.year, d.month), float(x["valor"]) / 100)
+    datas, vals, nivel = [], [], 1.0
+    for (a, m), t in sorted(taxa.items()):
+        nivel *= 1 + t
+        datas.append((date(a + (m == 12), m % 12 + 1, 1)) - timedelta(days=1))
+        vals.append(nivel)
+    return datas, vals
 
 
 def _no_dia(serie: tuple[list, list], d: date) -> float | None:
@@ -305,6 +325,7 @@ def classes(r: dict) -> dict | None:
         b = b * (1 + ipca_l[k]) ** (1 / du_mes[k]) if k in ipca_l and b is not None else None
     series["cdi"] = (datas, n_cdi)
     series["_ipca"] = (datas, n_ipca)
+    series["poup"] = _poupanca()
     series["ibov"] = _serie_csv(RAIZ / "dados" / "mercado" / "ibovespa.csv", "fechamento")
     pos_cdi = {d: i for i, d in enumerate(datas)}
 
@@ -347,7 +368,8 @@ def classes(r: dict) -> dict | None:
             out[reg][k] = {"real": aa(s[1] - s[2]), "sobre_cdi": aa(s[1] - s[3]), "vence": vence, "n": n, "du": s[0],
                            "jan": _janelas(r, reg, series, series[k], datas)}
     inicio = {k: series[k][0][0] for k, _ in CLASSES}
-    return {"tab": out, "inicio": inicio, "anos": _por_ano(r, series, ipca_l)}
+    anos = _por_ano(r, series, ipca_l)
+    return {"tab": out, "inicio": inicio, "anos": anos, "acum": _acumulado(anos)}
 
 
 def _em_reais(usd: tuple[list, list], ptax: tuple[list, list]) -> tuple[list, list]:
@@ -384,7 +406,7 @@ def _por_ano(r: dict, series: dict, ipca_l: dict) -> list:
     for ano in range(2005, ult.year + 1):
         ini, fim = date(ano - 1, 12, 31), min(date(ano, 12, 31), ult)
         ret = {}
-        for k, _ in CLASSES:
+        for k in ANO_CLASSES:
             if series[k][0][0] > ini:
                 continue
             v0, v1 = _no_dia(series[k], ini), _no_dia(series[k], fim)
@@ -396,6 +418,24 @@ def _por_ano(r: dict, series: dict, ipca_l: dict) -> list:
         dom = max(REGIMES, key=regs.count) if regs else None
         out.append({"ano": ano, "ret": ret, "reg": dom, "fr": regs.count(dom) / len(regs) if regs else None,
                     "parcial": fim < date(ano, 12, 31), "meses_ipca": len(meses), "ate": fim})
+    return out
+
+
+def _acumulado(anos: list) -> list:
+    """Retorno acumulado nos últimos N anos da tabela (compondo os anos), só das classes com todos os N anos."""
+    out = []
+    for n in ACUM_ANOS:
+        ult = anos[-n:]
+        if len(ult) < n:
+            continue
+        ret = {}
+        for k in ANO_CLASSES + ["ipca"]:
+            vs = [a["ret"].get(k) for a in ult]
+            if any(v is None for v in vs):
+                continue
+            ac = math.prod(1 + v for v in vs) - 1
+            ret[k] = (ac, (1 + ac) ** (1 / n) - 1)
+        out.append({"n": n, "de": ult[0]["ano"], "ate": ult[-1]["ano"], "parcial": ult[-1]["parcial"], "ret": ret})
     return out
 
 
@@ -671,7 +711,7 @@ GRUPO_NOME = [("caixa", "Caixa e pós-fixado"), ("pre", "Prefixado"), ("infl", "
 
 def _ano_a_ano(r: dict, c: dict) -> str:
     """Tabela por ano civil: classes da maior para a menor rentabilidade nominal, com o regime dominante do ano."""
-    nomes = dict(CLASSES, ipca="IPCA (inflação)")
+    nomes = dict(CLASSES, ipca="IPCA (inflação)", poup="Poupança")
     cols = ""
     for a in c["anos"]:
         cel = ""
@@ -683,6 +723,15 @@ def _ano_a_ano(r: dict, c: dict) -> str:
         reg = (f'<div class="pt-reg" style="--c:var({COR[a["reg"]]})" title="{NOME[a["reg"]]}, {_pct(a["fr"], 0, False)} do ano">'
                f'<span class="cor" style="background:var({COR[a["reg"]]})"></span>{_pct(a["fr"], 0, False)}</div>') if a["reg"] else ""
         cols += f'<div class="pt-col"><div class="pt-ano">{ano}</div>{reg}<ol>{cel}</ol></div>'
+    for ac in c["acum"]:
+        cel = ""
+        for k, (v, aa) in sorted(ac["ret"].items(), key=lambda kv: -kv[1][0]):
+            grupo = "ipca" if k == "ipca" else GRUPO[k]
+            cel += (f'<li class="pt g-{grupo}" data-k="{k}" title="{nomes[k]}"><div class="pt-n">{CURTO[k]}</div>'
+                    f'<div class="pt-v">{_pct(v, 0)}</div><div class="pt-aa">{_pct(aa)} a.a.</div></li>')
+        fim = f'{ac["ate"]}*' if ac["parcial"] else str(ac["ate"])
+        cols += (f'<div class="pt-col pt-acum"><div class="pt-ano">{ac["n"]} anos</div>'
+                 f'<div class="pt-reg pt-per">{ac["de"]} a {fim}</div><ol>{cel}</ol></div>')
     ult = c["anos"][-1]
     leg_g = "".join(f'<li><span class="pt-amostra g-{g}"></span>{n}</li>' for g, n in GRUPO_NOME) + \
         '<li><span class="pt-amostra g-ipca"></span>IPCA (inflação do ano)</li>'
@@ -692,7 +741,7 @@ def _ano_a_ano(r: dict, c: dict) -> str:
     return f"""<div class="pt-legendas"><ul class="pt-leg">{leg_g}</ul><ul class="pt-leg">{leg_r}</ul></div>
 <div class="pt-wrap" id="pt-grade">{cols}</div>
 {parcial}
-<p class="nota">Retorno nominal no ano civil, do último pregão do ano anterior ao último do ano. Abaixo de cada ano, o regime em que ele mais ficou e a fração do ano. Passe o mouse ou toque numa classe para seguir a posição dela nos outros anos. Uma classe só entra a partir do primeiro ano completo da série.</p>"""
+<p class="nota">Retorno nominal no ano civil, do último pregão do ano anterior ao último do ano. Abaixo de cada ano, o regime em que ele mais ficou e a fração do ano. Passe o mouse ou toque numa classe para seguir a posição dela nos outros anos. Uma classe só entra a partir do primeiro ano completo da série. As duas últimas colunas somam os últimos 10 e 20 anos da tabela (os retornos anuais compostos, com o ano em curso até a data), com a taxa ao ano embaixo; só entram as classes com a série inteira, por isso o IHFA, o SMAL11 e o IFIX ficam fora dos 20 anos. Poupança: regra oficial do Banco Central, creditada pela taxa do dia 1 de cada mês.</p>"""
 
 
 def _depois(c: dict, reg: str) -> str:
@@ -928,7 +977,7 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 <li><b>Classes.</b> CDI (série 12 do Banco Central); IMA-S, IRF-M, IMA-B 5, IMA-B e IMA-B 5+ da ANBIMA; IDA-DI e IDA-IPCA, os índices de debêntures da ANBIMA, desde 2009; IHFA, o índice de fundos multimercados da ANBIMA, desde o fim de 2007, com 3 dias úteis de defasagem; Ibovespa (só preço); SMAL11 (iShares, reinveste dividendos) desde 2008; IDIV desde 2006 e IFIX desde o fim de 2010, da B3, ambos índices de retorno total; dólar pela PTAX de venda; ouro (contrato futuro na Comex, em US$ por onça) e S&amp;P 500 com dividendos, convertidos pela PTAX. Cada classe entra a partir do primeiro dia da sua série.</li>
 <li><b>Depois de entrar no regime.</b> Para cada episódio, o retorno acima do IPCA de 63, 126 e 252 dias úteis a partir do primeiro dia do regime, mesmo que ele mude no meio da janela; mostra a mediana dos episódios com a janela inteira e o IPCA publicado, e em quantos a classe ganhou do CDI na mesma janela.</li>
 <li><b>Calibração.</b> O desconto de 0,11 p.p., a banda de 0,3 p.p. e o IPCA valendo no dia 10 foram escolhidos para reproduzir uma lista publicada de episódios de inflação subindo com juros em corte, de 2008 a 2020, feita com o swap de 360 dias: os dias nesse regime aqui e na lista coincidem em 74%, e a virada para juros em corte de maio de 2025 cai aqui em 08/05, um dia depois da lista. Foram testadas médias móveis do spread e outras regras de inflação, que não melhoraram o ajuste. Os episódios duram {r['dur_media']} dias na média.</li>
-<li><b>Ano a ano.</b> Retorno nominal de cada classe no ano civil, do último pregão do ano anterior ao último do ano; o IPCA do ano como referência; o regime do ano é o que vigorou em mais pregões.</li>
+<li><b>Ano a ano.</b> Retorno nominal de cada classe no ano civil, do último pregão do ano anterior ao último do ano; o IPCA do ano como referência; o regime do ano é o que vigorou em mais pregões. Os índices são os que o mercado costuma usar nesse tipo de tabela; as demais classes da página (IMA-S, IMA-B 5 e 5+ e IDA) ficam só nas tabelas por regime. Duas colunas finais acumulam os últimos 10 e 20 anos.</li>
 </ol>
 <h3>Camada 2: sentimento</h3>
 <ol>
@@ -979,6 +1028,9 @@ CSS_ANOS = """
 .pt{border-radius:4px;padding:4px 6px;font-size:.7rem;line-height:1.25;cursor:pointer;background:color-mix(in srgb,var(--gc) 22%,var(--surface));border-left:3px solid var(--gc)}
 .pt-n{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt-v{font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .g-caixa{--gc:var(--ink-3)}.g-pre{--gc:var(--s7)}.g-infl{--gc:var(--s2)}.g-multi{--gc:var(--s1)}.g-bolsa{--gc:var(--s6)}.g-fora{--gc:var(--s5)}
+.pt-acum{flex:0 0 112px;margin-left:10px;padding-left:8px;border-left:1px solid var(--line)}
+.pt-per{border-top-color:var(--line);color:var(--ink-3)}
+.pt-aa{font-size:.64rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .g-ipca{--gc:var(--ink)}.pt.g-ipca,.pt-amostra.g-ipca{background:var(--surface);border:1.5px dashed var(--ink)}
 .pt-wrap.foco .pt{opacity:.25}.pt-wrap.foco .pt.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}
 """
