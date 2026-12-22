@@ -1393,7 +1393,7 @@
  "⟦0⟧Universo.⟦1⟧ Só empresas com ações negociadas na B3: o CNPJ é ligado ao código de negociação pelo formulário cadastral da CVM (FCA), e a ação precisa ter negócio no COTAHIST nos últimos ⟨0⟩ pregões. Emissores de debêntures sem ações em bolsa, como subsidiárias e companhias fechadas, ficam de fora.": "⟦0⟧Universe.⟦1⟧ Only companies with shares traded on B3: the CNPJ is linked to the ticker through the CVM registration form (FCA), and the share must have trades in COTAHIST over the last ⟨0⟩ sessions. Debenture issuers without listed shares, such as subsidiaries and privately held companies, are left out.",
  "* ⟨0⟩ até ⟨1⟩; o IPCA do ano soma os ⟨2⟩ meses já publicados.": "* ⟨0⟩ through ⟨1⟩; the year's IPCA adds up the ⟨2⟩ months already published.",
  "Ano a ano: a tabela das classes": "Year by year: the asset class table",
- "Cada coluna é um ano, com as classes da maior para a menor rentabilidade. A cor diz o grupo da classe e o nome vai escrito em cada quadro; o IPCA aparece como referência, então tudo que fica acima dele ganhou da inflação naquele ano.": "Each column is a year, with the asset classes from highest to lowest return. The color gives the class group and the name is written in each box; the IPCA appears as a reference, so everything above it beat inflation that year.",
+ "Cada coluna é um ano, com as classes da maior para a menor rentabilidade. Cada classe tem sempre a mesma cor e o nome vai escrito em cada quadro; o IPCA aparece como referência, então tudo que fica acima dele ganhou da inflação naquele ano.": "Each column is a year, with the asset classes from highest to lowest return. Each class always has the same color and the name is written in each box; the IPCA appears as a reference, so everything above it beat inflation that year.",
  "Depois de entrar no regime": "After entering the regime",
  "Enquanto o regime durou": "While the regime lasted",
  "Dólar": "Dollar",
@@ -1937,5 +1937,16 @@
  ": dólar parado na última PTAX (R$ #⟨0⟩) mais a taxa contratada; pessimista e otimista a ⟨1⟩ desvio-padrão (volatilidade de #⟨2⟩% ao ano)": ": dollar held at the latest PTAX (R$ #⟨0⟩) plus the contracted rate; pessimistic and optimistic at ⟨1⟩ standard deviation (volatility of #⟨2⟩% per year)",
  "Renda fixa: o mesmo cálculo da Calculadora (CDI, Selic, IPCA, IGP-M, dólar +, prefixado e poupança), com a curva de juros da ANBIMA ou o Focus na simulação.": "Fixed income: the same calculation as the Calculator (CDI, Selic, IPCA, IGP-M, dollar +, fixed rate and savings), with the ANBIMA yield curve or Focus in the simulation.",
  "⟦0⟧Dólar +:⟦1⟧ a PTAX de venda do Banco Central mais a taxa contratada. O câmbio não tem projeção: no base o dólar fica na última PTAX e só a taxa rende. No pessimista e no otimista o dólar cai e sobe em um desvio-padrão da variação anual dos últimos ⟨0⟩ anos, e o Monte Carlo sorteia variações mensais do dólar desse período. Sem IOF de câmbio.": "⟦0⟧Dollar +:⟦1⟧ the Central Bank PTAX selling rate plus the contracted rate. There is no FX projection: in the base case the dollar stays at the latest PTAX and only the rate accrues. In the pessimistic and optimistic cases the dollar falls and rises by one standard deviation of the annual change over the last ⟨0⟩ years, and Monte Carlo draws monthly dollar changes from that period. No FX IOF tax.",
- ": a CVM não informa variação de cota para este fundo (rentabilidade de ⟨0⟩% em todos os meses). O valor entra na carteira, mas sem rendimento; para dar uma taxa a ele, lance como renda fixa (% do CDI, CDI + ou prefixado).": ": the CVM reports no unit-value change for this fund (a return of ⟨0⟩% in every month). The amount counts in the portfolio but earns nothing; to give it a rate, enter it as fixed income (% of CDI, CDI + or fixed rate)."
+ ": a CVM não informa variação de cota para este fundo (rentabilidade de ⟨0⟩% em todos os meses). O valor entra na carteira, mas sem rendimento; para dar uma taxa a ele, lance como renda fixa (% do CDI, CDI + ou prefixado).": ": the CVM reports no unit-value change for this fund (a return of ⟨0⟩% in every month). The amount counts in the portfolio but earns nothing; to give it a rate, enter it as fixed income (% of CDI, CDI + or fixed rate).",
+ "⟦0⟧⟦1⟧CDI": "CDI",
+ "⟦0⟧⟦1⟧Dólar": "Dollar",
+ "⟦0⟧⟦1⟧IDIV": "IDIV",
+ "⟦0⟧⟦1⟧IFIX": "IFIX",
+ "⟦0⟧⟦1⟧IHFA": "IHFA",
+ "⟦0⟧⟦1⟧IMA-B": "IMA-B",
+ "⟦0⟧⟦1⟧IRF-M": "IRF-M",
+ "⟦0⟧⟦1⟧Ibovespa": "Ibovespa",
+ "⟦0⟧⟦1⟧Ouro": "Gold",
+ "⟦0⟧⟦1⟧Poupança": "Savings account",
+ "⟦0⟧⟦1⟧SMAL11": "SMAL11"
 }

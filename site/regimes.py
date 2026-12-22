@@ -245,9 +245,6 @@ CLASSES = [("cdi", "CDI"), ("imas", "IMA-S (títulos pós-fixados)"), ("irfm", "
            ("idadi", "IDA-DI (debêntures em CDI)"), ("idaipca", "IDA-IPCA (debêntures em IPCA+)"),
            ("ihfa", "IHFA (multimercados)"), ("ibov", "Ibovespa"), ("smal", "Small caps (SMAL11)"), ("idiv", "IDIV (dividendos)"), ("ifix", "IFIX (fundos imobiliários)"),
            ("dolar", "Dólar (PTAX)"), ("ouro", "Ouro em reais"), ("sp500", "S&amp;P 500 em reais")]
-# grupo de cada classe na tabela por ano (a cor é do grupo; o nome vai escrito em cada célula)
-GRUPO = {"poup": "caixa", "cdi": "caixa", "imas": "caixa", "irfm": "pre", "imab5": "infl", "imab": "infl", "imab5p": "infl", "idadi": "caixa", "idaipca": "infl", "ihfa": "multi",
-         "ibov": "bolsa", "smal": "bolsa", "idiv": "bolsa", "ifix": "bolsa", "dolar": "fora", "ouro": "fora", "sp500": "fora"}
 CURTO = {"poup": "Poupança", "cdi": "CDI", "imas": "IMA-S", "irfm": "IRF-M", "imab5": "IMA-B 5", "imab": "IMA-B", "imab5p": "IMA-B 5+", "idadi": "IDA-DI", "idaipca": "IDA-IPCA", "ihfa": "IHFA", "ibov": "Ibovespa",
          "smal": "SMAL11", "idiv": "IDIV", "ifix": "IFIX", "dolar": "Dólar", "ouro": "Ouro", "sp500": "S&amp;P 500", "ipca": "IPCA"}
 # classes da tabela por ano, na ordem da legenda: os índices que o mercado costuma usar nesse tipo de tabela
@@ -705,41 +702,37 @@ def _conclusao(r: dict, c: dict, reg: str) -> str:
 </div>"""
 
 
-GRUPO_NOME = [("caixa", "Caixa e pós-fixado"), ("pre", "Prefixado"), ("infl", "Inflação (IPCA+)"), ("multi", "Multimercados"), ("bolsa", "Bolsa"),
-              ("fora", "Dólar, ouro e exterior")]
-
-
 def _ano_a_ano(r: dict, c: dict) -> str:
-    """Tabela por ano civil: classes da maior para a menor rentabilidade nominal, com o regime dominante do ano."""
+    """Tabela por ano civil: classes da maior para a menor rentabilidade nominal, com o regime dominante do ano.
+    Os anos rolam na horizontal; as colunas de 10 e 20 anos ficam fixas à direita, no mesmo quadro."""
     nomes = dict(CLASSES, ipca="IPCA (inflação)", poup="Poupança")
-    cols = ""
+    anos = ""
     for a in c["anos"]:
         cel = ""
         for k, v in sorted(((k, v) for k, v in a["ret"].items() if v is not None), key=lambda kv: -kv[1]):
-            grupo = "ipca" if k == "ipca" else GRUPO[k]
-            cel += (f'<li class="pt g-{grupo}" data-k="{k}" title="{nomes[k]}"><div class="pt-n">{CURTO[k]}</div>'
+            cel += (f'<li class="pt c-{k}" data-k="{k}" title="{nomes[k]}"><div class="pt-n">{CURTO[k]}</div>'
                     f'<div class="pt-v">{_pct(v)}</div></li>')
         ano = f'{a["ano"]}*' if a["parcial"] else str(a["ano"])
         reg = (f'<div class="pt-reg" style="--c:var({COR[a["reg"]]})" title="{NOME[a["reg"]]}, {_pct(a["fr"], 0, False)} do ano">'
-               f'<span class="cor" style="background:var({COR[a["reg"]]})"></span>{_pct(a["fr"], 0, False)}</div>') if a["reg"] else ""
-        cols += f'<div class="pt-col"><div class="pt-ano">{ano}</div>{reg}<ol>{cel}</ol></div>'
+               f'<span class="cor" style="background:var({COR[a["reg"]]})"></span>{_pct(a["fr"], 0, False)}</div>') if a["reg"] else '<div class="pt-reg"></div>'
+        anos += f'<div class="pt-col"><div class="pt-ano">{ano}</div>{reg}<ol>{cel}</ol></div>'
+    acum = ""
     for ac in c["acum"]:
         cel = ""
         for k, (v, aa) in sorted(ac["ret"].items(), key=lambda kv: -kv[1][0]):
-            grupo = "ipca" if k == "ipca" else GRUPO[k]
-            cel += (f'<li class="pt g-{grupo}" data-k="{k}" title="{nomes[k]}"><div class="pt-n">{CURTO[k]}</div>'
-                    f'<div class="pt-v">{_pct(v, 0)}</div><div class="pt-aa">{_pct(aa)} a.a.</div></li>')
-        fim = f'{ac["ate"]}*' if ac["parcial"] else str(ac["ate"])
-        cols += (f'<div class="pt-col pt-acum"><div class="pt-ano">{ac["n"]} anos</div>'
-                 f'<div class="pt-reg pt-per">{ac["de"]} a {fim}</div><ol>{cel}</ol></div>')
+            cel += (f'<li class="pt c-{k}" data-k="{k}" title="{nomes[k]}"><div class="pt-n">{CURTO[k]}</div>'
+                    f'<div class="pt-lin"><span class="pt-v">{_pct(v, 0)}</span><span class="pt-aa">{_pct(aa)} a.a.</span></div></li>')
+        fim_ac = f'{ac["ate"]}*' if ac["parcial"] else str(ac["ate"])
+        acum += (f'<div class="pt-col"><div class="pt-ano">{ac["n"]} anos</div>'
+                 f'<div class="pt-reg pt-per">{ac["de"]} a {fim_ac}</div><ol>{cel}</ol></div>')
     ult = c["anos"][-1]
-    leg_g = "".join(f'<li><span class="pt-amostra g-{g}"></span>{n}</li>' for g, n in GRUPO_NOME) + \
-        '<li><span class="pt-amostra g-ipca"></span>IPCA (inflação do ano)</li>'
+    leg_c = "".join(f'<li><span class="pt-amostra c-{k}"></span>{CURTO[k]}</li>' for k in ANO_CLASSES) + \
+        '<li><span class="pt-amostra c-ipca"></span>IPCA (inflação do ano)</li>'
     leg_r = "".join(f'<li><span class="cor" style="background:var({COR[k]})"></span>{NOME[k]}</li>' for k in REGIMES)
     parcial = (f'<p class="nota">* {ult["ano"]} até {_br(ult["ate"])}; o IPCA do ano soma os {ult["meses_ipca"]} meses já publicados.</p>'
                if ult["parcial"] else "")
-    return f"""<div class="pt-legendas"><ul class="pt-leg">{leg_g}</ul><ul class="pt-leg">{leg_r}</ul></div>
-<div class="pt-wrap" id="pt-grade">{cols}</div>
+    return f"""<div class="pt-legendas"><ul class="pt-leg">{leg_c}</ul><ul class="pt-leg">{leg_r}</ul></div>
+<div class="pt-wrap" id="pt-grade"><div class="pt-rolar">{anos}</div><div class="pt-fixo">{acum}</div></div>
 {parcial}
 <p class="nota">Retorno nominal no ano civil, do último pregão do ano anterior ao último do ano. Abaixo de cada ano, o regime em que ele mais ficou e a fração do ano. Passe o mouse ou toque numa classe para seguir a posição dela nos outros anos. Uma classe só entra a partir do primeiro ano completo da série. As duas últimas colunas somam os últimos 10 e 20 anos da tabela (os retornos anuais compostos, com o ano em curso até a data), com a taxa ao ano embaixo; só entram as classes com a série inteira, por isso o IHFA, o SMAL11 e o IFIX ficam fora dos 20 anos. Poupança: regra oficial do Banco Central, creditada pela taxa do dia 1 de cada mês.</p>"""
 
@@ -875,7 +868,7 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 </section>""" if c else ""
     anos_html = f"""<section aria-labelledby="t-anos">
 <h2 id="t-anos">Ano a ano: a tabela das classes</h2>
-<p class="intro">Cada coluna é um ano, com as classes da maior para a menor rentabilidade. A cor diz o grupo da classe e o nome vai escrito em cada quadro; o IPCA aparece como referência, então tudo que fica acima dele ganhou da inflação naquele ano.</p>
+<p class="intro">Cada coluna é um ano, com as classes da maior para a menor rentabilidade. Cada classe tem sempre a mesma cor e o nome vai escrito em cada quadro; o IPCA aparece como referência, então tudo que fica acima dele ganhou da inflação naquele ano.</p>
 {_ano_a_ano(r, c)}
 </section>""" if c else ""
     emp_html = f"""<section aria-labelledby="t-emp">
@@ -1016,29 +1009,34 @@ def corpo(r: dict, c: dict | None = None, s: dict | None = None, emp: dict | Non
 
 # CSS e JS da tabela por ano, compartilhados com a calculadora (site/calculadora.py, 07/12/2026)
 CSS_ANOS = """
-.pt-legendas{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
-.pt-leg{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.78rem;color:var(--ink-2)}
-.pt-leg li{display:flex;align-items:center;gap:6px}
-.pt-amostra{width:14px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--gc) 22%,var(--surface));border-left:3px solid var(--gc)}
-.pt-wrap{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
-.pt-col{flex:0 0 88px}
-.pt-ano{font-weight:700;text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums}
-.pt-reg{display:flex;align-items:center;justify-content:center;gap:4px;font-size:.68rem;color:var(--ink-3);border-top:3px solid var(--c);margin:3px 0 4px;padding-top:2px}
-.pt-col ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.pt{border-radius:4px;padding:4px 6px;font-size:.7rem;line-height:1.25;cursor:pointer;background:color-mix(in srgb,var(--gc) 22%,var(--surface));border-left:3px solid var(--gc)}
-.pt-n{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt-v{font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.g-caixa{--gc:var(--ink-3)}.g-pre{--gc:var(--s7)}.g-infl{--gc:var(--s2)}.g-multi{--gc:var(--s1)}.g-bolsa{--gc:var(--s6)}.g-fora{--gc:var(--s5)}
-.pt-acum{flex:0 0 112px;margin-left:10px;padding-left:8px;border-left:1px solid var(--line)}
-.pt-per{border-top-color:var(--line);color:var(--ink-3)}
-.pt-aa{font-size:.64rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.g-ipca{--gc:var(--ink)}.pt.g-ipca,.pt-amostra.g-ipca{background:var(--surface);border:1.5px dashed var(--ink)}
-.pt-wrap.foco .pt{opacity:.25}.pt-wrap.foco .pt.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.pt-legendas{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.pt-leg{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;color:var(--ink-2)}
+.pt-leg li{display:flex;align-items:center;gap:7px}
+.pt-amostra{width:16px;height:16px;border-radius:4px;background:var(--cc)}
+.pt-wrap{display:flex;align-items:flex-start;background:color-mix(in srgb,var(--ink) 6%,var(--surface));border:1px solid var(--line-2);border-radius:14px;padding:14px 12px 8px}
+.pt-rolar{flex:1 1 0;min-width:0;display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.pt-fixo{flex:none;display:flex;gap:6px;margin-left:10px;padding:0 0 10px 12px;border-left:2px solid var(--line-2)}
+.pt-col{flex:0 0 98px}
+.pt-fixo .pt-col{flex-basis:140px}
+.pt-ano{font-weight:800;text-align:center;font-size:1.05rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.pt-reg{box-sizing:border-box;height:24px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:.74rem;font-weight:600;color:var(--ink-2);border-top:3px solid var(--c,var(--line-2));margin:3px 0 6px}
+.pt-col ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pt{box-sizing:border-box;min-height:50px;border-radius:7px;padding:7px 9px;line-height:1.25;cursor:pointer;background:var(--cc);color:#fff;transition:opacity .15s}
+.pt-n{display:block;font-size:.8rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-v{font-size:.95rem;font-weight:800;font-variant-numeric:tabular-nums}
+.pt-lin{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.pt-aa{font-size:.7rem;font-weight:600;opacity:.92;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-cdi{--cc:#546E7A}.c-poup{--cc:#00796B}.c-irfm{--cc:#3F51B5}.c-imab{--cc:#1565C0}.c-ihfa{--cc:#7B1FA2}.c-ibov{--cc:#2E7D32}
+.c-smal{--cc:#9CCC65}.c-idiv{--cc:#FFA726}.c-ifix{--cc:#C2185B}.c-dolar{--cc:#D84315}.c-ouro{--cc:#FBC02D}.c-sp500{--cc:#00838F}
+.c-smal,.c-idiv,.c-ouro{color:#1b1b1b}
+.pt.c-ipca,.pt-amostra.c-ipca{background:var(--surface);color:var(--ink);outline:2px dashed var(--ink);outline-offset:-2px}
+.pt-wrap.foco .pt{opacity:.2}.pt-wrap.foco .pt.on{opacity:1;box-shadow:0 0 0 3px var(--ink)}
 """
 
 JS_ANOS = r"""
 function anos() {
   const g = document.getElementById('pt-grade'); if (!g) return;
-  g.scrollLeft = g.scrollWidth;  // abre nos anos recentes quando a grade não cabe
+  const rol = g.querySelector('.pt-rolar'); rol.scrollLeft = rol.scrollWidth;  // abre nos anos recentes quando a grade não cabe
   const foco = ev => { const t = ev.target.closest('.pt'); if (!t) return; g.classList.add('foco');
     g.querySelectorAll('.pt').forEach(e => e.classList.toggle('on', e.dataset.k === t.dataset.k)); };
   g.addEventListener('mouseover', foco); g.addEventListener('click', foco);
