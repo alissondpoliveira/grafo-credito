@@ -2453,7 +2453,7 @@ def gerar_calculadora() -> str | None:
 <div class="parte-cab"><h2 class="parte-tit"><span class="parte-num">4</span>Ano a ano</h2>
 <p class="parte-desc">A rentabilidade das classes de ativos em cada ano, com índices de mercado que não entram como aplicação na calculadora.</p></div>
 <section class="painel" id="c-sec-anos">
-<p class="intro-sec">Cada coluna é um ano, com as classes da maior para a menor rentabilidade. A cor diz o grupo da classe e o nome vai escrito em cada quadro; o IPCA aparece como referência, então tudo que fica acima dele ganhou da inflação naquele ano.</p>
+<p class="intro-sec">Cada coluna é um ano, com as classes da maior para a menor rentabilidade. Cada classe tem sempre a mesma cor e o nome vai escrito em cada quadro; o IPCA aparece como referência, então tudo que fica acima dele ganhou da inflação naquele ano.</p>
 <p class="intro-sec">Abaixo de cada ano, o regime de juros e inflação em que ele mais ficou. Os regimes estão explicados na página <a href="/regimes">Regimes</a>.</p>
 {regimes._ano_a_ano(r, c)}
 </section>
