@@ -3638,5 +3638,17 @@
  "42310775000103|10|Fato Relevante DFs": {
   "fase": "operacional",
   "confianca": 0.52
+ },
+ "84683374000300|10|Tupy (TUPY3) aprova nova estrutura e cri": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "07401436000212|5|Debenturistas da Eldorado Brasil autoriz": {
+  "fase": "operacional",
+  "confianca": 0.44
+ },
+ "04739720000124|6|Alteração do Diretor Presidente": {
+  "fase": "operacional",
+  "confianca": 0.98
  }
 }
