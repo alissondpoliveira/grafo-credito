@@ -584,7 +584,7 @@ AGIZ11,saneamento,saneamento_gas,AGUAS DA IMPERATRIZ S.A.,AGUAS DA IMPERATRIZ S.
 AHGD13,geracao,energia,ATHON GERACAO DISTRIBUIDA S/A,ATHON GERACAO DISTRIBUIDA S/A,30997588000160,Isolada (a identificar),,,S,
 ALAR14,telecom,corporativo,ALARES INTERNET PARTICIPACOES S/A,ALARES INTERNET PARTICIPACOES S/A,23438929000100,Alares Internet,CVM FRE,o próprio emissor (corporativa sem grupo identificado),S,
 ALAR23,telecom,corporativo,ALARES INTERNET PARTICIPACOES S/A,ALARES INTERNET PARTICIPACOES S/A,23438929000100,Alares Internet,CVM FRE,o próprio emissor (corporativa sem grupo identificado),S,
-ALGAB1,telecom,corporativo,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,71208516000174,Algar Telecom,CVM FRE,o próprio emissor (corporativa sem grupo identificado),S,
+ALGAB1,telecom,corporativo,ALGAR TELECOM S/A,ALGAR TELECOM S/A,,Algar Telecom,inferido,o próprio emissor (corporativa sem grupo identificado),S,
 ALGAC2,telecom,corporativo,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,71208516000174,Algar Telecom,CVM FRE,o próprio emissor (corporativa sem grupo identificado),S,
 ALGE16,geracao,energia,ALIANCA GERACAO DE ENERGIA S.A,ALIANCA GERACAO DE ENERGIA S/A,12009135000105,Isolada (a identificar),,,S,
 ALGTA4,telecom,corporativo,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,71208516000174,Algar Telecom,CVM FRE,o próprio emissor (corporativa sem grupo identificado),S,

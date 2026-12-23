@@ -3682,5 +3682,13 @@
  "39580673000101|3|Sexto Termo Aditivo ao Contrato de Conce": {
   "fase": "operacional",
   "confianca": 0.82
+ },
+ "|5|Algar Telecom atrela emissão de debêntur": {
+  "fase": "operacional",
+  "confianca": 0.91
+ },
+ "06840748000189|3|EQTL3: ANEEL homologa reajuste tarifário": {
+  "fase": "operacional",
+  "confianca": 1.0
  }
 }
