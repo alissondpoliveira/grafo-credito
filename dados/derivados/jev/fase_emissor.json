@@ -3658,5 +3658,29 @@
  "28438834000100|2|Neoenergia vende 49% de sete ativos de t": {
   "fase": "operacional",
   "confianca": 0.8
+ },
+ "08439659000150|7|Renúncia da Diretora Vice-presidente de ": {
+  "fase": "operacional",
+  "confianca": 0.67
+ },
+ "89086144001198|4|Randoncorp (RAPT3): Goldman Sachs inform": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "06840748000189|2|EQTL3: ANEEL homologa reajuste tarifário": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "36619747000170|3|Telefônica Brasil anuncia incorporação d": {
+  "fase": "operacional",
+  "confianca": 0.73
+ },
+ "28438834000100|3|Neoenergia vende 49% de sete ativos de t": {
+  "fase": "operacional",
+  "confianca": 0.83
+ },
+ "39580673000101|3|Sexto Termo Aditivo ao Contrato de Conce": {
+  "fase": "operacional",
+  "confianca": 0.82
  }
 }
