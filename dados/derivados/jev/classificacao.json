@@ -196076,5 +196076,143 @@
   "tokens": 898,
   "impacto": "neutro",
   "status": "a_revisar"
+ },
+ "00001180000126|noticia|2026-12-22|AXIA3 - Axia Energia conclui emissão de debêntures de R$ 1,1": {
+  "evento": "nova_divida",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 1.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.47,
+  "impacto_confianca": 0.22,
+  "relevante": 0.96,
+  "modelo": "jev-1.14.0",
+  "tokens": 901,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "16590234000176|noticia|2026-09-03|Tem ações da Azzas? Entenda o que acontece com a separação e": {
+  "evento": "societario_governanca",
+  "evento_confianca": 0.9,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.01,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.05,
+   "operacional": 0.0,
+   "societario_governanca": 0.91,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.03
+  },
+  "impacto_score": 0.81,
+  "impacto_confianca": 0.62,
+  "relevante": 0.66,
+  "modelo": "jev-1.14.0",
+  "tokens": 904,
+  "impacto": "neutro",
+  "status": "automatico"
+ },
+ "13574594000196|noticia|2025-08-08|Zamp registra prejuízo de -R$ 72,51 mi no segundo trimestre ": {
+  "evento": "resultado",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 1.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 0.03,
+  "impacto_confianca": 0.97,
+  "relevante": 0.97,
+  "modelo": "jev-1.14.0",
+  "tokens": 902,
+  "impacto": "negativo",
+  "status": "automatico"
+ },
+ "02998611000104|noticia|2025-11-18|ISA Energia (ISAE3, ISAE4) inicia operação comercial do Bloc": {
+  "evento": "operacional",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 1.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.92,
+  "impacto_confianca": 0.88,
+  "relevante": 0.96,
+  "modelo": "jev-1.14.0",
+  "tokens": 911,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "03220438000173|noticia|2026-12-23|Equatorial (EQTL3) aprova JCP de R$ 0,0787 por ação; data co": {
+  "evento": "resultado",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 1.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 0.98,
+  "impacto_confianca": 0.67,
+  "relevante": 0.8,
+  "modelo": "jev-1.14.0",
+  "tokens": 908,
+  "impacto": "neutro",
+  "status": "automatico"
+ },
+ "12104241000402|noticia|2026-10-30|Oncoclínicas atinge quórum legal no plano de recuperação ext": {
+  "evento": "credito_negativo",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 1.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.55,
+  "impacto_confianca": 0.34,
+  "relevante": 0.91,
+  "modelo": "jev-1.14.0",
+  "tokens": 922,
+  "impacto": "positivo",
+  "status": "automatico"
  }
 }
