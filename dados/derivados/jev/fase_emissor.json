@@ -3690,5 +3690,13 @@
  "06840748000189|3|EQTL3: ANEEL homologa reajuste tarifário": {
   "fase": "operacional",
   "confianca": 1.0
+ },
+ "00389481000179|12|Aporte de Capital": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "07401436000212|4|Debenturistas da Eldorado aprovam reorga": {
+  "fase": "operacional",
+  "confianca": 0.26
  }
 }

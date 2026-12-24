@@ -439,7 +439,6 @@ RNDNA1,RANDON S.A. IMPLEMENTOS E PARTICIPACOES,RANDONCORP S.A.,corporativo,indus
 RNDNA2,RANDON S.A. IMPLEMENTOS E PARTICIPACOES,RANDONCORP S.A.,corporativo,industria,CVM (nome),"Máquinas, Equipamentos, Veículos e Peças"
 RNDNB0,RANDON S.A. IMPLEMENTOS E PARTICIPACOES,RANDONCORP S.A.,corporativo,industria,CVM (nome),"Máquinas, Equipamentos, Veículos e Peças"
 RNDNB2,RANDON S.A. IMPLEMENTOS E PARTICIPACOES,RANDONCORP S.A.,corporativo,industria,CVM (nome),"Máquinas, Equipamentos, Veículos e Peças"
-RODB11,RODOVIAS DO BRASIL HOLDING S.A.,RODOVIAS DO BRASIL HOLDING S.A.,transporte,rodovias,CVM (CNPJ),Emp. Adm. Part. - Serviços Transporte e Logística
 RSAN25,COMPANHIA RIOGRANDENSE DE SANEAMENTO - CORSAN,COMPANHIA RIOGRANDENSE DE SANEAMENTO - CORSAN,saneamento_gas,saneamento,CVM (CNPJ),"Saneamento, Serv. Água e Gás"
 SAELA4,ENERGISA PARAIBA - DISTR.DE ENERGIA S/A,ENERGISA PARAIBA - DISTRIBUIDORA DE ENERGIA S/A,energia,distribuicao,CVM (CNPJ),Energia Elétrica
 SAELA6,ENERGISA PARAIBA - DISTR.DE ENERGIA S/A,ENERGISA PARAIBA - DISTRIBUIDORA DE ENERGIA S/A,energia,distribuicao,CVM (CNPJ),Energia Elétrica
@@ -584,7 +583,7 @@ AGIZ11,AGUAS DA IMPERATRIZ S.A.,AGUAS DA IMPERATRIZ S.A.,saneamento_gas,saneamen
 AHGD13,ATHON GERACAO DISTRIBUIDA S/A,ATHON GERACAO DISTRIBUIDA S/A,energia,geracao,nome do emissor,
 ALAR14,ALARES INTERNET PARTICIPACOES S/A,ALARES INTERNET PARTICIPACOES S/A,corporativo,telecom,CVM (CNPJ),Emp. Adm. Part. - Telecomunicações
 ALAR23,ALARES INTERNET PARTICIPACOES S/A,ALARES INTERNET PARTICIPACOES S/A,corporativo,telecom,CVM (CNPJ),Emp. Adm. Part. - Telecomunicações
-ALGAB1,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,corporativo,telecom,CVM (CNPJ),Telecomunicações
+ALGAB1,ALGAR TELECOM S/A,,corporativo,telecom,CVM (nome),Telecomunicações
 ALGAC2,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,corporativo,telecom,CVM (CNPJ),Telecomunicações
 ALGE16,ALIANCA GERACAO DE ENERGIA S.A,ALIANCA GERACAO DE ENERGIA S/A,energia,geracao,nome do emissor,
 ALGTA4,ALGAR TELECOM S/A,ALGAR TELECOM S.A.,corporativo,telecom,CVM (CNPJ),Telecomunicações
