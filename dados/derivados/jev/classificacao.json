@@ -196651,5 +196651,97 @@
   "tokens": 893,
   "impacto": "neutro",
   "status": "automatico"
+ },
+ "33611500000119|noticia|2020-10-28|Lucro da Gerdau dispara 175% no terceiro trimestre": {
+  "evento": "resultado",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 1.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.86,
+  "impacto_confianca": 0.79,
+  "relevante": 0.85,
+  "modelo": "jev-1.14.0",
+  "tokens": 891,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "01425787000104|analise|2026-05-01|REDECARD INSTITUIÇÃO DE PAGAMENTO S.A. 2ª Emissão de Debêntu": {
+  "evento": "analise_credito",
+  "evento_confianca": 0.7,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.18,
+   "pagamento_divida": 0.03,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.01,
+   "rating": 0.0,
+   "analise_credito": 0.73,
+   "outro": 0.05
+  },
+  "impacto_score": 0.78,
+  "impacto_confianca": 0.56,
+  "relevante": 0.8,
+  "modelo": "jev-1.14.0",
+  "tokens": 936,
+  "impacto": "neutro",
+  "status": "a_revisar"
+ },
+ "02502844000166|noticia|2018-04-11|Rumo Malha Paulista e Malha Sul recebem aval para debêntures": {
+  "evento": "nova_divida",
+  "evento_confianca": 0.98,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.98,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.02,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.8,
+  "impacto_confianca": 0.7,
+  "relevante": 0.79,
+  "modelo": "jev-1.14.0",
+  "tokens": 899,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "01083200000118|noticia|2025-04-10|Neoenergia (NEOE3) registra crescimento de 22,7% na geração ": {
+  "evento": "resultado",
+  "evento_confianca": 0.94,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.04,
+   "societario_governanca": 0.0,
+   "resultado": 0.95,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.01
+  },
+  "impacto_score": 1.95,
+  "impacto_confianca": 0.94,
+  "relevante": 0.95,
+  "modelo": "jev-1.14.0",
+  "tokens": 902,
+  "impacto": "positivo",
+  "status": "automatico"
  }
 }
