@@ -3710,5 +3710,17 @@
  "08336783000190|6|Celesc (CLSC3) registra lucro de R$ 278 ": {
   "fase": "operacional",
   "confianca": 1.0
+ },
+ "19527639000158|4|Comunicado ao Mercado": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "89086144001198|6|Randoncorp (RAPT3): Goldman Sachs inform": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "07401436000212|6|Eldorado Brasil Celulose tem novo CEO e ": {
+  "fase": "operacional",
+  "confianca": 0.44
  }
 }
