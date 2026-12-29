@@ -3806,5 +3806,9 @@
  "33000167000101|15|Petrobras aprova extensão temporária do ": {
   "fase": "operacional",
   "confianca": 0.66
+ },
+ "07401436000212|8|Solução caseira: quem é o executivo de 1": {
+  "fase": "operacional",
+  "confianca": 0.49
  }
 }
