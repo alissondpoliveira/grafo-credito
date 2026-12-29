@@ -1951,5 +1951,9 @@
  "⟦0⟧⟦1⟧SMAL11": "SMAL11",
  "IPCA + ⟨0⟩% ao ano (meta de retorno)": "IPCA + ⟨0⟩% a year (return target)",
  "IPCA+⟨0⟩%": "IPCA+⟨0⟩%",
- "⟦0⟧⟦1⟧IPCA+⟨0⟩% (meta de retorno)": "⟦0⟧⟦1⟧IPCA+⟨0⟩% (return target)"
+ "⟦0⟧⟦1⟧IPCA+⟨0⟩% (meta de retorno)": "⟦0⟧⟦1⟧IPCA+⟨0⟩% (return target)",
+ "Retorno nominal no ano civil, do último pregão do ano anterior ao último do ano. Abaixo de cada ano, o regime em que ele mais ficou e a fração do ano. Passe o mouse ou toque numa classe para seguir a posição dela nos outros anos. Uma classe só entra a partir do primeiro ano completo da série. As duas últimas colunas somam os últimos ⟨0⟩ e ⟨1⟩ anos da tabela (os retornos anuais compostos, com o ano em curso até a data), com a taxa ao ano embaixo; só entram as classes com a série inteira, por isso o IHFA, o SMAL11 e o IFIX ficam fora dos ⟨2⟩ anos. Poupança: regra oficial do Banco Central, creditada pela taxa do dia ⟨3⟩ de cada mês. IPCA+⟨4⟩% é uma meta de retorno, não um ativo: a inflação do ano mais ⟨5⟩% ao ano, proporcional aos dias no ano em curso. Dólar+⟨6⟩% segue a mesma lógica, sobre a variação da PTAX no ano.": "Nominal return in the calendar year, from the last session of the previous year to the last of the year. Under each year, the regime it spent most time in and the share of the year. Hover or tap a class to follow its position in the other years. A class only enters from the first complete year of its series. The last two columns add up the last ⟨0⟩ and ⟨1⟩ years of the table (the annual returns compounded, with the current year to date), with the annualized rate below; only classes with the full series enter, so IHFA, SMAL11 and IFIX are left out of the ⟨2⟩ years. Savings account: Central Bank official rule, credited at the rate of day ⟨3⟩ of each month. IPCA+⟨4⟩% is a return target, not an asset: the year's inflation plus ⟨5⟩% a year, prorated by days in the current year. Dollar+⟨6⟩% follows the same logic, applied to the PTAX change over the year.",
+ "Dólar + ⟨0⟩% ao ano (meta de retorno)": "US dollar + ⟨0⟩% a year (return target)",
+ "Dólar+⟨0⟩%": "Dollar+⟨0⟩%",
+ "⟦0⟧⟦1⟧Dólar+⟨0⟩% (meta de retorno)": "⟦0⟧⟦1⟧Dollar+⟨0⟩% (return target)"
 }
