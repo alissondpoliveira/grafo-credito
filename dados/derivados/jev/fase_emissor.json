@@ -3810,5 +3810,13 @@
  "07401436000212|8|Solução caseira: quem é o executivo de 1": {
   "fase": "operacional",
   "confianca": 0.49
+ },
+ "92802784000190|13|Publicação das Demonstrações Financeiras": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "07401436000212|7|Eldorado Brasil Celulose tem novo CEO e ": {
+  "fase": "operacional",
+  "confianca": 0.53
  }
 }
