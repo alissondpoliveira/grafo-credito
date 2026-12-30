@@ -200757,5 +200757,143 @@
   "tokens": 915,
   "impacto": "neutro",
   "status": "a_revisar"
+ },
+ "40432544000147|noticia|2024-03-13|Ministério das Comunicações autoriza Claro a captar R$ 5,7 b": {
+  "evento": "nova_divida",
+  "evento_confianca": 0.99,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.99,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.01,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.5,
+  "impacto_confianca": 0.26,
+  "relevante": 0.93,
+  "modelo": "jev-1.14.0",
+  "tokens": 906,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "08402943000152|noticia|2022-11-02|Guararapes (GUAR3) anuncia encerramento de oferta de Debêntu": {
+  "evento": "nova_divida",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 1.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.15,
+  "impacto_confianca": 0.56,
+  "relevante": 0.77,
+  "modelo": "jev-1.14.0",
+  "tokens": 899,
+  "impacto": "neutro",
+  "status": "automatico"
+ },
+ "89637490000145|noticia|2026-03-19|Klabin (KLBN11) anuncia resgate antecipado dos Green Bonds 2": {
+  "evento": "pagamento_divida",
+  "evento_confianca": 0.97,
+  "evento_probabilidades": {
+   "credito_negativo": 0.03,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.97,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.63,
+  "impacto_confianca": 0.44,
+  "relevante": 0.92,
+  "modelo": "jev-1.14.0",
+  "tokens": 906,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "08364948000138|noticia|2026-08-17|Alupar (ALUP4)": {
+  "evento": "nova_divida",
+  "evento_confianca": 0.61,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.65,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.03,
+   "societario_governanca": 0.0,
+   "resultado": 0.01,
+   "rating": 0.0,
+   "analise_credito": 0.02,
+   "outro": 0.29
+  },
+  "impacto_score": 1.01,
+  "impacto_confianca": 0.96,
+  "relevante": 0.64,
+  "modelo": "jev-1.14.0",
+  "tokens": 883,
+  "impacto": "neutro",
+  "status": "a_revisar"
+ },
+ "02846056000197|noticia|2026-11-25|André Salcedo renuncia ao comando dos trilhos da Motiva (ant": {
+  "evento": "societario_governanca",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 1.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.28,
+  "impacto_confianca": 0.28,
+  "relevante": 0.72,
+  "modelo": "jev-1.14.0",
+  "tokens": 928,
+  "impacto": "neutro",
+  "status": "automatico"
+ },
+ "51466860000156|noticia|2026-05-25|São Martinho encerra safra 2025/26 com lucro de R$ 836 milhõ": {
+  "evento": "resultado",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 1.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.97,
+  "impacto_confianca": 0.97,
+  "relevante": 0.93,
+  "modelo": "jev-1.14.0",
+  "tokens": 903,
+  "impacto": "positivo",
+  "status": "automatico"
  }
 }

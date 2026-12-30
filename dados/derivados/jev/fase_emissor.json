@@ -3822,5 +3822,9 @@
  "10319900000150|6|Alteração de membro da diretoria da Comp": {
   "fase": "operacional",
   "confianca": 0.64
+ },
+ "08336783000190|8|Celesc (CLSC3; CLSC4) registra rating ‘A": {
+  "fase": "operacional",
+  "confianca": 1.0
  }
 }
