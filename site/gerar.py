@@ -43,15 +43,15 @@ SUBSTACK_PERFIL = "https://substack.com/@alissonoliveiracfp"
 FONTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">'
 
 # Tokens (11/12/2026, novo layout pedido pelo Alisson): o claro é o editorial (papel creme, serifa) e o escuro é o
-# terminal (azul-marinho). Páginas de leitura seguem o sistema; ferramentas abrem no terminal (pagina(estilo="terminal")),
+# terminal (grafite e ouro). Páginas de leitura seguem o sistema; ferramentas abrem no terminal (pagina(estilo="terminal")),
 # com o botão de tema para voltar ao claro. Dourado, alta, queda e série têm o mesmo papel nos dois.
-_CLARO = """--bg:#f7f4ee;--surface:#fffdf9;--surface-2:#efe9de;--ink:#1d1b17;--ink-2:#57524a;--ink-3:#6f695e;--line:#e4ddcf;--line-2:#d3c9b6;
- --accent:#1f5592;--ouro:#8a6a2f;--alta:#2f7d55;--queda:#b8453a;--hull:rgba(87,82,74,.06);--hull-line:rgba(87,82,74,.28);--edge:#b9b0a0;
+_CLARO = """--bg:#f7f6f3;--surface:#ffffff;--surface-2:#efede8;--ink:#1d1b17;--ink-2:#57524a;--ink-3:#6f695e;--line:#e3e0d9;--line-2:#d1cdc3;
+ --accent:#7d5f17;--ouro:#8a6a2f;--alta:#2f7d55;--queda:#b8453a;--hull:rgba(87,82,74,.06);--hull-line:rgba(87,82,74,.28);--edge:#b9b0a0;
  --div-neg-2:#1c5cab;--div-neg-1:#86b6ef;--div-0:#dcd5c8;--div-pos-1:#f0a3a2;--div-pos-2:#c7302f;--doc-oficial:#4a3aa7;--doc-noticia:#eda100;--m-energia:#eda100;--m-infra:#4a3aa7;--m-commod:#008300;--m-consumo:#e87ba4;"""
 _ESCURO = """color-scheme:dark;
- --bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;
- --accent:#6aaee8;--ouro:#d4af37;--alta:#3fb68b;--queda:#ef6f6c;--hull:rgba(169,188,207,.06);--hull-line:rgba(169,188,207,.25);--edge:#3b5470;
- --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#2e4560;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#2fa84f;--m-consumo:#d55181;"""
+ --bg:#0f0f10;--surface:#18181a;--surface-2:#222225;--ink:#f4f2ee;--ink-2:#b0ada6;--ink-3:#8f8c85;--line:#29292d;--line-2:#3a3a3f;
+ --accent:#d9b25a;--ouro:#d9b25a;--alta:#3fb68b;--queda:#ef6f6c;--hull:rgba(176,173,166,.06);--hull-line:rgba(176,173,166,.25);--edge:#4d4d53;
+ --div-neg-2:#3987e5;--div-neg-1:#1c4f8f;--div-0:#3a3a3f;--div-pos-1:#8f3534;--div-pos-2:#e66767;--doc-oficial:#9085e9;--doc-noticia:#c98500;--m-energia:#c98500;--m-infra:#9085e9;--m-commod:#2fa84f;--m-consumo:#d55181;"""
 CSS = """
 :root{color-scheme:light;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
  """ + _CLARO + """}
