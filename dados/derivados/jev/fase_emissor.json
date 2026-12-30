@@ -3818,5 +3818,9 @@
  "07401436000212|7|Eldorado Brasil Celulose tem novo CEO e ": {
   "fase": "operacional",
   "confianca": 0.53
+ },
+ "10319900000150|6|Alteração de membro da diretoria da Comp": {
+  "fase": "operacional",
+  "confianca": 0.64
  }
 }
