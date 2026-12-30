@@ -3826,5 +3826,9 @@
  "08336783000190|8|Celesc (CLSC3; CLSC4) registra rating ‘A": {
   "fase": "operacional",
   "confianca": 1.0
+ },
+ "08336783000190|7|Celesc (CLSC3) registra lucro de R$ 278 ": {
+  "fase": "operacional",
+  "confianca": 1.0
  }
 }
