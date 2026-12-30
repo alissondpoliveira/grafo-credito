@@ -201102,5 +201102,74 @@
   "tokens": 909,
   "impacto": "positivo",
   "status": "automatico"
+ },
+ "88610126000129|noticia|2026-12-30|IR de 5% pode elevar risco de crédito de CRIs e CRAs; veja q": {
+  "evento": "outro",
+  "evento_confianca": 0.8,
+  "evento_probabilidades": {
+   "credito_negativo": 0.01,
+   "nova_divida": 0.01,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.16,
+   "outro": 0.82
+  },
+  "impacto_score": 0.75,
+  "impacto_confianca": 0.56,
+  "relevante": 0.19,
+  "modelo": "jev-1.14.0",
+  "tokens": 899,
+  "impacto": "neutro",
+  "status": "automatico"
+ },
+ "53113791000122|noticia|2026-12-30|Totvs (TOTS3) vai captar R$ 300 milhões para IA; veja o plan": {
+  "evento": "nova_divida",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 1.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 0.97,
+  "impacto_confianca": 0.17,
+  "relevante": 0.84,
+  "modelo": "jev-1.14.0",
+  "tokens": 906,
+  "impacto": "neutro",
+  "status": "automatico"
+ },
+ "53113791000122|analise|2026-12-30|Totvs (TOTS3) vai captar R$ 300 milhões para IA; veja o plan": {
+  "evento": "nova_divida",
+  "evento_confianca": 0.84,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.86,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.14,
+   "outro": 0.0
+  },
+  "impacto_score": 0.82,
+  "impacto_confianca": 0.19,
+  "relevante": 0.8,
+  "modelo": "jev-1.14.0",
+  "tokens": 902,
+  "impacto": "neutro",
+  "status": "automatico"
  }
 }
