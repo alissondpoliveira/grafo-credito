@@ -201056,5 +201056,51 @@
   "tokens": 908,
   "impacto": "positivo",
   "status": "automatico"
+ },
+ "02502844000166|analise|2026-12-30|Rumo (RAIL3) pode captar R$ 1 bilhão com o BNDES; veja para ": {
+  "evento": "nova_divida",
+  "evento_confianca": 0.86,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.87,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.13,
+   "outro": 0.0
+  },
+  "impacto_score": 1.49,
+  "impacto_confianca": 0.25,
+  "relevante": 0.91,
+  "modelo": "jev-1.14.0",
+  "tokens": 912,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "02387241000160|analise|2026-12-30|Rumo (RAIL3) pode captar R$ 1 bilhão com o BNDES; veja para ": {
+  "evento": "nova_divida",
+  "evento_confianca": 0.84,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.86,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.14,
+   "outro": 0.0
+  },
+  "impacto_score": 1.35,
+  "impacto_confianca": 0.02,
+  "relevante": 0.9,
+  "modelo": "jev-1.14.0",
+  "tokens": 909,
+  "impacto": "positivo",
+  "status": "automatico"
  }
 }
