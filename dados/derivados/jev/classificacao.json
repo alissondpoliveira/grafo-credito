@@ -201010,5 +201010,51 @@
   "tokens": 902,
   "impacto": "positivo",
   "status": "automatico"
+ },
+ "02932074000191|noticia|2026-03-12|Lucro de Hypera Pharma salta 469,65% no quarto trimestre de ": {
+  "evento": "resultado",
+  "evento_confianca": 1.0,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.0,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 1.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.0
+  },
+  "impacto_score": 1.7,
+  "impacto_confianca": 0.55,
+  "relevante": 0.86,
+  "modelo": "jev-1.14.0",
+  "tokens": 912,
+  "impacto": "positivo",
+  "status": "automatico"
+ },
+ "07859971000130|noticia|2026-08-10|Taesa (TAEE11) registra LI para projeto Juruá com RAP de R$ ": {
+  "evento": "operacional",
+  "evento_confianca": 0.87,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.09,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.88,
+   "societario_governanca": 0.0,
+   "resultado": 0.0,
+   "rating": 0.02,
+   "analise_credito": 0.01,
+   "outro": 0.0
+  },
+  "impacto_score": 1.51,
+  "impacto_confianca": 0.28,
+  "relevante": 0.9,
+  "modelo": "jev-1.14.0",
+  "tokens": 908,
+  "impacto": "positivo",
+  "status": "automatico"
  }
 }

@@ -224,6 +224,7 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 @media (prefers-reduced-motion:reduce){.usd-marca{transition:none}}
 
 .sim-li .ap-linha{flex-wrap:wrap}
+.sim-alvo{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0 12px;align-items:end}#s-cart .isento{display:flex;align-items:center;gap:8px}
 .sim-modo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin:0 0 14px}.sim-modo .campo{margin:0;min-width:200px}
 .sim-li .ap-valorw{display:flex;align-items:center;gap:6px;flex:1 1 250px;min-width:240px}.sim-li .ap-valorw input.ap-pct{flex:none;width:112px}.ap-valorw span{font-size:.78rem;color:var(--ink-3);white-space:nowrap}
 .sim-li .ap-linha>*{min-width:0}
@@ -729,22 +730,33 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <div class="calc-lado">
 <section class="painel">
 <h2>Portfolio assets</h2>
+<div class="sim-modo"><div class="campo"><span class="rotulo">How to build it</span><div class="chips" id="s-montar"></div></div></div>
 <div class="hist" id="s-hist" hidden><span class="rotulo">Your latest entries <small>(saved only in this browser, nothing is sent)</small></span><span class="chips" id="s-hist-lista"></span><button type="button" class="hist-limpar" id="s-hist-limpar">Clear history</button></div>
-<div class="sim-modo"><div class="campo"><span class="rotulo">Value of each asset</span><div class="chips" id="s-modos"></div></div><label class="campo" id="s-tot-pct-w">Total portfolio value<input id="s-tot-pct" type="text" inputmode="numeric" autocomplete="off" value="R$ 500.000,00"></label></div>
+<div id="s-ativos"><div class="sim-modo"><div class="campo"><span class="rotulo">Value of each asset</span><div class="chips" id="s-modos"></div></div><label class="campo" id="s-tot-pct-w">Total portfolio value<input id="s-tot-pct" type="text" inputmode="numeric" autocomplete="off" value="R$ 500.000,00"></label></div>
 <ul class="aplicacoes" id="s-lista"></ul>
 <button type="button" class="adicionar" id="s-add">Add asset</button>
 <p class="sim-total" id="s-total"></p>
+</div>
+<div id="s-cart" hidden>
+<label class="campo">Portfolio name (optional)<input id="s-c-nome" type="text" maxlength="60" autocomplete="off" placeholder="E.g.: Moderate"></label>
+<label class="campo">Total amount<input id="s-c-valor" type="text" inputmode="numeric" autocomplete="off"></label>
+<div class="sim-alvo"><label class="campo">Target return<select id="s-c-tipo"><option value="pcdi">% of CDI</option><option value="cdimais">CDI +</option><option value="ipca">IPCA +</option></select></label>
+<label class="campo"><span id="s-c-taxa-rot">% a year</span><input id="s-c-taxa" type="number" step="any"></label>
+<label class="campo">Volatility (% a year)<input id="s-c-vol" type="number" step="any" min="0"></label></div>
+<label class="isento"><input type="checkbox" id="s-c-isento">Tax-exempt</label>
+<p class="sim-sel">The target return is an expectation, not a track record: this mode has only the Monte Carlo simulation, with no backtest.</p>
+</div>
 </section>
 <section class="painel param">
 <h2>Period</h2>
 <div class="linhas-param">
-<div class="lp"><span class="rotulo">Backtest</span><div class="passo" id="s-passo-bt"></div><label class="campo lp-extra">Start date<input id="s-ini" type="date"></label></div>
+<div class="lp" id="s-lp-bt"><span class="rotulo">Backtest</span><div class="passo" id="s-passo-bt"></div><label class="campo lp-extra">Start date<input id="s-ini" type="date"></label></div>
 <div class="lp" id="s-grupo-futuro"><span class="rotulo">Simulation</span><div class="passo" id="s-passo-sim"></div><label class="campo lp-extra">End date<input id="s-fim" type="date"></label></div>
 <div class="lp" id="s-cenario" hidden><span class="rotulo">Simulation scenario</span><div class="chips" id="s-cenarios"></div>
 <div class="desc-txt lp-extra"><p><b>Market curve:</b> interest rates and inflation from the forward rates of the ANBIMA curve. It already includes premiums, so it tends to sit above what the market expects.</p>
 <p><b>Focus:</b> interest rates and inflation from the medians of the Central Bank's Focus survey (year-end Selic and IPCA); the CDI sits 0.10 point below the Selic.</p></div></div>
 <div class="lp" id="s-metodo" hidden><span class="rotulo">Scenario method</span><div class="chips" id="s-metodos"></div>
-<div class="desc-txt lp-extra"><p><b>Monte Carlo:</b> a thousand simulated paths. Interest rates and inflation drift away from the curve and equities repeat real months from the last 10 years. Pessimistic, base and optimistic are the percentiles 10, 50 and 90.</p>
+<div class="desc-txt lp-extra"><p><b>Monte Carlo:</b> a thousand drawn paths. Rates and inflation move away from the curve and equities repeat actual months from the last 10 years. Pessimistic, base and optimistic are percentiles 5, 50 and 95 (95% confidence at each end, z = 1.65).</p>
 <p><b>Stress:</b> each asset has a pessimistic, base and optimistic scenario, and the portfolio is the sum of them. All assets turn pessimistic or optimistic at the same time, so it is more extreme.</p></div></div>
 </div>
 <p class="aviso" id="s-intervalo"></p>
@@ -766,11 +778,13 @@ details.aviso-det .aviso-corpo li{margin:4px 0}
 <div class="grafico" id="s-grafico"></div>
 <p class="aviso" id="s-nota-graf"></p>
 <details hidden class="aviso-det " id="s-disc" role="note"><summary><span>The scenarios are assumptions calculated from the past, not forecasts or guarantees, and are not investment advice.</span><span class="mais"><span class="rot-mais">Learn more</span><span class="menos">Close</span></span></summary><div class="aviso-corpo"><ul>
-<li><b>Monte Carlo (default):</b> a thousand monthly paths. In each one, the CDI and IPCA are drawn around the curve, and equities and funds repeat real months from the last 10 years, in blocks of 3 months and with the same month for all assets, which preserves the correlation between them. The pessimistic, base and optimistic are the 10th, 50th (median) and 90th percentiles of the portfolio. Each asset's expected return is the same as in the stress method; only the dispersion comes from history.</li>
+<li><b>Monte Carlo (default):</b> a thousand monthly paths. In each one, CDI and IPCA are drawn around the curve and equities and funds repeat actual months from the last 10 years, in 3-month blocks and with the same month for every asset, which keeps their correlation. Pessimistic, base and optimistic are the portfolio's percentiles 5, 50 (median) and 95: 95% of the paths end above the pessimistic and 95% below the optimistic one (z = 1.65). Each asset's expected return is the same as in the stress method; only the dispersion comes from history.</li>
 <li><b>Stress, how it is built:</b> each asset has a pessimistic, a base and an optimistic scenario, and the portfolio is the sum of the assets in each scenario, weighted by each one's amount.</li>
 <li><b>Fixed income:</b> the base uses the ANBIMA yield curve or Focus. In the pessimistic and optimistic, the CDI and IPCA sit below and above the curve by one standard deviation of the annual change over the last 10 years. Fixed-rate assets do not change.</li>
 <li><b>Dollar +:</b> the Central Bank PTAX selling rate plus the contracted rate. There is no FX projection: in the base case the dollar stays at the latest PTAX and only the rate accrues. In the pessimistic and optimistic cases the dollar falls and rises by one standard deviation of the annual change over the last 10 years, and Monte Carlo draws monthly dollar changes from that period. No FX IOF tax.</li>
 <li><b>Stocks, REITs, ETFs and indices:</b> the base earns the projected CDI plus the historical average premium over the CDI (up to 10 years, capped at −3% and +5% per year). The pessimistic and optimistic sit one standard deviation of the historical volatility away.</li>
+<li><b>Model portfolio:</b> the portfolio earns the target return entered (% of CDI, CDI + or IPCA +), with swings drawn from a normal distribution with the volatility entered. The target is an assumption made by whoever fills it in, not a track record, so there is no backtest.</li>
+<li><b>IPCA + in the results:</b> the annual return above inflation over the same period. In Monte Carlo, each path is deflated by its own IPCA before the percentiles are calculated.</li>
 <li><b>Funds:</b> fixed-income funds and FIDCs earn the fund's % of the CDI over the last 12 months, with the worst and best % of the CDI in 12-month windows. The others use the annualized return, with the worst and best 12-month return. With a short history, the ranges are approximate and flagged.</li>
 <li><b>Limits:</b> under stress, because all assets turn pessimistic or optimistic at the same time, the scenarios are more extreme than a diversified portfolio usually is. Under Monte Carlo, the fluctuations come from Brazil's last 10 years: what did not happen in that period does not appear, and assets with less than 12 months of history use an estimated normal fluctuation. The pessimistic is not the worst possible case. Past returns do not guarantee future ones, income tax is simplified and this is not investment advice.</li>
 </ul></div></details>
@@ -900,8 +914,8 @@ irReg: 'Income tax: regressive table', ir15: 'Income tax: 15% on the gain', ir20
   bmGrupo: 'Group', bmCartA: 'Portfolio per year', bmIdxA: 'Index per year', bmDif: 'Difference',
   gRF: 'Fixed income (CDI)', gFundo: 'Funds (CDI)', gBR: 'Brazil equities (Ibovespa)', gMU: 'World equities (S&P 500)', estAte: ' – ', modoBRL: 'In R$', modoPct: 'As % of the total', pctCarteira: '% of the portfolio', estSem: ': ', estSemTxt: 'Assets without history in the period earn the CDI',
   pdfEst: 'Historical stress tests', mMC: 'Monte Carlo', mEst: 'Stress',
-  pessMc: 'Pessimistic (p10)', baseMc: 'Base (median)', otimMc: 'Optimistic (p90)', legMed: 'Portfolio, median',
-  notaMC: 'Gross values, before income tax (net values are in the cards and the table). Dashed line: simulation median; pessimistic and optimistic lines: the 10th and 90th percentiles of a thousand paths; dark band: 25th to 75th percentiles.',
+  pessMc: 'Pessimistic (p5)', baseMc: 'Base (median)', otimMc: 'Optimistic (p95)', legMed: 'Portfolio, median',
+  notaMC: 'Gross values, before income tax (net values are in the cards and table). Dashed line: simulation median; pessimistic and optimistic lines: percentiles 5 and 95 of a thousand paths (95% confidence at each end); dark band: percentiles 25 to 75.',
   notaCdi: 'The simulation starts from the amount invested, not from the backtest result: on the chart, the projection restarts at the amount invested from “Today”, and so does the reference CDI.',
   mcProb: 'Monte Carlo: probabilities', pBater: 'Chance of earning more than the CDI in the simulation', pPerda: 'Chance of ending below today\'s value (net)', pior5: 'Worst 5% of the paths (net, or less)', nTraj: 'Simulated paths',
   mcJuros: 'Monte Carlo, interest rates and inflation: the CDI and IPCA are drawn around the curve, with a standard deviation of #1 p.p. (CDI) and #2 p.p. (IPCA) after 12 months, a correlation of #3 and month-to-month persistence.',
@@ -912,8 +926,11 @@ irReg: 'Income tax: regressive table', ir15: 'Income tax: 15% on the gain', ir20
   pFundo: ': return of #1% per year; worst 12-month window #2% and best #3%', pCurtoVol: ' (short history: base minus and plus 1 standard deviation).',
   pDolar: ': dollar held at the latest PTAX (R$ #1) plus the contracted rate; pessimistic and optimistic at 1 standard deviation (volatility of #2% per year)',
   mcDolar: ': dollar at the latest PTAX (R$ #1) plus the contracted rate, with monthly dollar changes drawn from the last 10 years (volatility of #2% per year).',
-  pBolsa: ': CDI plus a historical premium of #1% per year; pessimistic and optimistic at 1 standard deviation (volatility of #2% per year)', pCurtoPremio: ' (history shorter than 36 months: zero premium).', liquido: 'Net value', bruto: 'Gross value', central: 'base scenario', pess: 'Pessimistic', base: 'Base', otim: 'Optimistic', legPess: 'Pessimistic scenario (p10)', legOtim: 'Optimistic scenario (p90)',
+  pBolsa: ': CDI plus a historical premium of #1% per year; pessimistic and optimistic at 1 standard deviation (volatility of #2% per year)', pCurtoPremio: ' (history shorter than 36 months: zero premium).', liquido: 'Net value', bruto: 'Gross value', central: 'base scenario', pess: 'Pessimistic', base: 'Base', otim: 'Optimistic', legPess: 'Pessimistic scenario (p5)', legOtim: 'Optimistic scenario (p95)',
   legTotal: 'Portfolio, base scenario', legCdi: 'CDI', cdiNoPeriodo: 'CDI in the period', cdiAoAno: 'CDI per year', legFaixa: 'Range between pessimistic and optimistic',
+  modoAtivos: 'Asset by asset', modoCart: 'Model portfolio', cartNome: 'Portfolio', taxaPcdi: '% of CDI', taxaMais: '% a year', semCart: 'Enter the portfolio amount to see the simulation.', cartMem: 'Model portfolio · ',
+  cartPrem: ': target return of #1, with volatility of #2% a year; pessimistic and optimistic are percentiles 5 and 95 of a thousand paths.', pdfAlvo: 'Target return', pdfVol: 'Volatility per year',
+  realB: 'Above inflation (gross, a year)', realL: 'Above inflation (net, a year)',
   semAtivos: 'Add at least one asset with an amount to see the portfolio.', semPeriodo: 'Choose a backtest period, a simulation period or both.',
   inicioTarde: 'The backtest starts in #: that is when the history of $ begins.',
   parou: ': fixed income calculated up to the end of ', fundoAte: ': data up to ', fundoMensal: ' (fund reports come out with a delay; the last value was held until today).',
@@ -937,6 +954,11 @@ const TIPOS_RF = ['pcdi', 'pre', 'cdimais', 'ipca', 'igpm', 'dolar', 'selic', 'p
 const KINDS = [['rf', TXT.kRF], ['fundo', TXT.kFundo], ['bolsa', TXT.kBolsa], ['indice', TXT.kIndice]];
 const MAX_BT = 120;  // meses de backtest (10 anos)
 let modoPct = false, totalPct = 350000;
+let modoCart = false;
+const cart = {id: 0, kind: 'rf', cart: true, nome: '', tipo: 'cdimais', taxa: 1, vol: 1.25, valor: 500000, isento: false, ir: '15', cor: 1, s: null};
+const ALVO_PADRAO = {pcdi: 100, cdimais: 1, ipca: 5};
+const alvoTxt = l => l.tipo === 'pcdi' ? fmtN(l.taxa, l.taxa % 1 ? 2 : 0) + TXT.taxaPcdi : (l.tipo === 'ipca' ? 'IPCA + ' : 'CDI + ') + fmtN(l.taxa, 2) + '%';
+const ipcaTxt = r => 'IPCA ' + (r < 0 ? '− ' : '+ ') + fmtN(Math.abs(r) * 100, 2) + '%';
 let linhas = [], prox = 1, nbtM = 60, fimD = A.deslocaMes(T[HOJE], 36), mostrarAtivos = false, metodo = 'mc', tmrCalc = 0;
 const agendar = () => { clearTimeout(tmrCalc); tmrCalc = setTimeout(recalcular, 250); };
 
@@ -1039,7 +1061,8 @@ const liquido = (v, v0, ir, dc) => v > v0 ? v0 + (v - v0) * (1 - irAliq(ir, dc))
 function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const MC_N = 1000, MC_BLOCO = 3, MC_PHI = 0.85;
 function monteCarlo(c) {
-  const {ativos, gi, kH, K, dc, cdiR, rampa, expo, esc} = c, bmc = c.bm;
+  const {ativos, gi, kH, K, dc, cdiR, rampa, expo, esc, ipcaPasso} = c, bmc = c.bm;
+  const Ib = new Float64Array(MC_N).fill(1);  // IPCA acumulado de cada trajetória
   const NS = MC_N, T = K - 1 - kH, rnd = mulberry32(20261217);
   const nrm = () => { let u = 0; while (u === 0) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
   const MESES = []; for (let m = somaYM(HOJE_YM, -120); m < HOJE_YM; m = somaYM(m, 1)) MESES.push(m);
@@ -1048,7 +1071,7 @@ function monteCarlo(c) {
   for (let k = 1; k < K; k++) { du.push(gi[k] - gi[k - 1]); raiz.push(Math.sqrt(du[k] / 21)); if (k > kH) { rk.push(cdiR(k)); rb.push(Math.pow(rk[k], 252 / du[k]) - 1); rmp.push(rampa(k)); } else { rk.push(1); rb.push(0); rmp.push(0); } }
   const mods = ativos.map(a => {
     const m = a.modelo, s = a.l.s, o = {m, a, al: gi.map((_, k) => irAliq(a.ir, dc[k])), gf: gi.map((_, k) => a.ir === 'isento' ? 1 / (1 - (a.l.kind === 'rf' ? aliquota(dc[k]) : 0.15)) : 1)};
-    if (m.t === 'rf') { o.rr = gi.map((_, k) => k > 0 ? m.base[k] / m.base[k - 1] : 1); o.ix = a.l.tipo === 'ipca' || a.l.tipo === 'igpm' ? 'i' : a.l.tipo === 'dolar' ? 'd' : expo[a.l.tipo] ? 'c' : 'n'; o.ex = expo[a.l.tipo] ? expo[a.l.tipo](a.l) : 1;
+    if (m.t === 'rf') { o.vc = a.l.cart ? a.l.vol / 100 / Math.sqrt(12) : 0; o.rr = gi.map((_, k) => k > 0 ? m.base[k] / m.base[k - 1] : 1); o.ix = a.l.tipo === 'ipca' || a.l.tipo === 'igpm' ? 'i' : a.l.tipo === 'dolar' ? 'd' : expo[a.l.tipo] ? 'c' : 'n'; o.ex = expo[a.l.tipo] ? expo[a.l.tipo](a.l) : 1;
       if (o.ix === 'd') { o.ys = new Float64Array(NM).fill(NaN); MESES.forEach((mm, i) => { if (DOL.r[mm] != null) o.ys[i] = DOL.r[mm]; }); o.av = DOL.av; o.mu = DOL.mu; o.param = DOL.av.length < 12; o.sig = DOL.vol / Math.sqrt(12); }
       return o; }
     const f = m.t === 'rv' ? (x, y, cc) => Math.log(y / x / cc) : m.t === 'fundo' ? (x, y) => Math.log(y / x) : (x, y, cc) => Math.log(y / x / (1 + m.rho * (cc - 1)));
@@ -1081,6 +1104,7 @@ function monteCarlo(c) {
       mI[k] = Math.pow(Math.max(0.5, 1 + CHOQUE.ipca * rmp[k] * xi), du[k] / 252);
     }
     cum[j] = cu;
+    for (let k = kH + 1; k < K; k++) Ib[j] *= ipcaPasso[k] * mI[k];
     for (let t = 0; t < T;) { const ini = Math.floor(rnd() * (NM - MC_BLOCO + 1)); for (let b = 0; b < MC_BLOCO && t < T; b++, t++) idx[t] = ini + b; }
     mods.forEach((o, ai) => {
       const V = o.a.V.base, arr = Ba[ai], m = o.m; let v = V[0];
@@ -1088,6 +1112,7 @@ function monteCarlo(c) {
         if (m.t === 'rf') {
           let mul = o.ix === 'i' ? mI[k] : o.ix === 'c' ? Math.pow(mC[k], o.ex) : 1;
           if (o.ix === 'd') { let y = o.ys[idx[k - kH - 1]]; if (o.param) y = o.sig * nrm(); else { if (y !== y) y = o.av[Math.floor(rnd() * o.av.length)]; y -= o.mu; } mul = Math.exp(y * raiz[k]); }
+          if (o.vc) mul *= Math.exp(o.vc * raiz[k] * nrm());
           v *= o.rr[k] * mul;
         }
         else {
@@ -1116,13 +1141,13 @@ function monteCarlo(c) {
   const preB = esc.base.B.slice(0, kH + 1), preN = esc.base.N.slice(0, kH + 1), nova = () => ({B: preB.slice(), N: preN.slice()});
   const out = {pess: nova(), base: nova(), otim: nova()}, f2 = {lo: preB.slice(), hi: preB.slice()}, IB = {pess: 0, base: 2, otim: 4}, IN = {pess: 0, base: 1, otim: 2};
   for (let k = kH + 1; k < K; k++) {
-    const b = pc(Bt, k, [0.1, 0.25, 0.5, 0.75, 0.9]), n = pc(Nt, k, [0.1, 0.5, 0.9]);
+    const b = pc(Bt, k, [0.05, 0.25, 0.5, 0.75, 0.95]), n = pc(Nt, k, [0.05, 0.5, 0.95]);
     ESC.forEach(e => { out[e].B.push(b[IB[e]]); out[e].N.push(n[IN[e]]); }); f2.lo.push(b[1]); f2.hi.push(b[3]);
   }
   ESC.forEach(e => { esc[e] = out[e]; });
   mods.forEach((o, ai) => {
     const a = o.a, pre = a.V.base.slice(0, kH + 1), vs = {pess: pre.slice(), base: pre.slice(), otim: pre.slice()};
-    for (let k = kH + 1; k < K; k++) { const q = pc(Ba[ai], k, [0.1, 0.5, 0.9]); vs.pess.push(q[0]); vs.base.push(q[1]); vs.otim.push(q[2]); }
+    for (let k = kH + 1; k < K; k++) { const q = pc(Ba[ai], k, [0.05, 0.5, 0.95]); vs.pess.push(q[0]); vs.base.push(q[1]); vs.otim.push(q[2]); }
     a.V = vs; a.N = {}; ESC.forEach(e => { a.N[e] = vs[e].map((v, k) => liquido(v, vs[e][0], a.ir, dc[k])); });
     a.p5 = liquido(pc(Ba[ai], K - 1, [0.05])[0], vs.base[0], a.ir, dc[K - 1]);
   });
@@ -1132,7 +1157,7 @@ function monteCarlo(c) {
   vols.sort((x, y) => x - y); let vol = vols.length ? vols[vols.length >> 1] : null; if (vol != null && vol < 0.005) vol = null;
   const prem = [TXT.mcJuros.replace('#1', fmtN(CHOQUE.cdi * 100, 1)).replace('#2', fmtN(CHOQUE.ipca * 100, 1)).replace('#3', fmtN(RHO, 2))];
   mods.forEach(o => {
-    if (o.m.t === 'rf') { if (o.ix === 'd') prem.push(nomeLinha(o.a.l) + TXT.mcDolar.replace('#1', fmtN(S.ptax[HOJE], 4)).replace('#2', fmtN(DOL.vol * 100, 1))); return; }
+    if (o.m.t === 'rf') { if (o.a.l.cart) prem.push(nomeLinha(o.a.l) + TXT.cartPrem.replace('#1', alvoTxt(o.a.l)).replace('#2', fmtN(o.a.l.vol, 2))); if (o.ix === 'd') prem.push(nomeLinha(o.a.l) + TXT.mcDolar.replace('#1', fmtN(S.ptax[HOJE], 4)).replace('#2', fmtN(DOL.vol * 100, 1))); return; }
     const n = nomeLinha(o.a.l), t = o.m.t === 'rv' ? TXT.mcRV.replace('#1', fmtN(o.m.erp, 1)) : o.m.t === 'rffund' ? TXT.mcRF.replace('#1', fmtN(o.m.rho * 100, 0)) : TXT.mcFundo.replace('#1', fmtN(o.m.g * 100, 1));
     prem.push(n + t + (o.param ? TXT.mcCurto.replace('#1', fmtN(o.sig * Math.sqrt(12) * 100, 1)) : '.'));
   });
@@ -1160,9 +1185,12 @@ function monteCarlo(c) {
     const med = new Array(K).fill(null); med[kH] = B0; for (let k = kH + 1; k < K; k++) med[k] = pc(BMt, k, [0.5])[0];
     bm = {pBate: bt / NS, dif: md(difs), ir: md(irs), te: md(tes), med};
   }
-  const cs = Float64Array.from(cum).sort(), qc = p => cs[Math.min(NS - 1, Math.floor(p * (NS - 1)))], cdiPct = {pess: qc(0.1), base: qc(0.5), otim: qc(0.9)};  // CDI acumulado nas trajetórias: cada cenário se compara com o CDI do próprio percentil
-  const cdiSer = {pess: [], base: [], otim: []}; for (let k = 0; k < K; k++) { if (k <= kH) { ESC.forEach(e => cdiSer[e].push(1)); continue; } const q = pc(Ct, k, [0.1, 0.5, 0.9]); cdiSer.pess.push(q[0]); cdiSer.base.push(q[1]); cdiSer.otim.push(q[2]); }
-  return {prem, cdiPct, cdiSer, volG, faixa2: f2, n: NS, pBate: bate / NS, pPerde: perde / NS, p5: pc(Nt, K - 1, [0.05])[0], vol, bm, risco};
+  const cs = Float64Array.from(cum).sort(), qc = p => cs[Math.min(NS - 1, Math.floor(p * (NS - 1)))], cdiPct = {pess: qc(0.05), base: qc(0.5), otim: qc(0.95)};  // CDI acumulado nas trajetórias: cada cenário se compara com o CDI do próprio percentil
+  const cdiSer = {pess: [], base: [], otim: []}; for (let k = 0; k < K; k++) { if (k <= kH) { ESC.forEach(e => cdiSer[e].push(1)); continue; } const q = pc(Ct, k, [0.05, 0.5, 0.95]); cdiSer.pess.push(q[0]); cdiSer.base.push(q[1]); cdiSer.otim.push(q[2]); }
+  const realQ = arr => { const x = new Float64Array(NS), du = gi[K - 1] - gi[kH]; for (let j = 0; j < NS; j++) x[j] = Math.pow(arr[j * K + K - 1] / B0 / Ib[j], 252 / du) - 1; x.sort();
+    return [0.05, 0.5, 0.95].map(p => { const h = p * (NS - 1), i = Math.floor(h); return x[i] + (x[Math.min(i + 1, NS - 1)] - x[i]) * (h - i); }); };
+  const rB = realQ(Gt), rL = realQ(Nt), real = {pess: {b: rB[0], l: rL[0]}, base: {b: rB[1], l: rL[1]}, otim: {b: rB[2], l: rL[2]}};
+  return {real, prem, cdiPct, cdiSer, volG, faixa2: f2, n: NS, pBate: bate / NS, pPerde: perde / NS, p5: pc(Nt, K - 1, [0.05])[0], vol, bm, risco};
 }
 
 // ---------- simulação: três cenários por ativo (pessimista, base, otimista), somados pelo peso de cada um ----------
@@ -1174,14 +1202,15 @@ const grupoBench = l => l.kind === 'rf' || (l.kind === 'indice' && IDX_RF.includ
   : (l.kind === 'indice' && IDX_MUNDO.includes(l.indice)) || (l.kind === 'bolsa' && ETF_MUNDO.includes(l.bolsa)) ? 'mu' : 'br';
 const classeDe = l => l.kind === 'rf' || (l.kind === 'indice' && IDX_RF.includes(l.indice)) ? 'rf' : l.kind === 'fundo' || (l.kind === 'indice' && l.indice === 'IHFA') ? 'fundo' : 'rv';
 function simular() {
-  const prontos = linhas.filter(l => l.valor > 0 && (l.kind === 'rf' || l.s));
+  const prontos = (modoCart ? [cart] : linhas).filter(l => l.valor > 0 && (l.kind === 'rf' || l.s));
+  const nbt = modoCart ? 0 : nbtM, met = modoCart ? 'mc' : metodo;  // carteira pronta: só simulação, por Monte Carlo
   const avisos = [], premissas = [];
   if (!prontos.length) return {vazio: true, avisos};
   const temProj = fimD > T[HOJE] && !!P();
   const iHoje = HOJE;
-  let ymIni = nbtM > 0 ? somaYM(HOJE_YM, -nbtM) : HOJE_YM;
+  let ymIni = nbt > 0 ? somaYM(HOJE_YM, -nbt) : HOJE_YM;
   prontos.forEach(l => { if (l.s && l.s.i > ymIni) { ymIni = l.s.i; avisos.push(TXT.inicioTarde.replace('#', mesTxt(ymIni)).replace('$', nomeLinha(l))); } });
-  const comBt = nbtM > 0 && ymIni < HOJE_YM;
+  const comBt = nbt > 0 && ymIni < HOJE_YM;
   const i0 = comBt ? FIM_MES.get(ymIni) : iHoje;
   const iEnd = temProj ? Math.min(LIM, idx(fimD)) : iHoje;
   if (i0 >= iEnd && !comBt) return {vazio: true, avisos, semPeriodo: true};
@@ -1256,6 +1285,8 @@ function simular() {
   const ref = gi.map(i => total * cdiTodo[Math.min(i - i0, ultC)]);  // 100% do CDI, bruto: referência de comparação
   const refHoje = cdiTodo[Math.min(iHoje - i0, ultC)], refSim = gi.map((i, k) => k >= kH ? total * cdiTodo[Math.min(i - i0, ultC)] / refHoje : null);  // na simulação, o CDI recomeça do valor aplicado
   const temIsento = ativos.some(a => a.ir === 'isento'), G = {};
+  const ipcaF = calcular({tipo: 'ipca', taxa: 0}, i0, iEnd, T[i0], T[iEnd]).f, ipcaEm = i => ipcaF[Math.min(i - i0, ipcaF.length - 1)];
+  const ipcaPasso = gi.map((i, k) => k > 0 ? ipcaEm(i) / ipcaEm(gi[k - 1]) : 1);
   // gross-up: o ativo isento entra, nas comparações com o CDI bruto, pelo retorno tributável equivalente (ganho / (1 - IR); renda fixa pela tabela regressiva e os demais a 15%)
   const montaG = () => {
   ativos.forEach(a => { a.G = {}; ESC.forEach(e => { a.G[e] = a.V[e].map((v, k) => a.ir === 'isento' && v > a.V[e][0] ? a.V[e][0] + (v - a.V[e][0]) / (1 - (a.l.kind === 'rf' ? aliquota(dc[k]) : 0.15)) : v); }); });
@@ -1316,14 +1347,19 @@ function simular() {
     desemp = {sortino: dd > 0.001 ? (retPG - retC) / dd : null, calmar: riscoBt && riscoBt.dd > 0.001 ? retP / riscoBt.dd : null, pAcima: rsG.filter((r, i) => r > cs[i]).length / n,
       melhor: {v: rs[ib], k: ib + 1}, pior: {v: rs[ip], k: ip + 1}, melhor12: i12b ? {v: v12b, k: i12b} : null, pior12: i12p ? {v: v12p, k: i12p} : null, beta, corr};
   }
+  const real = (v, inf, du) => du > 0 && v > 0 && inf > 0 ? Math.pow(v / inf, 252 / du) - 1 : null;
   let mc = null;
-  if (metodo === 'mc' && temProj && K - 1 > kH) { let bmIn = null;
-    if (BEN.pronto) { const gv = {rf: 0, fundo: 0, br: 0, mu: 0}; ativos.forEach(a => { gv[grupoBench(a.l)] += a.V.base[0]; }); const tv = gv.rf + gv.fundo + gv.br + gv.mu;
+  if (met === 'mc' && temProj && K - 1 > kH) { let bmIn = null;
+    if (BEN.pronto && !modoCart) { const gv = {rf: 0, fundo: 0, br: 0, mu: 0}; ativos.forEach(a => { gv[grupoBench(a.l)] += a.V.base[0]; }); const tv = gv.rf + gv.fundo + gv.br + gv.mu;
       if (tv > 0) bmIn = {w: {cdi: (gv.rf + gv.fundo) / tv, br: gv.br / tv, mu: gv.mu / tv}, sBr: BEN.br, sMu: BEN.mu}; }
-    mc = monteCarlo({ativos, gi, kH, K, dc, cdiR, rampa, expo, esc, bm: bmIn}); if (mc.bm) mc.bmPesos = bmIn.w; premissas.length = 0; mc.prem.forEach(x => premissas.push(x)); ESC.forEach(e => { cdiEsc[e] = anualU(1, mc.cdiPct[e], duEq(iHoje, iEnd)); refE[e] = mc.cdiSer[e].map((f, k) => k >= kH ? total * f : null); }); }
+    mc = monteCarlo({ativos, gi, kH, K, dc, cdiR, rampa, expo, esc, bm: bmIn, ipcaPasso}); if (mc.bm) mc.bmPesos = bmIn.w; premissas.length = 0; mc.prem.forEach(x => premissas.push(x)); ESC.forEach(e => { cdiEsc[e] = anualU(1, mc.cdiPct[e], duEq(iHoje, iEnd)); refE[e] = mc.cdiSer[e].map((f, k) => k >= kH ? total * f : null); }); }
   else if (temProj) premissas.unshift(TXT.pJuros.replace('#1', fmtN(CHOQUE.cdi * 100, 1)).replace('#2', fmtN(CHOQUE.ipca * 100, 1)));
   montaG();
-  return {gi, kH, K, dc, ativos, esc, G, temIsento, central: esc.base.B, bruto: esc.base.B, total, faixa: {lo: esc.pess.B, hi: esc.otim.B}, faixa2: mc ? mc.faixa2 : null, mc, bench, risco: riscoBt, desemp, volProj: mc ? mc.vol : volBt, volGBt, volGProj: mc ? mc.volG : volGBt, refE, ref, refSim, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
+  let realBt = null, realProj = mc ? mc.real : null;
+  if (comBt) { const du = duEq(i0, iHoje), inf = ipcaEm(iHoje) / ipcaEm(i0); realBt = {b: real(G.base[kH] / total, inf, du), l: real(esc.base.N[kH] / total, inf, du)}; }
+  if (!mc && temProj && K - 1 > kH) { realProj = {}; const du = duEq(iHoje, iEnd);
+    ESC.forEach(e => { let inf = 1; for (let k = kH + 1; k < K; k++) inf *= ipcaPasso[k] * mIpca[e][k]; realProj[e] = {b: real(G[e][K - 1] / total, inf, du), l: real(esc[e].N[K - 1] / total, inf, du)}; }); }
+  return {realBt, realProj, gi, kH, K, dc, ativos, esc, G, temIsento, central: esc.base.B, bruto: esc.base.B, total, faixa: {lo: esc.pess.B, hi: esc.otim.B}, faixa2: mc ? mc.faixa2 : null, mc, bench, risco: riscoBt, desemp, volProj: mc ? mc.vol : volBt, volGBt, volGProj: mc ? mc.volG : volGBt, refE, ref, refSim, avisos, premissas, comBt, temProj, i0, iEnd, volBt, cdiBt, cdiProj, cdiEsc};
 }
 
 // ---------- testes de estresse históricos: a carteira de hoje nos retornos de episódios do passado ----------
@@ -1363,6 +1399,7 @@ function piorMes(a) {  // pior retorno mensal do ativo nos últimos 10 anos
 const curto = (n, max) => { n = String(n || '').replace(/\s+/g, ' ').trim(); if (n.length <= max) return n; const c = n.slice(0, max), i = c.lastIndexOf(' '); return (i > max * 0.6 ? c.slice(0, i) : c).replace(/[\s,.\-/]+$/, '') + '…'; };
 const duracao = (a, b) => { const anos = diasCorridos(T[a], T[b]) / 365.25; if (anos < 0.9) { const m = Math.max(1, Math.round(anos * 12)); return m + (m === 1 ? TXT.mes : TXT.meses); } const r = Math.round(anos * 10) / 10; return fmtN(r, r % 1 ? 1 : 0) + (r === 1 ? TXT.ano : TXT.anos); };
 const nomeLinha = l => {
+  if (l.cart) return (l.nome && l.nome.trim() ? l.nome.trim() : TXT.cartNome) + ' · ' + alvoTxt(l);
   if (l.kind === 'rf') { const t = A.TIPOS[l.tipo]; if (l.nome && l.nome.trim()) return l.nome.trim(); return l.tipo === 'pcdi' ? fmtN(l.taxa, l.taxa % 1 ? 2 : 0) + t.rot : l.tipo === 'selic' || l.tipo === 'poup' ? t.rot : t.rot + ' ' + fmtN(l.taxa, 2) + '%'; }
   if (l.kind === 'fundo') return l.fundo ? curto(l.fundo.nome, 38) : TXT.kFundo;
   if (l.kind === 'bolsa') return l.bolsa && l.s ? l.bolsa + ' · ' + l.s.n : l.bolsa || TXT.kBolsa;
@@ -1633,8 +1670,8 @@ function recalcular() {
   if (window.agendaMemSim) window.agendaMemSim();
   const resumo = document.getElementById('s-resumo'), resumo2 = document.getElementById('s-resumo2'), av = document.getElementById('s-avisos'), tb = document.getElementById('s-tab').tBodies[0];
   resumo.textContent = ''; resumo2.textContent = ''; av.textContent = ''; tb.textContent = '';
-  const nA = linhas.length, pSoma = linhas.reduce((t, l) => t + (l.pct || 0), 0), dif = Math.round((100 - pSoma) * 100) / 100;
-  if (modoPct && pSoma > 0 && Math.abs(dif) < 0.005) linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / pSoma; });  // fecha a conta em reais
+  const nA = modoCart ? 0 : linhas.length, pSoma = linhas.reduce((t, l) => t + (l.pct || 0), 0), dif = Math.round((100 - pSoma) * 100) / 100;
+  if (!modoCart && modoPct && pSoma > 0 && Math.abs(dif) < 0.005) linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / pSoma; });  // fecha a conta em reais
   const tot = linhas.reduce((t, l) => t + (l.valor || 0), 0), difR = Math.round((totalPct - tot) * 100) / 100;
   const bate = !nA || (modoPct ? Math.abs(dif) < 0.005 : Math.abs(difR) < 0.005);
   const stt = document.getElementById('s-total'); stt.textContent = ''; stt.hidden = !nA;
@@ -1652,10 +1689,11 @@ function recalcular() {
   const sg = document.getElementById('s-sec-graf'), st = document.getElementById('s-sec-tab'), se = document.getElementById('s-sec-est');
   const g = bate ? simular() : {vazio: true, soma: true, avisos: []};
   if (!g || g.vazio) {
-    sg.hidden = st.hidden = se.hidden = true; document.getElementById('s-acoes').hidden = true; resumo.append(el('p', {className: 'sim-vazio', textContent: g && g.soma ? TXT.somaErro : g && g.semPeriodo ? TXT.semPeriodo : TXT.semAtivos}));
+    sg.hidden = st.hidden = se.hidden = true; document.getElementById('s-acoes').hidden = true; resumo.append(el('p', {className: 'sim-vazio', textContent: g && g.soma ? TXT.somaErro : g && g.semPeriodo ? TXT.semPeriodo : modoCart ? TXT.semCart : TXT.semAtivos}));
     (g && g.avisos || []).forEach(a => av.append(el('p', {className: 'aviso', textContent: a}))); return;
   }
   sg.hidden = st.hidden = se.hidden = false; document.getElementById('s-acoes').hidden = false;
+  se.hidden = modoCart; st.querySelector('h2').hidden = st.querySelector('.tabela-wrap').hidden = modoCart; document.getElementById('s-por-ativo').parentElement.hidden = modoCart;
   const kH = g.kH, K = g.K, anual = (a, b, du) => du > 0 && a > 0 ? Math.pow(b / a, 252 / du) - 1 : 0, anualU = anual;
   const duBt = duEq(g.gi[0], g.gi[kH]), duSim = duEq(g.gi[kH], g.gi[K - 1]);
   const cards = el('div', {className: 'resumo-cards'});
@@ -1678,16 +1716,16 @@ function recalcular() {
   if (g.comBt) { linhaT(TXT.btAno, c => pc(anual(c.v0, c.nH, duBt))); linhaT(TXT.pctCdiB, c => pcdi(anual(c.v0, c.bH, duBt), g.cdiBt)); }
   if (proj) { linhaT(TXT.simAno, c => pc(anual(c.nH2, c.nF, duSim))); linhaT(TXT.pctCdiB, c => pcdi(anual(c.bH2, c.bF, duSim), g.cdiEsc.base)); }
   tbl.append(corpo);
-  const tileTotal = tile(TXT.titAplicado, fmtR(g.total), '', []);  tileTotal.append(el('div', {className: 'tile-classes'}, [tbl])); if (g.temIsento) tileTotal.append(el('p', {className: 'sim-sel', textContent: TXT.grossNota}));
+  const tileTotal = tile(TXT.titAplicado, fmtR(g.total), '', modoCart ? [[TXT.pdfAlvo, alvoTxt(cart)], [TXT.pdfVol, fmtN(cart.vol, 2) + '%']] : []);  if (!modoCart) tileTotal.append(el('div', {className: 'tile-classes'}, [tbl])); if (g.temIsento) tileTotal.append(el('p', {className: 'sim-sel', textContent: TXT.grossNota}));
   cards.append(tileTotal);
   const cards2 = el('div', {className: 'resumo-cards sim-tres'});
   if (g.comBt) { const N = g.esc.base.N, B = g.esc.base.B, anG = anualU(g.total, g.G.base[kH], duBt);
     cards.append(tile(TXT.titHoje, fmtR(N[kH]), TXT.backtest + ' · ' + dataTxt(T[g.gi[0]]) + ' – ' + dataTxt(T[g.gi[kH]]) + ' · ' + duracao(g.gi[0], g.gi[kH]),
-      [[TXT.bruto, fmtR(B[kH])], [TXT.rentBrutaPeriodo, pc(g.G.base[kH] / g.total - 1)], [TXT.rentBrutaAno, pc(anG)], [TXT.rentBrutaMes, pc(mes(anG))], [TXT.irMedio, fmtN(irMed(B[kH], N[kH]) * 100, 2) + '%'], [TXT.cdiNoPeriodo, pc(Math.pow(1 + g.cdiBt, duBt / 252) - 1)], [TXT.cdiAoAno, pc(g.cdiBt)], [TXT.pctCdi, pcdi(anG, g.cdiBt)], [TXT.volat, g.volBt ? fmtN(g.volBt * 100, 2) + '%' : TXT.nd], [TXT.sharpe, sh(anG, g.cdiBt, g.volGBt)]])); }
+      [[TXT.bruto, fmtR(B[kH])], [TXT.rentBrutaPeriodo, pc(g.G.base[kH] / g.total - 1)], [TXT.rentBrutaAno, pc(anG)], [TXT.rentBrutaMes, pc(mes(anG))], [TXT.irMedio, fmtN(irMed(B[kH], N[kH]) * 100, 2) + '%'], [TXT.cdiNoPeriodo, pc(Math.pow(1 + g.cdiBt, duBt / 252) - 1)], [TXT.cdiAoAno, pc(g.cdiBt)], [TXT.pctCdi, pcdi(anG, g.cdiBt)], [TXT.realB, g.realBt && g.realBt.b != null ? ipcaTxt(g.realBt.b) : TXT.nd], [TXT.realL, g.realBt && g.realBt.l != null ? ipcaTxt(g.realBt.l) : TXT.nd], [TXT.volat, g.volBt ? fmtN(g.volBt * 100, 2) + '%' : TXT.nd], [TXT.sharpe, sh(anG, g.cdiBt, g.volGBt)]])); }
   if (g.temProj && K - 1 > kH) (g.mc ? [['pess', TXT.pessMc], ['base', TXT.baseMc], ['otim', TXT.otimMc]] : [['pess', TXT.pess], ['base', TXT.base], ['otim', TXT.otim]]).forEach(([e, nomeE]) => {
     const N = g.esc[e].N, B = g.esc[e].B, anG = anualU(g.total, g.G[e][K - 1], duSim);
     cards2.append(tile(TXT.titProj + ' · ' + nomeE, fmtR(N[K - 1]), TXT.simulacao + ' · ' + dataTxt(T[g.gi[kH]]) + ' – ' + dataTxt(T[g.gi[K - 1]]) + ' · ' + duracao(g.gi[kH], g.gi[K - 1]),
-      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentBrutaPeriodo, pc(g.G[e][K - 1] / g.total - 1)], [TXT.rentBrutaAno, pc(anG)], [TXT.rentBrutaMes, pc(mes(anG))], [TXT.irMedio, fmtN(irMed(B[K - 1], N[K - 1]) * 100, 2) + '%'], [TXT.cdiNoPeriodo, pc(Math.pow(1 + g.cdiEsc[e], duSim / 252) - 1)], [TXT.cdiAoAno, pc(g.cdiEsc[e])], [TXT.pctCdi, pcdi(anG, g.cdiEsc[e])], [TXT.sharpe, sh(anG, g.cdiEsc[e], g.volGProj)]])); });
+      [[TXT.bruto, fmtR(B[K - 1])], [TXT.rentBrutaPeriodo, pc(g.G[e][K - 1] / g.total - 1)], [TXT.rentBrutaAno, pc(anG)], [TXT.rentBrutaMes, pc(mes(anG))], [TXT.irMedio, fmtN(irMed(B[K - 1], N[K - 1]) * 100, 2) + '%'], [TXT.cdiNoPeriodo, pc(Math.pow(1 + g.cdiEsc[e], duSim / 252) - 1)], [TXT.cdiAoAno, pc(g.cdiEsc[e])], [TXT.pctCdi, pcdi(anG, g.cdiEsc[e])], [TXT.realB, g.realProj && g.realProj[e].b != null ? ipcaTxt(g.realProj[e].b) : TXT.nd], [TXT.realL, g.realProj && g.realProj[e].l != null ? ipcaTxt(g.realProj[e].l) : TXT.nd], [TXT.sharpe, sh(anG, g.cdiEsc[e], g.volGProj)]])); });
   const cards4 = el('div', {className: 'resumo-cards sim-bm'}), pp = v => (v > 0 ? '+' : '') + fmtN(v * 100, 2) + ' p.p.';
   if (g.bench) { const b = g.bench, nomesG = {rf: TXT.gRF, fundo: TXT.gFundo, br: TXT.gBR, mu: TXT.gMU};
     const t = tile(TXT.bmTit, b.ir != null ? fmtN(b.ir, 2) : TXT.nd, TXT.bmIR + ' · ' + TXT.bmPesos.replace('#1', fmtN(b.w.cdi * 100, 0)).replace('#2', fmtN(b.w.br * 100, 0)).replace('#3', fmtN(b.w.mu * 100, 0)),
@@ -1751,14 +1789,13 @@ function gerarPDF() {
   const copia = (id, extra) => { const n = document.getElementById(id).cloneNode(true); n.removeAttribute('id'); n.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); n.hidden = false; (extra || (() => {}))(n); return n; };
   const sec = (tit, ...filhos) => { raiz.append(el('h2', {textContent: tit})); filhos.forEach(f => raiz.append(f)); };
   const hoje = new Date(), cen = A.getCen && P() ? ' · ' + (A.getCen() === 'focus' ? TXT.focus : TXT.curva) : '';
-  raiz.append(el('h1', {textContent: TXT.pdfTit}), el('p', {className: 'pdf-sub', textContent: TXT.pdfGerado + hoje.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'en-US') + ' · ' + (nbtM > 0 ? TXT.pdfPeriodo + A.durTxt({m: nbtM, d: 0}, '') : '') + (fimD > T[HOJE] && P() ? (nbtM > 0 ? ' · ' : '') + TXT.pdfSim + A.durTxt(A.mesesEntre(T[HOJE], fimD), '') + cen + ' · ' + (metodo === 'mc' ? TXT.mMC : TXT.mEst) : '')}));
-  const lst = el('table'); lst.append(el('thead', {}, [el('tr', {}, [TXT.ativo, TXT.aplicado].map(t => el('th', {textContent: t})))]));
-  const tb = el('tbody'); linhas.filter(l => l.valor > 0).forEach(l => tb.append(el('tr', {}, [nomeLinha(l), fmtR(l.valor)].map(t => el('td', {textContent: t}))))); lst.append(tb);
+  raiz.append(el('h1', {textContent: TXT.pdfTit}), el('p', {className: 'pdf-sub', textContent: TXT.pdfGerado + hoje.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'en-US') + ' · ' + (nbtM > 0 && !modoCart ? TXT.pdfPeriodo + A.durTxt({m: nbtM, d: 0}, '') : '') + (fimD > T[HOJE] && P() ? (nbtM > 0 && !modoCart ? ' · ' : '') + TXT.pdfSim + A.durTxt(A.mesesEntre(T[HOJE], fimD), '') + cen + ' · ' + (modoCart || metodo === 'mc' ? TXT.mMC : TXT.mEst) : '')}));
+  const lst = el('table'); lst.append(el('thead', {}, [el('tr', {}, (modoCart ? [TXT.cartNome, TXT.aplicado, TXT.pdfAlvo, TXT.pdfVol] : [TXT.ativo, TXT.aplicado]).map(t => el('th', {textContent: t})))]));
+  const tb = el('tbody'); (modoCart ? [cart] : linhas).filter(l => l.valor > 0).forEach(l => tb.append(el('tr', {}, (modoCart ? [nomeLinha(l), fmtR(l.valor), alvoTxt(l), fmtN(l.vol, 2) + '%'] : [nomeLinha(l), fmtR(l.valor)]).map(t => el('td', {textContent: t}))))); lst.append(tb);
   sec(TXT.pdfCarteira, lst);
   sec(TXT.pdfResumo, copia('s-resumo'), copia('s-resumo2'));
   const graf = el('div'); graf.append(copia('s-legenda'), copia('s-grafico'), copia('s-nota-graf')); sec(TXT.pdfGraf, graf);
-  sec(TXT.pdfAtivos, copia('s-tab'));
-  sec(TXT.pdfEst, copia('s-est'), copia('s-est-notas'));
+  if (!modoCart) { sec(TXT.pdfAtivos, copia('s-tab')); sec(TXT.pdfEst, copia('s-est'), copia('s-est-notas')); }
   sec(TXT.pdfPremissas, copia('s-avisos'));
   const disc = document.getElementById('s-disc'); if (disc && !disc.hidden) { const d = copia('s-disc'); d.open = true; raiz.append(d); }
   raiz.append(el('p', {className: 'pdf-rodape', textContent: TXT.pdfRodape}));
@@ -1772,6 +1809,9 @@ const limFim = () => T[LIM];
 const iniEfetivo = () => nbtM > 0 ? T[FIM_MES.get(somaYM(HOJE_YM, -nbtM)) !== undefined ? FIM_MES.get(somaYM(HOJE_YM, -nbtM)) : HOJE] : T[HOJE];
 function marcar() {
   passoBt(); passoSim();
+  document.getElementById('s-ativos').hidden = modoCart; document.getElementById('s-cart').hidden = !modoCart;
+  document.getElementById('s-lp-bt').hidden = modoCart; document.getElementById('s-metodo').hidden = modoCart || !P();
+  document.querySelectorAll('#s-montar .chip').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.montar === 'cart') === modoCart)));
   const di = document.getElementById('s-ini'), df = document.getElementById('s-fim');
   di.value = iso(iniEfetivo()); df.value = iso(fimD > T[HOJE] ? fimD : T[HOJE]);
   document.querySelectorAll('#s-cenarios .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cen === A.getCen())));
@@ -1803,6 +1843,22 @@ if (P()) {
 const totPct = document.getElementById('s-tot-pct');
 totPct.addEventListener('input', () => { totalPct = lerValor(totPct.value); if (modoPct) linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / 100; }); desenharLista(); agendar(); });
 totPct.addEventListener('blur', () => { totPct.value = fmtR(totalPct); });
+[['ativos', TXT.modoAtivos], ['cart', TXT.modoCart]].forEach(([k, r]) => { const b = el('button', {type: 'button', className: 'chip', textContent: r}); b.dataset.montar = k;
+  b.addEventListener('click', () => { modoCart = k === 'cart'; marcar(); recalcular(); });
+  document.getElementById('s-montar').append(b); });
+const campoC = id => document.getElementById('s-c-' + id);
+function mostrarCart() {
+  campoC('nome').value = cart.nome; campoC('valor').value = fmtR(cart.valor); campoC('tipo').value = cart.tipo; campoC('taxa').value = cart.taxa; campoC('vol').value = cart.vol; campoC('isento').checked = cart.isento;
+  document.getElementById('s-c-taxa-rot').textContent = cart.tipo === 'pcdi' ? TXT.taxaPcdi : TXT.taxaMais;
+}
+campoC('nome').addEventListener('input', () => { cart.nome = campoC('nome').value; agendar(); });
+campoC('valor').addEventListener('input', () => { cart.valor = lerValor(campoC('valor').value); agendar(); });
+campoC('valor').addEventListener('blur', () => { campoC('valor').value = fmtR(cart.valor); });
+campoC('tipo').addEventListener('change', () => { cart.tipo = campoC('tipo').value; cart.taxa = ALVO_PADRAO[cart.tipo]; mostrarCart(); recalcular(); });
+campoC('taxa').addEventListener('input', () => { const v = parseFloat(campoC('taxa').value); if (!isNaN(v)) { cart.taxa = v; agendar(); } });
+campoC('vol').addEventListener('input', () => { const v = parseFloat(campoC('vol').value); if (!isNaN(v)) { cart.vol = Math.min(Math.max(v, 0), 60); agendar(); } });
+campoC('isento').addEventListener('change', () => { cart.isento = campoC('isento').checked; recalcular(); });
+mostrarCart();
 document.getElementById('s-add').addEventListener('click', () => { novaLinha('rf'); desenharLista(); recalcular(); });
 document.getElementById('s-tot-pct').value = fmtR(totalPct);
 document.getElementById('s-por-ativo').addEventListener('change', e => { mostrarAtivos = e.target.checked; recalcular(); });
@@ -1810,7 +1866,7 @@ document.getElementById('s-pdf-btn').addEventListener('click', gerarPDF);
 window.simAtualizar = () => { marcar(); recalcular(); };
 
 carregarBench();
-const estadoSim = () => ({v: 2, nbtM, fimM: fimD > T[HOJE] ? (m => A.deslocaMes(T[HOJE], m) === fimD ? m : undefined)(A.mesesEntre(T[HOJE], fimD).m) : 0, fimD: fimD > T[HOJE] ? fimD : 0, metodo, modoPct, totalPct, cen: A.getCen(),
+const estadoSim = () => ({v: 2, nbtM, fimM: fimD > T[HOJE] ? (m => A.deslocaMes(T[HOJE], m) === fimD ? m : undefined)(A.mesesEntre(T[HOJE], fimD).m) : 0, fimD: fimD > T[HOJE] ? fimD : 0, metodo, modoPct, totalPct, cen: A.getCen(), modoCart, cart: {nome: cart.nome, tipo: cart.tipo, taxa: cart.taxa, vol: cart.vol, valor: cart.valor, isento: cart.isento},
   linhas: linhas.map(l => ({kind: l.kind, valor: l.valor, pct: l.pct, tipo: l.tipo, taxa: l.taxa, isento: l.isento, ir: l.ir, nome: l.nome, fundo: l.fundo, bolsa: l.bolsa, indice: l.indice}))});
 function aplicarSim(e) {
   if (!e || !Array.isArray(e.linhas) || !e.linhas.length) return false;
@@ -1830,9 +1886,12 @@ function aplicarSim(e) {
     if (x.kind === 'fundo') extra.fundo = x.fundo; if (x.kind === 'bolsa') extra.bolsa = x.bolsa; if (x.kind === 'indice') extra.indice = typeof x.indice === 'string' ? x.indice : 'IBOV';
     novaLinha(x.kind, extra); });
   modoPct = mp; if (mp) linhas.forEach(l => { l.valor = totalPct * (l.pct || 0) / 100; }); else if (!(e.v >= 2)) { totalPct = Math.round(linhas.reduce((t, l) => t + (l.valor || 0), 0) * 100) / 100; document.getElementById('s-tot-pct').value = fmtR(totalPct); }
-  marcar(); desenharLista(); recalcular(); A.atualizar(); return true;
+  modoCart = !!e.modoCart;
+  const c = e.cart;
+  if (c && ALVO_PADRAO[c.tipo] !== undefined) Object.assign(cart, {nome: typeof c.nome === 'string' ? c.nome.slice(0, 60) : '', tipo: c.tipo, taxa: isFinite(c.taxa) ? +c.taxa : ALVO_PADRAO[c.tipo], vol: Math.min(Math.max(+c.vol || 0, 0), 60), valor: Math.max(+c.valor || 0, 0), isento: !!c.isento});
+  mostrarCart(); marcar(); desenharLista(); recalcular(); A.atualizar(); return true;
 }
-const memSim = criarMemoria('ap-sim-v1', e => e.linhas.length + (e.linhas.length === 1 ? TXT.memAtivo1 : TXT.memAtivoN) + fmtR(e.linhas.reduce((t, x) => t + (+x.valor || 0), 0)), 's', aplicarSim);
+const memSim = criarMemoria('ap-sim-v1', e => e.modoCart && e.cart ? TXT.cartMem + fmtR(+e.cart.valor || 0) : e.linhas.length + (e.linhas.length === 1 ? TXT.memAtivo1 : TXT.memAtivoN) + fmtR(e.linhas.reduce((t, x) => t + (+x.valor || 0), 0)), 's', aplicarSim);
 // carteira de exemplo
 function exemplo() {
 novaLinha('rf', {tipo: 'pcdi', taxa: 100, valor: 100000});
