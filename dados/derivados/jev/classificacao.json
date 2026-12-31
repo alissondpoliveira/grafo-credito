@@ -201171,5 +201171,74 @@
   "tokens": 902,
   "impacto": "neutro",
   "status": "automatico"
+ },
+ "16590234000176|noticia|2026-09-07|Farm vale mais que a Azzas (AZZA3) na bolsa? Marca deve rece": {
+  "evento": "outro",
+  "evento_confianca": 0.46,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.01,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.41,
+   "operacional": 0.0,
+   "societario_governanca": 0.07,
+   "resultado": 0.0,
+   "rating": 0.0,
+   "analise_credito": 0.0,
+   "outro": 0.51
+  },
+  "impacto_score": 0.94,
+  "impacto_confianca": 0.46,
+  "relevante": 0.24,
+  "modelo": "jev-1.14.0",
+  "tokens": 913,
+  "impacto": "neutro",
+  "status": "a_revisar"
+ },
+ "23373000000132|noticia|2026-10-05|Vamos (VAMO3): Atualiza Mercado sobre TRS": {
+  "evento": "operacional",
+  "evento_confianca": 0.52,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.2,
+   "pagamento_divida": 0.01,
+   "aquisicao_venda": 0.01,
+   "operacional": 0.57,
+   "societario_governanca": 0.03,
+   "resultado": 0.01,
+   "rating": 0.01,
+   "analise_credito": 0.01,
+   "outro": 0.15
+  },
+  "impacto_score": 0.97,
+  "impacto_confianca": 0.8,
+  "relevante": 0.55,
+  "modelo": "jev-1.14.0",
+  "tokens": 903,
+  "impacto": "neutro",
+  "status": "a_revisar"
+ },
+ "02421421000111|noticia|2026-11-23|Dividendos de 11%: Citi eleva recomendação de Tim (TIMS3) e ": {
+  "evento": "outro",
+  "evento_confianca": 0.57,
+  "evento_probabilidades": {
+   "credito_negativo": 0.0,
+   "nova_divida": 0.01,
+   "pagamento_divida": 0.0,
+   "aquisicao_venda": 0.0,
+   "operacional": 0.0,
+   "societario_governanca": 0.0,
+   "resultado": 0.2,
+   "rating": 0.03,
+   "analise_credito": 0.15,
+   "outro": 0.61
+  },
+  "impacto_score": 1.61,
+  "impacto_confianca": 0.4,
+  "relevante": 0.31,
+  "modelo": "jev-1.14.0",
+  "tokens": 914,
+  "impacto": "positivo",
+  "status": "a_revisar"
  }
 }
