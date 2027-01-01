@@ -4234,5 +4234,113 @@
  "44067725000172|11|Processo Competitivo": {
   "fase": "operacional",
   "confianca": 0.88
+ },
+ "08213823000107|7|Resultados 4T25/2025": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "07636657000199|14|Aprovação da 6ª Emissão de Debêntures Si": {
+  "fase": "operacional",
+  "confianca": 0.86
+ },
+ "15385166000140|11|Aumento de capital da subsidiária Aegea": {
+  "fase": "transicao",
+  "confianca": 0.35
+ },
+ "40432544000147|10|Claro encerra TV por satélite e planeja ": {
+  "fase": "operacional",
+  "confianca": 0.34
+ },
+ "07040108000157|14|Celebração ou Extinção de Contrato": {
+  "fase": "operacional",
+  "confianca": 0.66
+ },
+ "10647979000148|5|Comunicado ao Mercado": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "43514079000181|9|Mudança de Controle da Companhia": {
+  "fase": "operacional",
+  "confianca": 0.6
+ },
+ "92715812000131|7|Alteração de Controle Acionário": {
+  "fase": "operacional",
+  "confianca": 0.74
+ },
+ "06272793000184|6|Renovação Concessão": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "09257877000137|3|Renúncia de Diretor Presidente": {
+  "fase": "transicao",
+  "confianca": 0.35
+ },
+ "92802784000190|6|Publicação das Demonstrações Financeiras": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "00194724000113|13|Conversão de Categoria da CESP | Deferim": {
+  "fase": "operacional",
+  "confianca": 0.94
+ },
+ "60665981000118|4|Emissão de 6ª Debentures": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "01637895000132|14|3T26 Global Call PORT": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "08322396000103|8|Ingresso/Saída de Sócio c/ Contrato ou C": {
+  "fase": "operacional",
+  "confianca": 0.68
+ },
+ "22261473000185|8|Apresentação de Resultados 3T26": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "19642306000170|10|Emissão de Debêntures": {
+  "fase": "operacional",
+  "confianca": 0.76
+ },
+ "23520790000131|1|Quantum repassa 1,9 mil km de linhas à V": {
+  "fase": "operacional",
+  "confianca": 0.7
+ },
+ "28201130000101|4|Desinvestimento em Ativos de Transmissão": {
+  "fase": "operacional",
+  "confianca": 0.94
+ },
+ "02502844000166|5|Comunicado ao Mercado": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "32431519000110|9|Rescisão de contrato": {
+  "fase": "operacional",
+  "confianca": 0.16
+ },
+ "42353180000135|5|Procedimento arbitral": {
+  "fase": "operacional",
+  "confianca": 0.34
+ },
+ "48710127000120|1|Demarest asesora exitosamente a Dix Empr": {
+  "fase": "construcao",
+  "confianca": 0.67
+ },
+ "32021201000161|12|Resultado Leilão LRCAP 2026 - Origem Ene": {
+  "fase": "transicao",
+  "confianca": 0.53
+ },
+ "39580673000101|2|Sexto Termo Aditivo ao Contrato de Conce": {
+  "fase": "operacional",
+  "confianca": 0.88
+ },
+ "04739720000124|2|Alteração do Diretor Presidente": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "44067725000172|13|Processo Competitivo": {
+  "fase": "operacional",
+  "confianca": 0.82
  }
 }
