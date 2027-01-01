@@ -3834,5 +3834,405 @@
  "08336783000190|6|Celesc (CLSC3; CLSC4) registra lucro de ": {
   "fase": "operacional",
   "confianca": 1.0
+ },
+ "08213823000107|2|Resultados 4T25/2025": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "07636657000199|6|Aprovação da 6ª Emissão de Debêntures Si": {
+  "fase": "operacional",
+  "confianca": 0.92
+ },
+ "02016440000162|7|Renovação da Concessão": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "71208516000174|11|Conclusão Alienação Operação IOT": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "02451848000162|5|Reconhecimento do desequilíbrio econômic": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "09288252000132|14|ACORDO ENTRE INSPIRALI E EINSTEIN": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "09325109000173|1|Comunicado Conta Escrow": {
+  "fase": "operacional",
+  "confianca": 0.89
+ },
+ "05197443000138|12|Processo Sucessório da Administração": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "06977745000191|1|Aprovação da 12ª emissão de debêntures s": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "07040108000157|13|Celebração ou Extinção de Contrato": {
+  "fase": "operacional",
+  "confianca": 0.86
+ },
+ "64904295000103|11|Aquisição de Ações de Emissão da Própria": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "10647979000148|4|Comunicado ao Mercado": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "45736131000170|6|5ª Emissão de Debêntures da Unidas Locad": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "45242914000105|12|Aprovação 4º programa de recompra de açõ": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "08467115000100|6|Mudança na composição do comitê de audit": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "03467321000199|8|Acordo de Investimento e Outras Avenças ": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "60933603000178|6|Conversão de Categoria da CESP | Deferim": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "61856571000117|5|Alteração CFO": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "07802794000156|3|Aprovação da Redução de Capital da Compa": {
+  "fase": "operacional",
+  "confianca": 0.68
+ },
+ "01543032000104|3|COMUNICADO AO MERCADO REFERENTE À DIVULG": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "33541368000116|11|Descruzamento de Participações de Transm": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "19014221000147|4|Incorporação da Arinos Energias Renováve": {
+  "fase": "operacional",
+  "confianca": 0.62
+ },
+ "01027058000191|10|10ª Emissão de Debêntures Simples, Não C": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "15114494000102|8|Mudança de Controle da Companhia": {
+  "fase": "operacional",
+  "confianca": 0.73
+ },
+ "43514079000181|8|Mudança de Controle da Companhia": {
+  "fase": "operacional",
+  "confianca": 0.56
+ },
+ "03025305000146|4|TAM 30/2026 - Extensão do prazo contratu": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "92715812000131|5|Alteração de Controle Acionário": {
+  "fase": "operacional",
+  "confianca": 0.85
+ },
+ "04172213000151|6|Renovação da Concessão": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "04370282000170|6|Desinvestimento na UHE Baixo Iguaçu Conc": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "04368898000106|9|Fato Relevante 01/26 - 6º Ciclo de Revis": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "08439659000150|2|Renúncia da Diretora Vice-presidente de ": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "08324196000181|9|Eleição Diretora Presidente": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "02016507000169|12|6ª Emissão de Debêntures da AXIA Energia": {
+  "fase": "operacional",
+  "confianca": 0.77
+ },
+ "10760260000119|12|7ª emissão de debêntures": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "61486650000183|14|Reorganização Societária - Incorporação ": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "02509491000126|6|Termo Aditivo Modificativo nº 24/2026 (p": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "61695227000193|8|Revisão de Rating da Enel Brasil e Subsi": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "15413826000150|7|Acordo de Investimento e Outras Avenças ": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "06272793000184|5|Renovação Concessão": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "04895728000180|8|Renovação Concessão": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "09257877000137|2|Renúncia de Diretor Presidente": {
+  "fase": "operacional",
+  "confianca": 0.53
+ },
+ "59546515000134|6|Extensão Contrato de Distribuição Nike": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "19527639000158|2|Comunicado ao Mercado": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "04089570000150|6|Alteração de membro da diretoria da Comp": {
+  "fase": "operacional",
+  "confianca": 0.94
+ },
+ "08397078000101|6|Mudança de Controle da Companhia": {
+  "fase": "operacional",
+  "confianca": 0.94
+ },
+ "02932074000191|12|Aprovação do novo Programa de Recompra d": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "35822503000127|7|ACORDO ENTRE INSPIRALI E EINSTEIN": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "61156113000175|11|Andamento de assunto regulatório (Aleman": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "58070452000120|12|Iguá Sergipe realiza o pagamento da 3ª p": {
+  "fase": "operacional",
+  "confianca": 0.66
+ },
+ "00873894000124|3|Segunda emissão de Notas Comerciais da L": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "00389481000179|11|Aporte de Capital": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "13783221000478|10|5ª Emissão de Nota Comercial Escritural": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "27093558000115|13|Celebração, Alteração ou Rescisão de Aco": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "75609123000123|12|23ª Emissão de Debêntures da Unidas Loca": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "33050196000188|7|Renovação da Concessão": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "18593815000197|13|Cancelamento do Aumento de Capital Priva": {
+  "fase": "operacional",
+  "confianca": 0.11
+ },
+ "61585865000151|13|Modificação de Projeções Divulgadas": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "92802784000190|5|Publicação das Demonstrações Financeiras": {
+  "fase": "operacional",
+  "confianca": 0.94
+ },
+ "09095183000140|3|Assinatura do Termo Aditivo da  Prorroga": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "06347409000165|10|Extensão Contrato de Distribuição Nike": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "01616929000102|10|Planejamento Estratégico 2027-2031": {
+  "fase": "operacional",
+  "confianca": 0.28
+ },
+ "40263170000183|11|Fato Relevante": {
+  "fase": "operacional",
+  "confianca": 0.56
+ },
+ "07859971000130|13|Fato Relevante - Incorporação Ananaí": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "00194724000113|5|Conversão de Categoria da CESP | Deferim": {
+  "fase": "operacional",
+  "confianca": 0.88
+ },
+ "60665981000118|2|Emissão de 6ª Debentures": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "01637895000132|8|3T26 Global Call PORT": {
+  "fase": "operacional",
+  "confianca": 0.77
+ },
+ "31748174000160|7|Eleição de Diretor": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "33839910000111|14|Aprovação de Programa de Recompra": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "32681371000172|4|Distribuição de dividendos": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "42278473000103|14|Fechamento de Alienação Inter Seguros": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "23438929000100|14|Conclusão Operação de Compra - Oquei": {
+  "fase": "operacional",
+  "confianca": 0.89
+ },
+ "09359927000197|1|Rebaixamento de Rating": {
+  "fase": "operacional",
+  "confianca": 0.89
+ },
+ "45456117000112|12|Reajuste Tarifário": {
+  "fase": "operacional",
+  "confianca": 0.85
+ },
+ "14292540000109|4|Eleição de Diretor-Presidente": {
+  "fase": "operacional",
+  "confianca": 0.79
+ },
+ "02041460000193|12|Aceite Proposta Leilão UPI V.tal": {
+  "fase": "operacional",
+  "confianca": 0.67
+ },
+ "10835932000108|7|Eleição de Diretora Financeira e de Rela": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "08322396000103|6|Ingresso/Saída de Sócio c/ Contrato ou C": {
+  "fase": "operacional",
+  "confianca": 0.73
+ },
+ "39881421000104|5|3º Emissão de Debenture CEEE-G": {
+  "fase": "operacional",
+  "confianca": 0.86
+ },
+ "22261473000185|7|Apresentação de Resultados 3T26": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "25369840000157|13|Leilão de Reserva de Capacidade BESS": {
+  "fase": "operacional",
+  "confianca": 0.58
+ },
+ "19642306000170|9|Emissão de Debêntures": {
+  "fase": "operacional",
+  "confianca": 0.79
+ },
+ "08822767000108|1|Assinatura do 11º Termo Aditivo": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "19521322000104|2|Alteração de Diretor Presidente e Direto": {
+  "fase": "operacional",
+  "confianca": 0.91
+ },
+ "15484093000144|7|Fato Relevante - Aprovação da 3ª Emissão": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "29884545000190|3|4ª emissão de debêntures simples da Comp": {
+  "fase": "operacional",
+  "confianca": 0.91
+ },
+ "26664057000189|11|Eleição do Sr. Pablo  Gustavo Pascuttini": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "27967244000102|5|Fechamento e consumação da operação de c": {
+  "fase": "operacional",
+  "confianca": 0.89
+ },
+ "28201130000101|3|Desinvestimento em Ativos de Transmissão": {
+  "fase": "operacional",
+  "confianca": 0.94
+ },
+ "26845702000160|3|Fechamento e consumação da operação de c": {
+  "fase": "operacional",
+  "confianca": 0.89
+ },
+ "02502844000166|1|Comunicado ao Mercado": {
+  "fase": "operacional",
+  "confianca": 0.94
+ },
+ "32431519000110|8|Rescisão de contrato": {
+  "fase": "operacional",
+  "confianca": 0.43
+ },
+ "08159965000133|14|5ª emissão de debentures da Iguá Sergipe": {
+  "fase": "operacional",
+  "confianca": 0.37
+ },
+ "42353180000135|3|Procedimento arbitral": {
+  "fase": "operacional",
+  "confianca": 0.52
+ },
+ "60444437000146|10|Plano de Investimentos Plurianual": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "10324624000118|12|Esclarecimentos sobre notícia veiculada ": {
+  "fase": "operacional",
+  "confianca": 0.89
+ },
+ "12300288000107|10|Eleição do Novo Diretor-Presidente": {
+  "fase": "operacional",
+  "confianca": 0.94
+ },
+ "32021201000161|9|Resultado Leilão LRCAP 2026 - Origem Ene": {
+  "fase": "transicao",
+  "confianca": 0.58
+ },
+ "39580673000101|1|Sexto Termo Aditivo ao Contrato de Conce": {
+  "fase": "operacional",
+  "confianca": 0.86
+ },
+ "04739720000124|1|Alteração do Diretor Presidente": {
+  "fase": "operacional",
+  "confianca": 0.96
+ },
+ "44067725000172|11|Processo Competitivo": {
+  "fase": "operacional",
+  "confianca": 0.88
  }
 }
