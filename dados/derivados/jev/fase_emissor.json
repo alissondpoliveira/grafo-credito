@@ -4366,5 +4366,17 @@
  "23274194000119|1|Furnas Centrais Elétricas, controlada da": {
   "fase": "operacional",
   "confianca": 0.97
+ },
+ "01543032000104|6|COMUNICADO AO MERCADO REFERENTE À DIVULG": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "08336783000190|4|Fitch afirma ratings 'AA(bra)' da CELESC": {
+  "fase": "operacional",
+  "confianca": 1.0
+ },
+ "00194724000113|14|Conversão de Categoria da CESP | Deferim": {
+  "fase": "operacional",
+  "confianca": 0.94
  }
 }
