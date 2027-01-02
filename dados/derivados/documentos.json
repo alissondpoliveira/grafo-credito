@@ -1,5 +1,5 @@
 {
- "gerado_em": "2027-01-01T10:12",
+ "gerado_em": "2027-01-02T04:07",
  "emissores": {
   "08213823000107": [
    {
@@ -592,13 +592,6 @@
     "titulo": "Transição do cargo de Diretor Administrativo Financeiro e de Relações com Investidores da Companhia",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1474066&numSequencia=998772&numVersao=1"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-05-12",
-    "titulo": "Aeris anuncia refinanciamento de 90% das dívidas para melhorar capital e liquidez",
-    "fonte": "Acionista.com.br",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTlM2ajVQSEF3UEZNb09mazA0RjVyX3NoR1M0MkFiS1RsT0JHTHpkenZBdlRtZXZRTjl1YVNJQ3FPeWdjLVpkZ1NoWVFNQjlmdHBtWW80YlJCaHRrUUV0VVR6ZldnalFueUVEZDZqMVdqdEVLVGRueTZhRFpyV0Jwek1qUkpoNVFHTjZYU241TGNQVVVWUVFpb3F2c2Y2RU1JTHFZT2R2Tzl6QQ?oc=5"
    }
   ],
   "02016440000162": [
@@ -980,13 +973,6 @@
    {
     "tipo": "noticia",
     "data": "2026-09-11",
-    "titulo": "Alpargatas (ALPA4) aprova emissão de debêntures de R$ 300 milhões",
-    "fonte": "BPMoney",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZHBsbG1DS2dHV2sxUjJLNEd4aUJzanRlNElXNUZxbjVYa1hNc2pENHBOaF9ZZjBON2xxMzJMQXFLNnVpWndBUlVTUFNIRVpsb3hKUWxrUkQyN2xZVUphSjZRQmtTSHExci1xWmJLY1hSUmlZclMxb2xGSExNNVprWkJSRDkyS3ZnQzRnZHA0bVRWQ1ZXTUFMVHJB?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-09-11",
     "titulo": "Itaú (ITUB4) capta R$ 5 bi, Alpargatas (ALPA4) emite dívida e BBM Logística (BBML3) mira nova oferta",
     "fonte": "TradeMap",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE11VXJEeHJfUVRFYy1MWXVMRUdETTl6OFY0ZUxUS3hzV0NsUTE3NWpyNDZudVNPNVpzaHhSMTRNZUR5NGtvakVEQVYxRTRGd21BLTByYmdzdGs?oc=5"
@@ -1011,6 +997,13 @@
     "titulo": "Momento B3: Alpargatas, GPA, Itaú, Copasa e os principais destaques desta sexta-feira (11)",
     "fonte": "ADVFN",
     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQbERiM2w4RVB1RVpaeUk1dGo3VDBXYXpfa0t6QW9tbDh0NW41UVYzcnZPMmZOeTZ2T3BCSzJpOW9mU1h3SGVyZGVsWjlkZXBuNE44aXJvWDJ4cDJnNVNqNWwyd2s4SWdxOEZWRHNBUzNLdUVOTmRZYkhTNHdFMHpTMHh5dDhnQ1ZYenFwYTJ6MzhlNGlkd0dfOC1odTVCdFhyMXJMcHR6dTlRRnltTXk1Tmt6d2ZiSnE2Q3NWNA?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-09-11",
+    "titulo": "Mercados nesta sexta, minério, petróleo, JCP da Copasa, notícia da Petrobras, 3tentos, Alpargatas e de outras companhias",
+    "fonte": "Finance News",
+    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPU2x0ZDV6cFhMcHhfN0Z1ZG90eE9FMHVfR3BNU0JrWGVfNlFMM015ZkRIVmE3elBVRUE4Q0RJeGo4Y3VCOHo1OC0xNjZKR21ONTRJcHdTUkxzQkl1NGRTU1RsemFZdmU4TVZvSklFbTFGdHk5Tlgwc21SS0pWV3N5YUI5eEFzaWhfd2c1SFFPaWNuV0hJbUl3V1V1Zm5uQ0VpNlBXTFE1cTFCUzBZZGk5SmJ3bHFLTzFfUktvd1hGZEh5M0ZlSFBKR18wVnpTNVNZai1XNTRvVTd5ZkxyZUdIRkFibmc?oc=5"
    },
    {
     "tipo": "analise",
@@ -1346,10 +1339,10 @@
    },
    {
     "tipo": "noticia",
-    "data": "2021-11-25",
-    "titulo": "ARML3 - Armac - Resultados, Dividendos, Cotação e Indicadores",
-    "fonte": "Investidor10",
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBEX2pRdEtSLTRJQ3oxc21tR0tKQkRXYVNuajVYT0JTZEw4RENlUnhJMzRlUWlkbHAyS3pidHU4WkR2bmp5bl8taXU2RVhZT3NBM0E?oc=5"
+    "data": "2023-09-28",
+    "titulo": "Dexco (DXCO3) fará emissão de R$ 625 mi em notas comerciais, Sinqia (SQIA3) espera deixar B3 em 1º de novembro, Armac (ARML3) aprova JCP",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOZnBrRzdoZDdXdEUxYWUzV29ZS1dOLU5BcmlUTGMwYkY1OWZiNS1JTF81SmotMlNlR2szbVF3UG9kNjNJeHRISzN5bnEtTFo3Vm1zZFdUT2Z4Vm5VMlhlSGxVb0JfWU04cFRTLXRnQWJvT3VISTU0Mzc4Z3BPd05kbnN6dUlNSkUtcDRzeklOQjJhVGhZSXhNbjlpZkdBOHpNdjdLN1dJU3otUkRsQXRzXy1uUlRFV2xUMTNwU09XUVJSdDJIYl9PWWs3dWI5YXlPeHVJaENlY21vYVkwYmpSUHlZX1Z0OWlTaTNja0RzWEphRm9QNkpmRFln0gH_AUFVX3lxTE5EZEJiN0tIWmFIb0dlNzZqaU1kQkxHNGxIOUxydjVxQjUtSEgzMkpBSUpFaVpRTVJTSk94dnFsTGhBcjYxZEttVXh2TGZpWXNRZDMtTkpSdjNpYXl5eGRMbW10ZG9aVHNaYjVpaXFNN1QtcHI3SmhDNTQ0RGlreXFIRmdlY3dkd1ZvQmRaNFdObUY5T0tlLURPVlJPZGVTLTY5aHJDYW1KeHRKa2xlMHBoQi1MUG9lQ1AwWDhLOGRvRzJjenAxQ0t1dWlPVlp6UzZraExlVnJvdXB2Q1doX2NxMDYwRkRTMFIzRklROVh3aHJ0NnFhYU1zY3hPS3V1aw?oc=5"
    },
    {
     "tipo": "noticia",
@@ -1814,17 +1807,17 @@
    },
    {
     "tipo": "noticia",
-    "data": "2025-08-21",
-    "titulo": "Auren (AURE3) faz resgate antecipado de R$ 2,2 bi em debêntures",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONFZfNTB4M0x5VU55YjNvczNYU0JBSGsyakp1MWZGUFAwMVJENl80aElxUDNRQ28zRDQ1SzcyZU9oU0M4djRkd213WTVmT3NUZTBqZjR4Tnc2R1hLN3Q3Smg1aHdxQXdaYTVTMlhndmw5a1JLSDZZNWFHMDZGdlZpd0c2V2JqcHJfbTMtUWJkRVRhRWlrQXFOdE0wT0FHUTDSAaQBQVVfeXFMTlVQTnBFRy1fQndWN25QZC1zMEdCRnF2Ni1GNWNCR3V6ejUwV0NobUV4LUFuOFliTXU1VnMzV3N1Yzg4SnhscmpKNExqVzdscXZLNTlQYjBDMUV1ZDFSRmhiemN6RUpBZVg2ZGtpbzQzV2VNUG45ZzE3U0d4WEtLa242RGZnT3pxbklVZ0M5UjBwejRQSFdlbk5aTlhhTVR0MDVEemE?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2025-04-22",
     "titulo": "Auren (AURE3) capta R$ 2 bilhões via debêntures",
     "fonte": "InfoMoney",
     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQeGlxbXJyN3pKd3lhd3JnVURyeGJRZVV4T2tRaXNkT1dJWTBJc0Nlcjg2ZEtkV1JzQ2pXZ3UtRHBINEI2ZklZLTlyM0JRanJ3ZUZ2Y1RFTnRITHpkVjdCa2lIOFk5UXZNY0pBWWVYbmdKMEVfRkdWeGNjbFNWT2pLY3dGQlVJeXNJb3ZZ0gGQAUFVX3lxTE9sUDJsakVhSkk1Q3JXVTZiNjZFRDZ1VG9QQWpNV2ZMYnVyZ05YdmNOTHA3WnBuU2dtS1NKZ29wVTM3cEVHYlF6dEZMRzZSMFdhUkRaWFRLZWpWOTBpS2JxYmN1bjlqWXZpaE5KYzFqTXJnck5ZTHNyLTBCcmo0OFI4SG9ZcFI5bWY4Qzd2Z3BRTA?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2023-09-18",
+    "titulo": "Petrobras (PETR4), Eletrobras (ELET4) e Auren (AURE3) agitam mercado nesta segunda (18); veja mais destaques - Suno",
+    "fonte": "Suno - Investimentos Inteligentes",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQNXBGZklNeEx6aVRENEhkR21uZExMSXI0NlhnaTNINlpXQlo4dE93bi1KQXRqQmNXQ2pJTGhHYkU3ZVlMZndsOTdGeFd2Wk45ODBIZUJLZGxLVWthT3hzRmFHb2J4NFJULW5WLWphNDg0bUxiZ0dHbnRGWElTZklUWTA1MVliVVnSAYwBQVVfeXFMT1lOempUZmF1cEdwRHVlc010SlFXUUlwbXBiMXlsTGFyQTlrYzh3bVJSc2xjTXJudmVhbWRZbFl5eXBMSnZCYTFWVmthdkozeDVtN01aMUhpdXg1VGFfUTM0SHREcWQ0Tm5OS3RnRWw1TUNJd2w3LUxCMnNGZXhFejcwbGFESzJBbmFRTV8?oc=5"
    },
    {
     "tipo": "analise",
@@ -2013,13 +2006,6 @@
    {
     "tipo": "noticia",
     "data": "2026-12-22",
-    "titulo": "Axia Energia (AXIA3) resgata 36 mi de ações PNC em operação de R$ 1,7 bi",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYXV0ZGRoUWVGbklpb3V6N3UtVEREWjh2QWdGS2FHQ09VNnBMVHpvRzB6dmc2UEE3OExwaU1BMnBfTW00WG9GZXpOTnNldGYxTFMyUTk1dXdXc2dqZ00ycldJaEE0b3h0by1VM29FWF9qYjFUT2x4SUtIYmY0UWx0bzVvR0VyVjZIY0hRTWwzQy04Zkg0QlJpUnhRdnJyOVZHYnhUd3kxSXE1QQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-12-22",
     "titulo": "AXIA Energia conclui emissão de R$ 1,1 bilhão",
     "fonte": "SpaceMoney",
     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZUJnQjBadW9nUDZKSmpjSWtLN1U0UWJWUkg1dk5rVFIzUkpEUmJYMW54Zk4zUzlIQW94UnQ3dEhoQVpyMmlzNW55TE11QXFsZXU2bUpEUTFIRV8zQkxiTjd3NDRzVUlsR213Nm5rNXNzMTg1SzF4aElsaGJlbHlGV2FZRlExUHdNZXhpbVpRenV2cGNVUHc?oc=5"
@@ -2044,6 +2030,13 @@
     "titulo": "Axia Energia anuncia sua 15ª emissão de debêntures, no valor de até R$ 1,2 bilhão",
     "fonte": "Estadão",
     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWjFfR2VhVlpIMldOa0hXRl9nYm1hNE5xZXFTR1gxNnF4a1BsWHlDVE9ZbUlJRE9JQjd2UkV0Z2RBc3Y0OVowMHVBYXZFcEZibHlMeDhKLTJMREZBbVhFNjFHQklDaVNIX0tHQjJwSjZMc3ljUWt3cWJkb1FtamFWZXBrbVdXa0JmN1E?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-12-17",
+    "titulo": "Axia Energia (AXIA3): Aprova emissão de debêntures de R$ 1,1 bilhão",
+    "fonte": "Acionista.com.br",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPcWtSUWp3cGFJZjRkRkljdlNQX0ItcklNTkQwWUxHcmhkN3JOX3hDMXdOaE5WYXFSVk1TQkdJdlJPNjVlV21EUEtGejZrSkxGdFZQcTRVRktrQ1dEaTZTZVVHQWxrVDVRS1lvaGVmUjZMNnJNckg4cmFYQWhCZEtNa0hQeXc3YW8zU253MGNUZnBuUQ?oc=5"
    },
    {
     "tipo": "noticia",
@@ -2273,13 +2266,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-11-12",
-    "titulo": "Azzas 2154 (AZZA3) tem lucro recorrente de R$ 190,6 milhões no 3T26",
-    "fonte": "melhorinvestimento.net",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNU1XM21RLThwT3h6RXo3Nm5SbExGYTBYY21iM21CRTdNQzkyTlM4OE5EUnJ0cGJMWm1GTGU1ZWRrNDJSXzMwT1ZOSDh5TWpUY3ZVX3JNOHM4VGx0ZkVtLU9TNG1rR1NKNGV5SGNmbTRPUjZkSDdRbDJBdlpMYWtNdlBscGRfZm9xZEpFTm5BWTgwT1FSWmdsQm1sWkJfQQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-10-19",
     "titulo": "Com cisão no radar, Azzas 2154 (AZZA3) dispara 12% e retoma rali de outubro",
     "fonte": "TradeMap",
@@ -2303,7 +2289,7 @@
     "tipo": "noticia",
     "data": "2026-10-01",
     "titulo": "Azzas 2154 (AZZA3) dispara com 15 propostas pela Farm; ofertas ficam abaixo da expectativa",
-    "fonte": "trademap.com.br",
+    "fonte": "TradeMap",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA1b3IzX2JlYTNHcnFZSDFTTWZnMkFuVGdiTEMxaEtKT3NheXBha0cwcmVEVjUtc2RMbEhOdHg5RGVsc29IUUswYTFsbXBlYXNsWHdMR3VXRDA?oc=5"
    },
    {
@@ -2326,6 +2312,13 @@
     "titulo": "Azzas 2154 diz que não recebeu proposta vinculante pela Farm Rio",
     "fonte": "SpaceMoney",
     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRXk3b0JvYnVTZXB5YVQwYkdnTHBta0d3NWFOWEpCbUVtNDRmVGVvZF8xRnJyTHJCY2dXUXRHWDg2N2tYUjFZZnhTeGlxb08zN19wTFg2SVJteUZ3SVpRS05HVEppeHVnMzQxZjNUYVJDbXZBbTYzeElSOXlRVDVVd1lfaElwdVJLa1hCU3hHSFRYdjJS?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-09-04",
+    "titulo": "O divórcio saiu: Azzas 2154 (AZZA3) será dividida entre Arezzo&Co e Soma — e Farm fica em 'guarda compartilhada'",
+    "fonte": "Seu Dinheiro",
+    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNWFVaZDh4QjJnZXk3Y0tkblhIUUQyRjg0Z2VfSnBvUDd4LXR2RkUwVXFMM1RqcXFzelozUVMwb05Kc1RsQ0YyTTMtangyeEVRdVBUdG01U1Nlcms3bEV4MC1EZmhnYjFkYll5Tm5ySkduS21ibEcwY3pTdkFoeVdBY0c0LXdKM0hDOFQxQVg1c2VyRmRGU1dIUWI0N1NLOW1qcUJUQ2ZGek1mTjRVVXhmV1d1MjY0NUZrTWk3OWNwcGxhdlRpOTMzNTQwQ3NRZzFyRFZRY3VOSnprNE9WZE1Na2p1cw?oc=5"
    }
   ],
   "05197443000138": [
@@ -2429,20 +2422,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-11-03",
-    "titulo": "Hapvida (HAPV3): conselheiro Nicola Calicchio Neto renuncia ao cargo",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxORHlpdGRmaVpIRWJ1Z3VxYlZTeWZ3N1NZS2xCY3lIcFVncG9RanJiRlliTEtwRVQ2R21kZ1p1dTh6MjJKMVNNT0ROdmJ0UGRBLWFmMl9JaE5sSVM0RzFNa0RwYjJpZnF2dTQ5N3ItNkNJSGxKRERwSTMtS1hTMlRsZDh2czNTREFqT0kzTWNTZVY2MHlzbFpWeGc1aGlNMEJfYTluRFRR?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-10-09",
-    "titulo": "Hapvida (HAPV3) registra rebaixamento de rating pela Fitch",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPYzcyOFZSVDNyTDhqSVNpeHVvTWNROTI1X3Y4Y3pPVGtka2RicVowUGJaMjBVZzZSZUt5WXRqRC02MHQ5T1ZodExZbXZqa01fbk45bWFOcWY5ZDFXR1E3MC1MVlQ5eTd3cGpFVEdWdEY3SUVDVzdiNG9OYmhFMWpXQWk5OVBjRWFsYWFhbXBXTkZFNzZadWJwcVdn?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-08-26",
     "titulo": "Hapvida reduz dívida em R$ 322,6 milhões com recompra de debêntures e hedge",
     "fonte": "ADVFN",
@@ -2461,6 +2440,20 @@
     "titulo": "Squadra reduz participação para 3,87% na Hapvida (HAPV3)",
     "fonte": "Visno Invest",
     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPem9vRHI4d2hhcXZFSGpuQ0pnQkhVWjA2TkJmZHAyVnRYQ2haN0U0ZzMwQzN1OHRUZHo1T241NGdIMWg3anYxVzlKU21rMDNzaldWWERWRVcyR3pmUC1nb3ZhVzNyYWNaa3lwSGpFbDZLSThYb01ldFFrN2NhTFNxQl9VMHp4S3UyeUVFWUpkRDVucUlj?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-05-04",
+    "titulo": "Controladores reduzem fatia para 47% na Hapvida (HAPV3)",
+    "fonte": "Visno Invest",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOWjhINTNINXAwdFM1R1hteHJJd0ZaV1A5WXp3SWtkdFkydDR1aWJ5OGZWRlNTa29lZmpGUjhKRDhqOGY1VmllY3d4ako3Q3FaUi03R3ViUXRYOS1WZ0JFenZKMGRQWHVrVDQ4TUxYVmEzZHVPQ2ZBNzJheG9GbzE4SVN5QmlzVmk1Y3daMzZwX3ZBWHdQ?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2021-10-13",
+    "titulo": "Subsidiária da Hapvida compra empresa com hospital em área nobre de Brasília",
+    "fonte": "O POVO",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPN1FtTUNoUTlvZzRJYV9uU2k2ZzdNazdkSnZPTnJvSUZZbk9tZXF6YVQ5cU1sbzdOWmpYOGo3Tml2TC1VQno0bjhPVVhqblVYZEVyQ0QydXBVNXZWM1E3VzNhMlF4SkRkaW5sWjBoQ2xWUjdQYlA1el9fb1hDMkVvbXhUTWo3U0RwT29SX0dGaDhneDhqRTFFNXhsUlZBMExvTE5EQ0Fha2twUnE1QWxEQ1dEUmkxcnNkZ1ZUY3ZZc3UyY1IxZ2xSaThWQzZEVUtx0gHWAUFVX3lxTE1vQUpFaFUzZmFkSURZREdBQUJ5bUNiUGtkQlFReWZXQVZCdWJ3WW42YnFBNzI5ZHBpR2kxODJDM2dDNG9fNmdzcWlZSXcwalZfZWQxTlZOVHRuYVZQYmRicGJ4MWo4YWV4UTQtbi1YSkcwdGMxaXRYZmlIYVlLVFhJdW9EZWlWZlBLd0NmME9hblZXZGdpQmpuT1Z4T19QMWpSNGxnWDJvNHhsaXFRSDRrTFhJbE1iT0pyQ0ExNGFCOW1mMFEzWjFxVktnUE9IblB3TVYybHc?oc=5"
    }
   ],
   "40432544000147": [
@@ -3046,13 +3039,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2024-12-12",
-    "titulo": "BRST3: cotação hoje, dividendos e indicadores da Brisanet",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBjMGRPU19fb2djTXAwOVpjTnlOYUFzYzJSUmpwTWpaVC0xZ2tSdVBBV3JlTGRDQkxMT29GSkRhbUQwUFU1bUpjaWpwTkQ1aU5w?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2024-12-10",
     "titulo": "BRST3 - Brisanet - Resultados, Dividendos, Cotação e Indicadores",
     "fonte": "Investidor10",
@@ -3202,17 +3188,10 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-12-11",
-    "titulo": "Braskem (BRKM5) dá calote de R$ 1,2 bilhão em debêntures e usa recuperação extrajudicial como justificativa",
-    "fonte": "Guia do Investidor",
-    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOeGI5YjRrOV9rcHlYZzN0cU53bHp0R1JBZ183U0VweHhTREN0Y2dobUswWGtHM1BXQ0hWeXp2Y2pVUUZfY3NoSHdqdVZ4RkJhc2lXLWo4WnZFLXIyMEJNVDFPLWV2Qm9KWkZ6N2s4X3VzcjlxRndUS1NwWkZiamxZSXBzR3VQRUJPSURFR1BlWjV5Tnlva0oxc0Q3bWw0czlkRGhfbkNOZ0ZuSWRoV3U4dkJsNC0zNl9SN0FPZE1kcGFTWXdSV1NjVzhxQXB3U201elBpQWVNSzc1b1Jj?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-11-13",
     "titulo": "Braskem (BRKM5) deixa de pagar debêntures de R$ 1,2 bi; entenda - Suno",
     "fonte": "Suno - Investimentos Inteligentes",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOVlgydGRRRFprdHllaWV1QzNET0NZNF92ZXFfclBSTm1faE5aT2dhMHpCLUVzRm5ON2xIWFFiWkNEQTQxY1pHTlpzM3k4NlAzd3RjbWRJSHNzUlRZZjdHcElGbzVPTmhzN1JFbDhMOExQY2ZfZjRmTFBhT1hON1gwTTRnNDh1d9IBiwFBVV95cUxPTGVrWHg3bzF5S0JlOVdLZllyZ2hlMUthTkZtS08tRnhNSC1Ra2J3WnV3VVk1bEtEVmZHdlJLTEpYYXd0akNpcVI5bkNVYzJZNDhTdkh4aHI2UTRmRmREeDNIdWk3ZjFvSW9ERmY2bXk2dVJSQUk0RjN1Wi1CLXgzV2lqc3V3enRLbjlB?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOVlgydGRRRFprdHllaWV1QzNET0NZNF92ZXFfclBSTm1faE5aT2dhMHpCLUVzRm5ON2xIWFFiWkNEQTQxY1pHTlpzM3k4NlAzd3RjbWRJSHNzUlRZZjdHcElGbzVPTmhzN1JFbDhMOExQY2ZfZjRmTFBhT1hON1gwTTRnNDh1d9IBnwFBVV95cUxNSl9GaTFtX0dZYTFJOEh4WjlRZWhmbnpQN095MEN6VTdmZlBzLUU1U2p1Uk5lVnV2dVR3Z2kzbzNpNnY5U0dYeXA1MmwwVF9KSVFpaTRFOVRILVEtOTNLdEM2ME9sZFBuNHBEVHl4YUp3elM3RFdxSnBCcHBiRmhCQ2NUTGh3TXdNLVJvMlQ3OEZtRzRFWmtseTVUMTgxSG8?oc=5"
    },
    {
     "tipo": "noticia",
@@ -3271,11 +3250,18 @@
     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPOXBzeS01d0RPUW1ZeDZFZmtVdUplSVNXeTFQSDhyeWx6U1k5Q2pxdEExbXF0aWdXNy1uMWtrb2xBMVN2R2c5MGs1aVFMMUstenNneFV0ZU9vYzFTS1pKeXF1WGV0RjlpSXFyQTFCVVE0d2tIXzJPRk1hOGczOUdpbl9zUFFwa1I3dm44M05n?oc=5"
    },
    {
+    "tipo": "noticia",
+    "data": "2026-11-12",
+    "titulo": "Braskem (BRKM5) dá calote de R$ 1,2 bilhão em debêntures e usa recuperação extrajudicial como justificativa",
+    "fonte": "Guia do Investidor",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOeGI5YjRrOV9rcHlYZzN0cU53bHp0R1JBZ183U0VweHhTREN0Y2dobUswWGtHM1BXQ0hWeXp2Y2pVUUZfY3NoSHdqdVZ4RkJhc2lXLWo4WnZFLXIyMEJNVDFPLWV2Qm9KWkZ6N2s4X3VzcjlxRndUS1NwWkZiamxZSXBzR3VQRUJPSURFR1BlWjV5Tnlva0oxc0Q3bWw0czlkRGhfbkNOZ0ZuSWRoV3U4dkJsNC0zNl9SN0FPZE1kcGFTWXdSV1NjVzhxQXB3U201elBpQWVNSzc1b1Jj?oc=5"
+   },
+   {
     "tipo": "analise",
     "data": "2026-11-13",
     "titulo": "Braskem (BRKM5) deixa de pagar debêntures de R$ 1,2 bi; entenda - Suno",
     "fonte": "Suno",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOVlgydGRRRFprdHllaWV1QzNET0NZNF92ZXFfclBSTm1faE5aT2dhMHpCLUVzRm5ON2xIWFFiWkNEQTQxY1pHTlpzM3k4NlAzd3RjbWRJSHNzUlRZZjdHcElGbzVPTmhzN1JFbDhMOExQY2ZfZjRmTFBhT1hON1gwTTRnNDh1d9IBiwFBVV95cUxPTGVrWHg3bzF5S0JlOVdLZllyZ2hlMUthTkZtS08tRnhNSC1Ra2J3WnV3VVk1bEtEVmZHdlJLTEpYYXd0akNpcVI5bkNVYzJZNDhTdkh4aHI2UTRmRmREeDNIdWk3ZjFvSW9ERmY2bXk2dVJSQUk0RjN1Wi1CLXgzV2lqc3V3enRLbjlB?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOVlgydGRRRFprdHllaWV1QzNET0NZNF92ZXFfclBSTm1faE5aT2dhMHpCLUVzRm5ON2xIWFFiWkNEQTQxY1pHTlpzM3k4NlAzd3RjbWRJSHNzUlRZZjdHcElGbzVPTmhzN1JFbDhMOExQY2ZfZjRmTFBhT1hON1gwTTRnNDh1d9IBnwFBVV95cUxNSl9GaTFtX0dZYTFJOEh4WjlRZWhmbnpQN095MEN6VTdmZlBzLUU1U2p1Uk5lVnV2dVR3Z2kzbzNpNnY5U0dYeXA1MmwwVF9KSVFpaTRFOVRILVEtOTNLdEM2ME9sZFBuNHBEVHl4YUp3elM3RFdxSnBCcHBiRmhCQ2NUTGh3TXdNLVJvMlQ3OEZtRzRFWmtseTVUMTgxSG8?oc=5"
    },
    {
     "tipo": "analise",
@@ -3296,7 +3282,7 @@
     "data": "2026-08-18",
     "titulo": "Braskem (BRKM5): subsidiária mexicana pede Chapter 11 nos EUA para reestruturar dívida - Suno",
     "fonte": "Suno",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPX3VnTE1MU1JpcS1laXNXcVpFdFNUUE0wUWRadG82bHMwaFlScFNFQmFPd0ZqRnRCUm1xck5tSU02QkVLX3oweU1nN19KczdRQ182SlBFTmtXMklWdGpVMWxOQUZGcEJqV0hrRWRmMmJYU0FuWkh5blh3S0VoUUpUWldZa1V3a1JqMk9HeEF1aFl1c3M0NFdr0gGcAUFVX3lxTE56N1lVT2RiWHNzTHU1czg4YTl5SXI0djI3eEtBUVZaQVVkVGZFNHhXbVpsejRSX05NUVZhYnJXenY4MmxBWTlGUXVHeFZubmJFLWVRTjZuVDRyVE5RNk9pc0VYSWpZNnNLODBwQTdYdUlXVE9yYmN3aktqZktYMXNDejFrN09lMks3X3RfSzJqb2xKN2hRbjB6cGhmYQ?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPX3VnTE1MU1JpcS1laXNXcVpFdFNUUE0wUWRadG82bHMwaFlScFNFQmFPd0ZqRnRCUm1xck5tSU02QkVLX3oweU1nN19KczdRQ182SlBFTmtXMklWdGpVMWxOQUZGcEJqV0hrRWRmMmJYU0FuWkh5blh3S0VoUUpUWldZa1V3a1JqMk9HeEF1aFl1c3M0NFdr0gGAAkFVX3lxTE1YaXBwaHJVeS1NUV9LQml3Q3JfWU5zNHhRblhiRWxINjdhTktsVXJfdkR4aEtPeFl5WnEwTjlvRmdGdktnV2taT1poZ1VEUjdHRXh2TXZWSVNoMjR5MkIyNnIyRUJyWG5yckFUMThlLWlZUDNlQnB0aEpEc045U2w0YmtDRE84Y2oyQmV4V2E3WkNHTTE3U3I3ZWNBUDVwbFlUNk1FbThhUXpXa0x1Z2xhSFRqaEl6VlFQWU5NZmk2bjVIMjVudVRGNUpPdVJraEgtUEp4bmp3VzRqZVNkdHZCWDdrbW9CdHRpb1RxeTczY21aWTRWekxYWUlBZEtxRHg?oc=5"
    },
    {
     "tipo": "analise",
@@ -3576,6 +3562,13 @@
     "titulo": "Repactuação Programada das Debêntures da 2a. Emissão da B3 S.A. - Brasil, Bolsa, Balcão",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1354890&numSequencia=879616&numVersao=1"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2021-10-17",
+    "titulo": "Bolsa brasileira muda funcionamento com fim do horário de verão nos EUA",
+    "fonte": "Valor Investe",
+    "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNY1VhRF9ZZHJRelVDSTRBQnYybGN2ODROakZPYXNXSjlrd2dXT1hSdXhBTjFGWVN6YWlvTkRobHAtQ1Z0Umh1SnJrLWx5V3V1TGhHd2RXUWNMUWc1RVpnblhGTEtJNTZHaUZZQVFBUm1fdEJOdktqTlhmQW0yTWE2SkxicUc4cFhvZ0tnVlJtYWhQdFE0RXVIYVFwWFNIaWpwRGRSVEFaWXBFV2JaMXlJVml6QW1xR1d4WGI4a2JoSEtCX2Q2NWpBcG0wTUdJS1VtSGowbkZfMVU2YlFXcDlDN19yREFZNHJaZjhXUHVlT19qVWFsZEpMZ9IBhwJBVV95cUxOeTdRek1tS3BRYTdxUzJIc1pkQ2FyeTE1eEotYkgyal9BU3g5RGhsczNHYnZzREpxbUMyV0VNYmswVHZpQ1Q0OEwzaVFtZDAySnRkLWtLLXZfVG5VNHZ5ZWNEbWVPNGR2QjZsdVEzOUdEU1JYMkw0d1BKcWhPc1d3WEJtSGJ2clRMMTBRVXZDM1o5eGdpSXRacEpzWW5teHNHUWZmUUE0UHpGa2UySjdUTXpjbTlLWXRiOFlLRmxhZzZ1M2lQdWg0V09YeDNGeHFJbkhSN0RpQnE0akVTVjhqdnVtZEZPN0VLa1ZWYUhVMGI4LXFtdTRMVGJGdi1LMGREYjdrWnNZMA?oc=5"
    }
   ],
   "10923227000162": [
@@ -3588,10 +3581,10 @@
    },
    {
     "tipo": "noticia",
-    "data": "2019-06-12",
-    "titulo": "BTG Pactual vai vender units por R$ 46 em oferta secundária",
-    "fonte": "trademap.com.br",
-    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1aUHNSWkdTaXZjTlBqZzh5MlJyaVB6RF9CVkE0RS1kVmtDRGYxU3p6Z3I0U2F2enBSb2Juc3hDMHBTS3lqMS1ya1RUU3RmVV9UeGN3eWJwSQ?oc=5"
+    "data": "2024-09-06",
+    "titulo": "Eneva (ENEV3) usa dinheiro do follow-on para abocanhar usinas termelétricas do BTG Pactual por mais de R$ 1,3 bilhão",
+    "fonte": "Seu Dinheiro",
+    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQcWQ4cC02OFduRU9TLVJtUDFWdVFsYnZjbG0xb2o5ZkV4Y1lpQVdzZ0ZKQjV3cFM0V3Y3N0x4WlBkSlZ5OEY4amp3dXA1UFZPUjV2TVNpZTMzaVljdGdUMl83dHdpT1NmUC04WHNhUEVRTWhYTnNrTVZnS0lCWDJEaXlWZzBpMmdLU19jOEQyVkg5ZXBESGp1MmJGN0Fvcnd4ODdYTXNNSG5EbldYT1Y2QlBwbWtEMHk3OEhCaUxRRHBMWTRwb0xOUURwQjJqeVhNU2pSWmNaU1VicnZ2N3NjWTVXLXFTTlNyeHZmenpvb19Fdw?oc=5"
    }
   ],
   "07040108000157": [
@@ -3692,13 +3685,6 @@
     "titulo": "Resgate antecipado da 1ª emissão de debêntures",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1420402&numSequencia=945114&numVersao=1"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-10-05",
-    "titulo": "Universalizar serviços de água e esgoto exige R$ 900 bi até 2033",
-    "fonte": "viva.com.br",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNblJDMDFNQkt6alpHUlAySmxNRTVqQXpEWmYtNjRXSUFLVkFFejBfajlwb3JVM1pEOGwyQ3pOZ19tYTZHYUdoYklmOVJNcVBpTzBGa1M3M3F5T3gtMGxKa2gtYVVxU0hqaWp0NlBNYXpiUDZGX21NalF6bFI0U3l2U2s1bFpNNUxNbW5RVG9Bd3kwMjIyRW94V1U0WnVYX0FEQm1KbzUwWVRPM2NNWnc?oc=5"
    }
   ],
   "64904295000103": [
@@ -3802,6 +3788,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2025-02-27",
+    "titulo": "Camil Alimentos (CAML3) pagará R$ 25 milhões em proventos",
+    "fonte": "Visno Invest",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTTNuQjNWcVBpMWdmaUhpOTlMSE5xajNiOUhueWhoTDExbmxFc1J2SVkxRVJ2T3Y5Yk12bWVyRW5vdzhvMjY4MWlZUC0zbGM3Q3MwMjlCU0lUY05lUURKSHUwUGJ5NC1Zcm13XzZKWnQ1S0FaXzM3M1NyYXpmQUI1REFhQlV0TF9Fc2JNRF90enNEU1NHdnc?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2024-06-18",
     "titulo": "Camil Alimentos (CAML3) conclui 14ª emissão de debêntures em R$ 650 milhões",
     "fonte": "Visno Invest",
@@ -3813,13 +3806,6 @@
     "titulo": "Camil Alimentos S.A. emite debêntures de R$650 Milhões",
     "fonte": "Guia do Investidor",
     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVTh4UHVYbjNwSDNhQkdDNmNPeVg3dWNWa0hqRXg4SVRWaVVwQ19hVDVITmhxUjlHR253bU9XRnp0TE9ZX2R2Z2JZSGRqaHpCcDBERllUV09MVktMSERCRjdibGRhLTJZX0xYaWZGcUZyTm90MjZ6SDdMVnRnYWJzSXlPdkdxUmxmWjRaWktSNHNDdnNRTHRDYUxn?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2024-05-15",
-    "titulo": "Templeton Investment Counsel adquire participação relevante na Camil Alimentos",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPS1h5alhzZG9HcmtJaHdya0tkUlRIeEJuVFdUbGZtMHNnVXQ5TVVaWVo3TnJvTkRtWnBZaGVYWEpnSGFfQmd6MmNwZGwzcHBuOXpUTHc2OVcwVTBNNEJFVXRzWF94SExxUlFSOVlaaE1xbEhYUXlYdmVNcHk2NnR1SXlud3lRN0JHLXczMTFTd1lSX1FSdWFSOE5iUnNuWjg0Q3hjNGhQdkVVb1M4eHU2OWN2ei1DQQ?oc=5"
    },
    {
     "tipo": "noticia",
@@ -4130,6 +4116,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2026-12-30",
+    "titulo": "Fato relevante OceanPact (OPCT3): a nova emissão de debêntures e o que ela sinaliza",
+    "fonte": "ativovirtual.com.br",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZ0Q0bUk5WnpQU3M0R2NXRGZfRElfdm9OM1VwdHZmaTQ4R1hPWWN6eGV4RkRkY3R4TlhFanVTWDY0SjhrYmNKdGhfVzFJSTJBVnctQnM4aVJKRms5RlM0VUVZMDJEdm9STC1UTjM4aFBjN3pWRGwzYndJd0VZdGV3bzBtNTBsQVpMMFI1OHNZcTJVSU9SSUt0X3BOTTBSMndURF92cFBuMFVEWnpQbFhBaUpKZ29VOEt6blFGS1p4QVlwdVV1NWc?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2026-12-18",
     "titulo": "OceanPact (OPCT3): Informa resgate de debêntures da CBO",
     "fonte": "Acionista.com.br",
@@ -4148,13 +4141,6 @@
     "titulo": "OceanPact (OPCT3) aprova emissão de R$ 500 milhões em debêntures para reorganizar dívidas e reforçar caixa",
     "fonte": "Money Times",
     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUjVEVjBsaGlqdElVd29XcnpPeUUwaHFtVkw2Ymc2ZkJ0VzdleWVzeWg4SnZReE5hUF9ycUE4cGViLTFKeGJNYWpBNmRqYzBGTjZQQWpmRy11b1IzSEllNzlNNjNRejd1NVZROGxsY3c0ZDZUSG9TamFlUGE3TVZ3ekRhQVlSLTY4cHVlUFJwSlotM3ZiWFJJVXJXNzhUUXdFMl9fUUVZak1EWXNQNEQ5N1ppSkhpR3pCWjFvdFVxUjZ4OTNkaVUwZWRXRktmV01OcTNXQVF3?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-12-03",
-    "titulo": "Fato relevante OceanPact (OPCT3): a nova emissão de debêntures e o que ela sinaliza",
-    "fonte": "ativovirtual.com.br",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZ0Q0bUk5WnpQU3M0R2NXRGZfRElfdm9OM1VwdHZmaTQ4R1hPWWN6eGV4RkRkY3R4TlhFanVTWDY0SjhrYmNKdGhfVzFJSTJBVnctQnM4aVJKRms5RlM0VUVZMDJEdm9STC1UTjM4aFBjN3pWRGwzYndJd0VZdGV3bzBtNTBsQVpMMFI1OHNZcTJVSU9SSUt0X3BOTTBSMndURF92cFBuMFVEWnpQbFhBaUpKZ29VOEt6blFGS1p4QVlwdVV1NWc?oc=5"
    },
    {
     "tipo": "noticia",
@@ -4356,6 +4342,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2026-12-16",
+    "titulo": "Companhia Brasileira de Distribuição aprova 23ª emissão de debêntures de até R$ 576,33 milhões da PCAR3",
+    "fonte": "Clube FII News",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZVVyMlo2SUtfYlF5a0MxbU1UX1lmc0p6dTFlcC1PNUg1ODdUTmZrUzVNRUt6NzlsSDItUTMxaE4xTjFjb3RKR2dZbHdHbU41Smh3c2QwaW1ValV1aEZxaW05aGpUbzZfTU9YelZxYXdWajdyUC1MUUNwVW9kOG1jNHh1Z2VGUk9HQjlUTXliMC12SGdteXJ3cTA0TW9IY2ZHREFN?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2026-12-14",
     "titulo": "Companhia Brasileira de Distribuição protocola oferta de até R$ 2,63 bilhões em debêntures sob o ticker PCAR3",
     "fonte": "Clube FII News",
@@ -4374,6 +4367,13 @@
     "titulo": "Companhia Brasileira de Distribuição protocola oferta de até R$ 92,2 milhões em debêntures da 21ª emissão (PCAR3)",
     "fonte": "Clube FII News",
     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRjExRWoxNXkwUXFwZmRHclk0Zm5nT29QUWtUTElvT01uUDZ4bE5ZVHJIZmR6SkNaanRUOG42NjJFT0ItdUVXM29NNWdlbTlKQ2Y4Nk11OWhBWDktbTBramJiazBCcUt2X0F6YjE4SXViME9TUFhQNG5VNEdBOTJ5WnZ0LWtPdE5UcXlFam54Z1Q4X3huV1FCNHBEV0l6VXc?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-11-13",
+    "titulo": "Companhia Brasileira de Distribuição abre oferta de até R$ 92,2 milhões em debêntures destinada a credores",
+    "fonte": "atlaspublico.com.br",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbzJoQTZIWFNwNlBVbFZadnJpNjl4blJycFhRZUVSNnpKUFJFaGhXazNSMG14aGtlN21ROWg5Umd0NlJPd3pmRE1TazlCSlZXS0NtUmtSc0pPOUQ4LURuQUc1Y0Zpei1KejRmbExuc3RZZjhiUnhwRGRKV0FPR1R2OThmZ3VmdDhtS3diLXBTSm1FVFJ6eEdnbW5odHhsZW5FTk5icXlDbnhTQQ?oc=5"
    },
    {
     "tipo": "noticia",
@@ -4477,7 +4477,43 @@
    }
   ],
   "27316538000166": [],
-  "03237583000167": [],
+  "03237583000167": [
+   {
+    "tipo": "noticia",
+    "data": "2026-05-22",
+    "titulo": "Do botijão à TV: donos da Copa Energia compram maior rede afiliada da Globo no Centro-Oeste",
+    "fonte": "InvestNews",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUUZjM0kwZUZaUXN0V1E0cEw4N0UyZ1NocTJyM0hPeENBa1NtZVh1dXFRNnRHSWI2ZDdpanA2WjlWT0dqOXpMT1hUdnVob0YwQmF4TFZNWktaNFh5eTFIUDlsb3VhLTRGcUdHNnJ2d1ItNWJlVlFjUVpUai1jR1BWbkhjWWpzVEp0TkZMSkdRYmNMbERHRWZVM1RoN0t0YnFNOHo5LXQ2aUZGaEhyaGJFcnNkM1BPSjcyZUpKRVRsQmhlNmEx0gHKAUFVX3lxTE1ibTZYLUJBMUdkVVZ0dS1qd0w0UXRPcFZtb2NyQnhOQW1DWlFQUEVPN2NLSXpMVTBaUGd0SlctNElPc2lkN3d1dEpQQWlEaFM3TXlhaWRGb21CWU9nemc3STNhbWFRQVc0ZTRRLWJpSEFFSXNnQ0tIMS0tWFBfbGttTG5rNnJmUFlCeHJYQ2JHOU53X0x0VkhPdDZBX2g1UUh6aWVRTUNVRXowZVFtZHBNSGRiNFFMOGxzYVZQVlZ0YjRSVTBDaVl6Q1E?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2025-04-23",
+    "titulo": "Pedro Zahran Turqueto é novo CEO da Copa Energia",
+    "fonte": "Editora Brasil Energia",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQa1Izb0RuVHh6aUZJQkRUc0x3NDBRUFFzNUs4akxjdmIwRWlGTkpxX2xYckhwVDBjU3BxaDI1T3JLTHJQZk1xbTVUczZEaV9nQlEyVjVZdEZEcVcyNnlocFFQclloMlA0UHFRejRmNUgzdkZrS242ZFp0SjF6MFhJcTFGY0kxWG9SV0wyUmlpTzV3NXRMYjhBQg?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2024-03-13",
+    "titulo": "Copa Energia lança Fast Gas Station",
+    "fonte": "Editora Brasil Energia",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA2TGpPY19wS0hSUVdZZklCdmlYRkxtUm5SQzIweEpscUs3eWZIdzJBeE9CUXB6cHEwN1BJejFiRXp4aDd4WHZOQjFpenc1bEVHcFVvazRrdkhiUkxhVkptZ3pmLUJwSldIREQ3eW9GV1JTT01WWFJVRVpYTWMzQQ?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2024-03-09",
+    "titulo": "Copa Energia abastece veículos leves com etanol",
+    "fonte": "Editora Brasil Energia",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOR0R5aTRvY1dBejdIMDNnVlVLeWg1d1JlM3NESDFhcmx3THZpMjF1cTFiWjRqajNkOVNKd2JzendUbEhiVkFPWC1yRFRNeVFEMVZIMGZZYm5URGlOcGdDMDRVSDhuRERyYkowa1d6Mks2OGQxbWVyYzBuWjNPLXJBM0JkLTBDMnplRUsxUnhB?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2023-08-04",
+    "titulo": "Copa vai de ‘lanterninha’ à liderança no gás de cozinha",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPRmhlcW9FbFBmckk0UG5tRHY3blh2aG45clBEVFZxSWxBaXVMY1RjOTFsRXY5c2MxVDlxWXZLdXFSakpjSldJdHpBRmxsYXFBcHlfU3k3UmFWNGdzOGI2OWJjOWRYdHo0b0NjeGxsV09Yc091NGJ0UzdSYVFyb2F6Y2tENFNiOXJuelVsLUxsRm1UckpIcUxB0gGcAUFVX3lxTE1CQXhmZmpwU09tY1ItUzRMNEZFZmpoMnR6dzROVXdFUERLR01sVDJxN0E1a2llVlMwc3FpY3I0WVJtVWkyT2xhX3JETm9tZDU0dkE1Rm9iVFV6Ui1kSExGX1JFLU9ncWlSeVE5djltcllpbDVaOHlhb0tLcDhQM2FsX2F6eEcxbHpLTDZxZ0ZWdzVscWk0RkNoYnU0Nw?oc=5"
+   }
+  ],
   "45242914000105": [
    {
     "tipo": "fato_relevante",
@@ -4991,6 +5027,13 @@
     "titulo": "Equatorial tem perspectiva das Subsidiárias elevada para ‘Positiva’ pela Fitch",
     "fonte": "XP Investimentos",
     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPak5rUUJrQThlQ1htcmhGTjlnWXNaa05mMDBxXzJ4YXhCaDd6cU1oNDBERmtMREtZS01lSUp5SGlUYVdIQkZMb21ZbG9OZXZoZlBuYlk3dUVJdzFVeWVQTjBITW5yMi1WcjU3ZGRQaF9KSHpUV29lbW9FcHlwc1dPSG9IRGVGeVlpUzNpbFVBUWRBS0JTNy1ieWhEbGE0UnNtTlIyOUtsakRPOXVYSENNUmpiNzRHVFk?oc=5"
+   },
+   {
+    "tipo": "analise",
+    "data": "2023-07-18",
+    "titulo": "Debêntures Equatorial Goiás Distribuidora de Energia S.A.",
+    "fonte": "Inter",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTDA5czdfWW5oZHEwWnh4SlZFZ1FKcmJkMlJab1I1anZNNmVwUG1PUFZPQllVWTlkMDFqQVRoMkl5blo0V3c1YlFta095V0NPaEM5X0YxM1FuV0RNbnB5MW05WE1YNXBrZi1SV2UteUxDUDBiTmZ1YVdXWVJBd1h6MzN5dWVOYi11anE1WjNvc3FYeVJSZ2c1T2RFc0MtcUtqUjNhRk1zQ1lyYUgwNWNMY2E0a3ZrcG5Tc0tNRQ?oc=5"
    }
   ],
   "33541368000116": [
@@ -5342,6 +5385,13 @@
     "titulo": "Cimed faz reforço de caixa de R$ 500 mi",
     "fonte": "Além do Fato",
     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOcnl3LVVvR2NFOXEtU2lYeGJqbzQtNkdyc3Z1OURaTUNrWXplUXl0UVBNN2NLV3daakZoSFkzSnVjNHZSMWIzRFo2Q21QQXFsZHZmbFJlcFNMU1VkS1dmSkdEelcwbTlOVTdNa2RFcFk0SGVNNEhLVmp0aWRpOGNZdmlvWlQ?oc=5"
+   },
+   {
+    "tipo": "analise",
+    "data": "2024-04-14",
+    "titulo": "Aviso ao mercado da 2ª Emissão de Debêntures da Cimed & CO. S.A. - 14/04/2024",
+    "fonte": "Itaú",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOQzFWN2htMnJoVG1VeGhWbWNUS1FUbkxrVnp0WnNORkRHMVFxdmJFdWQ5Q1QyMENrdVZLT256TEpUUFNPVU0xUzl6X0dVZ3k2U3dPLWh0aXZmX2tXWll5TkZNcUZVYXN3XzhvTTVFUUFfYmxmdHdfeFVEQm9XZW1LUDNGNzdqZTA0RWNNUVRlWkVna3VHVXlwQWdNZE8zaHV5aVR6NTNHZkU1cXdobW1R?oc=5"
    }
   ],
   "06981180000116": [
@@ -5402,6 +5452,48 @@
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1347783&numSequencia=872509&numVersao=1"
    },
    {
+    "tipo": "noticia",
+    "data": "2026-08-14",
+    "titulo": "Cemig Distribuição oferece debêntures de R$ 2 bilhões na 16ª emissão com garantia da CEMIG",
+    "fonte": "atlaspublico.com.br",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOam8yV3FmRWYyalNRamo5Q1o3MEJoR25fbGFleHdDT0hXcndCSWEtb3hvN21PUHpnZXo3cVd1cnN0d0pxS2J2Mi0tN2JnZ0o0SE5zRG1ZMlJIeGFFSlV5OW0xZ05yNlZvbU1FczgzZUZuREVNZGdJaERHNEpDR3BnR1FqaVNPd1RmMUdrdXh2NzdVcGo3eHNNSjE2eXFyakc4VUIyNTRodXVkdw?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-04-10",
+    "titulo": "Cemig-D anuncia liquidação de R$ 1,15 bi em debêntures",
+    "fonte": "CanalEnergia",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZXZRN01OLWlaWmJrUEM5bVpmc2g0VkEzSVZxWGdtSm1ld2w3UWlkazBocnEyaTh0S2o5OUlmTmowNWFIZVozVVdQbG56azBaSDBsQlZGS0NaeUdKU3pvak5VeUZkTVEzbXpPMHhzQkc0ZjhfVDRTLU5RSjNkT0dXZ0xjbWU1LWpZMWxKZV9SanBNbVZtRVp3Z2NYQ1Z4cGNFS3pHZHZmM0hsZVV1Wkx1SnpTUGZYaVAw?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2025-11-19",
+    "titulo": "Cemig conclui operações de debêntures e capta R$ 4 bilhões no mercado",
+    "fonte": "O Fator",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMnlHVENDX3hpQmtzb21qQmpFNk1aeks0UHlPdU9GWlZMR25YMzhxd0VLNy1TemtkdDJHMEVwZmo5VURyWVV3emFicXdYLTJ3dUVlR3RRQ1Q5amxZYXAwN2ppYU43ZDJvZWNVV3RKcVlPYmpRQjZmOXN1emZMcWdYY096OXFzT1dpWDk1dzdRT0ZJNGpld3I4dW5VSEczOE5icFlBYw?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2025-04-14",
+    "titulo": "Cemig Distribuição capta R$ 1,895 bilhão em debêntures para reforçar estrutura financeira e garantir solidez operacional",
+    "fonte": "Cenário Energia",
+    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQZkRNOGgtSTMxN0JJOHNpQVRYbWZ5UDEyVUtIc09aZHNXMWlOSEktWGtzY2J3Y2thcHZyT0xmUmVEb0xaV0JadnlnVjdQS01BNzFJUkNRX2lfeVBJYXh0N2JQQU1CRVZSRmtCak1hWGVSck5wTWdfbUVvbXJsUE9ERFhKWUdGRGdhSG01WWlYMVd6Q0laQ0hoTzc4QUtWX3N0LXVKMW9uOW9BNV8tSkdRMDItMU5sNWFYYXU4eExiVGRaUFItSVZZTzVKc2xVdy1aSVQ5UndwVEJaY2oyTzlrVmFzR2dScEVjTWxzVVFsYjRJQQ?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2024-03-19",
+    "titulo": "Cemig conclui uma das maiores emissões de sustainable bonds do mercado nacional",
+    "fonte": "Agência Minas",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSy1YdGxrTEM2XzhYdGdfS0dDWlZuRjVlYmZYc3l1MFM4TFFWZk8xVEpTYmxubTdWcEtfNlNhZ3hORVpxMGFUa01yZzQ1T2Mxd1FrVGhpdGl5bkROVUJTbFlmYV9fMEpLWjF1N0dZOUNvdDNGVVFuei1HWVhJY3BRZkh6Vk9NYXFQdTh5V3hhRExCa0lhY1Ywb3F0R0ZCRlNkNWU0STQ0ZEprc05VdG81VndoWlR6NDVJbnVJSWFkNy1OOHhhUUdkaA?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2023-06-12",
+    "titulo": "Cemig concluiu a maior emissão de debêntures sustentáveis do mercado nacional",
+    "fonte": "Agência Minas",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPV0tOUEZoQnB1VXBqbTFVS25iQVROSW9oZ0QtazE3clZZNk1zTkROMnRZVUg3Nnp1Q0thNVFMWk9OTTltUzJCWGcyaEVKZ1N0ajlOeTEwd3FGV1N2SGljcWhzakhKc3JYeDQ3MzVqbG5KMVdVRXdsZ041ZENSS2daaFFrdTFTX1dYdHVGVVVWNjVDTkhXSDY0V0kycE52YThYbnl1bmVQQVBYaEd4cFl4bVZRdFVJa3BKa3A1WS1lUjdkdlA5Tnc?oc=5"
+   },
+   {
     "tipo": "analise",
     "data": "2025-09-04",
     "titulo": "Ações da Cemig (CMIG4) sobem quase 2% após elevação de rating; entenda - Suno",
@@ -5449,7 +5541,7 @@
     "tipo": "noticia",
     "data": "2026-10-04",
     "titulo": "Notícia da Cemig, Porto, Totvs, Unifique, CPFL e outros destaques corporativos",
-    "fonte": "Finance News",
+    "fonte": "financenews.com.br",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZU9VYWY1cVRsdUtzZmZLRVJ3MHFfVVVvTkcyNy1HcFN5OHBERFpBQ2VReVlOZ0c5VkMtQmlFQlpVc1FWMFhLRWswbTlBVXEtUk8xLXh1MHVIZ1BGVkVScWhSQTNGZHVhNUkzeFpMTmNTcDVjeC02UndhUmtaTnRiTGtHTEs5TW5kNVJtbGhadmdMRUlRbE9RNm1QZkJMZnU0U0tDRS1TbFRfeDNYbkxV?oc=5"
    },
    {
@@ -5635,6 +5727,13 @@
     "titulo": "Atualização do Calendário de Eventos Corporativos",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1483620&numSequencia=1008326&numVersao=1"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-06-08",
+    "titulo": "CM Hospitalar (Viveo) aprova reestruturação de dívida; debêntures vencem em 2034",
+    "fonte": "www.ativovirtual.com.br",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTUdjYnhXSTZSVDRTalJMN1M3enc4UmpuZXBCbEd4STBtNFlhNVVqWUpoOTBUVFozbTFDOEJKTzlpZk1BVW80dno5OF9haWFOdGgzdkFfdGFJSzhpVEZqTWlIZnBnWkNUejhITkpUaHRKOGtjRzZVYjhFNFl1YTF5b1YxNzhnLWdrSW5GcjBQY2owYzFYdmVIaEE0enFQeVRDUmVwbmdyUzFvdUJaU2tycktMa3JqM1lkTFdnRkdIcVQyUQ?oc=5"
    }
   ],
   "07682638000107": [
@@ -6046,7 +6145,7 @@
     "data": "2026-11-05",
     "titulo": "COGN3: BlackRock informa alienação de participação acionária na Cogna - Suno",
     "fonte": "Suno - Investimentos Inteligentes",
-    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE83Skk5S0VJSUVtUmo0R1ctVkNKTFg0T05GZkMzaXNkTnN0a0lVYzFreWtzb0l6VFYwNXJEbmR0SnRvblVudlBGa2I0WWZKREdvcVc2bENNejBXM05KSlFGWHNWTzJ4dkR1SnEwVmlhTFRlMEMtSVJBbmtPaUN6MlXSAYQBQVVfeXFMTnp6NF9KWHVPQWQ1ek9DNGdMLU9NU3RYaHdldThsZmlqQm5sanZGT2lqeFZtQVNWVWtDZFN5Wk1kSlo4VWZ2VEdhUnlFRXZQWm85aHdidGNlLWl0M1FzaFRUX3d3LWV5TUd6VG9OWm11eTcyS0hCQjE4RVhMUkFuUXJRUXRW?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE83Skk5S0VJSUVtUmo0R1ctVkNKTFg0T05GZkMzaXNkTnN0a0lVYzFreWtzb0l6VFYwNXJEbmR0SnRvblVudlBGa2I0WWZKREdvcVc2bENNejBXM05KSlFGWHNWTzJ4dkR1SnEwVmlhTFRlMEMtSVJBbmtPaUN6MlXSAZgBQVVfeXFMUDJPSWVnX18zVzFlQ00zcVZzWGFvT1g0ZXFqaGxLSk40STN6Y194TjV2cjB3RUtoQWh1bkotLXF2ZDN5QWVGNm9rM2k4UlRiZTZvNzE3bGtrVmp5aWJHVVEzOFBqVTROazlDTEUtN1dNaWZaU2lobF9PaVhoRUJGT1VaOGRXSmNrTEp2QW1GTW5LT3RRXzV2YkM?oc=5"
    },
    {
     "tipo": "noticia",
@@ -6064,16 +6163,9 @@
    },
    {
     "tipo": "noticia",
-    "data": "2024-11-22",
-    "titulo": "Cogna (COGN3) vai emitir R$ 500 milhões em debêntures",
-    "fonte": "SpaceMoney",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNnRHXzRBQjhrajFTbTZSRHMzeW56US1pZHRiaHVvZkRaczc2dE44Wi1nb0tRcEFkMVhzQWNBdVFobjlDWFJSVWRqeHNkaUlpRGg4MmVSQm5CMVBra1FDSmRVTEZNWUhJVnlvSENNQnIwd1NoSzI1dE4yRXAtdG9qOUdGNjZjSDhBa3ZHcnJQM2ZqeWJpaHhnd3dEN1JaVTAtcGk4?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2022-11-10",
     "titulo": "Cogna (COGN3): prejuízo aumenta 39% no 3º trimestre, apesar de receita e Ebitda maiores",
-    "fonte": "trademap.com.br",
+    "fonte": "TradeMap",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5uc2FCMmhUTlljaHRnaFBQbEpiSHN4ZmplNXNMZ0dzdnhGNVRiLVJiQ0JvcHNlRDBnb2RjbkIxV01QUlZKVGJFMnZ1THNManlnRkdtY2dXMko?oc=5"
    },
    {
@@ -6411,6 +6503,34 @@
     "titulo": "Amortização||Pagamento de juros/remuneração",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1422227&numSequencia=946939&numVersao=1"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-10-14",
+    "titulo": "Copel (CPLE3) paga R$ 118,5 milhões a investidores de renda fixa ainda em 2026",
+    "fonte": "Investidor10",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVkRMUUVZZkdJS193MFpJaUpfSjVKQ3VJdGJhUHkxMDRTc2xuZ0o4SXdzMmZuNFNiVkh2c3FtM0V0UTQzMmJ0Q1RSLWh4Y3lobXhxNXExX1Q1TllFZzJneTE2eTlqM2s2ZEVhVFQzelZla1p3Zjg3Rnp5al9qUkZyczJ3bXZMb01pZ3JLNUxUQWNXc3hhQWtvRU03emxobVVYVGE1YnZ2UzNEU3ljY1I1LW1uTXB0YS1NMzV0UtIBwgFBVV95cUxNTGgwSldWVTBlbXJxTkZnMVJmaGowbDM5VFhHV1VYSVBwNGVfNTI1ZF9ESjZtY0dEdzktM2dZLURxV3J2SXRSXzFhaTJyOVF2T3c3bU1odF9vVi1UYktlZ0lsRGpIWi13WjVrZmxLTW9JSHduNXRtT2YzaDd6WWlUcm5mOFBRaUk5cEZ0ZVRBOWNxUHFrSjdHbi1DS1NHNkYzUE9yZ3M0NnNkN0F3Y0FON1J4NVBhcFYwUnlRUkh3aE8wQQ?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2022-08-24",
+    "titulo": "Cemig (CMIG4) celebra contrato para implantar usinas solares, Copel (CPLE6) emitirá até R$ 1 bi em notas comerciais e mais",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNWDRKbGlaaTVUa2x2M3Q2d3p3blhPSjV3OWxjdHc4dnBuOGNaV3ZnUTJwSmxvckJPaVgzU1RDb2JOcVZ0THEwZ0NiajZmMFJfRVIwMDU5bXdDbnR0SFU3MGdGVUpIUzVaamZpMW9rWXNZUmZtVERXM0JRU1Vaclp6N1VlcGJ0bUNERDVKWHNKa1NMcFpRUlRIbXJ6V3paQnlab0M4ampVb2xJd2JEVTRkQlBPTVVhbmxxbVBXZ1lSWUg4XzJ0SUFpUVZlY1ZWOWl5cktQaUF6WkJ6bHRib2d1TkE5YV9qdHBBc0Y00gHwAUFVX3lxTFAzVGctVnNLUm55cGp2M3BwamdWSGwyTm1QajMtdjl6eGY0TTUxSXBLYlhFOHh0ZlVwelBTaHRkU2NLOXhKbUdTbXJ5akR5ZkZVZk9HaWFRYzI3bnptb29ua1ZRX09tc0dBWWdhMXdiVEg3dUJGTmVzV1pNdkx3RE9QZFdmZFFCcDNqVXcwb3VtelE3TDBOQTRVa1B1TFZtTGlORG1NZDgzVHluVGxSN0FrZkxYRmJrYkk1ZDk3SE5mQWM3ZmNlU1l6c3g0MFBNLXN4d0oxVkw2MklfU1JiM243blAxTlA3eWY4Rm9INVMtOA?oc=5"
+   },
+   {
+    "tipo": "analise",
+    "data": "2024-10-23",
+    "titulo": "Deb. - Copel Geração e Transmissão S.A. – 9ª Emissão",
+    "fonte": "Inter",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZk4xZHFlaXJzalJ6UFBWRFRBMEJtbHVrUWtpZ1c0MVJObkFLeTB3RFczN2FQWUpjb0NRMW1DYUtTRV9jNnRJZVdLTlh3N2pySlZqTzZBbkFJRGVUTlo4RlJTcGpUUTd2RGR3ZXVTQUxiMmVzZ0Zka1JRdDdXdnVSRS1RSkthc1RQMUMxaDZHSk82WVdsTXZmUkZTYzFDaHg4YzdQdHFadGs3QVpaYlhZ?oc=5"
+   },
+   {
+    "tipo": "analise",
+    "data": "2021-11-11",
+    "titulo": "Copel (CPLE6) quadruplica lucro no 3T21 e Ebitda cresce 275%; XP vê resultado ‘sólido’ e mantém Compra - Suno",
+    "fonte": "Suno",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZzJJUUhGSWpXVHlVR0JLRkROSXpxZDlvTEwyZ3dXOW1jWElIalY1RGFaQllrLTlROVhBQUJEdkxDbnpERE5wbGw0RElWM2EzTGVpT0xyMUNkbGpDSjhLWjlIVVF6QTZvcEVhSTc4bHBvYV85b2dNTENvNEhseUhLOWhzczBGTjdFWjFFMjRvVdIBlAFBVV95cUxQMnZkM0JDNXozS1dEVGhZWllDU2M4NjRDLS1XWnZROXpxaTBEX3pTZlhHYXdqQTR0WWYxLXktaTg1TmxkZ0lvUl9kNXVCTEQwejlHNkUxRFRocVdMdTdJV0xrSWhrNEZSbEliTFczenh6b3EyY3R0elZhd0dQMmhpc1ROTmlydk5mampsTHlqVzc4bGJQ?oc=5"
    }
   ],
   "04368898000106": [
@@ -6521,17 +6641,10 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-11-18",
-    "titulo": "Lucro da Copel cresce 79,6% no terceiro trimestre",
-    "fonte": "Grupo AMANHÃ",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQLTR1N1YzOG8ya3g1UjNTdldJMjl3NE1QMHVoYkdYYWVhZ3QzMGh0bkpReFJtNjhJcFJRamF4akRWZmRjbEQ5V3RfaTdrdnBQSnYtWE1hSEFjeUJCLTBTbjR2T0pXNk5pSzlKWUY4ZnMyRnY4czlOQUdlelRxcEplbjdVMFYwbk13R1p4MkRKcXhkb1Vacjl1MllnZTE?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2019-08-15",
-    "titulo": "Lucro líquido da Copel sobe 19,9% no 1º semestre",
-    "fonte": "Gazeta do Povo",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5ydUJ0Ny1GVTB2WDJ6X2JZRlhlOXVDcXlOQTZ2ajZBV00taFJSaDlsakpWTW9fNk11cWg5R2hja0RKenJkQTVwa2VoandtM2RSWUF1NlgtNzFIVExNNDMxNkU3M0piUnEtVkZOd0p4NUVOTnRwRU4yRg?oc=5"
+    "data": "2023-04-20",
+    "titulo": "IPCA + 6,7% sem IR: Vale a pena investir na debênture de Copel (CPLE6)?",
+    "fonte": "Money Times",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNYnFjdUplWERoLUp6dHBjWGpyeENRT0o3UGp2T2RPT1UzeGhLdGxjZzVzMWxXQkcwdnB1NVBhdnNCdF9rTzdoVzhHYTVPY1hXSlNJbjgyZFc3dVFZbnRQbFcxVFgxTzFZTm44a2NpMFNhY2J4Z0VfeDRuQVh6QWRwVzc5N2VRZnEwbmNYTGRKZDU5V296U0JVbjhn?oc=5"
    },
    {
     "tipo": "analise",
@@ -6539,13 +6652,6 @@
     "titulo": "Copel (CPLE6) quadruplica lucro no 3T21 e Ebitda cresce 275%; XP vê resultado ‘sólido’ e mantém Compra - Suno",
     "fonte": "Suno",
     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZzJJUUhGSWpXVHlVR0JLRkROSXpxZDlvTEwyZ3dXOW1jWElIalY1RGFaQllrLTlROVhBQUJEdkxDbnpERE5wbGw0RElWM2EzTGVpT0xyMUNkbGpDSjhLWjlIVVF6QTZvcEVhSTc4bHBvYV85b2dNTENvNEhseUhLOWhzczBGTjdFWjFFMjRvVdIBlAFBVV95cUxQMnZkM0JDNXozS1dEVGhZWllDU2M4NjRDLS1XWnZROXpxaTBEX3pTZlhHYXdqQTR0WWYxLXktaTg1TmxkZ0lvUl9kNXVCTEQwejlHNkUxRFRocVdMdTdJV0xrSWhrNEZSbEliTFczenh6b3EyY3R0elZhd0dQMmhpc1ROTmlydk5mampsTHlqVzc4bGJQ?oc=5"
-   },
-   {
-    "tipo": "analise",
-    "data": "2020-12-04",
-    "titulo": "Copel (CPLE3) amplia plano de demissão incentivada - Suno",
-    "fonte": "Suno",
-    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5JM0xpeE4tUWY2WG45ZldhQlNMZVlfQ215UnRKdzVfTWVKcjZ0YzdZY2xuaWh1STZzdzdhaE5rcUh4bTV3WTQ1TjVkTHpzMTlpd1ZlNHlBejRiMkFDdHNvaGtWY3BXZFZ4b1FJcGQ3RlLSAXZBVV95cUxOX1Rydnl3SVltci1QU2xPMFZkOGlRcHAwaDNBdjUyZ3RISlo0X1RKbHRTdU4xaEw5c04wVlJPZHFrMFduYXJHenBrUTdxX0VON1NzREtlUHZtTHR2cU5uSlB3bW51ZWhMZFAycG1lU2RJWmZHY3VR?oc=5"
    }
   ],
   "08439659000150": [
@@ -6562,6 +6668,34 @@
     "titulo": "Celebração dos Termos de Compromisso de Compensação Regulatória por Eventos de Restrição de Geração",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1602199&numSequencia=1126905&numVersao=1"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-12-17",
+    "titulo": "CPFL Energia (CPFE3) assina termo para compensação de curtailment eólico",
+    "fonte": "Visno Invest",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORnhaZlpqeTZqbE5DZ0F3T2NxOGpUSm00ZzJVTXZaUGFzUzM0bjlITklDYkF2T0lwaVNRbGVRTTZScnFRMGh6X29ydm83UGtIWkxxN3phOEJ6UkhwUEk1OG1zdEV4S0ROZHVBdW54akNsaWtDbjJPRjdvQ2RFTTVpb1NwY0I4Ry1GOXRxNUxJTDZaQWVad00yUnhZaklUazE0UUtNdEFocUoya1Nz?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2016-09-29",
+    "titulo": "CPFL Renováveis emite R$ 400 milhões em debêntures",
+    "fonte": "JornalCana",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQVJFTWVOZEFfT284eXJyTFN6Q1pMeXo1M0l4LTJwNGhraVBFTG5PTEdma1FHX0liaHhJXzZ0OGV5cjl4RWlKOGZ2aTJlNjdkMWJ1akRqOGZNTTZHZG1JV1NrX3NkQ3hUWVI2LTdqaERrcjRyN0s1VVZmanRNTkttTzFDTF8ydDAxc1ZSd0RsQWllSXNpTFM0LUNB?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2012-06-19",
+    "titulo": "CPFL anuncia compra de parque eólico no Ceará por R$ 1,09 bilhão",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMC1jVC1tWThFeGtZQVYwWVJUVTVaSnV4eVNxOGtYYlpDSmF6ZkE3V1JTa2ZIdEhZRUV2YmhZaFA4cXZ1elB6eFlLTFZHd1c4aVlNcFd6ZHJ0U2c0LWNOc21Oamo1cG1BUFY3MXhiVUlETk1EOXk3VXI0dkg0d1BUMko0dHZ1a1ZnZWtLU3djOUtHeUdqZWpycTBzcjZqNVNzUU930gGoAUFVX3lxTFBKZHU5bU5Ld29CWlJHRFp3VlM4Q01yXzljZnlFSFRWcC0taXk1WWZLN016TXdfQVVVRUFuY0htRVJxREFVSnZ0RU1GTUVXdEo2cVVNalBoYkUxeV9BcGFxZkJTa25TVnNZT0lJbHdxbEZ0cmlBSTFZbzF6d2dpTHZLMk5VdXp5Q1NSbnAzbklsMm52LTZpZURqbnhoWW9MRGMybGFGU0pmMw?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2011-08-24",
+    "titulo": "CPFL Energia apresenta implementação de projeto de energia renovável",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYVNXdTV3MXNUZmlld291SG14STJTTWNNVnMyUGhrdnFoUHZyVjdBc20xbGN3aTZ2d0N1azBaNGJuVmw0blhTdS1xYV9ySENVWGp4ZFhQMnk2bXZLR0J2Qzc0MldvVnEzcEZWOC13RDZrYlhQR1VETG5QU190dnlnLUNVb0phd2ticFdDQnBMUDIyRFhNUVpweWpkbXBxR05GNlNMbTNrckZrZFHSAbABQVVfeXFMUFhiNXFRdTdvSk1ibnRfd0JJS29ENFNJRXg5b3JYcmwtbng1Q3ZtNlZnQXJaMnQtV1NSYUxNdHYwX0pPTEZlSnNoNENoRlJRYjV0QjlieVdfb3haSmJUWmI0eVVSbTFUTUdHMDZZa2ZPanp1dHdQZXYtMzlWcDVjUXVPNjRLM2lfRUpGLUY4Y1dOUy1hLXloNlU5WWp1QU1HQjhLdnRIWXFsdG93SE04T0Y?oc=5"
    }
   ],
   "05336882000184": [],
@@ -6824,6 +6958,13 @@
     "titulo": "Cosan (CSAN3) perde R$ 1,6 bilhão e dívida sobe no trimestre - Suno",
     "fonte": "Suno",
     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUnNZUlVkOEp5WmFZRWJDRUNNckhSZnRpbzR5ZGU2WGJFcUJsdVBDREN0djBvRHZBTTV6WEpyUjh4RHVOaVpjbHlpSERHZmZjeGpjNWZ2NndUamczVGFSY3FDQndLbGFEQVdKbEJ0cG5XODFadzZLUVlPZ3RLeG1uSldmT1RGbU05R1hN0gGQAUFVX3lxTE0yMWhwZk9QMkNGcDREcm9OVEpLNUk4ZHdtQl8wRTdhU1gwYWQ2ckVldFFvMDNndXIyWEkwQzVDMFZ1RTJzOUdzbF9rMkpCSWpvQW9qbFhDQUJiYWxOMy1uSExIejh2bHZDbVlPY2tRVHZjWmRKbUhqUGNyZ1VoaldEZk8waS15R1lXM2p0Sk9FMQ?oc=5"
+   },
+   {
+    "tipo": "analise",
+    "data": "2026-03-10",
+    "titulo": "Cosan (CSAN3) sobe mais de 6% após resultados do 4T25 - Suno",
+    "fonte": "Suno",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOLWFCSkhHMy1MTTU5YTZYWFNFOU9oTWp1dHZpZWdZQW1DU1lIZ0pjTTM0c3RDVmlRd1ZTZkxpQTF3dXVCa21MVVNVbUR4aWMtQmhfdjNuU0Nld1ZHTEtyZ3BHVjdPcDAwX1h2bmM1Qm9rMGJENFA2enZhUk1qRUM1MWlQWl9TYi1EZ0pVVdIBkgFBVV95cUxQR1ZzVzk3M3N1MDRGdXVMVHBwc0xGN0VvWUM5ZlF2UndjblVvSV9ubGFsSEpCLWNmd1VwdVpCMEVsYlVQc2hlZHZIbnE1OTh3QkloYXljTjZWT2FrRUo4SkYydXc0Q2dBRlhRSHNIOFNqSkNteDJQLUhWd2FhM2ZRN0YzRmtiZ3Y0TlB0TXNGR2hVdw?oc=5"
    },
    {
     "tipo": "analise",
@@ -8278,6 +8419,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2026-05-06",
+    "titulo": "Dexco registra lucro de R$ 71,91 mi no primeiro trimestre de 2026, crescimento de 22,68%",
+    "fonte": "trademap.com.br",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBCSHNkSHJmbjBabURac2E0VS1TSHAwVEtwUERzTGYwbFI5NEtiWGxiMTRlVzk5RkwzRXlHZ3JKdkc2LXl1OE95NFZDM29mWjlweWlOT1p3VHM?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2026-03-11",
     "titulo": "Dexco: Atualização de crédito - Março/2026",
     "fonte": "InvesTalk",
@@ -8324,13 +8472,6 @@
     "titulo": "Dexco reverte prejuízo e lucra R$ 58,62 mi no primeiro trimestre de 2025",
     "fonte": "trademap.com.br",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5qNnRhYzNrWkZOTkdKbE54MEFxSVNkODFCUkhCNUtWTksybUhQRHlwREcybktqclVBXzBVNTZ2RTl6bHFrOEc0WkItcjRxTTJHclRnYndMWVo?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2022-10-28",
-    "titulo": "Indicadores em queda não tiram o brilho de 2022 para a Dexco",
-    "fonte": "Valor Econômico",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNFZTRG9kMndhS1FNSHNoM2VIR0RrWGJkTEV1cTFWcmI0dy05MlBESTMwczJHNmZuNVZ4NnRraEMtNjA3SFhOOWs0aGR5cVU2Qm1uek5YTzdwd3g5NXk0S3kzVjhPaWNITVZOQmVYZjJ0S3p4UFl4ZzNxRVdobXp6cHZhdDZLS0hLc3VTVUlXdWFmb3FpcjBDc2xQSExLMkhxV0gtenVKT0xibllfM3oyajViLWRLclRaR0HSAcgBQVVfeXFMUGZrdUJmaHFwNlkwaU5WSkdVQVNvOWhsalVFS25EcUdJd0VwcUtqRGF1Sk55OXhrdzdncm9abE9BQ3dHamtXaThXSVI2TmRtckxYeTVIRm4tMWtTTmJnWE5sVEdGU0thc1pWelRYZ001LXRuQXRfQnc4ZlBjMDhRNU9aNWVqM1NKRWZnQ0VZVVBHakRaZDBWcnNBMWx4WHZXbVBUYnI5T21NUUM5WEcxWUNUc05pX1BCU1NTT2JPTE84a1NaNE1VakI?oc=5"
    },
    {
     "tipo": "analise",
@@ -8703,9 +8844,9 @@
    {
     "tipo": "noticia",
     "data": "2026-07-06",
-    "titulo": "Engie Brasil (EGIE3) registra oferta de debêntures de R$ 700 mi",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcFNzT0NiZWVyaTE5cW15VXhGaXVkb0Z2NWtyMVhVaUZVTVJZeEtGUkZsTW1kQi04d3l3cFJDQkFyaUtMTGhXWE1IeHA1QkowcXNNUUdBQUk2ZFl4cVlpek5LRkpQUmVZeklkWE9jNVB1YXE4bUN6TmJ4X19HWkJyc1NEb2U4Z1p0REE1R19JcDVpZ1FoOG1CNmRwTkN4TTA?oc=5"
+    "titulo": "Engie lança oferta de ações que pode movimentar até R$ 10,5 bi e leva Jirau para dentro da companhia",
+    "fonte": "MegaWhat",
+    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOQUNVdjlsTVdVbmE1b2JqVDNDTTVaNU8zdUdLd19oR01EbzZKSWJZMnFQWnEwcUxFekw1bDQ4ajZMNmp5SWtvLWlSbmtNTWpLQzU4ai1mMGs0Y2R4M3NielJSZ3lDd1JNbkVCNWx3QjMwRl9kdWZIS1N5YjFNWlFVTnRfVjFFR1c1N1ZzelgtUTBodTJNUDU2UVVjNERJU056M3lNdnl6Q19tZVZLMUZMcEstVHpWQkp5QnhpaWQwMHNjTEpjNW93amhZdmhWdWxWRFVEUkJnUTREUk1rcWhzLTBXUHowcjZ5OGRqUg?oc=5"
    },
    {
     "tipo": "analise",
@@ -8944,13 +9085,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-12-28",
-    "titulo": "Credores da Elfa adiam votação da dívida para janeiro",
-    "fonte": "Panorama Farmacêutico",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPTF9YZHlhdTBxMnFEOEFLZVA1M3REekNMYTVqT256UU9OVVRYdERlQkFpaDBTYU93a2JzZTRnc3oyOU1CNGJOQ3EwQkdkVWZmYTR6aHpkY3g5V2VVN1FBY09ENXI4RkRGU3VuaHhyRF9CNjdBN1JMbE1KekJxNGxjYnRQbnVab2U0YWR6aHg4RUxMdDRz?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-11-03",
     "titulo": "Debenturistas da Elfa aprovam declaração de vencimento antecipado dos títulos da 2ª emissão",
     "fonte": "Valor Econômico",
@@ -8958,10 +9092,10 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-10-20",
-    "titulo": "Elfa Medicamentos (ELFA3): Reabre Assembleia Geral de Debenturistas em 2026",
-    "fonte": "Acionista.com.br",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMDVwY1dsOGRJd0p6cEUxaDZGVmdDZFdNZHlRY1VUVG9wRmhpOUVTTW96bGdQcEpXUlp1VllyN3RGa3JVd2FudzVxR2YtaEI2UGQ3bnU4d2JsMHFWdFBra0RpdWlicXVpSWNoc010Qm94M1d1LUFVV3oxVU9WRW5CcTBObk5MRFdIRklYakRvWnJOV1ZBTHpVa2tlbHoza0k?oc=5"
+    "data": "2026-08-11",
+    "titulo": "A Elfa, empresa de distribuição de medicamentos e materiais e soluções hospitalares do @patriainvestments , contratou a @rkpartners_ e o escritório E. Munhoz Advogados para assessorar a reestruturação da dívida da empresa. Por enquanto, a ideia é faz",
+    "fonte": "Instagram",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9xU05uSUFYSlJ3T2JhS1N5aC1QX0wwMEc3SWJHNE43andaRG1yTmk4TlJxdTU4NEl5U3dyUTdZb2phZmt6TFRpTXphdlJ5U096VGc?oc=5"
    },
    {
     "tipo": "noticia",
@@ -9429,7 +9563,7 @@
    {
     "tipo": "noticia",
     "data": "2026-12-28",
-    "titulo": "Eneva aprova emissão de debêntures de R$ 3 bi",
+    "titulo": "Eneva aprova emissão de 3 bi em debêntures",
     "fonte": "Editora Brasil Energia",
     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQX3V3VUg4S3kwSmVIMTZjdHExcDZNSE9KMFMxUDdLOTBYbkhEWkhKWWpIV0VKWGFLNlBjZkxUaWRlTmgtWlFFS2gxTTh2Y0JFelRyVDJydHlCZHVuXzBLbnB4dk5Telp4RjNIWVpMMEp2dTlFMU96ZzV6Xzdqb0ZDRUVuc1BFTHBqZGgwcndQVklnbTNj?oc=5"
    },
@@ -9449,10 +9583,24 @@
    },
    {
     "tipo": "noticia",
+    "data": "2026-12-26",
+    "titulo": "Resumo da semana: CSNA3 vende Stahlwerk e Eneva (ENEV3) emite R$ 3 bi",
+    "fonte": "Visno Invest",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPa1hiV0NPNGJMMHM5Q1RMOFBSZDl2RjlIOHdEZldCdUs2Mlc1bXRFSy0zT0o3WTFaenA2S2NjcnQzZjFTcjNkTnhBX1AtQWVCOVI5aGt5NTQ2UHhQdllhR0d3eWtxbEFFZWpLcWswTDRCenVldHN0YVFIbllJODJNaE1kY1JQeEwwMl9VM2V0dDhzY05Mb1RZb3pWVmltUmdQbmoxanNB?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2026-12-24",
     "titulo": "Eneva (ENEV3) emitirá R$ 3 bilhões em debêntures, mas apenas poucos poderão investir",
     "fonte": "Seu Dinheiro",
     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOS1lER3NKaDREVjdQWjB2aC1QaFBQWmFtQ0FRVXdCNnVEeUFOSDRfVzktcEp6QW9vbEpiUGh0NTk3ZWM4T2t5dUI5RUhheElzOWdTZUctRUZPdF9ZQUpsOTAxeWhzSFY1LWRlUmllSXMxRmJsZjZXcGlBckdYRGdpUjJ1LUJod1RSTmlNTE9ZQmVCTXd1RElKdXVubFZpTHA3bXRMSHVPZzFSSzhBdlRpcVVMWU9PazlfM0hoNEY3R0gwUU9qQ19ZWlpR?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-12-24",
+    "titulo": "BNDES intermedeia R$ 3 bilhões em debêntures da Eneva",
+    "fonte": "SpaceMoney",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcHM1eC1LZjJzYXVFQ3hDbEhvT3pYd1RXVWdCaHlHNEJKcFVVNXVmSlFWc1FjOVdiTUZqeXQ0RDFGd3B5THZCcWoydjRkb21LRmpWOVRNNU5pRVNjR3h1SHNKc2p3TEg1QnFoeVBvZ3RtckVENTNRNTVmLWVVUnoyTmRkMndtY2dveDRiWm1TUThJTlRx?oc=5"
    },
    {
     "tipo": "noticia",
@@ -9464,23 +9612,9 @@
    {
     "tipo": "noticia",
     "data": "2026-12-23",
-    "titulo": "Eneva (ENEV3)",
-    "fonte": "trademap.com.br",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBzRExaN2ZxX3ozMFh1VF9VWXVQUG95YVQ2a2lsdUllZXliMnhURWdUbVdHZ1FiM3hpOWhEODBBU2pRWE5obGJ0T2pVeEYwc293cEJrbDlaTVg?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-12-23",
     "titulo": "Eneva aprova emissão de R$ 3 bilhões em debêntures",
     "fonte": "SpaceMoney",
     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5GNm1CNi1ibGJGbzMzVmZsUUNsNUZ1TVlwMDN1WUFtN2FUajlGTnNvWlZmc2U5MHJPWW9SNVRwV1pTaE1NTmlwRmZXYVBjbkljdWgxdlZpQU4tandaS1Npb3N4SjJRV255RC1FdlF6Um5ITkZRRktfX2RsNWlXTzA?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-12",
-    "titulo": "Eneva (ENEV3) 3T26: menor despacho, rotação de ativos e de contratos comprometem performance; negativo.",
-    "fonte": "InvesTalk",
-    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOSE53clJLYTRzUXFYZDZPdFh5QW9oeFhhNHNIakc2X1ZrVnVWMkJRanM2QTN6NmhqeVdlb3B2bGprSS1rWTFyWjctMGU3RlN2N0I3bGpyNUEySmtEbGt1ZWdwd04xd0lkdWwwRktSYUE0MjVpLU9JamZGM2xSb3FpTnpB?oc=5"
    },
    {
     "tipo": "analise",
@@ -9696,10 +9830,10 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-11-10",
-    "titulo": "Lucro de Energisa salta 46,71% no terceiro trimestre de 2026, para R$ 951,30 mi",
-    "fonte": "TradeMap",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBMSFBRTHZzWVJhMFh5YW9DcHROaElPYmJXTzgweXk1SXNvWXpfTEhGSWdCN2twZE9xeXVtanlmUHJDQ2MwUHFCaHZyZmk0X25sUUlDaEp2QlM?oc=5"
+    "data": "2026-11-13",
+    "titulo": "Energisa (ENGI11) conclui etapa de transmissão com RAP de R$ 32 mi",
+    "fonte": "Visno Invest",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeDA0WlNuTmlmN1h4cWxLZmxUZzVRaEk4T2syV0QtdjlXUWVUWk92cVJSd05MeFd0eXh4QmxhTUtTQ08yQmExRDVzSnhZdjFJa0F4THp3LWVndm1KN0Nnckp3RS1HWUE5UjE0YkZaZmc3ZnhNLWNmT1BPRklSRDlzRmNDM1JrZ0MwWFVZdTE3Tkd1UTd2RDhRSlJ4QjMxYzNvcVd3?oc=5"
    },
    {
     "tipo": "noticia",
@@ -9745,10 +9879,10 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-04-09",
-    "titulo": "Energisa (ENGI11) paga quanto a investidores de renda fixa que emprestam em 2026?",
-    "fonte": "Investidor10",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaWxtNGRmSDQza2FtbVpJUFlpWUZnVGxYOXVaZEpYRlNLNUxXLWhwekwtNTFBcUx3S1F4Y3AtWThwM0I4aHdsN1dJSEtZeXpxU0Z1VWtlcVNfcFVVUjVkQUdUZFFoZm9HMFp5V25McHJxcnJSWnphV05UQXgwc1VQcDNEdEF4ZTJoaWxBS21Cd281VTV4MzRmbDFiSW56a2hyWjJuYjJpT3o4TjBFWmY0Z0Y3VTZxZnEyUDdSRmFsUGzSAcYBQVVfeXFMT25YZG1CaXdoRzhCX0xhakNMU1JQQzZydFZrUk0zdno4OVlxRU0xV3JQNXBtajlCckFLZkZpWi1XNEtnRG91eDhlMlUxOVY2a1p0YmJuWmZaSG9hTW1UYTNkcjF5MHJiS1dybG1NekJJblNIb2o1UmVGMHNtd0hoemU5YTkwVWQ5UmhTMVFrZzhla0ZJakFHT2RXUzBpTFI5cThzb1FPcmt1ZWxQY2NMU2dKSEE5VE1OdEFydXNhVmRCVFlVZkhB?oc=5"
+    "data": "2026-04-22",
+    "titulo": "Energisa (ENGI11) anuncia acordo de R$ 1,4 bilhão com Itaú (ITUB4) — e banco entra como sócio em divisão estratégica",
+    "fonte": "Seu Dinheiro",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNRWtTbHdlWU1VWFNsZWRxbjJSV1QwanpXc2Q4eWNSWjhQb1hjRUVQRzF4QkdWUjc2cmF4WWIwdUg2WXNsbzZ3MGhLc3l0ZWVOX1JwN3lIWkEyZU1tQ3FBaGFvMkZLLTR6MVhZcnhrTmloRDM5d0p6SGRvWGJGWTRZcW1fdzI2cmVFVjVOREVIZTZfNEsyM3d0STl1WFdpQ3VheXUzQ01pQ0NCMk9GR2pCOXhjVXVYZjgtZmtRTGNlNFBiUkhNRURhVFFsazRkQ0J0dGlhRXNUMjNYRmYxalJuLXBYVkpETnY1M0E?oc=5"
    },
    {
     "tipo": "analise",
@@ -10079,6 +10213,13 @@
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQS2xwR2dOTngyR3lkNjlMUGM0bG9qdUJTR3BfSTZfX2FJWVAya0lSRnhKV19JZ0twRXFwdVlDNE1nUldzZTNtbU85T0Q1Nm0zbjZ3bWhqaGNaT3NURlpIaWNNclFRLWpCVGpEc3F0TElzaGZRNE5wZ0VyVDlpVTQyVlRfLU9IMVZiU2h2Z3Qtckd6QdIBlwFBVV95cUxQcnFZMzRxYnBteEJvbV9Sa1ZPUFRiN24wWm0xTDNWNVhqQUVOd1pBTWY3SFpqSG9ub0JxMURRTTVIQ0lFd05COWdsQjFmajdBTmlxdWxIbGJfZnk3dkwzQjFkZWJUNTU1OTRXTzRQMHNOT2ZRVEhvVXRzTDVTMWhDcF9hWG94bHVJSENCa21nWnRoamV1emx3?oc=5"
    },
    {
+    "tipo": "noticia",
+    "data": "2019-11-06",
+    "titulo": "Itaú assina acordo para ter fatia em ativos de distribuição da Equatorial Energia",
+    "fonte": "Forbes Brasil",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOQ2ttOURNa2RNUWZfRnRRcU05R1p6U1I2d3lwMzFTNk9lMVFDUWh1Q3p4Q3cwa3RaUEp0VUNKMUF0UUp6d1lJSEo4V1ZXdnJiS3NMUDFhdlQxalRDOEFyTmJXdHA3Ykp5LVh2eWhzeXNPeXhvX2Nha1lkcnEtYURrTXdRNWtoSFNKazA3OVZ3V3h3bzhHZXp2Um5ZU3VpRXRVazJ6M0IwVkVabTdNTmhCcmJOdW9GQkM4VUdhSkp3?oc=5"
+   },
+   {
     "tipo": "analise",
     "data": "2023-03-09",
     "titulo": "Anúncio de encerramento da 6ª Emissão de Debêntures da EQUATORIAL ENERGIA S.A. - 09/03/2023",
@@ -10407,6 +10548,13 @@
     "titulo": "Governo e BNDES anunciam financiamento de até 40 anos para ferrovias e estimam R$ 600 bilhões em investimentos",
     "fonte": "Money Times",
     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPX0Y2b3piNzRGTHhITW1vWnBsc2NBVG03czJ2X0JPX3ZOdTd4MWdqbVlTTVdqYVVULXRsc3F5WG1MUkF6Z1h5UF9SczRtTnNOR1o0QUtCUG5fekdMWV9HcVAwMU1Xb0tMR0I5VWN6WnZleXQ3RWF2NFhKRlpYcUM0Umc0U1l3WTR0MGlnSmd5YXBGMGJhZ1EtalVncTlfY0NlMk1aUFhOM01XclZkaEdyUnlCWTBldlZsWUQ5eldmNUhQUjJQdG43WVlQM1RXSXhWTDU1dkhwanhwaGc?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2025-11-03",
+    "titulo": "O plano de R$ 530 bilhões do governo para fazer oito ferroviais saírem do papel",
+    "fonte": "NeoFeed",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVkJ5TmNpSWVlX1czSWU3Nk94LTM4Z2hSN0JMbmZEcGc3SzlEZFhYMjFBWF91eW1lTjVxcEo0MHVvVEk0WV9wLTl1OEg5aVZPTEFBd09qcVZTUGpjVU9EMXBJcU9nTzhRWTVWRGdQWmp3SzlvdHJDMnVDX08wbWtnZGJyVG82MGVmY1JmanIwbTE2S05HSkZwWU1NNmZYbDl2VlVRbVNJMGVvRThuS1ZuNA?oc=5"
    }
   ],
   "59546515000134": [
@@ -10465,13 +10613,6 @@
     "titulo": "3ª EMISSÃO DE DEBÊNTURES DA FISIA COMÉRCIO DE PRODUTOS ESPORTIVOS S.A",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1407653&numSequencia=932365&numVersao=1"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-07-03",
-    "titulo": "Fisia, do Grupo SBF (SBFG3), fará 5ª emissão de debêntures milionários; veja valor total",
-    "fonte": "Estadão",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZ3VMTjMyWGRvdmx0czh5bEdxTlhOcm9hQkZuRG9GTVFPLTY0aU1KZlB5YUhHVnUzVENKblBpdURMUXRrVmp3TV9NeTZRTkRYWURfVHBNN3FtUzhLdWpRTXZOdWo4MnY0cUtlUFYwWTRvUTNjTHk3RDNLZnl1akNJRmNPd0RhbG82TnlvdVEtMkViUdIBlwFBVV95cUxQeHBlQU9FdFNldmI2aUJ5Njl4emMyMHNFR19nLWtuM25ndzl2c25GaTBpOTRqYTFsclVCWmNtZlFEY1h0SXhVV0NuRzNKa1BtYzlEc2RlTVk3VktxVGh0UXEyd21aNDNzNjN2ZG9vampfT2lYRG5wZ3hGYW9pOGF2YWdqdmluQ05MdXlNVGUzQUdFNFlYUWt3?oc=5"
    }
   ],
   "19527639000158": [
@@ -10685,7 +10826,7 @@
     "data": "2026-10-23",
     "titulo": "Fleury (FLRY3) realizará o resgate antecipado das debêntures da 8ª emissão",
     "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSXg3eU9NbV9ud0l5dl9DMC1ldzA4QnZDcV9mNHhrVGZlblhiZEpCZDVRVHo1MTdJSHdUcnE1RjZ1QU0wR3dqUG52U0JGMnZ2eWlhbjNKTWRCYUZYZFRYbWY3bjFpNDhscU9QeFBvelUxMThiY1ZrYWJPNWlKRnVSTFhscFVQNnlHN3BqdDlCN2M0R0otV3hyUzlFZzNYdE50ZldVNkktRzNQM0g1NXFOUg?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSXg3eU9NbV9ud0l5dl9DMC1ldzA4QnZDcV9mNHhrVGZlblhiZEpCZDVRVHo1MTdJSHdUcnE1RjZ1QU0wR3dqUG52U0JGMnZ2eWlhbjNKTWRCYUZYZFRYbWY3bjFpNDhscU9QeFBvelUxMThiY1ZrYWJPNWlKRnVSTFhscFVQNnlHN3BqdDlCN2M0R0otV3hyUzlFZzNYdE50ZldVNkktRzNQM0g1NXFOUtIBtgFBVV95cUxNLU5BZ0MtWTA1MUtFOXVTb0d0SFFRdlhVUjhMeFRubjduTGFIMlg1VEYtZVlaV3daeFBwMnhWV2MxNUF6S0IxSDBpaFctQ2dkYVd3WWNVV0N2UTUzS3VOU3hYR085c014N0JUZ1k1NjJLdjdRZERjUXFrQmxZR0xnUzZhZFNiVVdNNXB5S0N5bWJ6TlRkUmFDenpQOEtRajl5RWVTV0VzaFVNQ25OVkNaZnBYd2hwZw?oc=5"
    },
    {
     "tipo": "noticia",
@@ -10728,6 +10869,13 @@
     "titulo": "Depois do Fleury (FLRY3), Porto Seguro (PSSA3) desiste da Oncoclínicas (ONCO3) e propostas para a pressão financeira diminuem",
     "fonte": "Money Times",
     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPY1h5NmUzdU5sRzliR3VJUEtlTW5KaWotMVZwbXkwRERKekZYdWhfd3dGX2hwei1tLUYxZUZDc3ZhdldlMUxEaUozSGU0RWF1VEF3R3pfT3dadl9GMUpMYXpWN3ppZ29wNWs5ME9yMi10X2RDc29zeWlNTC1xaUVHY3ZXdl95V240RWw4cWVXSjNzRHk4TGZhakdvc1hsNURFU0U0ZEhCNThmbXJKYmQxNHFtVUhwQlc3dE80T3ZsT2g5LTFwTjg0UGhRUQ?oc=5"
+   },
+   {
+    "tipo": "analise",
+    "data": "2024-03-07",
+    "titulo": "Radar: Fleury (FLRY3) anuncia dividendos milionários, analistas preveem alta dos proventos da CSN Mineração (CMIN3) e Taesa (TAEE11) tem “alavancagem confortável” - Suno",
+    "fonte": "Suno",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPR2QySzlTVXMzeXJVd3dWZTNnbmIxd08xSDFLWGMtVDBnR0F2TXFvMVd2WlR1aUtCakw3YUVCUmdJTVZXd19sMDZsdlIxdTB1ZWNsVzZGeGhOdmtpRGJoY29aVnA4d2hvSE1PV215X01uaFZuclM2ekhyajNqRVJ0OVRacXA5VUpXZmgwS3RR0gGTAUFVX3lxTE1VYW1XTVppS2twT0lHaXBHMUZ3TldkcktrUlJKRGxzZ3hUM3VJeUw0cjVIOFB4c0hpcWVuMDR4d0NXNXV6ekVjVlZJWUMyMXZiTHJ2eGY0U1dUX2xrOUtpUmJlLVFYYXpwMWRjQXJ2bC1xd3ZDUHRILUpTRVBPNnFaYUMyY3E0Ul9QZlpCSVFJenEzYw?oc=5"
    },
    {
     "tipo": "analise",
@@ -10884,6 +11032,20 @@
     "titulo": "IR de 5% pode elevar risco de crédito de CRIs e CRAs; veja quanto rendem após o imposto",
     "fonte": "Estadão",
     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPSDVXNmd2VTk1WTJ5UmJzWTlfcndVeUN2enRITENuM1VjcDdsQ1RKZkxxQnBiV3Vwem10QWtKdUtoZm5BeWhKQ0FoOGhNMXFtdWh4VHBZMllDR1Q5NWJlSndnbXJ2eDFEODFfSFpkTGNZeGlCTlJwN3BsSkpwWjhXSEpxWGhlN0NHWGdkcFU4dHM5ZkxydXBkX1RjeFdCYk5BSWItY0cyZi04b19pSWJOME90S1VSN0tDdGNzVHc0Umo0RjMwX09yUjdSa2V0MC00bnZ5amRB0gHbAUFVX3lxTE9OZEc5eDlSbFY0Y0NvaU9QalhCeDJzdzA4bGsxSUtqYlAwaWtZLXNlYWxWRXpZY0R5dHhoY3VhTHp1R3JtYjlQLWtlbG1rVFczbjNOUXlfOHlqWEFaREpmbXRPSFRqek5xRHBIcWc2WW9qQ3lQdC1FMGMwbEhPckd2TGdsRFJZUXdfMG1iYjJ5eGlYWVhPX0Y3UGUtZWhkeWFJRHhKNlQwVy00WjhfSFlaMHBTbVBHbC1ZSUU4UkF4VVZFdmlscU9IaE15WVd0TXVUcW9hZTV5Z3BPcw?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-11-16",
+    "titulo": "Le Biscuit registra prejuízo de -R$ 73,63 mi no terceiro trimestre de 2026",
+    "fonte": "TradeMap",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE03eHpSV0czeVI4bUp1R1R1NFVJOTdkUjI5RGFYbG5FRTNlNTRNOHMxWE1rcFVadDZDaWNGUTc1bEhYU3hITkdCZi1xeGFsLUJwZ3gzdU8wRXo?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-10-21",
+    "titulo": "Le Pen sobe no Kalshi com protestos na França",
+    "fonte": "SpaceMoney",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0zM3N1eVNMcnF4bnB0XzQyc0VpTTJQVkxrTEpxUWphWVo0cjlpb1h1TVY4VEFfNmVYclpZX1JUZHItZHBkRk51X3F6VHV5S2VqSUtob2ctTGJTaDM0cnFRb0UwUnNpaGR6WGxQcUl0VExLQjBXNGpsU2dn?oc=5"
    },
    {
     "tipo": "noticia",
@@ -11089,13 +11251,6 @@
     "titulo": "Vale e Gerdau preferidas, CSN Mineração elevada: BBA revisa ações com visão otimista",
     "fonte": "InfoMoney",
     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZ3RhNDdQWEpOZlpJLXVkaUpjemFVMWRpZTc3ZzhlVFZ3MHpTbWJCQ21tRmtCZHltZUIxaVM1X2V2Z0VtZHVES1hlM0tDT1ZkWW1sVkJ2Z0VRYUlDRDg5OFVmMUR0SmYyREFJci1lN2F2aVlSc2laLUtzUmpBZlBxWFJzMk5qLXdjVjlJUDJYc1Y3S1dQTUJrMVhqV083U2hEczdVYzEtcUZzWkxPRWZocmJab25tc0stcWRoeTJR0gHDAUFVX3lxTFB0dVFfbVBmWW8yR2lXR01wQ2M2S3pTM2h4c1BfSzIweDJPZ05UeFU5ZC1IUGRZMFlpVnpJV2lkUjAyNW1uVGpaMkFvZW5DOVpvLW5EUTg4d3NyaERJMEtUN095ZGVONEk0UGZnVldacVdzYWNEc3FESW1nUWNoVXpQWVhTYjRfQmRMRkhhbFBJWVlycnFRLWhIcnZpbXdwVmQwcTZ4TTlsZVRtTy1TWGEyT3RZUDRZWEI5eE8xN29nTnk3VQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-07-31",
-    "titulo": "Gerdau (GGBR4) e Metalúrgica Gerdau (GOAU4) vão distribuir mais de R$ 300 milhões em dividendos; confira os prazos",
-    "fonte": "Seu Dinheiro",
-    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQNzN5bWQ4aFUzd3VjeVIyV1hVdXFKNUVNcDhOV2ZFSUpad0NINTBlQ3I2anAtV3JqQm1yRWVacVV1WHBJNGpTcWdoaXBoZVpJZV9DUW1aeFVxVlJBV2VkMC1hLW9CZG9LenVRbTJmRFVvS3JTVzZsVldfRXN0VW5MMkc5eUlkdjZnc3pneHlMaURKcHN6dFRHMk9EbFNleFU2QTJ2SFE4QTBoa1dvZG4xdHdBa1FtSWQxNFhRUW9ORVI3aVNteFZSamc5VjE0SjkxY3EwVUFoV2h4MW10T1dYVnlabVlJWHRFZi1mUQ?oc=5"
    },
    {
     "tipo": "noticia",
@@ -11562,6 +11717,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2026-03-10",
+    "titulo": "Hidrovias: Atualização de crédito - Março/2026",
+    "fonte": "InvesTalk",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQV1AxR3FUWDE2UU5velZ6R0JLNElMeHpZc0kwT1U5M21sYmQ3aThDZ3I2ZlpKUGlUenRLZTdXdGI1YVJLQ0cwdlFHLUdxQzN5eXlVcEw4MWZndmhjTXpZMkVSR2dGMU1EMHZsX0Y4T2lhaW1uTExMdFZWZl9sb0JpTmdQcEMzV0o5eC1DMTNfVFdNX0x6eXZQUmVB?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2025-09-05",
     "titulo": "BB-BI analisa a Hidrovias do Brasil sob a ótica do crédito privado",
     "fonte": "InvesTalk",
@@ -11594,25 +11756,10 @@
     "titulo": "Hidrovias protocola pedido de waiver para evitar vencimento antecipado de debêntures e vender ativos",
     "fonte": "AgFeed",
     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPaGZwLU5iSDRXazhoS2JsRGJTUjdubDhFaVdoYTZOM18wWDNjVE9fTzAzeUZlazBHdDBZN0s5VEtxX3U1eGtFaVJ1blh5ekFabXNXd1lRVmR0VjNuNk5YeDQ1TV9uTVNaQ0RVRFlhRFlQd1FITWdxek4zc0l6ZUZyMzhxNm9hMjEweGxEV3ozZ3VFeEdnRWFEdFBMbzkySllxY0wyejFMajcxZG4yM2pCNXRXVl9CWDBxUUVNYTR5dC0wbm1zV0k0MlFIVGQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2023-07-10",
-    "titulo": "Hidrovias do Brasil (HBSA3): acionistas anunciam oferta multimilionária de ações",
-    "fonte": "Estadão",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYXpWNVozVERfek56UWp6WU1EdUx6VGRrb3dncmxyclF3YTVJZmw3R1k1YWs1R3prbmRfRUdMYWpJSTQ2eHJvWWlQSHJvcmVnemI0R1JuODdfRnlYdmdaWDRveXN6Z0h5RFFHdEFXWGJvTUhKYmNTZzQwaFpRVXpKY3puVTJWQ3VYT1BuLUJvYmVGR1dWb01fT2xTUXhKZ9IBowFBVV95cUxNVDRCbldmQjNiNDJuV2p6U0hSSm1aUHJpeWNyMlFWMWhZWjdPMjBrazhTRElyQ1gyVzlTM2o4S3g1RVlYYmMtRFRwZTNWTXB4TVUwSzlSdmx4bGxZU2prTU9NemVzUGdGX2lNUTAxZFJzWHBreUpHaHlyMVdwc2xIQS00VWZCOGJQQkhrYXpmZDVNWkE2M3luYWd5M0w4NjhWX0JB?oc=5"
    }
   ],
   "27902165000105": [],
-  "02284062000106": [
-   {
-    "tipo": "noticia",
-    "data": "2021-08-20",
-    "titulo": "Rede D’Or anuncia compra de 20% restantes do Hospital Aliança por R$ 350 milhões",
-    "fonte": "Valor Investe",
-    "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQQ3JuZ3JicEpnaWNLZXIwemZGUTBNakhMWmxoT3FnaEJ3NWxzdzVnUXo4LVdIQnN5dmlPTl9nZDU3Zm1Sel9qNkJRZ1M1UUVBU1UyOVNZZDRqSVVnZEV5VlJVbEZRTy10LWoxNDRmTm9FaUJuQ3k1VEdsQTFZTm5zRDh5UlF5T0w4QVU1RlpVZzJuYVhGY2drN3RNY0xLRkF3NkhPMUZwZ1pUZWpkQUNIdE9hZTRsQzBKWl9SZTNQekt0eUNlRk5Zb2VCM2dqUlltdDFzdGVCcGRSNXNRREpSX2VDbHlkd0N2T1Q3SGppbmI4bllEWGFYYjVjUUxCWUF1REJDVGlxYllvMDAtMWlDYtIBnwJBVV95cUxNd1R6Y0duSXdySUlzTmxicEJxdjZMdkh6YlFBX3FLdGlkZ2pPT01XMktpSzByQld6bzRHOXhQQjQ5VFloMUtWTVlfblBQaGNRbHl1X2ZOMkJTRDFmVkJtM05qY1dEQ1BJWk96OXUtUHVFTDd0WFBBQ3Zqd0VPUU1MelBxdThyb3FDRVJfSFE1SHBvclk5S0kwaVNCUTVzRHJsLXZ2UHFBTVRldTdoWlBUV1BVeS1Ja1p0dlVJeEl4Q0tBZjJrZ3R1cmgxaC1ibnRsUVFRdWstcWd2T1pkM2lSTWR5LXFCZlk2bHduQWYwVXhKRWpLT1d1a1lLRDRLYTZRTFBjd191MHBvWXk5MHdvbl9vbHM1UExMX2p3ejljWQ?oc=5"
-   }
-  ],
+  "02284062000106": [],
   "02932074000191": [
    {
     "tipo": "fato_relevante",
@@ -11777,6 +11924,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2026-09-28",
+    "titulo": "O detalhe que levou a Anvisa a proibir a Hypera Pharma (HYPE3) de divulgar a caneta emagrecedora Semavy",
+    "fonte": "Seu Dinheiro",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUjBWaG1qaGdUU1BQcVEzcDR3XzltZUZvTzY2MUVRYTAtWG5kbURwNXBSX0IyWVA5cHdTQU9xOEJlMlhSTUNGMXA5ZG1mS1JTM0xpQUVMWVZGZGI3RUNoRmxqdXp5NHI2Sjlwb0d4RHhKaDhZMm85UlFmNFpBQjFLanlKZUxRLUNMVTF0WFlSMUZlRk12UzJ6bTFrUjQ0RDRhazJF?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2026-09-09",
     "titulo": "Hypera (HYPE3) anuncia recompra de até 750 mil debêntures HYPEA6",
     "fonte": "Visno Invest",
@@ -11798,24 +11952,10 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-06-24",
-    "titulo": "Hypera aprova JCP de R$ 0,26304 por ação e define datas de corte e pagamento até 2027",
-    "fonte": "ADVFN",
-    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBpV3gtXy00LUZRT01jNVlYcVB1djFSZE1TNW1lejk1WFNObjgtQWJqaU9kRUZuN0JFb25RYVJuaWhWSG15LURQR2hKME9DckJuYlRUX1l5VXVqUGE4ZFZ2cFFJdzRQREVxRWc?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-06-03",
-    "titulo": "Nem Ozempic, nem Mounjaro: UBS aposta na Hypera (HYPE3) para surfar o mercado bilionário de medicamentos para obesidade",
-    "fonte": "Seu Dinheiro",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOeU81R0pycTRPRVllbC0wdzNLbE4wdHdTRzRObDhkejM4WUd2ZjZ0eVNZTUlmR005bzNTWXJzbkVHTWRxUVpQbHlfY2hQWjJBVlpQUkdKYmtZeXV0SkdabkVKM2xyY3VWWVJSZ05qS1cyRUN6azQ4WDB2Q2VuRWQzbGhlZVBHdFBaWkhFeG94ckNscGR4S1R1Q3ZDay1YZ0NPd0lpeVU5dnVjc09WdG01MWNtMjVVX2gwZ1hURHpvVVBGUC1JaGc?oc=5"
-   },
-   {
-    "tipo": "analise",
-    "data": "2026-10-14",
-    "titulo": "HYPERA S.A. Companhia Aberta AVISO AOS DEBENTURISTAS DA 16ª (DÉCIMA SEXTA) EMISSÃO DE DEBÊNTURES SIMPLES, NÃO CONVERSÍVEIS",
-    "fonte": "BTG Pactual",
-    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOU095blNfMEZzTmFhenFEMXhOU25nOG93SUtXakFiQkRDcUI5SDVrRVVUbHhRdWxUMW1tUVdua0F2TnpNbUlEMFgwaG5uYU9xQ1pEd1VVeFlQNTBYQzhwczNZY0lXaERsX2VsSVVIeW1sYUJFSHZqeWNHS2lmM1ducnZrb1U?oc=5"
+    "data": "2026-08-12",
+    "titulo": "Goldman Sachs vê Hypera mais atraente que Fleury; HYPE3 sobe",
+    "fonte": "SpaceMoney",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOY1htNnEtaElidzdXT3kzSlNZMkFhU2VKa3lsb1NJS1RyTFRBZE8xZGFURUhSLVo5UllmV2FzN25YelVVaW5UazhwMUV1S0pPeUtGMmcya3NTQWpyd29DQWdOdWFxN1k0SmhRYm9uZVFad09fR3lEeGlEdUFKSDJzYmdjNTlXYVpMTmxGZ2lWcGRzWkF6OUh3Tw?oc=5"
    },
    {
     "tipo": "analise",
@@ -11854,6 +11994,13 @@
     "titulo": "Resgate antecipado de debêntures",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1538689&numSequencia=1063395&numVersao=1"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-12-30",
+    "titulo": "Iguatemi S.A (IGTI11)",
+    "fonte": "trademap.com.br",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9GaHQyb0pkMmpWbWhBTmdWQkZpSER0NURDTWp6T19PYmMxWk1YQTlxaFptZUJsUUQ0NG1STG1uOXpHT0plbElkbWY1dXJHMTB1ak94Sm9wRGlOY1JsWWVlREs1ZFV5S2dYVkhzTHdnS3g5dFZlNWdZ?oc=5"
    },
    {
     "tipo": "noticia",
@@ -12022,13 +12169,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-06-15",
-    "titulo": "Iochpe-Maxion aprova emissão de R$ 400 milhões em debêntures para reperfilar dívida e reforçar estrutura financeira",
-    "fonte": "ADVFN",
-    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOVWpzeUpNMFFNV0VuaFRxR0ZvSUxCTmpYQUtMQmlLYzFlUk1HRXdWUGJhNGhnVk96UUdzcVlrVC04S0w3dGhTWlRwQkVWSXFoaUV4b0EtdzB1OGdrcWFXbW5wbHg0REtjOEV1aW40Vmo1LUVEWDRDbm9ib0ktWjY5UmktQWJ2QWZ5UEo4RDBmR0t6MHBDcEg0RzZaQkZLVDBGdzAtdjB3cy1reEdNQmNaX29zOFNoTnMySmVncU5XY01CTHVLR0xQR3I2WnV2U2ZvcnlmWVFqZlNBWXZZOXhnSFJ2SVA?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2025-05-21",
     "titulo": "Iochpe-Maxion (MYPK3) emite R$ 300 milhões em debêntures",
     "fonte": "Visno Invest",
@@ -12043,10 +12183,17 @@
    },
    {
     "tipo": "noticia",
-    "data": "2025-01-15",
-    "titulo": "Iochpe-Maxion vai captar até R$ 700 milhões com debêntures para recomprar dívida mais cara",
-    "fonte": "Valor Econômico",
-    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPVkdlbWRLRWFUQU1QMVozd1FKeFYyUTY1V05LT09NTUlOZmRSeFVTZ2NtWGlBM01HbFdEVC1LM3dDa0JjR0NVV3pYNjJ0ZFhSRmhNVlZIbW11cDJTOThSdndCR0JtQVI3c3ZUTUlnZ0d3eHZieEQ4cGZYeERYWC1yZlBQZlhBVXI1Y2tlV285Y0hVVU9ZWHRGR1F0RnJTTG5PWWJYbmpTMzdockhSR3EweVo3dHRtc2JIdE9ydTFjWWNPX0otLXJrUVZoRS1DZDNud1RNZlNEX2VPd0nSAeoBQVVfeXFMTXp3WmRISlB2WnpSdldmZ2Z4Tl82QzkxenJpRmlBdVNPQzhhQ200OExDZlNLSVlwSjBXTWtzOVlJV2R3UGdRajRQV3VUUUtFY3NGaDJYLV9IRkpBMy1ITDBScDNweHJzVllIajRzemZyVUdQRzlyamVjYko0b2V1a0Q0c29UZjdjVHZnWHZGVDRXc0tHSkp1YllYT0JKUVkyNGtLTkdJbWdqYnlha3kxaHNxUkNObEZoUEFJOFBCRjJ0Qk5GaU9sRjR1SFpLTzd6eWNsSFpwUkxLeWM4UkphSld5QWJoaGFVd0dR?oc=5"
+    "data": "2025-02-26",
+    "titulo": "Iochpe-Maxion (MYPK3) aprova distribuição de R$ 99,3 milhões em dividendos",
+    "fonte": "Visno Invest",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPRnpaakpqeEp2X2FOQ3NqaFlTSzV5TXBaSnF6Z3g1Q2doOFdYbW9ZZkJ4VXVXYzhMOWEzRkRsZXlJbGZwYlNSSTBVWUZtbHVvSklhdzFKRlVwa1cwRjdEVFhSUzQxbk1ZeXNqYk9nMkt4S3ZkUjJGWjF1M29iVERyX3dGQmFKaGZNWUh4ZVpKT0xENjd0TlhZYXd1SUlrbmdMX2dWY3pqVThrLVk?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2022-09-28",
+    "titulo": "Iochpe-Maxion (MYPK3) anuncia distribuição de R$ 30 milhões em JCP – confira o valor por ação",
+    "fonte": "trademap.com.br",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4tQlZuN1QyOVNBZ2dIUE03TkxpX1BSR1VBSGRDMU1uWmNOZzE3Z1BFSWx2VGIxTnhJampuT1NOUmUyRVd4bm1NUTZDcmZQV0Q5NlJCTl93VTU?oc=5"
    },
    {
     "tipo": "noticia",
@@ -12194,6 +12341,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2026-12-15",
+    "titulo": "Iguá Sergipe liquida debêntures de R$ 1,5 bilhão para água e esgoto em 74 municípios",
+    "fonte": "atlaspublico.com.br",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeGNsUHA0c0FadTBVWVpIaG5xaFpheVhuZFlVTFBCQnQ2TzQxYXlETE9PbWJZV05XdlNKSW53WlBnX1ZQcll5MGxxN2lWd2xnS2I2anpsS1UwNTdFV296TUIxQU1jc1FsM2c1Q3NwQkdOcTJpeXQ2cklqSzlMdXJPcDUtcVZHZFhwX2ZGWjRWZnJXaVhmeVRGdzloVGpaOTdrTE9yTk1ZUU5sTG8?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2026-08-13",
     "titulo": "Iguá Saneamento registra prejuízo de R$ 198,9 milhões no segundo trimestre",
     "fonte": "UOL Economia",
@@ -12226,13 +12380,6 @@
     "titulo": "Iguá recebe aporte de R$ 700 milhões dos acionistas",
     "fonte": "Brazil Journal",
     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPazQyWlhiLTNRWHR4Uy1NTlJTOF9TY1NJYnhJRTZBSzV4Rm1XaTRlRHNlYjQwVTZwejl5MGZIWTVWUjhWYzNWLS1NQm5MWGd5RllyMEhOOThYZTRGTldDVGZSaV9TeTFpWjhLM2RUMkluRFJ5N0tiMXg0ZXpESUYySUZ3?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-10-31",
-    "titulo": "Fitch atribui rating ‘A+(bra)’ à Iguá Saneamento S.A.",
-    "fonte": "XP Investimentos",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPU292cnQ5UHpZa050NFNISk5xS09KTnhRVkFGdUdTZkFJSXYxS2dHU3dDRzZTazkzWHRlVTZqVDJfeUdZYmY4VEt4d3hqZGU1dmpuWWNyR1gzX2wwOEpncnVESFJhS0stYmotcTZPTkxnUlpmUFltaGhpZUVKQWkydEpLV3g3TUpjZ2JtRjFRWVBHYkZnZ2VXeU5FNE8yVEVq?oc=5"
    },
    {
     "tipo": "noticia",
@@ -12420,13 +12567,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-06-11",
-    "titulo": "Itaúsa (ITSA4) registra recompra de 5 mi de ações em maio",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOdjhjWkNQcmRjcXRQRDl4bnpHS1JqaVgzV2VnYWxUWUg5aENvSGgzWTVOWjVjaHVXU2tPMHA3QzBLY05ad21WdWdTeXBEakxrVGhPRW9rWm1VbUJiN1BvQmFXNXppMzJndjVyaExzT2VrcGdwNUo4OWxPeF96U3dNY09ydkFFZnJuZkpKOE1mWFBCNUJ5MXBxMA?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-06-05",
     "titulo": "Equatorial segue na disputa pela Copasa enquanto Itaúsa desiste de nova proposta",
     "fonte": "InfoMoney",
@@ -12466,6 +12606,13 @@
     "titulo": "Itaúsa (ITSA3; ITSA4) registra lucro recorde no 3º trimestre de 2025 e reduz dívida em 26%",
     "fonte": "Estadão",
     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxORnRSLVFMUHNoRm9VSGYzTnV4bmNUSTR2M1MyekpHcE9kVlNaeVVBcXdGci1mVlNSb2VIYi1fMFpScnVTZ011N1V3SkItaXQweWh3V01DNFhKbWtYN1RyemZaencwWWhXNXk4VElCcGNxaXBHdFk0SzM1M25mTTFFU055MHMwYWtSUkNMVzE2QlFVcnpQQlVXd09WeG5CTXJ0N1hINTdRRUtVNHk4VkdiZjMyY0dCUzDSAbwBQVVfeXFMT1Q5bWVYenNiT2JvR2pCNm5OdkRMalRyaVp1bW44akFDeUdSTkdQOUUzME5mUlJUR3ozSkpLdUZScEQ0QzNpQkxQT3RuQXNaR3JDMmI2VlB3ck85MnB3RXZ5eEYtcjE1VVo5UHBaQWRFWjcwUlNvQUtwWHl5QjZLazcwTE96dkpQV2RvanhiNWtLbnFtNW0xcHZ2MjZITzBSZlpGa0pjMmFOdi1ETl9TZWFwMUk4NFYtb0cyakY?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2025-08-26",
+    "titulo": "Itaúsa (ITSA4) aprova 8ª emissão de debêntures no valor de R$ 1 bilhão",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUl9BMXpRRVJJVUlpaEh5VXJKX3hIdF9waDJvalJqSG94clpDLXN3M29FNjdFVmdkY0pMNGh6U0dBMFVGMEVXUW1MenZuMDdHakxkS2ZaTmNUSlhVdmFTeW10WFpLZGplNlM1RW5rOV9KSGNjN1phQk1WZXBSLUtuNWtETUxzOGFlU3dfQnhoSld4RFlfYVdYNDc5WVhfZkpZUE1DVU96XzVjUdIBrwFBVV95cUxQOEFlTUpFWW9jN3YycDJkUmJTS1JHMlFHbmZxelgzV2dyVk9MT2FYajdpVHIyQmdRUURmdmswWmF1c2lPWDVaS0lZaWFZcVBEbllqcWd4UG9lLUUtRkE5ejdqVjRVTnZWekZ6RUotdjVRbmNKYnRUT2dIbl9aakR1WENBR0dHd0poMnFOTy0xQWVGV0g1MTFfZGZCVnVoSmJIZWV3VVVDNzlvMmk3MlNj?oc=5"
    },
    {
     "tipo": "analise",
@@ -12650,13 +12797,6 @@
     "titulo": "JHSF3 (JHSF): Cotação, Dividendos e Gráfico",
     "fonte": "EuQueroInvestir",
     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1reG9ldzRNQ0xyTmlUTHRNRG9hZ0VlMnlGMnBfb0VOVjhBanlWbksyNEpDS2lvYmc0WFpZZnR6dE5EYjlCcm5EbEZrT1dLZURhempmVEd6aUprSk5P?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-03-25",
-    "titulo": "JHSF levanta R$ 937 milhões na maior captação da história da empresa",
-    "fonte": "VEJA",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPRDJkODVZSXI3SHZGMUw3TGlUbXJuM3JMZ0tFX1FOaUo3bmN1M2daZ2pxMjFONXFmNElUTXFnQWROa18tYVZmTEo2dlNqLWpzLWVYR0NZR2VUcWV5aGhjQ2tDckhCZzlucm82MmgwcTdrZVZXeUVFeWxrVmx6aFY1c0NnaW1tcFVfNk9MclZ0bGk4XzI4bTEwck9LMjhsU1k4UU5BcmozUld2WE05YUo5Z09fcy10RFR6?oc=5"
    },
    {
     "tipo": "noticia",
@@ -12872,6 +13012,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2023-10-02",
+    "titulo": "Dona da JSL e da Movida, Simpar (SIMH3) anuncia aquisição do Grupo Alta por R$ 120 milhões e amplia presença no setor de veículos leves",
+    "fonte": "Seu Dinheiro",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQWm1yRmxfWWx3ZFhUejlMZFZqX0ZwOGtQOHpGUV95b0t1cS1vWGZtRmh6VFkyMXZrVDhZcEF4MDlQNkR0eDVmM1NKUmQ2eW1EcTY1MTFQc1d5Y0tQdFR2b3dzQUdoMEdIejdEZWloUV9tcXZyNzNMZW1hVUxDYVAxY19B?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2023-09-01",
     "titulo": "JSL (JSLG3) conclui aquisição da Fazenda São Judas Logística",
     "fonte": "Estadão",
@@ -12890,13 +13037,6 @@
     "titulo": "Ação da JSL (JSLG3) sobe após aumento na receita ofuscar queda no lucro do 2º trimestre",
     "fonte": "TradeMap",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5lLXZIdnRVNzBmckhXQnZWb1gtQWRudGc1RUMtMUR2M2NBcHdFLVpuY3ZNenNEVXluMVRSbkxucG5qcUQwdjNXS0VNN0tmQXBrWFppcUNnaE0?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2019-02-25",
-    "titulo": "Vamos, da JSL, vai realizar emissão de R$ 300 milhões em debêntures",
-    "fonte": "Money Times",
-    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBtZjJNZWVlODJST3pIVkk0STZvajFsTEdQX2tIcG8yTGNldVd6UlJsZmVKVTBTemg2UEZSQjE1ZXg5eTJGUHdFT2wyU1h5c00?oc=5"
    },
    {
     "tipo": "analise",
@@ -13658,6 +13798,13 @@
     "titulo": "Hospital Mater Dei capta R$ 500 mil; paga R$ 800 mi",
     "fonte": "Além do Fato",
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdUZ4YThxdVBIbHdhTzZ1VjVfSU80YTVBd2c0bm5Ec0htemExQmQzSTllRHJBanYyN3lodnpQWnNHLW50QnRuaS1YSEFpY1lYMjFqTkpyVXVhM0Z6YnBTejF2TDVfQ1B4YUNEODQ0MThLbWpnYUs2cENrYy1DZHVVQk81RmF3NmFWZHlvVlBXSFYtdw?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2021-07-06",
+    "titulo": "Mater Dei compra Grupo Porto Dias, maior rede hospitalar do Norte do país",
+    "fonte": "Seu Dinheiro",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOb1cxTkFwd0p2QloxWE9OZ25VRUdBOVk2TjZuVnJpckw2eVM3TlhVVW5OMUtYbkVqTFRuaFd3NlluelpDR3VVTUExRzJnZ004VDd0amZhSk5oUnlQQ1RXY1BXeWg2SVN5UUszX3BtaXh5WjlFZ0hwNkZHNEtlY1kxb0w1c1B4ZWxEQVBaaUdIajJGbFF5ZGMybkpYdThYN3RxVzlqYXBIOHREc05wd3RfUUxDa3RWUQ?oc=5"
    }
   ],
   "13783221000478": [
@@ -14254,6 +14401,13 @@
     "titulo": "Tauil & Chequer Advogados assessora a emissão de debêntures da Movida",
     "fonte": "Migalhas",
     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQnM2NFN5V21fcU92cmZOSkNLLWN1RXdDSXFvdUlCbkRhbFJlVUJFanRlenlHNVpNUUZYM0wzNjJEZUtjWTVRSlZPYWJzcXV0V2pPSUdWVzhBdFlLUU0yRGZ5WE52Y0dnUmxoUkpLSUZNTXFUY2lBWkJvS2dtVGl0OG5nSGxGUXluZkxGcXhuR1FXVUxPaXRUZnkyQlVZTXh5NHBsaHc4cjhFN2tEWE9GUA?oc=5"
+   },
+   {
+    "tipo": "analise",
+    "data": "2023-08-24",
+    "titulo": "Debêntures Movida Participações S.A",
+    "fonte": "Inter",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxON0ZvbFZuZ2JBaDNQU2hrUUtGbnNYX21GV0VYVHMwRVVuRWVHWTRybHVxVFJFZlp6ai03ZUlWOWdPZW5NUnZoS3VyV0VaRWFUZGVKSWVJZlR1U1NZSThyLS1DUnJneV9SdUZzcmQzX2wwZHJYa2NFeWxWUkd2ZTlBaDBsVTlGaEFDY1RjdVAyWG9UZGF6dlNad1piV3BzSkZ2?oc=5"
    }
   ],
   "03853896000140": [
@@ -14811,13 +14965,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-08-28",
-    "titulo": "A Advent International formalizou sua entrada no conselho de administração da @naturabroficial com a eleição de Juan Pablo Zucchini e Rafael Patury. Os executivos ocuparão as duas cadeiras destinadas ao fundo Lotus, veículo da gestora que acumulou 1",
-    "fonte": "Instagram",
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5DR1FFZm9Bdll0R3A1VU90REdiSlljemQyMjUxMXJNcE9xZEcxMnVpbUFLdmVYM2hvYTBMRkN1U2l5VkczYm8zZm9fbWRnc1IwR2c?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-07-14",
     "titulo": "Advent levanta R$ 230 milhões no mercado para ampliar participação na Natura",
     "fonte": "InvestNews",
@@ -14857,6 +15004,13 @@
     "titulo": "Natura (NTCO3) aprova emissão de debêntures no valor de R$ 1,05 bilhão",
     "fonte": "InfoMoney",
     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaXlCeTNONHFBOXh5VTE2by16Wk5OU25SV1BNVWQydzR3bFFkYkczeGZEa09OZGhfX21fejMzM3pmVm1YUTE1TFBnZjZUUjRRVWFCNDBXZUY0dzFWdlUxNzJrbWFYc1V5WVRmaGNOZ0l6M2JlT2dId1FyZVlsMGlxNTNzbFJIU085YkV1MVVCR2NkUEpfRmtVRWJlZHM2ZWNnbHFpMXdkMmLSAa4BQVVfeXFMT2tYRjNub1NzNWkyWGg3TXU2YzBiSlhGQjEtSExfc0M5RFlPaVBiQ1JZclR3ZDBhVld5QlY2WXZneHBRMy1uYm11X3pLRDl4TTNuWTRSQTVjTWhWUDlBcmRLc25UNjRZbVJGRU1yazMzZDFkNlN0ZjREX3VEMjMxVTFxYXU1M09JQU1PYVFnclF5d25qM29VaF8zZTdSZ0V3NWhTYU9ZWU1DeDBDZU53?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2019-12-17",
+    "titulo": "Natura terá novo ticker, BB renova acordo com Correios, precificação das ofertas de Marfrig e Unidas e mais destaques",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPRmVhTnFFY3hSVGVpOUxUMWpOZmhjZ0VPUUhsQW82ZGstdGRJSUdmNFlOM1JEVmVuZExlRE9oTm83dnM4V1FKX05VUEtqTGFxelpUN3lUMlFPUGk1RWNlMEdDVHNBcTQyTWdCZkdZMDhMcHBxUHpXN3UwVXVwcHc3TnZtZjNMLUQ3VU1GVE1RYUR6RjA4alFqSkotMndRSEhjbHhCTXp4T1VPTlY1X19NLTBGSVBQdXQ4QVNBUXU0cDZNNjkwbTVWM3VsTlNEZjJlVTA0ajZKTFlfSGRJRnlHckg0cXotbV9tNWfSAe8BQVVfeXFMTXpzb0hyc2hyd3BRVFdiSzRucGJqX1BXcTZ3dnNST1dLSnl3WDI5bWpUNFIwNlByT1Y1SXZHTDA0TUtLSXdldTNaa01heTFQRS1ucGVncV9NM0NzX1AwWGFmR1JJV1M1WkwzcElCSFhUYVlxYjM4OGYzeEREUXdtdVAxRGxPR2xCQlhJN2p4UENfNGJQbVNMc3AzUDVLTzF6X0xtcmRPQ3Y1dkxIZVhlSGo4clhrQXpIVHhjX3FUYWtFRWtzZ1pzQVRJRU5ZeU1NMDlPYy1ZOS1xMDE2R25UZG4xTnJyS1ZyR3JHLUN3ZFk?oc=5"
    }
   ],
   "04992714000184": [
@@ -16103,13 +16257,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-10-08",
-    "titulo": "Priner (PRNR3) anuncia aumento de capital de até R$ 220 mi",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQ21fZGNEVUc0WC1JdzNwT1hZejdocmZrclFhc2kzdXFpS1BXaWZzTHZianhTSE9sbjdhM25SRGl3QTVXSXNnNUxRd0MzckhrX0JHWVF3UWVYb0wzLU9YRUwzdHFobGoxaFd1dmZhdVlYbVoxaVFSekNFZnNqbDBUTVRpY2w5YkJhdUhHSEt2Q0JWLUwxekIzWQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2025-03-31",
     "titulo": "Tauil & Chequer Advogados assessorou a Priner Serviços Industriais na emissão de R$ 200 milhões em debêntures",
     "fonte": "Mayer Brown",
@@ -16491,6 +16638,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2025-08-05",
+    "titulo": "Raia Drogasil registra lucro de R$ 382,94 mi no segundo trimestre de 2025, crescimento de 16,51%",
+    "fonte": "trademap.com.br",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBJZC1MZEVleFRsb2tGUFlsSzVCQVhiSTNEbnQtUThtVW9wRG15TE56WU5mR2UzSFM0TElUVXpmTUVfdEd4NDY1aVo2b1ZhSGp0clNZLVlxVWE?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2024-03-18",
     "titulo": "De Raia Drogasil (RADL3) para RD Saúde: farmacêutica ganha novo visual e expande operação",
     "fonte": "Seu Dinheiro",
@@ -16526,17 +16680,10 @@
    },
    {
     "tipo": "noticia",
-    "data": "2022-05-20",
-    "titulo": "BB reduz preço-alvo de Raia Drogasil (RADL3) e Pague Menos (PGMN3) – veja o motivo",
-    "fonte": "trademap.com.br",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBzTDAwb0QxUmZMVVB0YVgzeTd3cklSclE4MTcwYjZsSUpnZl80U2wyeThsR1N3OUdpeUUtMTd0eG0xZ2NPdjVKZVFhcEtBbzZ0b01YVVc5Vlc?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2022-05-04",
-    "titulo": "Raia Drogasil (RADL3): inflação eleva despesas e lucro fica abaixo do previsto; veja balanço",
-    "fonte": "trademap.com.br",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9tajctQ0JQUjl1OW1DZmhPV09mdDY3WHpwQWFTQUhaR29MSnV5ZDJrQUxrOGZHQnBWcHoxVld3NzU4NS1SUEx2d0g5LWRGa3VpUkd4VnlsZFY?oc=5"
+    "data": "2022-07-01",
+    "titulo": "Raia Drogasil e Rede D’Or aprovam distribuição de proventos; veja os destaques do Radar",
+    "fonte": "Forbes Brasil",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxORDFUbWwyTTFpai1ndHlRWmtPc2NlbjJEUDZiVk5UZFdyNVMxRUc5UnZsVDNuREZneER5VXR2eTZ0QjMtTEltUE9oLWdXMElVMEVleVdoNUlYSHdYMEUtMXRhSktrOGFpQ2FOcVQ0cXhXQ0p0akU0OENMSmFFa3AwR1VpMDZVTFJJYm0yZjI4QlZqeE5NVUhoZFdERlRiYWt2eGc1OXBGWGFqWHBLQ2ZGeUZsQ0VNNi1vQXZzMnE5Ti1UU2ZPb3oxWA?oc=5"
    },
    {
     "tipo": "analise",
@@ -17001,13 +17148,6 @@
     "titulo": "Resultado do Procedimento de Bookbuilding da 2ª Série da 7ª Emissão de Debêntures",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1438375&numSequencia=963087&numVersao=1"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2022-05-28",
-    "titulo": "Companhia Riograndense de Saneamento retoma oferta pública de ações visando privatização",
-    "fonte": "Valor Investe",
-    "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQcHRuWENCYWVXZzd0N2paN2Jfb05URV9WVVJmZDBnUWsyem5mSmUwMTVkS0dwQ09raExhd1NYT1JvaEgzRkRpZnBVYmpvMWkydUN4eE5wcnFPb0R6LXhxTUt4VWE3cGlEMnpCSXlYZWFQTkJoRVYtamo3QUo3QjJsZFJndzBmNjV3V296a1ZueVNWZ1ZJMi1vMzJSY05KaUdLREhHWmluWlNHN1lTX2NKUWlDUFJoWXZQbm04N2g3QkRPa2phaW5yNHM0bGhmLS05bkFyQ3Z3MnVLeWlKVU5WMEFBTW9zLThtU3RKNm9HUXF0UUpBLXJBX1ZzT3pBeG55SmfSAZACQVVfeXFMTlZ6TjJKSk5KOFpseUNBZkpkQXY0VXR0Zi1XanIyRzlneV9IS2NLSFpMa1gxeExQSldvMGxTV3MzYWpRdWRrSndwNFAwbDJ2QzJGTHRscnE3eU80WlI1WVpQR05LTG14eUlONVh2LW9wX1otTTF4NTNSeFNObEpRNHFOV3pLaEhCZ2JiMktHNGZUZlZVUUlPa3ZWZ09KZklRWHQ1aFE3VDIxRk9wSXM4UXBZSzNLQ3NUbjFxOUdPSjQ4R3NCblVwTjdhWU1iZkdQY0swMHFKQ0cxVUxWbGRDMUthVkVCR1U0TnVhelVZa2M4RHNYelBtVUJsVF84NmFqYlhOejJraEplUk43Wi1XSlE?oc=5"
    }
   ],
   "09095183000140": [
@@ -17776,83 +17916,6 @@
     "titulo": "3a EMISSÃO DE DEBÊNTURES SIMPLES, NÃO CONVERSÍVEIS EM AÇÕES.",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1346958&numSequencia=871684&numVersao=1"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-12-30",
-    "titulo": "Simpar (SIMH3) muda venda de porto e recebe R$ 200 milhões",
-    "fonte": "SpaceMoney",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQTy1XNXF4R1cxR0hhVUg1elAxdFFZc1VrLTNJeExWdHVKNElFa0puOXowbjRhSWJVeUhVcHpSQWZNZmlzaFFpWnljNERiTFAxdkt0blpsNEtMaFBDQndtLWhxLTBiMHpTZXY1VDYxVTZONWg0czlDenlVWVJyNm9QZg?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-12-21",
-    "titulo": "Simpar e JSL pagarão quase R$ 120 milhões a investidores de renda fixa ainda em 2026",
-    "fonte": "Investidor10",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUmtqMmJ1MFlhQVhjSWdhSUhCWW9NbEY5Ml8yTEU0YWZWSmdiVGdqemJpZm9nMnh1bFVwbmZDRU0wNm5yVndtcTVmLVk2a1l6WGRuc1RRaXZWQ2pIRkNaemFKWDVRRjA2cFpxcEF4ZW5WeUZ3WGlHYTNsRk10TEVITnBlRjFEQkZfVjFHaks3b2Fkb3RBVFlmTVZpRVczYWhrX1I3aFctTTRDY2hLellXMmlhS0tyRS1SNkE1eXk2RWdFYjRzdlFj0gHMAUFVX3lxTE9FZWFTcE80N2lTMXNjYlBaLWxzcHA4VVY5bndlZms1WkRHY0J4aFhsU0ZFdVByRjNkLVkxa3c1dENfTllCb0oxRGUzeERLaWYxR0hncVhESkt6UnFIQktwWUhOb0xRTm4yWjdHYS1HUmtoRTFYZWhGNl9uMFVISHo5aGVZQWNkc3d3R3NKeEFhYVd2aVYxcU1aQmRjbjFidTlFTDZTbkNXcHY4U05CTlFJTjdFZkVuNkN0Rm1EOTNjajlmVFNmRGdOMWtyRA?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-18",
-    "titulo": "Radar corporativo de 18/11: Axia, Simpar e Unifique",
-    "fonte": "ISTOÉ DINHEIRO",
-    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBtdGhOdU5qTkdqMmdUNGFqYkMtbDQ4OGhSUnZEbHNfc1pqT2hlVFVXTV9hVldQRXNydENOaXNydkV3SVFyX2RPeE9UY25YTjVYMEJ1aTRqUmJBUVJVYkh4SlIxZHJSZEZD?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-18",
-    "titulo": "Axia, Simpar, Unifique, Iguatemi e mais ações para acompanhar nesta quarta-feira",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPR1czbnZScm5haV80dkgxS0plQ3ZXVmVzWFBFMzBQNVNka3ZYd01IbldaTFJ4ZlZVdWdVN1loZ1EyZU9xVnBwT1NNd1dZLUlBUlRuSHltZTQtRUt3WkR3ZC1nSVRDZ3hxN2xneUdyeURvUGNhYm94TW1aVFZoa2NUUHhUOG9jM2R4cjYxXzFoQ081bWpWUGxTeE1sZHM0eEMtUkluai0yYVYzcmFjckllYlVhajNzZ2vSAbwBQVVfeXFMTjFLSFlELVdPNmZfNDF2NjhwV0ROeXB2TmhOX2JaWFBUVmJXUDYtSGJiVlpFTWZQOTJvTU9GNzc0cTVsTmIxX3hqWmNzQWE4SjlyMllpVFZlRGR3dE5VLU53Qkt2cGYtekU3MFp5ZTN0QU1tdl9jUlh5MmtYOU5UdW8xejExamlKaVFhQkdPckRZLTloMWpaUnpRNWNrakZZa1RTYnFWUU9MNW16bGdycVhWbHFrRkNoZWp1Slg?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-13",
-    "titulo": "Simpar (SIMH3) voltou ao lucro no terceiro trimestre de 2026 com R$ 35,2 milhões",
-    "fonte": "TradeMap",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAwcEIwa1NHRzBwd1V3eE1JcjZWQ3JVSHpHVTl1TXNRNF9aSVE5SjIybDRRbW9EMkgydklUU1dETEdrcWEzUHBkQ01IQ3paOHMzOGlhMjlrUlA?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-04",
-    "titulo": "Simpar reverte prejuízo e lucra R$ 129,36 mi no terceiro trimestre de 2026",
-    "fonte": "trademap.com.br",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE52Wmo5eGEtM1RGYUhtQ3VMUHVBUkpIRFRLTEpNbFkzcXczaUprbHFwNjNNTjI4akNVVTNMMzZoc19MVXVndi01LVNIQXBUX3VyWVp5RzJCa2k?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-09-22",
-    "titulo": "Bradsaúde, JBS, Axia, Simpar, Track&Field e mais ações para acompanhar hoje",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUTY5MEJ5c2ZJd2J3UGVsR084VkJhRkpZdEQxN1U5MURJZ1I4aXFqX2czcXdCNi1Od0tQNEw3NmhPa3J5dm9NeW9ObXdJemlfSlBLdnYtS090RnFWa3lOTUxMV3lTXzVzTWdJN19Bck9VbEYzeWlGamRwU3RsUzFEblN3Vy1oRGg1c29qTUlPNjBibWNrcHN6LXFBUTF0OXdGeVRKQnUyUW5hVkhSYnfSAbMBQVVfeXFMTXJZbUU3X3F1Y3RQOVlhYjNxWFRxb1BvbXhBYWcwQ3FnZVppX2wzZWYxNGl2b19lZ2dwUmxZSjBrZzZRUU5GQ2hqQ1R1d2RwSXNoZFZRaUdvYjVnVUZKYjRjRFhnazBBVkMtblZzMXNrZDBtVXNiWXZ2dk84NFMyX2tJaXNzWm9WS2ZMWW5MdldqOTRaalNvVTQwem5kSzNDNHE2UmNmRGkyWkZROWJPaWo5dzA?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-08-29",
-    "titulo": "Simpar (SIMH3)",
-    "fonte": "TradeMap",
-    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9FZ1gzTWZEQ1U5T3EzLVdCdzN5Znl2ajJkLWFraUhjS2g0RGp0WUJmMFdqVU5QaXFKdjdLVzhCQlNnOURRWEFZZ2NvR04?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-07-27",
-    "titulo": "Simpar (SIMH3) registra receita de serviços de R$ 9,4 bi no 2T26",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNV01TYkppVzFuLWJqZ2Z4MXZZU05NMTczdTlzaVJTS3RudEFQLUN6akM1V1hweGROcWhWcm0xanJXYkdtVWNxNVY0TmFtQ3dVVUdNck01ajRfTUNsWUhyblItQWtqN3dnWENEZGNod2Q4c3VHaXFkbkgtQlNLWXd0LUcwMS1GdGVRNUpocV81THhGbWZoa0xNSS1oSFRMX1E?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-07-23",
-    "titulo": "Simpar (SIMH3) embolsa R$ 1,8 bilhão com venda de porto e dá mais um passo na jornada de redução de dívida",
-    "fonte": "Seu Dinheiro",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSk93dEtlZkVyWDUxdmZWUXhaYk50MEcyVmd0MXVZd3ZsY3REQ3haUFNxR21iS2hhSEZtYXdIajRxaGlWSm4zSWU3T3BzSjhxUFZwekNTczAxd204VUp6UHNjYzB1UzAxX21WVFdfY2Z6VmtaSFp3b3RUQS0zaUhfSlI3aTh0MXNjUXJJa1ppZmMweWM2c3Z4TVBMaWVlV3VnX3J1SGVvOXVJcEJIV0dWR1NOSQ?oc=5"
-   },
-   {
-    "tipo": "analise",
-    "data": "2025-03-27",
-    "titulo": "Simpar (SIMH3): Resultados do 4T24",
-    "fonte": "BTG Pactual",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNV09pVzZlVWxfaENBMmgxX1d2X1BGdVRjU2w0VGRTM2JMdlNfQU5HWDFHdXZpVG5GaG1WbEdtNjI5c0o1T1Iyai14dVUtQksteWtIYTl4dzg1eGVzTU9uUDBoY25LUVlCOTBGYVNXUzVVSDRiNTJYMFZzVXJEdGVWSFNWNVljSDhvV2NjWFpvVGI4VjJ0ZC0taWtkNF9qaGhCQ09tbGE2dHk4TUdoSm5STzhn?oc=5"
    }
   ],
   "01616929000102": [
@@ -18067,20 +18130,6 @@
     "titulo": "Prévia Operacional Maio 2025",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1387403&numSequencia=912115&numVersao=1"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-11-28",
-    "titulo": "Santos Brasil (STBP3) aprova resgate compulsório e encerra ciclo de duas décadas na B3",
-    "fonte": "Estadão",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMF90cDc2b044VVk3UFhmTm1pMGZndE9US09ZX3VuaVNFYWV4aDY2OGxHWUJ5QWZSV3d1eWRyaUlkM1dSUTFKTjFpNGlfXy11TGFha0dZMzZQQmFYcnliQVpzY0MwZVpvVEJ6a1F3RGVvOFd4bkxnUzRvSS03WHZhTE5ZWVhNTHNWNmdSVjNHdU9SVEZjTFBDQWtRZVlWbFB0V1VWcdIBqgFBVV95cUxPTGFSaExPTjU2Y19TUVI4WHpuY3JPVjNDQm1xU1dsR0dWZXB4SFY2WEpHSlc0VzBDVnBxT0c2aFRKbWZvRm1pZ2ZzYXlQWi1ZalZaQVMyWjdhZXF1SGRsUlFYNjdwQ2J5czk3ZUZOQjBpbmF0NnlYMnA1RjlpN1FLUl8zdEgzRVdicENyYzBGRHJlWFJOZzZsZzgtWUtqRERvdmRnM01kRkJYdw?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2024-08-16",
-    "titulo": "Análise (Crédito): Santos Brasil Participações S.A.",
-    "fonte": "XP Investimentos",
-    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSjBJS2pCbUNJQ1V5T3RVTDk1X0UyM2laVTVBVDFXRWR4Mkk1MzJmN1QtMktEZzl3UUJtcGduX3dpbXNCeEdDWE5yYU1NeHNEV05kemZfekFfdHh4a04yQ1VTMmFPTVJiZnhiVlBaY3k2UUhnS0RuMnlBeDRzMXk0RjAzeGtZcExF?oc=5"
    }
   ],
   "07714104000107": [
@@ -18402,81 +18451,11 @@
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1425029&numSequencia=949741&numVersao=1"
    },
    {
-    "tipo": "noticia",
-    "data": "2026-12-03",
-    "titulo": "Magalu, Sanepar, Suzano, CPFL, Engie, Alliança e mais ações para acompanhar hoje",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeE9sLUw0aUJ5eDBTaDFjb2dPOVpETU81ak1LSWsxYzVNTmNHd0t4ZzlUYV9oeU5RMVBiazlsVmJwelR5SVhHS2FCSUR1XzJ2eTNCZmx6cUsxS1oyVE1tZi1qaGxvb0I3d2h5SHV1dDFrSUtpMEpMTWFmS01lQS1obWdYVHhlSV9ta2d3eHFHWUNBaWd3NE5CZ1I3WXY2NU1LNHg5Zl9pbW5aV0g2RVRKWW14cDXSAboBQVVfeXFMTXpBTXlkdzBfV0syZW1JejNzMkIzalhIbTBEOHYxTG9pbTVtRDJYOEJIVlp5cFpXWXhHVFJacTRkaHEweHoxUEcxNHZLbTk2ckdJQVo0RUN5dDFoZmpmcHdnVGZGZUFlaUc1cE44eUU3NklmZF9zNy1kalBNNGhXTF8tT2FXYjVzSEZQc1BnbXZPZ2V4Y3k2d1dMWkJYZ2UxOFpkVGtoNklURlNIcVNjNUZtdG53LXlyYlpR?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-05",
-    "titulo": "Lucro da Suzano subiu 7,7% no terceiro trimestre de 2026, para R$ 2,10 bilhões",
-    "fonte": "TradeMap",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1PRGRDbFlXVnV1M2gxZzJWcDBXc2tMVVpXV2tuSHVQR1VjNUlhb1prZ1R0Vk1Bd2hkd29aSEMzYXYxcm83UG5uQTl4YVdNUXdfdWxWbHBrSVk?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-07-01",
-    "titulo": "Suzano conclui aquisição de joint venture da Kimberly-Clark por US$ 1,3 bi",
-    "fonte": "CNN Brasil",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSDF2Y19peUlEd0xRRndtbkhDakNMZXBJOG9iQW1WMkFWcjZ0ZFlsQXB0UFNGeHV2bkU0NmhucWZCNlFLZlZLSVg2ZjE5NF9feXYyTm93bEhHeVI1LVd4MDZyLWFXZU91SEpabk1LVnBJQUlKdGpaOFp1SVEwMTd1Y0poQ0QzT3FxNkxCSlBaVldRZ3RtdnhVOFhPcW1jRDBwN2c?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-06-19",
-    "titulo": "Suzano Holding aprova redução de capital social em R$ 356,1 milhões",
-    "fonte": "CNN Brasil",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVy1SM3czOGhNZjYxcnQ1NlZDVlBQMnhiLWZSZ1p3aXBxUkRjeXhndFBKMEFuN21WaHNBaGswdUwybmMtcWFabkpxMFY0RnZfeFFtSHkwZFFZTnNjNmkzbzdOODZ1bU04V2NyUS1kQ0NDam1YU1ZiX3RJRm8wVzFiMU9WWnBiN1F6U0xfY29PVVhrR3lQZGY1ay0tbHJZbGl1c3c?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-05-28",
-    "titulo": "Suzano obtém aprovações concorrenciais para joint venture",
-    "fonte": "CNN Brasil",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOblE4dzczTWVGdDdURHZUa0JoNUZzVEo4aUctM3pRcXNmZm53YWxkMnlULWNBVE5CUkdYVDRZd1pudV9leVpJRWthRmpLWTlqU0ZjX0MxUVRJNFlaaU9Ta3ZxMmMxdklKOHF0UmV6eHg0VG92S3RmM0IzS3BrMTFNSFZuYWxMZHRyVG5rX3cwOWlrT1ZaODNZ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-04-24",
-    "titulo": "Suzano aprova R$ 5,6 milhões em dividendos adicionais",
-    "fonte": "CNN Brasil",
-    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSTREYWF6MFVzU3kxanAxZXBwR0ZiQkc0ZTB1NnRfT08yTnJaU0JwOUpRN3Q2ZDEyLVJtVFpzM3hjdGhKWVpob2NDZ2hQWnRXSHVvS2FHSE40OXF0bTBDQTl4TFQ0REhHVE84Q3Z1cW1fWTJNVGVBaGxTQU1Id3BtZUhrRjVZZzNNcDB0ZlFMQQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-03-24",
-    "titulo": "Movida, Vibra, Suzano, Rede D’Or e mais ações para acompanhar hoje",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPYnp1VWp0aGxuZ19lTTlCREdEQUVDQS1oNmRKb0VlYk1xZ0ptLS1oSTcwM0FROVZWbHVzTXFocWQ4MDdKZDVXTTc3TXFydjBRYmhKUHNsaExNQUpQUG5oY2RRYktRYm1NU2xrSlpaNDBsSVNXYzZOV3l1SWZBSUhWbThDUm9BSjViV0Y4THY5aVlBVnNJcGtGQW9IX0ctUnFybmVF0gGoAUFVX3lxTE0ycGRaLTA0RDdRanBKUG9ONGFDSnBQekJGWjVDdXI2NXhEbnUzVmRTNWhVU1B3VlVCWFVLQUJmV2FSZ2tIa3huQTZzNTBxM3pXWDZQVzVTNXBzb0dNbHo3UzZhRXNhOENlS0MxZWpxb21QbExJNXNsOUdHUkxWNHlSYWt0Nm12M09hZ1p5Ti1uWnh3blNoR1NNWDJadnFYSWRvVXBIWDBYNA?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-03-11",
-    "titulo": "Suzano (SUZB3) aprova emissão de debêntures no valor de R$ 179 milhões",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNG5PUmFKVjAtblFEVXhHTzZ5TmhTUDduWTZES1l6Wk5mUVpzTVdraUVMdmtTZW54VnVpbGNNdS1ZbkdwV2RtZG1uT3UyaWpNcEgzTzYxQVQ3UmY3OFRJVUR0ekVpbWF2TnRkckVTRjMxdFVWc0FVRzhJODZKRVBpd0ktbTFPa0FDMmFPcEdVX0ExUFcyb1Y5SWZaLWZyek1GSk4yeG5maGFHZ9IBrwFBVV95cUxQMDVpN1NiOWdDOC1ua2VNUjdqdFBOejhGNk82UE81UkRHbEU0UlExUElRX3JCOC1GS3dXUGNaRTZiWHlwYVd4Mk9KejZ0REE0UXRVazczYXdpQlVPeENVUmNEMEsxdDRabzhHNTRmY0pLM0tCV2lLeVhhSDdDQWt3Rm9KVzdwVWd2QjFlalhpemZ0RmJQYVMtX29mWmN2eTNIUzl0WDlqdFBqWjA1U3ZB?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-03-11",
-    "titulo": "Suzano aprova emissão de debêntures de R$ 179 milhões",
-    "fonte": "CNN Brasil",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOejNWVFZGNVNIQXJSUEQ2RWF5bi1qdlBoSmNlMjhsVy1LSHBTZGFwaDNfNVRBX1hMRHZrMDRDVkdWYS1QekQ4dVVDYVRfUDhoT05PaHo0SVFwdk1SU19iWmZoWGNLQVlHVFRYMEkxd2hFWDBIc1ZCNThCaXRDVjNqYW9wSEpnRkRRTm1sdF95dFk?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-09-22",
-    "titulo": "Suzano (SUZB3) fará resgate de debêntures no valor de R$ 750 milhões",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcmZKT1lGNGc2a2N5SW4wZUZvbXZBSXJZX3dlU09fWW1KcXhHLU1pRUVPN25nYTZzSERZckVYaTNybmFVSXAwZHBSLVlob2dqRDlNM3NrbUd0cUs2SURHaEZ0T1RqWUlLR3VfSFlPX3R2TjdwY3pUWEdKWm5KUTE1UDJWTmFiREdJM1FoNWEwcWVsMGZndTIwT3ZzZkxTTGdZRjN4TXo0d9IBrAFBVV95cUxQVGtRMFp1cTVRU0pTdGpOMWNhWndBc2ZsZnpWVFU4dlJWLTNacXRFdFlOUUdHeHY0TnhqZnRkck05MWxuUnVXTVRiLUZsQU5mbFIxeHBIQk5zZlpya1hfLTBSS255V1VxTWxORDlYbFRWczZiQmdQSW5fNmdQNUk5OGJFWXN0NlNQYW5VUm9hUFR3QlBRR2tNNXdsdkNiS3BoWUxFemJuMHFGZ0VT?oc=5"
-   },
-   {
     "tipo": "analise",
     "data": "2026-09-22",
     "titulo": "Suzano (SUZB3) quer reduzir dívida a US$ 11 bilhões e prevê dividendo mínimo; entenda o plano - Suno",
     "fonte": "Suno",
-    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE53dlZZOXAzdVlnNW5OTnBwNVI3OVRmM19XcVlNYjVHZkZoM3NpclR3My1VUG1UbVQ4d3hHX09jS3ZNVFZQMFlNWWMxbjk3bE5ZN0ZqeGpTNUF6d3I1VDBHaHNFOGRwb1U4RkRGNVZSYTV6UGFJdDJSczBGNHQ4QdIBgwFBVV95cUxPSk1vdzlPb25LOWFxYndFbEhxbVltNnV0N1RoWVp4WktlbllnWDJyX1ZEM0JuN0ZDcGZHTXM1YUY2eFV2Wm5LRDdsZjZWeUI0TFNOS3NIbHU4SEZrRlo5eUVvLWwtZXFVc2lDVGUxQU56OEMyMXhtTEJQUktydFRWQ0R5aw?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE53dlZZOXAzdVlnNW5OTnBwNVI3OVRmM19XcVlNYjVHZkZoM3NpclR3My1VUG1UbVQ4d3hHX09jS3ZNVFZQMFlNWWMxbjk3bE5ZN0ZqeGpTNUF6d3I1VDBHaHNFOGRwb1U4RkRGNVZSYTV6UGFJdDJSczBGNHQ4QdIBswJBVV95cUxNUF9YbW9kSFZNdUJlNlM1cDlhcy11QVkwVTNnVEVtRTV4eTlsTEVmS3VTQUhrLVZRVmg5TExqR0d1X1Y2cFFCUW42QnFsd1dsb1RCYmF1NzA3Zkg4QXB6MFRiMFVwc3lyY18tWDhWbTd4QTVlem5Wa1Bqa2FBRkJ4Nkpkb0hoNWlBTzBkTF9PdVlhQjJNS1hSeTFsUkZzbVY0NVk1bWhpTGxmNkhVaTFWUTdHWjE1LVJTNzNwWlRwSkFqWDhtLVRIUW5lZ0Uwc1dfMHR2TTNFUEhLbEhNT0pNZ1NrZ2dSUkhrVHVQMV9ldlM3LVZva0ZvWFUzS2FlcXVkeU4xNU1SaDhPRTMyemg4QU9ZUGNnTThLbjV4TDdYamdzdml6Z2piSW1aUHNaNHlmQWVj?oc=5"
    },
    {
     "tipo": "analise",
@@ -18784,13 +18763,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-08-10",
-    "titulo": "Taesa (TAEE11) registra LI para projeto Juruá com RAP de R$ 20,5 mi",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUHU0TkwyNEUxV1RXSC1DeDFpai1uSUUtZ25zX1N3dGVPQzhRUUFmUUptN1VUYjFScmlEbTdkVXhzanUzeE94US1LXy0zUFREd1FEVjRsSWc0N185bTljcF9PbHUzaTVHQkxCWnBDZDJVcVd4ek9oQ0g0b29rU0xpeVNBWU1BQTVrWnVickNoOFFCQ1FmSjNRY0FlZG5pZDdabGJn?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-06-17",
     "titulo": "TAESA Lança Debêntures De R$ 1,7 Bi Sem Rating E Projeta Aportes Em Capex",
     "fonte": "Cenário Energia",
@@ -18825,6 +18797,13 @@
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZ0pVbl9XTGxJOWpGUlVNVHUyLWdLWm1nZXA2R2VKT29LTS1rbmRMMnpiX2NaWXdnSEJLelRhOHdBaG9jS1dYMVdoX3JtQVdTbkM4MzFqVUxKZHU2Wnc2LWt3MENnWTFUTXlrcmg5R1o0X1dVQmprR2FkUlY0TmpWTjJ4c3RRYWhyOEZxNmsxOFYyLW5lcm0xdW51OV91OGl4QTJVY1I4Q1g0TW1NLUxudlk1NkxYem1x?oc=5"
    },
    {
+    "tipo": "noticia",
+    "data": "2025-12-19",
+    "titulo": "Taesa (TAEE11) levanta R$ 600 milhões via debêntures",
+    "fonte": "InfoMoney",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOXzZzM2ZxelZOSFhuUl9MY2IzQ1p2d1FSU1dOWDlra0FOdmhCaEx1bURfLVdnUjllbUV6NmNKMFlRaFhMRG9qcVJEUzVZMDFNcHVCMTVVOHAxdERlOVdSZDdJbjhXRmM5Rkdidy1LSEhuTjR0SEYyT0h1NUtzNElPa3NiZkJtSkd2WmRhYjJ6OC16UdIBlwFBVV95cUxNWC1VOXJlczJnWnd5VmdnMVIzdG9KZ1htQUw3SHF6U1BMNGVGSTF4a1Z0MlZrSkhIWFNEUzl4eDhvUmJ3TEIyM2dCUUNzMDlnQ19BQmVMb0liTHpVV2QwUG5FVmFlemduRG5xY0pxM3ZlQVFBRkNLdEdpRkNDQmV6YWZfWkdtN3BjanR1ZFRqYXNQbmhXOFJN?oc=5"
+   },
+   {
     "tipo": "analise",
     "data": "2026-11-17",
     "titulo": "Taesa - Radar de Resultados 3T26",
@@ -18837,6 +18816,13 @@
     "titulo": "Taesa (TAEE11): alavancagem está confortável, diz presidente da companhia após dados do 4T23 - Suno",
     "fonte": "Suno",
     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMjljRXFPS0xESW54STJGWmpaUzdVZHpLMWxFY2ZTZGxxVFU0cWVhcDFKSzNlWC1BY3gzdEEzNXZ0TkZTN2NHRDB3U21GT1lhRkNxYVdURGVOQm5pTTF5eEItT3M3TmMwNDhfQ2pJTXdnb2gxR1dzMWdPa0pTSzQxb1FzNDVzQ0sxYTZwS29JU0hJTk9iWEQzN9IBngFBVV95cUxPNnJPZkpZZXNZN2M1S05lUGNMTUlCZjZpVE1CR3lJazNDLVEySjdkUDMtUlRzY2xhbUhRTzJLc09sc0N5YVlyVGdoS0N1NUhhV2J4T0NncUJrb2gyUEJrTkhZc2I4WURxTW1pUl9YX1hNNDUweUNXdVd6TS05WUItNHMyalkzVW9rYThrYmJsUTRXSEJRZEoxWDR6bHVLZw?oc=5"
+   },
+   {
+    "tipo": "analise",
+    "data": "2024-03-07",
+    "titulo": "Radar: Fleury (FLRY3) anuncia dividendos milionários, analistas preveem alta dos proventos da CSN Mineração (CMIN3) e Taesa (TAEE11) tem “alavancagem confortável” - Suno",
+    "fonte": "Suno",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPR2QySzlTVXMzeXJVd3dWZTNnbmIxd08xSDFLWGMtVDBnR0F2TXFvMVd2WlR1aUtCakw3YUVCUmdJTVZXd19sMDZsdlIxdTB1ZWNsVzZGeGhOdmtpRGJoY29aVnA4d2hvSE1PV215X01uaFZuclM2ekhyajNqRVJ0OVRacXA5VUpXZmgwS3RR0gGTAUFVX3lxTE1VYW1XTVppS2twT0lHaXBHMUZ3TldkcktrUlJKRGxzZ3hUM3VJeUw0cjVIOFB4c0hpcWVuMDR4d0NXNXV6ekVjVlZJWUMyMXZiTHJ2eGY0U1dUX2xrOUtpUmJlLVFYYXpwMWRjQXJ2bC1xd3ZDUHRILUpTRVBPNnFaYUMyY3E0Ul9QZlpCSVFJenEzYw?oc=5"
    },
    {
     "tipo": "analise",
@@ -19141,6 +19127,13 @@
    {
     "tipo": "noticia",
     "data": "2026-06-24",
+    "titulo": "Localiza (RENT3) aprova emissão de R$ 8 bi em debêntures",
+    "fonte": "Visno Invest",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPS012bWdhLWI2ZXZZbHI4NWo3VENqRDJCallXWFhOZkFqbnE3N3dXX2hncFJwY1kwcjdRY2VfeDJQUFZLMC1DYk5KR0VpRDRkZllJNjJGNzhJNTJjRm9VVDhCanFnd3pzTFRwUnhBSGw4cnN0NG9oZ05QWDJDWnJSTVZicUs4QmY5YkItT25PYTYxajZwamc?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-06-24",
     "titulo": "Localiza aprova emissão de R$ 8 bilhões em debêntures",
     "fonte": "CNN Brasil",
     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPOEtZa044V2pYYjJob0Z1S2x2UnI0V2plc2w1NFVrbGRCRTdzdEZXTlhoSDgyeDlnSDRUOHlwN3Y4YlRlSm4zbmw0TzdqQWJidk5zQ2hRbXp0eWxCQTZvUVpScUJqUk92enpLSjBUMkZpdmE2aktSLXJ2SF9GZWs0YlhfaG1LbVA0dUNUZ2dIenAwc3UzUFBBeEEwbTU3RHhxRGJkUk9BMDNlQQ?oc=5"
@@ -19158,13 +19151,6 @@
     "titulo": "Localiza aprova emissão de R$ 1,25 bi em debêntures",
     "fonte": "CNN Brasil",
     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZ1M5bjJyVkZqVlh5c1NZTlY2ZkJFYUFvNU5PbGNPNG1FZFZhbEJqdTYxbVFMZlFTcFhSNmdSWE5UY21CajdHSkg3MEc0VGE5Q21MTEllVXRmSDBTd2ZNU3pGNC1lSENkelN2M1VYVGcyNUN0d0FaY01aeXJaWHZLY0RrLUh3S2kyM2hJNVFXY00yZ2hwYllGQmxlQXFpN01UZjZ6Vg?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-06-10",
-    "titulo": "Localiza e Movida colocam emissão de dívida na rota",
-    "fonte": "NeoFeed",
-    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMW9qZWpFY0g4OXlscXplYTF1T0FfWURJbEwzODlGeXNrTDI3X0J5LTQ1em54MW5hS0swRzlHWnJHMU5ScmRZQkhIUmdiX2JxUFVxQjljLXY3T3FRZUFrZHhsSENDb2NLaHdEenFkMndjVTV6bl9iQ1hjSHNCY29aVnlUZXFfS3ViVU10Mw?oc=5"
    },
    {
     "tipo": "noticia",
@@ -19233,6 +19219,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2026-09-23",
+    "titulo": "Mercados nesta quarta, minério, petróleo, Auren, Romi, B3, JCP da Localiza e outros destaques corporativos",
+    "fonte": "Finance News",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORThEcnRETnQ3cktpQjNtMFRhUTlwMHlVQmw5aGQ4SVFuOGxRSFVzWWhZYW5zWkJYT3RFdVJzZGoydXExWUxXc2pzZTBuU3RROGprT05sUVVnQnllX1dXZHBuOUtUMDdLcHR5Tlc1bVptOUdDS3JDYWdLZFNJb0ZlQWJ2WDVCWHBhWU4tMXNQeVBqaml1ZzFEUUNtWVlVdmxjM2lPd2lpUTMyNmF4RG5VWGhyNjFCQUZzbWt6NWFJV0Vfc2NKWklEV2ExQjFfdzZnX1E?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2026-06-25",
     "titulo": "Fusão da Auren Operações com Cesp é aprovada em fase 2 de reestruturação",
     "fonte": "Agência iNFRA",
@@ -19279,13 +19272,6 @@
     "titulo": "Auren: atualização de crédito - Março/2026",
     "fonte": "InvesTalk",
     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNLWJZemlQbGo2bEY5bTZmLWZPWFJHQmNMSzUwb3J0QlNuOGVDbUxMMTVlaEt2NWpnSUtraUV0dDNNRGR6bW5zTUpqQ28zTlFiWm5STHZxY1E1ZEdKR1M1TF94SlpiRnVtcjBEQmRDdGlpTy15UGJnZHVJT2ZRSVhJc3AyalNrdWJZQzRfZUxoWWVoWFRP?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-08-21",
-    "titulo": "Auren (AURE3) faz resgate antecipado de R$ 2,2 bi em debêntures",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONFZfNTB4M0x5VU55YjNvczNYU0JBSGsyakp1MWZGUFAwMVJENl80aElxUDNRQ28zRDQ1SzcyZU9oU0M4djRkd213WTVmT3NUZTBqZjR4Tnc2R1hLN3Q3Smg1aHdxQXdaYTVTMlhndmw5a1JLSDZZNWFHMDZGdlZpd0c2V2JqcHJfbTMtUWJkRVRhRWlrQXFOdE0wT0FHUTDSAaQBQVVfeXFMTlVQTnBFRy1fQndWN25QZC1zMEdCRnF2Ni1GNWNCR3V6ejUwV0NobUV4LUFuOFliTXU1VnMzV3N1Yzg4SnhscmpKNExqVzdscXZLNTlQYjBDMUV1ZDFSRmhiemN6RUpBZVg2ZGtpbzQzV2VNUG45ZzE3U0d4WEtLa242RGZnT3pxbklVZ0M5UjBwejRQSFdlbk5aTlhhTVR0MDVEemE?oc=5"
    }
   ],
   "84684455000163": [
@@ -19559,20 +19545,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2022-07-01",
-    "titulo": "Telefônica emitirá R$ 3,5 bi em debêntures ligadas a metas ambientais e sociais",
-    "fonte": "CNN Brasil",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMXR2bEF0RllHVTcwTEljeGVxUWRoek9ZOEREM0JBa2wtOVZVTDlCMjJjcmVnOW1NTTJ4WjA0N3lpck1QZ2hVUmlUeWFjR0dlM3VMSjFXUUZpeHBiVVdTZHQxa0JnN1htb2ZPNHYxRjZvaXFucTZ1Tk5Scl9kOHJ1dEpyUTBQMkNOUUs2cEYzQURfOGJEVTRmUXVGaGhEZnpmT0NXVU91cmNyYmJtdzlwclhVYlRiVDNvdHhoTjVtOXdlckU?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2017-01-27",
-    "titulo": "Telefônica vai emitir R$ 2 bilhões em debêntures",
-    "fonte": "TeleSíntese",
-    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNbGNyQkc0RVRRSnFpd2tGTTkxTlJnTEVnSi1zSVJhQWhJNEhFM2laWXhzWGViOTNDdVJiaHVwalJlTkFrLUppOENkV2JhbmthTUYxSEYzMTJTSF9hakdMOWNUVkFwZk5iZXh6SUVNRXZzd2g3MV8xdWZ2cmI0MXM0QndNNA?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2011-10-05",
     "titulo": "Telesp muda razão social para Telefônica Brasil e ticker das ações para VIVT",
     "fonte": "InfoMoney",
@@ -19744,13 +19716,6 @@
    {
     "tipo": "noticia",
     "data": "2026-11-04",
-    "titulo": "Totvs tem lucro de R$ 238 milhões no 3º trimestre",
-    "fonte": "Valor Econômico",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPM3FxZjZhSzF4Rmh1eTIxTGJrNk5iUE4yU2pxX19NX3o2LVNYLVRJazZEMVU1aTU5Y09VUHRHcWRpVkx4Wl9PLTZsS3pVYlBfSFpCRFFiOHh2VjJwajQzWW4wYVVMOW1JSjhSOXpWcHhxQ0lkVzNHakIzc3FZTmc0V25yNkx6WjBkdWhBaFY2REFSZjVudDlPLUNxM2VlbG02ZUd4a2RZUGdlZ9IBuAFBVV95cUxOd1RSR21oeEU4SnBraEJ5cUE4OFpfQ1JIeHZYakhQcUwyTnNGVk9oSU9LWkVmaXpWdHF5U2tMZzJBVjJjU2FyUXB3R0c0Sml2OFNyTWlkVndvRjBHSVB1QTFYeUJoZ2hjeW55ODNVTHExbm5nZjF1U2lfeEZMMXZFUU5zRFNfS01fdURDZU1HdXRoZ1laRVRnYlVqTW1wMmRpUkNPOEViZmREZjlGR3VQY3RLMTZ3TkR5?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-04",
     "titulo": "Totvs (TOTS3) encerra o 3º tri com lucro líquido ajustado de R$ 237 mi, alta de 8,8%",
     "fonte": "InfoMoney",
     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUkJwN0JlZkI3WHpxaGxKOEFjdHJXcUpmZlV2S1V3aV9pRXB3UHE0RUhpZ0RFVUFJLVBQRGdSeDJxcklWZERITFBWSWQ0REI5em1UdTZvTm9UUTZjTUVIUEZZRVNYODQ5MzJGdkJPNk9Ob0xEcDdyckM2X29sbDBrcnN6UXZzVHBRUWI4bNIBkgFBVV95cUxOckwtbWR5S0xMc3VCcF9Ob3ZhQktoQ09ibzlqM3kzN3BYcW9IUUg3a0hTUHV6WGt4X0QteVh4YUxjam1waGYteDU1SF9La05pMXlaWS02UFN0UDhKX3FUY2lGUTFHQlJkR1pLaU96UGxKMXpEcnlvVVJ4ckhTMkJXTklLOEpVR1ZsdnRLQnRDR1hRUQ?oc=5"
@@ -19758,9 +19723,9 @@
    {
     "tipo": "noticia",
     "data": "2026-11-04",
-    "titulo": "Lucro da Totvs recuou 2,2% no terceiro trimestre de 2026, para R$ 237,9 milhões",
-    "fonte": "TradeMap",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9pZ1ZHYUZmRzVTTm9tLUFuSERNQzBMVjNrb3MtcEFmOVV4eFhyTmJ6T1JMOGxpV1gzWkFXQkM2bkxNN21od01CM0lPR2ZoMTlqYXZnaWpva1I?oc=5"
+    "titulo": "Totvs tem lucro de R$ 238 milhões no 3º trimestre",
+    "fonte": "Valor Econômico",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPM3FxZjZhSzF4Rmh1eTIxTGJrNk5iUE4yU2pxX19NX3o2LVNYLVRJazZEMVU1aTU5Y09VUHRHcWRpVkx4Wl9PLTZsS3pVYlBfSFpCRFFiOHh2VjJwajQzWW4wYVVMOW1JSjhSOXpWcHhxQ0lkVzNHakIzc3FZTmc0V25yNkx6WjBkdWhBaFY2REFSZjVudDlPLUNxM2VlbG02ZUd4a2RZUGdlZ9IBuAFBVV95cUxOd1RSR21oeEU4SnBraEJ5cUE4OFpfQ1JIeHZYakhQcUwyTnNGVk9oSU9LWkVmaXpWdHF5U2tMZzJBVjJjU2FyUXB3R0c0Sml2OFNyTWlkVndvRjBHSVB1QTFYeUJoZ2hjeW55ODNVTHExbm5nZjF1U2lfeEZMMXZFUU5zRFNfS01fdURDZU1HdXRoZ1laRVRnYlVqTW1wMmRpUkNPOEViZmREZjlGR3VQY3RLMTZ3TkR5?oc=5"
    },
    {
     "tipo": "noticia",
@@ -19778,16 +19743,9 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-10-05",
-    "titulo": "Bradesco, Unifique, MBRF, Totvs, Porto, Lupo e mais ações para acompanhar nesta 2ª",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZGRTc0hQT05fZjJKMGN5dU1OVVQ2S1NiVW43akdUSjJiaVd0T3NJdERxZDNONVZCekpUZWJrdUdpSV9LWVNTWGtYWXo0WTJBaTZSZVNGWFhMNVI5bFh3RDYwc3FFYmppTjdza2FGQU01Sk5Wd1Zfc0pyS1ZRa1ZWWTdCS21nMEJYT05WTzFQVjltLVpocG5TblVGLVFoT29ZQU1ZWU5URHhWblRRZTJ3WTFGTmJKbU3SAbwBQVVfeXFMTnhJTG9SQnRpd3VaSUZqVHVLMm1VZWdOSmVnS0Z0YWVKc3lxaWY2Vjk4ZXNYeGR0dmhMUHdtU0JBUWNiYngyRUlwQjFNdVJjY3RJY0NQZkI0Vk5lR0VVdFJCbjVwYTVweWNuTm0tWHUzV0tnUzZweWRFal9fakphMnlwdVdLQ25KdzczSFptbTRTcDZKMVZhbE12V0QyNFI0VXp1NjdtQl9udEFuMEVnb0FxOEhmNXlmUzY1QzU?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-10-04",
     "titulo": "Notícia da Cemig, Porto, Totvs, Unifique, CPFL e outros destaques corporativos",
-    "fonte": "Finance News",
+    "fonte": "financenews.com.br",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZU9VYWY1cVRsdUtzZmZLRVJ3MHFfVVVvTkcyNy1HcFN5OHBERFpBQ2VReVlOZ0c5VkMtQmlFQlpVc1FWMFhLRWswbTlBVXEtUk8xLXh1MHVIZ1BGVkVScWhSQTNGZHVhNUkzeFpMTmNTcDVjeC02UndhUmtaTnRiTGtHTEs5TW5kNVJtbGhadmdMRUlRbE9RNm1QZkJMZnU0U0tDRS1TbFRfeDNYbkxV?oc=5"
    },
    {
@@ -19796,6 +19754,20 @@
     "titulo": "Porto (PSSA3), Totvs (TOTS3) e Fleury (FLRY3) colocam R$ 636 milhões em JCP no radar; veja quem tem direito",
     "fonte": "Seu Dinheiro",
     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQYnd6M2MxWWVsZkZLTndaYVAtUTRrOTRvNHp5YWhBbGp4cWlHWHBPQ0JFbXYwX3FNOFo1NUxrdHBQaFV1MWZJWllZWG0zMEtnMWwtTUxvanMwcWtzRmNCVThhR2ViU29ZNlVGbmE5STBpWlhnN0l0MEl4d21vQndBeDQtMEV6NmhEZlAtdjBVXy1ZVVpnSEh2YlZmYjlxZmttUmNLTEprNnIxcjdLRy1CYzhjbGhjV0o4ckJrQkVyaW1fTWMtVHpCaTBHV3hzWWc2bjJpWHdSc3kxWTljTUZj?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-08-14",
+    "titulo": "TOTVS Aprova 7ª Emissão de Debêntures Simples",
+    "fonte": "Clube FII News",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUVB5OXphRlZKLS0tZndIcm5nVWdWS21UQ1RUT3pyMHBGV1picl8yd2M3WGJlRjQ3QXAwS2dxek1iek9XalJMLVFuRmdvbk9JdVhlaG14d3RBVVltNTdzOGgyWlBNWVlnUEpUTFJlN0I0aXUycFlCeVpoV0p3NFhUeTFXTUVlMlhDM0xUQVFWZnk?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-08-14",
+    "titulo": "Totvs (TOTS3) Levanta R$ 1,5 Bilhão para Trocar Dívida e Alongar Vencimentos",
+    "fonte": "Forbes Brasil",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPR2NIa0p0TVFSQ0h0ZlQ4dmVTUDZMazA3TG5lSER2MnF3SmVkVUtHRGUtYlhzRGF0MWh4SVFDUy02SnNwU1dnaXZrU2dvaTlveXVmWU9penpoOTlTX3dBMUtseG5WY2tEU3Q2TktCTmhIdnd2UE0yVV9XV2NuMkN1YkZ5a1lUSi1qa2JGMFUwUEhvUjFGNTVnZmlHc0oxbW5RV3RoYWxn?oc=5"
    },
    {
     "tipo": "analise",
@@ -19953,6 +19925,13 @@
   "84683374000300": [
    {
     "tipo": "noticia",
+    "data": "2026-12-30",
+    "titulo": "TUPY3: cotação hoje, dividendos e indicadores da Tupy",
+    "fonte": "Visno Invest",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1JRHRVakNDMV9MdExVOXM0VnBIdlluLVdRME5QMGFNZlZ5RFNEcktCYm9mSjN0WWFQb2J5S3RtMUpxV3hhcEZSUHVza2JuYUE4?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2026-12-21",
     "titulo": "Tupy (TUPY3) aprova nova estrutura e cria 2 vice-presidências estatutárias",
     "fonte": "Visno Invest",
@@ -20011,15 +19990,8 @@
     "tipo": "noticia",
     "data": "2026-11-06",
     "titulo": "Tupy (TUPY3) lucrou R$ 53,6 milhões no terceiro trimestre de 2026, ante prejuízo um ano antes",
-    "fonte": "trademap.com.br",
+    "fonte": "TradeMap",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBRTGw2REFrdm1KQWFldFM3N3hjVGE1UFl3aGttWDM5cGNvZDlnRDJTWWxmWjhUSTRmTmtvZE9JNGlHT0RDZ2tQV2FocWZZYktlV0FrN2tVWHM?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-06",
-    "titulo": "Tupy (TUPY3) registra lucro de R$ 54 mi no 3T26, revertendo prejuízo",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYnF1YVktY2NEZi1SdXV4Q21Lbkl1Q2hESWtrYTRJcWFNWlZBMzBMVjFkSDRLRnRJVVVlUGZuaTZVNExBc1I1OFo4dEJkamZhLWFuelJyenR1MXJzOUZRcTZUR200NkNJOTFwVTFuS1BHZXdmVE1PbVJ0cUhKRzdrNFZkbnFUckVhaS1od3RMenRJQmxHWE81YjRNTHg5MUtBRnVzag?oc=5"
    },
    {
     "tipo": "analise",
@@ -20486,13 +20458,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-10-21",
-    "titulo": "Vamos Locação anuncia prévia dos resultados do 3T26 com crescimento na receita",
-    "fonte": "Clube FII News",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNcXplUFhWTGhCQ3Z5c2ptU0FjdVpIZ2JydHFYUTU5dFFEdHpMZFRNUEtiZXJ0WWpRU1RMbGExc0diN2x6ZndRSl9EbHhZSnNWOFgzV3JmVlFpb2oycEhsaE9QN0pYMHp6eGFHeWpGQXZVZW5sdDlIZlJwbXR0djFRVnhvdGtpOUMtRlUyQ1BESEN3VHVvOGJUbW1WUEZoLVRHVEI1Yw?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-10-05",
     "titulo": "Vamos (VAMO3): Atualiza Mercado sobre TRS",
     "fonte": "Acionista.com.br",
@@ -20768,6 +20733,13 @@
    },
    {
     "tipo": "analise",
+    "data": "2026-06-05",
+    "titulo": "Vibra (VBBR3) anuncia resgate antecipado de R$ 779 milhões em debêntures - Suno",
+    "fonte": "Suno",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZUZYZFpCdU5EVXItT1U4WGZnOGhhcTBsenJ1RDE4UUx1ZmRWWHNMUjdZazZpVjRNRnphdWk1MFJPWVdaYWpGTFNYQWY1ZWktcWJjdC0tMGtEVFJBODNZNTdQNGc3ZmprSlQ0cmdsNzEzZkk0eHFtQkgxdnF6M3ZoMTVFVTZKNU1TRFNOVWE3NGVjOEE0cU50VTVmVlVvRjNScVHSAacBQVVfeXFMTzlXZWM4c003NDJNNzRITVdZRXc2b3VEcUpRQUNZTV9qSmpBM2dtRlNNZDMxQTB6U3BzekdsWFVFSHd2TjNNZHlybzVaYl8tRUlNVHdoSHVObG96aUNhWkM3eU5tM1RsQW5IWkNTU2x0aThzMXpiLWlMaVNqN1pSYWpEOVRUSUJpTldkNWVrX2NnajBvaE8weWRFVEM0R2Z6bGhjdnAwT0E?oc=5"
+   },
+   {
+    "tipo": "analise",
     "data": "2026-04-22",
     "titulo": "Vibra Energia (VBBR3): BTG prevê resultados positivos no 1T e reforça compra - Suno",
     "fonte": "Suno",
@@ -20851,13 +20823,6 @@
     "titulo": "Com caixa bilionário, Votorantim Cimentos monitora InterCement e CSN de olho em oportunidades",
     "fonte": "InvestNews",
     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9YdW50Z1lleHBxNGUwX05sRTFBY0JmVTliZ2FrN09xTkN0cU9TNkYwLWQ5LXA3N0FodXM3WTNUdnFnRU1jQVI3Zk8waFBQeFlVWjZaX0FRQmktRnR1SzBoUlNXTTFBRlpoNjVnNjh2SE15d9IBd0FVX3lxTE0tU2RuTlQxdTJIUnNnM2FNc2tLQm5CY2NKeGczQ2hSN2xYd01LV2ZESTNMLVBrZkxPc3ZLWTByM0hsZ0pIZ0hNSFlTT2lmeHBrdlg0UnpXaktBS3d0YUxYVlkxaGlFaDhqbGxYOEs5M2lpdThkeXlv?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-05-13",
-    "titulo": "VOTORANTIM CIMENTOS | Aumento nas vendas e distribuição geográfica ajudam na receita",
-    "fonte": "Brasil Mineral",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcW94eWVKUm5QemxrR055YnpEeGFSOTZ0cnZtNDFTUl9yckdiMTVKLWh0SEVoQ0NkT19BVHZBdlBtdlR3X1c0RVJOWm96ZHFZMFB4eGs1LXM3cVMtazBjOF9CZGJaQmMwXzh6OVVaVlhQYUJFeHhtYW9JWERvNmtsV25pczJQT1ZNb29laVdqMGJxZmplVmdva2NkWlpQVXlkVWc?oc=5"
    },
    {
     "tipo": "noticia",
@@ -20996,13 +20961,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2024-09-24",
-    "titulo": "Vero anuncia emissão de R$ 900 milhões em debêntures",
-    "fonte": "TELETIME News",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNWjZJR0s4VFRpeUZiU291bjBudVgtVW1Qb3o0NUJvT3otU3dVNjRzU0t5UV9rT0tsUmV0VnFoYXV0a19JdS1aVVhoY2VGLV9lTDZFVWdDY1BnRWVpYzRybmMzVEt6VW12NjRqd25pMjN6RDhYWEQ3YUJxWFdRZjRmcktaT2ZmS19abVJpT2xYZ2U?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2024-05-28",
     "titulo": "Conselho da Vero aprova emissão de R$ 150 milhões em notas comerciais",
     "fonte": "TELETIME News",
@@ -21021,6 +20979,13 @@
     "titulo": "Vero Internet eleva emissão de debêntures para R$ 600 milhões",
     "fonte": "TELETIME News",
     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRXBMLXpaOU11TmFFU0FmYUxSZXhaQ0U4WU9Wby1lT3c1RG4wWC1lRFZfTFYyNlZ1d1FGRW55YVprS204UlROMXVCb0JtbTMyS21UR0hMSTNIYmppcENPT2ZYVkdDRDllamdOaW9nREhsVnY5ZkFVM3FKZzJ2RkNDbW9JY0NfdWkwRWV1d1B6N0t2UkJQamhZaUhIVnE?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2024-03-15",
+    "titulo": "Vero emite R$ 600 milhões em debêntures para ampliar rede",
+    "fonte": "TeleSíntese",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUVBRcGhxUVZRaDNoOWFjQS1Mb0o3c3F1djM3YmszakFSU1pCRFhRTFFibEh3Z0Z0eUpFT3BoM19jZi1VQ3VLVUtUMEZpRVEwcHl0aUJ4enFZYnJoXzRrS1U5ZDhac0N5SVlzUFlBdFBRSG5XOXlPWEtKLThDRk5sSC1XQkl2UWZRbDViTA?oc=5"
    }
   ],
   "33839910000111": [
@@ -21121,20 +21086,6 @@
     "titulo": "Alteração na Composição da Diretoria Estatutária",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1456208&numSequencia=980920&numVersao=1"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-10-13",
-    "titulo": "Fitch: AAA à proposta de 2ª emissão de debêntures da Vivara",
-    "fonte": "Monitor Mercantil",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQml3dUNrX0l6S0hSVjU1dk1uSExfV2xqdEtJNGZBN1dZdHhqdzBwR1JjT015WUk5d3czQVZwMW5HNmlzczNlNGxnRDU5VEp5VkFQNGgyOXVfNXFuMzFWZTB5SVQ1UXQxVHdfMzVXMVF6Tko1UTNfREtBMFhraUhzdlg3Qk5KZnM1T3dtSU04eGdZQVJDY2c?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-08-15",
-    "titulo": "Guepardo atinge 5% da Vivara (VIVA3)",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBoQkRkcWZkQVg1OWhvMFRZem1McFRvUm1xamRHYll1VUt5SFp5Rm96SEVSZG1va0RVNHVWYmM2U2UtTlNYMHVCUHcyS01tVDJUaXNLTWUza2dRSzBmV1RhdkRzdHV2NmZkb2JaRXVSVEZwbmN5R0hTVEtJMA?oc=5"
    }
   ],
   "32681371000172": [
@@ -21334,7 +21285,7 @@
     "data": "2026-10-19",
     "titulo": "Valid aprova emissão de R$ 200 milhões em debêntures, com prazo de cinco anos",
     "fonte": "ADVFN",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZXdsdHVsSmVMRnYzRjdYUUtPMmlzQ3BMTnNBQmk4SGZGTWNqVTJPMUVqcENSelhXMU0ybk9mZWttdkE5dHBzbkxLZC11eWZvNjF0MzlzM1UwMUU0UGFNWTJKcU91YXFTWkQ2M3lDS3N2U25jVnprYnliS3R2RkJGemNjOFdvSlgxcnpyQThqVWEyZldiV2xaeXBDQnpVeUlXUVlBUmFmdHotUjhGM24tTg?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB3M1F6VGRpTTJ0RTJjaDdqcy1KQU5JeXhmVFZmVHhzUWE2d3E2UnotWW5IVklNblpmSlROeVFZY2RfNHZpU1RjY3Exd0VCOXJEUWkyT3ZNckFwZ3ZsQ1FzUXh3YnJjbkUzalE?oc=5"
    },
    {
     "tipo": "noticia",
@@ -21342,6 +21293,13 @@
     "titulo": "Valid (VLID3) registra reafirmação do rating AA.br pela Moody’s",
     "fonte": "Visno Invest",
     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQOWlWNXg4bjR5TllUeTNORDZQeWdlV0l5MVMyYjBOQWhBbFZ2YkFqQmExNjVPbkxQSF9aQXp0WmtjeDNuc2tUbkI4REF6M2NXSnhMNTBHVl9haE1NdkJsNUlzbktyeXVzRWZNenpkemItUDYwY3NfbTZfeFdNdThVWHlISURvSEsybUU0Nm5uTWQxa1ZNbzFKM0hhbzFjUlE?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2025-11-25",
+    "titulo": "Valid vai emitir R$ 200 milhões em debêntures para reforçar caixa",
+    "fonte": "Valor Econômico",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYlJwM0p2WWdPM1RraHR4ZmlzV0QtWmpLenBRb0NVWHNuNkpXdG1hc0dWMFl6dko0WnFuYTZHbzQwWFNablJOQ3Jpb2ZxeTZVRTNZbERqV215SnB4LXE2cC1DZ0FpT1BFeE9Ocm5xaGpCUWpjYjR4bEtPZTRra1lBY1VmUTZZUWpVU3VlMW5tcUljZVEtYlNRM2JkWjJMaTF5d21jVW1lRzFWVDdyM0FrYnRvOEZpQ1A2MFl30gHKAUFVX3lxTE9TOUh3MXAzR1VpMmNUNEFmeFFoNjFzQ2NVeUhyNFRjdy02WVo2clk0M3B5M2FvNlR5dS1FMWpia2FUQjViR2hDM01TZ2lKQV9QUXNEWlAxMkQwRlkxNERhSHlQcm9sbkd4M3lLblBWempSVlhPZXJNSkZQRWhpYVFOd3dkWFh3VXdKNEZPRFZ3NHZrME5yMUxMSkxEU3A2MFB0TnF3VHpWRDZJR1RkcGxUa3NIOWpGSlR2eDhUMlN6X1pTbDRJR1o4VHc?oc=5"
    },
    {
     "tipo": "noticia",
@@ -21649,20 +21607,6 @@
     "titulo": "Apresentação 2T26",
     "fonte": "CVM",
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1557236&numSequencia=1081942&numVersao=1"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-08-24",
-    "titulo": "Yduqs (YDUQ3) capta R$ 1,2 bi em debêntures na 13ª emissão",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMUp0QU12X05RS2N1akNRWnNaRG5mZnJNdGRVVVJmeF94VlVqbVA0NWw5eFBHQTdBZU5wY3FWOGY4c0lmYWJySnlsdWhabEl5VFRTMkU4U1lKRnJTWVN5VjAwaWNHVWJqdk9GNnc3QkJrejQyRzhPdktBeEZCTW16M3g0aHZfM2hiaGRiTWJZZlo0b0VmaGpN?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-08-05",
-    "titulo": "YDUQS (YDUQ3) registra oferta de debêntures de R$ 1,1 bi",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQ1ZwVmJ1Z3hrTDlPa1VZdTg1dEpuTWdrWlZ5QS1jdmpsVGV6M2ZSZnJSeFFsRkxlZ1dHTEY3NXZQWVZzTXgwUF8zTGptWEk1Tl9IRTd5Q1M1SF9lQ1AwbktfQ1IzWEFSUUwzWmFRd1EzcHpBQmFNRHI4Z0VSYVNtU1F1aUJlMmpCWHVtVDVYbXFqY1VF?oc=5"
    }
   ],
   "89637490000145": [
@@ -21807,74 +21751,11 @@
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1581460&numSequencia=1106166&numVersao=1"
    },
    {
-    "tipo": "noticia",
-    "data": "2026-12-10",
-    "titulo": "Klabin, PetroRecôncavo, Tupy, Romi, Hypera e mais ações para acompanhar hoje",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPN2cyRC1JTXFhWHVRaWdLdzBlR25YV0h4dWw4QjRFZS1KdFFRTTJWUmtzZDNSNlFrcnQweXdDY1I3bHhRZUlXdWNXTUdyS0pnMWRPaW9ZaWZxd3VxZ0xSZkhKN0Z5OGRodDdMY28tVGV4SlN5anB6QWp1M0FFSjBPaWZQWFVGalNBQUZWQnlpU2o4LWFlbDcyeWVfY3JxWVJBMTAzUlhwQzFteTFzR1Ytd9IBtgFBVV95cUxPNEVIRnVzY3ZCUDBPbkFwZ09nNENwQ09qWFZ3ZkdLNzZmTUNxTmtKQzB5ak9DeVhKMnFyYVdQTGNjVUtweGFsU0dLcTdJOHVvaXA3VDQzaG1uUi1ydy1lTlVTTzBtMVhDSmJUV3l3MFAwbGFtOG9JRmJJNDJNNEgtSFJzSTcwN1FhaVRhb2xjNHhfVUJIS0EtdGxQTnZwcTJlVUJVQnR2Y1Zrem41UTl6OFdLWTd2Zw?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-09",
-    "titulo": "CSN (CSNA3) vende cimenteira por R$ 12,7 bi, Raízen (RAIZ55) abre subscrição e Klabin (KLBN11) capta R$ 1,2 bi",
-    "fonte": "TradeMap",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9JTm94UWVBQjZDbm5EMHNyRWM3UEV0dU9BVDlyMW5UV1B2RXU2RUE2UkJBV0xDaGk4ZzRobmRNdFBVQVVycnFNUnBqUURiZWJ2NVZTUmdBTko?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-03-19",
-    "titulo": "Klabin (KLBN11) anuncia resgate antecipado dos Green Bonds 2027 de US$ 222,3 mi",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcF84Q1RfYTdTYktCY19FWHhySWNFc3RjbzNqemo4SWVTSHJ2am9uMTVxU2xLRTY4eC0tY282X3ZleG5hbXlLcG5STUR2eDhBbXVIT2VDRlVyOXYxYzBuM0JWMEprX0RySXRZTHFtSThGb29kREtXZ294S1EwSEtudVVqZFZqdy1vUGdLZHJNOVVpMzlRVnBLS2FlSXZNZFcxeE52Z3M4QnhVWkRjSTdjZXNDUQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-07-23",
-    "titulo": "Klabin anuncia estreia no mercado de CPRs com emissão de R$ 1,5 bilhão",
-    "fonte": "AgFeed",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOTW82eFpmQlU2cWljUUlfVmt6UGJLaFZUTWFwTW1GaThKMzN6TGZzN25mY20tYlREdVlDSURqYjY4bDlWTUNJcTNaSnlKblJmR1RkR2pwN192bWNlWVgwanlhTEQ4MDk0YXVIN011cmFkSXZuREotdktSRmRxdV9CWktSRFF5VWNMcmFzRFFSUkllcFdneXRNMWJOdmNtY2pqcXc?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2024-08-28",
-    "titulo": "Klabin (KLBN11) levanta R$ 1,5 bi com emissão de debêntures",
-    "fonte": "Guia do Investidor",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPY283RDRCXzRPY1VDU1ZKVGZxdWN1WFRRSnJ4QTlaMXhjTVg0dXZDMEV4VmdQZ1hiLUMyT2xPYWxJV1VGUTBISnVWVExmTEV0SkhsZ1dGWWdiQ3lRNUQ2Z3d2NzIzQnh4OG5CYWtzWjJlcVlxcGNreHBKLV9adjM3WTMxWXM2VkRwbFpoMU1mWU8zRXpEay04VFc1MmxzUQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2024-08-13",
-    "titulo": "Klabin aprova 15ª emissão de debêntures no valor de R$ 1,5 bilhão",
-    "fonte": "ADVFN",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNV0cxRGNocVBjeXlrNTFtSGJ2dmk5elFEdHhESUdKZWtjdTFUYkl0cl9qdjFQdEdSN254Q2V0ZWR0M1BCbUhkV3BpeDJiWnFEUlo3ZENUVjU1bTR3SkZLME1XZ0F6dW5XaWtTdEloUjlvZ184WVpFN213cWNOSncySlRYYTNYVm15OW0xUmVEbThIVXVHWFZrU19HbkxqSWNMUWc?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2024-08-13",
-    "titulo": "Klabin capta R$1,5 bi em debêntures para modernizar fábrica",
-    "fonte": "Guia do Investidor",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPWkVLVlNVbVlWdUhPVTZPaGJJekdWQUhKbV9tUG1uMnQxQ1J1Qy1ZV05xME8zbnI0Q3ItMUNEQWoyejRQbUdfZXl0VC1fc1I5UVV6elF5NkN0eFk4TG1VR3B0bllHc3R2RE1CQmI4WEJnbVg5SmNkT2RFMy1Xa1RxY3pzQkhuQzMtSE1lcGUwckJqYXFmX01TT1RyRVU2el9G?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2019-03-13",
-    "titulo": "Klabin: S&P dá rating AAA para R$ 1 bilhão de CRA garantido por ações",
-    "fonte": "Money Times",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRjlEZ2FDNVdZTHN5cXlBeWJSZTRaZlJiaEhpcXk1OXJlNHFLZVlESGptMUxHUGlHNDJCRERxcVF0SjRHUS1aZEtsQWdPZWROY0gxY1ZYVTk1XzBqYXdwOF9BcGdNUkRoTi0zU184RVZwZEZ5NE9seTlXNzJPNzhvaVdwZURHZTRVMFFxX1BDdUttX0VvZHNTTTZUOTd1dw?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2014-11-17",
-    "titulo": "“É hora de comprar ações da Klabin”, diz gestor; Projeto Puma fará empresa dobrar em 3 anos",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMlNWYmc1MXdyRV9WQ201S3oxSjB6azFuaEtaTnZ4UFdfcmlaeGdNOUg4VVJXalRjSnRCSmhCUXBBM2JWeHQwaVpNcnpwbXhyQ0daelUxSkFIZGItU3JMempfaDJGRVJaOUIwcmQ2VUxnaWNjcGJvUElRWEk2TjA1TFZPSERHU3RxYUk1VUxJMmVLcThzNDhhWkc1RUp5OUJGQW9aYXp4Q29uaTZ2Y1BIWWVqV0l0bTVBVk9mVENjZElGN2EtakFkM3E1QdIB0AFBVV95cUxOcUMzVkVnakxtN3l1S2NTNFBwVTJwRDNlcXBXbkYxVU5uWmRGdGM2X0RSRmJndDJyNnY5bnZ2RS1ad3Brd3IweGR5YnBIblNjS3AtWnM3VzR2bUxLT0h1NW55MHduTWNLclBmRllVZlM2SXRtSHRkcnVIdFRLWGVCT1Jnb3p5am9aclVRNVQ1T3N4d3JlcmpJSWkxaElOQ1ZzcmRLQ3ZnVTA2bW90VzFBS1hzT25kSjFCMkpzNC02cGsxc2hOLXdZbzJvYkdZS0FE?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2013-12-30",
-    "titulo": "Klabin tem totalidade das debêntures conversíveis subscritas",
-    "fonte": "Exame",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQN1RlMWVsVElpNWlLdkRxeTZQMUF2dDFaZ01UTWdmbDVHRkwwXzZEU1hNMmhHcVZJWFBqYl85ZmJLVWdZZHlBUmVseGo5YTYwa1hVZEdqVUsxQi1QZVZUMmprTmh5bHJZaEZKeE54RllYODZTOWtMUXJXRU5mcEFRM2V0Q1dJZHlUYl92anpIaUZjYWtPS0U3MTU0WWNMUmh6bGVWbzBrcU95UQ?oc=5"
+    "tipo": "analise",
+    "data": "2026-10-28",
+    "titulo": "Klabin - Radar de Resultados 3T26",
+    "fonte": "BTG Pactual",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQLVQwdmNTNlcyYS1jX2dmX1BETWxaZ3NxeHN1TGhlbUFHT2dqZTU0ZGoxdHBoYlUxcllrVm5WVUduU0RDY0s5ekc3cEVONmtZZmloWkEtMWJWeFp1V05TS2FOX0M5TTc1bXdHZlZNcF9lbFhCa2ItM3M0T2hKemx1ckFZUjkxVXdjSzJjajB1NTJtSFJraDA5My1qUGQwZUZHT3Fubg?oc=5"
    },
    {
     "tipo": "analise",
@@ -21935,29 +21816,7 @@
   ],
   "49037416000173": [],
   "45024644000158": [],
-  "03798096000173": [
-   {
-    "tipo": "noticia",
-    "data": "2026-01-26",
-    "titulo": "Terminais Ageo captam R$ 450 milhões em debêntures incentivadas",
-    "fonte": "Portogente",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMXd2U0F0QTRJd1MwU2o5R1ZWU0YwdXljX3paTFVrZm9YNnNiNU5rQUI1YUtwYzYwNDNvNThfeHlXZjBhY25Hb2l5cWp5UXdBZ0FVLU56a1NVMVRacjNzTXNqaHp4cENWQkVKZXlJWmZiN01tYTN1eFU5TjJuNTladmg0cUhBbjZKbTRYWTBEdS1KT2tNZEZCWXB1czJ5RGZnMGtlM3lxeHI4bjBMckNGR1F0VEtHNXc5dno4ajRydVJkOXM?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-12-01",
-    "titulo": "Ageo Terminais vai emitir R$ 450 milhões em debêntures",
-    "fonte": "Valor Econômico",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZS1DZVJOalVBT2FfUmp1NDNXQ1VEUHBVckRfZEtBeFExZ2tzVDN5SE9wQ1dsUVlZaklTbXdGYm02Q3h0U05qdjhXWlpITDlBV2t6N3dBYmlxOGVnRXM0Y1VaYkpwRkpNOGFrQ01OYzBTcTVaZVZIMzZtY2s0MlpWTUlTOGlMM3lPTkExVmdReGxTWENOU0VPWXZVMXNhTHNad0VNT2lKdEdqai1mX0HSAbwBQVVfeXFMT0RjU2pwZVlRNE1tUXZJUjZGdkRLeC1GcjlRN1hyNmFpRFVXT1JBZWFWV2R3M1pMa0xVQ0p3N0k4VlE4X1hnMkdXRzhVX2pyQmdreWk0VTRyTjhZdzZTTm5TU3BVUHFrdVZBM0wyOWMwUGlSVmpqbm1ycTlrbEd0VkFTaXZBWWt2MHFuMU55c2xoUFlWXzJMRTdlOWtCd1JyOGFrNlE3X0pPSHlXc0N1bVlwcUs5MHh6M1lIVTQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-07-08",
-    "titulo": "Mattos Filho assessora AGEO em emissão de R$ 154 milhões em debêntures",
-    "fonte": "Migalhas",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMV9GeTFVeWdQZnU2U094UnRDdFlIVU1Sa29fVkhrNnBjc2dnRFZpS19rcEh0OWktLVo4U2xfVFNxWHdVU050MnBId2hqbldoVjdjbEUtMjdOeUpsZDlBMTBYVEpCMzZLLWlDNnlFOGdyYmQwM1BrQ2p4aGQtZDRuTFNma1JQTGd3QUh2TUF2SnF2cjJDYzJBWGwtODVfbnlvcGZXNktrWGxYa0ZsX19KaG9R?oc=5"
-   }
-  ],
+  "03798096000173": [],
   "39523638000142": [],
   "30997588000160": [],
   "23438929000100": [
@@ -22220,81 +22079,11 @@
     "serie": "ALUP18"
    },
    {
-    "tipo": "noticia",
-    "data": "2026-12-28",
-    "titulo": "Momento B3: Alupar, Isa Energia, Petrobras, Prio e os principais destaques desta segunda-feira (28)",
-    "fonte": "ADVFN",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPaXFOckRoMEJfUjNfU1RkSE12WXREemJlVDdINERPV29CZ2prZm55UzlCNWd5Um9wdmdLblVHalJhWjB0ZWdpSkFnVmZTSGxyVHUzaF95UFpZb21GcV8zZVVvZzV4Rm1PNE1kRElqMDZCNHcxby03MWJUY0h1RlZ0YXJ1UzFCLUxSdGROU0lYNDlDT2hHV0pERG5UZlktLU1MdjdLTXM3cnR4ZXZWQWtqNWN6Qk5fMGdaR05USHZ2QkdoR2VBYTNmWQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-12-23",
-    "titulo": "Alupar (ALUP11) obtém licença ambiental do projeto Muyurina–Ayacucho, no Peru",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQa1hkb0RQcTZLRVhwdk02ZktkdWJ0RkJyN0J2cmdxelk0WWh3NVJneWZ6a3Z1eURRS1JvdzEyMFExZUc1cU9Ka21XMXFsUlRBdEE5X05iWjdGNTJBc3hYaFZKbTItOWRkUXphTjVZWU5zLTBHdzVGRmhObEtRLXlXVmlMRnVFdWx2MHFMSzI5VEtJUXVxX3Z2XzR6XzFHVDRJV3RSck96Wlk4LW9kc2RBOEJ3?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-12-15",
-    "titulo": "Alupar (ALUP11) tem rating AAA(bra) reafirmado pela Fitch",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOV01HallINFcyemNvaFFwdEVHRGV5V1ZpMFp2am5taXhHZFJqZ1BORjBTZ3hlNWZHMTRGcnd5Z0dYZ3R5Q1ltcUVPOTQzTHc0N28zZmlNNDIybDl3R1ZTYnpQcW5MallrVUdiS0FBYWk4LUhBRnpQNDM4N1M1RWp2RWg2S2ZxcGZZX3hSNzBEREIwQ3FkQUhF?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-12-07",
-    "titulo": "Casas Bahia, Vale, Camil, Alupar, Vibra e mais ações para acompanhar hoje",
-    "fonte": "InfoMoney",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZXNTRmJOdzloQ3FJYnU3ZGNfVTFLbzFJYkxlTmpuWWNyTXZYMllVMmhJU1hLMHdrT0JQa0FfUm5qRUxfLURhNTl2ZFVQakhJYTdBdmg3Y3pZcEIwUWxnNFczLVVRY21WSVRiR3gwTjdoQWFsanU5VWlJNjZqM2ZRaGs4dWRCRkdHdDRBYXJxWFNvVlpKdkVSaVlxb3ItZFFNcXA1dmhwUkwtR0sx0gGyAUFVX3lxTE9HUmxQVG1yXy1nMjNFalB6azkyWXRaLUJVbWFuQzFlNWVyNTRHMl9xdkNweThXT2tsMzZzdTJaRVlXZkJCUndpYkVWSkRhY2p1WUFvVUtDWWcwT09kbE43elFCNmJmeV9kb1lxMGU5cWZ6ZFJrMTV3NzhqSjJRMnJmeWhLQkVRS0Q5dVRkejFaam94U1EtNVVGNDhuTHV1bjNuUDRiaXh4SDF3VHJ1N1JVRHc?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-12-04",
-    "titulo": "Alupar (ALUP11) ganha RAP extra de R$ 44,3 mi com obras da EATE",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcEkyM1d1M190UVItZDBYYVlLSlU3ZkxyOGo5azE0ZHM3SHJWd2hCWWRQcTVzQnp3QmdPTkpCSHpEWnhJNVl6SEdyZ0xsRGc4Q2dBM0hIREVJWlZvcmxvaFc5ZmhQcEc0WTVJUUFKZjFKc3YwR19fRXBrbVVLLU8yazlwQjhjRTRDNGJxTUR2NDdEVVNxcXZaanRsVjlDZw?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-27",
-    "titulo": "Alupar (ALUP11) compra 49% da STN e vende 35,39% da TNE à AXIA",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNSHhNaXhwZm54SnpEMzl1eWRlU0VwNTdETWh1bW9LMEl0OU9odm1sa3o0a0hVSDhIT1pTcmNhMWp0b3k4ZTJsUXhZV21hbWdObWo2SW9taXRBS0JZTmp0WElqWGdOYVhXa0d3SElienlJNDVzWE1HV3p6QVJseGkxVWhRVGVnWWNIZWp2NVM4QVp3TndsNzhBM0YyMA?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-27",
-    "titulo": "Axia Energia (AXIA3) fecha acordo com Alupar e paga R$ 367,1 mi em caixa",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQUZuR1gxQnR5bUFvTTVTZFd0M3ZfMUQ2amdGOGNZa0tnRjQzeHVKZDluV296cEMxMnJ1b2VNbVNBT21sOGYyWnBCS1FCcTdHMHpkTDJRbHFYLVdHS1cwc0hBUGZMbzZmTm82eTdtUklMRERVeDJTcmJVYlRSaEpfQkowRUxZaXZoclBEYS1WcWZiRVdTUmNVVWVhYmozTUs5eG5lTW5qMElBZw?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-11-04",
-    "titulo": "Alupar (ALUP11) vence leilão no Chile com projeto de US$ 85 mi",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOREpRUkJPSmRjeWtSZHBzTEQyVTVBZ2JQeFBjSE8tcVdpSUF1aFlfVWpfeElQRVNGRzZsRjQ4N3puR25aNmlvX2prUWtiY1VPWG1oTV9tMlRYd0NjZ2pzYllrc0dDNEVDMTdrM0M2OW42TE9kZlEzSE83cEQxVUZWb29qRHJwVTl0QzVDX0IwcWkway1pNVRFWGVqclduZw?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-10-30",
-    "titulo": "Phronesis atinge 5% das ações PN da Alupar (ALUP11)",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxObDB1WmRJRXk4ZndiNXRIR2E3X0J4dExpMXdkZXFsZm5RNFVndHJPbkJXZVpRWW9zaTR5ZHljRlJGcXh3Q2pLR29NQmVrNm1YRGhSWXVwT3dxMHFHMXY1dG1HcG1TcTIwc2hmQWo4dUJNZERZQVVNLU1GLWE1S3Q4OEJUWHBDalY5SElPelpiUQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2026-09-27",
-    "titulo": "Notícia da Motiva, Alupar, Riachuelo, Multiplan, Axia e outros destaques",
-    "fonte": "Finance News",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOUXdOejY3ZThOSklGcWQwa1BxYXoyem0tSldsNkdaTlV4dG5FR05vU1JPQlpDUGhmU2paQzRzUFV0VWtXaDZuOV9vVU5ja0MxRmYybFlJclFHNmNLVTFvUTlobWNUaVNFTFFBWXJSaGN0MFFHLU1iYVZXdUM5Sllobnd6VmtpNUhkZEFSSGxmYnNSQ2JtMmM3UGJ5d0NrU0lwUnVlVDlRNA?oc=5"
-   },
-   {
     "tipo": "analise",
     "data": "2026-11-13",
     "titulo": "Alupar - Radar de Resultados 3T26",
     "fonte": "BTG Pactual",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTkNEUDRONU82ZzhPQ0xtYkdrNmxraFZhVGdiMWFoajF1cUtrRGhhTm1wOVJTTHZQZVNOWkdzeU1WU0Rid1IyeDdibjM4UEFOTHN5MXpPQm1sM3RvN3BUUDdEWjJneklSVWxrbThfdTJKeFVibmIyZXVJWTUzZ0ZRcW9rLTRNQktwdVZSWTMyNzhsZXJacjNvRzlIWExaZTNqN2NrajAtaGFZZlphMXMwRUZrTXJGWkc2VGQtZnZn?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNX01QRF9JWHhBZXZLQ2RVYllsNElDT0d4NGZaUFdNSTlmZ3liR2ZHdm9GMXIxYmR2a25NUmJ4aGhZNDBoSUhab3NQSDFTR2hKMURMWU8xcTNDb2UyYjE5SzBkS2lKMDBlZ0xEeDRGNk9FMnFXcVZIUnhmN0ZwRUR4QnpRT0VNaVZoN1VMZk9VaXhpYy1kWS02bkw4ZHVILWpLNk9leW5iTElvQS0tTnRMazBJbXQ5bVdWbUJORlBMa3ZILUZ0SzMyOXpJNlQ?oc=5"
    },
    {
     "tipo": "analise",
@@ -23437,13 +23226,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2025-07-15",
-    "titulo": "CSN Mineração (CMIN3) paga R$ 1,3 bilhão em dividendos hoje (15); veja valor por ação",
-    "fonte": "Estadão",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSlFnNjNKd0hfanNJX3lzaXotSU8yajMzcXpuZEEwcXJaZW1LRTV0bDUydGVqcEJPLS1Tajd6X3AxLXhleU1yblNCOFpoQ0U5TzBwSEFzRXVKS1YxN3ZnbktXX3hveDYtM0pxSzNRS00xeE5jbmJ6R05id0N6RjdzdE5xT0E4Y2NzN2RYSVgyUjlOZHFtUXBYYTF1X3lId1l2dHN1MldJcGJyQjVQOFRYYUo2ZVDSAboBQVVfeXFMUDVWMThNSGI0MHZ5b0xQeEoyeS1SUEUyQjlsLW05X0E3enRlOW9YY19aVEdVWUZDYTYtcVVxNWx3TmlJMUJZdzBLb3A0MFh6eFMtR1BQU202VnJVS0ZNZ1lWQTlDQXZacEhEOE4yN2JTZ3ZDLUQ0ZkNUOGdoS08xMnhJNEpFby00b1VQSVBRckxlU1NxZ3d4bDJkcWo0WEFGbjh1NTV3STNZcXoyaGg4ZjdsTDZHXzVud0VR?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2025-05-13",
     "titulo": "Conheça todos os diferenciais das ações da CSN Mineração (CMIN3)",
     "fonte": "Toro Blog",
@@ -23497,6 +23279,20 @@
     "titulo": "DEBÊNTURES | CSN Mineração faz emissão de R$ 1 bilhão",
     "fonte": "Brasil Mineral",
     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNV3o3NnQwcWRzSTlaczdleXB6bDExbVItTWNEdkxsQm82RWp4OUg2Nkk4XzdzdXFHYlFzMTZ1ZWFjSk90YV92RWhwUzN2TTAyVFNueDFoRnRJUkx6LU96SHQyaE41djl0V1FWenNDYUhObWswdnlNblR0amVKMU1ZdjdLSQ?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2019-12-31",
+    "titulo": "CSN Mineração recebe aval para emitir debênture incentivada para obra em Itaguaí",
+    "fonte": "Estado de Minas",
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQQmZIV0tUUzdNVHZyTUE3N1JHMFNxQzZnRm1WM3hXX28wc2s2dk9MRlR2XzZYSU5GT2NSSWhNSnJGa1c1ZS0wUEhJNzdHUUo1cTluZU9aWXZ4UWd0cVBzRkJSLUh2dU80X2ctbE9ZOTJBcVNLREg1QXFGSFVJakkwTy1DdXZhSWcycEU1NjJHeWk0dXV2elV5OUU2TVpRT3BCRmdxeU9qOXNNMEN5bUZXQkdhUXB4WG1qdDNxS0N1cVVjeXkzbmxOYnkxM1FzUTZhaE1fUkRWUi1SQUlYN0hZSzAwUVVnSVRRUnBF?oc=5"
+   },
+   {
+    "tipo": "analise",
+    "data": "2024-03-07",
+    "titulo": "Radar: Fleury (FLRY3) anuncia dividendos milionários, analistas preveem alta dos proventos da CSN Mineração (CMIN3) e Taesa (TAEE11) tem “alavancagem confortável” - Suno",
+    "fonte": "Suno",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPR2QySzlTVXMzeXJVd3dWZTNnbmIxd08xSDFLWGMtVDBnR0F2TXFvMVd2WlR1aUtCakw3YUVCUmdJTVZXd19sMDZsdlIxdTB1ZWNsVzZGeGhOdmtpRGJoY29aVnA4d2hvSE1PV215X01uaFZuclM2ekhyajNqRVJ0OVRacXA5VUpXZmgwS3RR0gGTAUFVX3lxTE1VYW1XTVppS2twT0lHaXBHMUZ3TldkcktrUlJKRGxzZ3hUM3VJeUw0cjVIOFB4c0hpcWVuMDR4d0NXNXV6ekVjVlZJWUMyMXZiTHJ2eGY0U1dUX2xrOUtpUmJlLVFYYXpwMWRjQXJ2bC1xd3ZDUHRILUpTRVBPNnFaYUMyY3E0Ul9QZlpCSVFJenEzYw?oc=5"
    },
    {
     "tipo": "analise",
@@ -23675,6 +23471,13 @@
     "titulo": "Vibrando muito com essa transação, diz CEO sobre acordo com a Comerc",
     "fonte": "Portal Solar",
     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQzJNQ1h5NU5lczZKekxjblRlS2tuNk1UN1loNF95YzZuWFhKR3JtQ3Rrbk95VU9GdjRHajZrdXhNNGVXTmZuWDBsY2pLQ3hEVFNmajAzWVgwWlRyWHBFUkJNcTVWQjl2VnB0TVA4R09uNVBxTGZ1YUNsOUxKQXZNajAzRGlrNDZIYy01UDBCWHZKTUItWEUyMi05aFlxWWU1UUpXbE5YUF9uSm9YVDc1QkQ4MXBjbHdUSm44cDZzUzU4cW8?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2021-10-09",
+    "titulo": "Por que a Vibra, ex-BR Distribuidora, pagará R$ 3,25 bi por 50% da Comerc",
+    "fonte": "Exame",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPejljWTFDOTVWeUROZjJiMTdqZ0hQejFxQ2hiYlFSdjM1VWEtTVlYUFFBSnMwUDBfdVIwZUZDa0FNZno5YkUtSkVJWFprOTJEeVpvTzdlZVVfd1hlRDZBU000UlZMQ1N6akl1NmlhcFJRd0lKYzB3R1pvLXpveHp1MkZVRG5mazNPQ3ozbVFkRXJYSTZxUlE?oc=5"
    }
   ],
   "19642306000170": [
@@ -24308,13 +24111,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-11-30",
-    "titulo": "Moody's Ratings withdraws Eldorado Brasil Celulose S.A.'s ratings on issuer request | Novembro 2026",
-    "fonte": "XP Investimentos",
-    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZW5GX1ZORDJLUVplMC05UThHQ01qeDdnSkJWbVpaVkZLV2NJbTFpVkk2YzJtT2NibHVIMTVWVjZyeTFLckFDOGdNSC1hWVFHdkZZNThsX0l3X185b2luZERlMFQ0eGJ5WFRIWEVZUXdLMDdLZE9SdjVyODBxeFhSTm80b3FaekhFTVpqVno2Y3hEbHpqSmtUdA?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2025-12-29",
     "titulo": "Marco no setor: Eldorado emite primeira debênture de infraestrutura do país",
     "fonte": "tmc.com.br",
@@ -24542,17 +24338,17 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-06-08",
-    "titulo": "Brava obtém aval de debenturistas restantes para OPA",
-    "fonte": "Valor Econômico",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcVFWY2R0S1pyOVdta1A3Y0RjekloaXlhaWpZeGFQV1hLNlZBRmJ5eUN3YWF5LVB3WEdJSXdNLUxhVUN5UkZDYnJrcUZoOVJJdVhtN1psakFTMjNCTFFsbllSMWJFY0tUeFlsQjhaaHdOaVU2SHFmcUp3SXYwejk3NnEzNlJIMDFreS1GUHZQWV85UVd0S2djSkU5N2FXdTBLVV9oVDZRQ09LVm9wQlHSAbwBQVVfeXFMTzAtRWNwSzhnREhMaGF4emJVYkFSSWQxM0JNSFNqa1VnemUzdkpGeEtXbkZPdDNnRlFwUXNaR1Z2Um82dkJYNjM5Y25sRXVGdVJwdmNBcXhFSXpLSVhaa0xHcDhqaFdSX25ubFFQVzhtM0U4d05NampUalJybWd6Nm9hNnNmRlZ3dVhVYktQS2N0ai1sYW9fZGpnazlDTmhQMXdJMUJ3UW1aNjN0dmJZYzFfRlJNZlN4X3FCZWM?oc=5"
+    "data": "2026-06-09",
+    "titulo": "Brava Energia obtém anuência prévia em assembleias gerais de debenturistas",
+    "fonte": "Clube FII News",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOd0pKcTB4dkhtbk5RamRqNGVRU0Robk16MGdKZGhKM1hGTGVaWE9EdHYwVVJyZ3gySk5PRDlfT3NUSFV1SEpqSnJQQ2VESXJQRjIzVlF4WnZoalUwR1N1cVJlby01Sm9ZUWpQdFhqU05tVC1PZkx6d1BLOUZlcHNlb2Y4Sk9kSGNpZHJpa3VaM2lpRFJ0dkFoQ3AzdERHeWpLT0NZQ0NoejZDWHoyY0M5ZmF3?oc=5"
    },
    {
     "tipo": "noticia",
     "data": "2026-06-08",
-    "titulo": "Brava Energia (BRAV3) obtém aval de debenturistas para compra pela Ecopetrol",
-    "fonte": "www.ativovirtual.com.br",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQNDlkaDNoMGNROERrcWxMSVJma3VJekdnZVdFbTVYREU5a2gtN0NFSUp1aHNwUlN3WUZsMVAtNmh4ZHVybzFSYWRHVE80YUZocGhsb2FoV1JLb0thMEtZajRnX2VHLUQtQ1VOVXRENFNCM2s4VlltRVdVUVdTQ0FRZ0lGQzlnT2JXSThCTFZueHp2LUJpMkQyUllwZjI5NGVGLUFwMWxQVmM2bUtKM21oNk5kUHJfd0FFZXRXYnVB?oc=5"
+    "titulo": "Brava obtém aval de debenturistas restantes para OPA",
+    "fonte": "Valor Econômico",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcVFWY2R0S1pyOVdta1A3Y0RjekloaXlhaWpZeGFQV1hLNlZBRmJ5eUN3YWF5LVB3WEdJSXdNLUxhVUN5UkZDYnJrcUZoOVJJdVhtN1psakFTMjNCTFFsbllSMWJFY0tUeFlsQjhaaHdOaVU2SHFmcUp3SXYwejk3NnEzNlJIMDFreS1GUHZQWV85UVd0S2djSkU5N2FXdTBLVV9oVDZRQ09LVm9wQlHSAbwBQVVfeXFMTzAtRWNwSzhnREhMaGF4emJVYkFSSWQxM0JNSFNqa1VnemUzdkpGeEtXbkZPdDNnRlFwUXNaR1Z2Um82dkJYNjM5Y25sRXVGdVJwdmNBcXhFSXpLSVhaa0xHcDhqaFdSX25ubFFQVzhtM0U4d05NampUalJybWd6Nm9hNnNmRlZ3dVhVYktQS2N0ai1sYW9fZGpnazlDTmhQMXdJMUJ3UW1aNjN0dmJZYzFfRlJNZlN4X3FCZWM?oc=5"
    },
    {
     "tipo": "analise",
@@ -25225,13 +25021,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-11-18",
-    "titulo": "Momento B3: Axia Energia, CSN, Sabesp, Unifique e os principais destaques desta quarta-feira (18)",
-    "fonte": "ADVFN",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTmNKZFp3U25OWmxzbDl3ZWdGRzAtZ0dYaGtPZVBFYlI0emc3bG9Ba3EzQ3ZxQUlSRHBRMUlpbWJXbEpnb0RXd3NGVWN4Qlk1UHlmZERRa05jOHV1ZElLRnNsX1VCOFBaUkRNVGV2NThtQlhLR3kzVXdqS1JkQWEzRHkzcGpJVGFCblJqbERIMmFILWhlS0tlQnU1Z3BFOXduRER4QjBwcmxVMl84c3lpSHRVSnB0QWZXUnR1dHdYM0FrVG15UkE?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-11-11",
     "titulo": "Unifique (FIQE3) registra lucro líquido de R$ 67,4 mi no 3T26",
     "fonte": "Visno Invest",
@@ -25271,6 +25060,13 @@
     "titulo": "Unifique (FIQE3) compra empresa gaúcha por R$ 41 milhões e assume dívidas",
     "fonte": "TradeMap",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE52RXg4aHlZYkoxQ3BiM1A3eVNVR0FVMHkwVll6VzVZX3Fsa2JHbUVDa1BxV1hRLV82LXJqcnQzVTNRLUp2a2tMczVJY3ljVmFWZWlFaHdXbkw?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2021-07-26",
+    "titulo": "Operadora de telefonia Unifique precifica IPO em R$ 8,60 por ação e movimenta R$ 818 milhões",
+    "fonte": "Seu Dinheiro",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPelNGQy1nQ1h5X1dwNFh0dHdGeXZmU2ZfRWNOUlQ4U2tSNUhUazlSWDRPZDVxcTJISFk5SFA0QXQ2clBWWnZKMWppRHdfcXlidW1LbFlEekdRbUhLd2g1LTlUN3lSSDZpXzcxRG5JdjlwMDVxbmI5UTVsaUJHNllwNUpkaGZNdUc4eVNKckowMlNNTHhCTXBDRno3azdYQlNpYWs5SDBhcndmN3Z3d3ozT0V0S0JiLWJTQTZGcjhQRTR1eERsTDhYcVpTVmM?oc=5"
    }
   ],
   "54846951000105": [
@@ -25290,6 +25086,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2025-05-12",
+    "titulo": "Tauil & Chequer Advogados assessorou a Agromen e a Ferrari Agroindústria na compra de usina de cana-de-açúcar da Raízen",
+    "fonte": "Mayer Brown",
+    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOd3FrVlQzb00xcHp5eXg3NklUNDdFZl85R0gweGVid1Bhb20wdkcyVUpZUGNDX3lsV2hLV044c1ZYOEJCdDJUY2ZFeHRVaUM3cndmZVdwbDBWX18zb3FrdjVEYUVfS3VNQ2ctRUtRS2lMZ005MlBpTVRRVnROWVlmQktnSFJrTWREcEYyWUxZVkZ0RlhfNnBiSGhkM2dzYzFEdHdaV1Q3dHFmbHFmSy14enlPOVpZc3drVERpQTB6Y1c5cVRhS2xXaVpqYmhDSTVBZGpuTVkyanBVNVI2c1pUSWoxSUFOeEJqczdRbFV4aU5EUQ?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2024-12-13",
     "titulo": "Ferrari Agroindústria emite R$ 100 milhões em debêntures para modernização de usina",
     "fonte": "AgFeed",
@@ -25301,17 +25104,18 @@
     "titulo": "Tauil & Chequer Advogados assessora emissão de debêntures da Ferrari Agroindústria no valor de R$ 100 milhões",
     "fonte": "Mayer Brown",
     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQWFN3RVNjdGltNzkxOFFRMkZua1l2SXhqMkJaeXN5VXlTRzlSQVZjXzRhM2xPNHJJY21MTDhhYm1HTk9TVkNLd3FNdVBNYmRTMjE3NlkyVkVLX3Z4MDlveUZSNFJtT29zR3hGeW5EbExUU1lFUjY1R1R2M0N6bDRoaWsyMHEwQ19MZXdneE1zaTN6TnpOSmhRTmR4a3liSC1YQW4wZUJBR1VpRnZkY3gwMzhlaG5SWlhIdHN6UkxkaVdDSXR3RmVBZWdTNGQ2ZUNqQTNZcQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2024-11-28",
-    "titulo": "Usina Ferrari tem autorização para emitir debêntures",
-    "fonte": "JornalCana",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQb2lQclVzQnNWU3RvTEFKa3k5WHVxckxBWTBrRlVoQlJNajVReFlLWGJsWC1JeXhlcG5KRFNPUjVCTlR6S3ZweXl6V1NiTHFyR2M1VWVHei1CY0htcEwxRC1DS0NybUhNbTFFdlM3THZFbk9Dc0lGOTVVQkhsN0N6NTdWOXdIRDdyTUxXTDhtMVA?oc=5"
    }
   ],
   "46710597000169": [],
-  "23274194000119": [],
+  "23274194000119": [
+   {
+    "tipo": "noticia",
+    "data": "2021-07-16",
+    "titulo": "Furnas Centrais Elétricas, controlada da Eletrobras, anuncia captação de R$ 1,6 bilhão",
+    "fonte": "Seu Dinheiro",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZkZDSzJNUmxTcGN1X2NPMnRUS1E3d1kwelNScFNjQ2FFYTN5N2t1Qk9rWEZNQmZrbnhHNGh1ajh0U0lyS01TQ0Z0UlZsZndTSjR6dFd2ZDZaRktTOXU4RUhzQ0dWUFl2QkdRTDN3WEtFNkdUNWszcGlVb01EdmNMVnc5YngzSFFoSWlVYUFOLVZzcDYzNjBaZDJQQ0c0R3Rabnh0SkpqRF85OWpTYnZyODZETHpGTzd2WjhnbU9tbE1QMVk?oc=5"
+   }
+  ],
   "02502844000166": [
    {
     "tipo": "comunicado",
@@ -25597,6 +25401,13 @@
    },
    {
     "tipo": "noticia",
+    "data": "2026-12-15",
+    "titulo": "Iguá Sergipe liquida debêntures de R$ 1,5 bilhão para água e esgoto em 74 municípios",
+    "fonte": "atlaspublico.com.br",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeGNsUHA0c0FadTBVWVpIaG5xaFpheVhuZFlVTFBCQnQ2TzQxYXlETE9PbWJZV05XdlNKSW53WlBnX1ZQcll5MGxxN2lWd2xnS2I2anpsS1UwNTdFV296TUIxQU1jc1FsM2c1Q3NwQkdOcTJpeXQ2cklqSzlMdXJPcDUtcVZHZFhwX2ZGWjRWZnJXaVhmeVRGdzloVGpaOTdrTE9yTk1ZUU5sTG8?oc=5"
+   },
+   {
+    "tipo": "noticia",
     "data": "2026-06-19",
     "titulo": "Saneamento: ‘Regulação evolui, mas empresas estão mais seletivas’, diz Iguá",
     "fonte": "Agência iNFRA",
@@ -25643,13 +25454,6 @@
     "titulo": "Iguá Rio de Janeiro vai levantar R$ 3,8 bi na maior emissão incentivada de títulos de infraestrutura. BNDES fica com metade",
     "fonte": "O GLOBO",
     "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQWXQteFQ2NUpXZE5MeTY4VFMzX29WOXdfQ3QxT1lMRE9TX2h6NVBZR3oxUlByWWtXZ3hxOGo5b3owcnhkQ2xqSWk4MjRsXzRXQkxPdXJLbkU2eUVaX3ZDQ212MGZ0ZF9IR29ic0dFS01rZ0RXdHV1TmlwRm5vSGc0TFUwN3gyTFJBNjhOZk5GVkhoOUFHemFPNlFBWWNZbEZZWVEtd3Fnc18zNktZS0t5UXNWX2dZSlpSSFdFVGxVaVRyb08xLWNWSmttaFhLU0p0bWFiRU9yMEItTGtFMndQeElYV3ZZV1pZdFlfZHlEMEtENXJmcjhjYmxkVdIBigJBVV95cUxPN2d6LUFxSVcwSnBVanZKTVUxY0FsWHVocTdnOWhpWGpMTWw5WHMwV1NvRGtCUE5BZGR1OFQyS0RuVmFGMXlzbnlpbWxBWmtNUEQxUGZTQ1VtdEdFV3VoNlBoaU9ZRVpPNlBNenFRLW4td2Y2aEdzUzRpNl9wT2JXU1RDenJ3Q1M0M05aYlYxaTUyUTgza25IMnlFdFJlRlVXOF9vWi1NS0ZHTUpaeHZLZEg2Y2gwd0p6MXJDZlNLODlINi1OQmhoTG9yWDRzSkVkLWU0T2I1bk1rWnZzVmNrNmFUNWZ6TTNZeF9DS2VacDN0ajRlWTBwSExBZlN5QlFOREs5NUNTN010UQ?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2021-08-30",
-    "titulo": "Iguá adere à plataforma de “green bonds” do Banco Interamericano de Desenvolvimento",
-    "fonte": "Iguá Saneamento",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNT0ZURk1kakFBd3hsR3JQb2ZSNGFjLWxtMFVRQVBPYXZpWm5QcERwZU9JWXhvMzF6Q0dxVFZEb0xTYV9UUTBhT2tWLVpNX2dQYjFwdThvV0hhTTFabFByUkZpay1rZXdBVGxWOGxMb09lTFJJRjB0Qm9vcWQ2ajFrZWlFbzdkeHE3OFhqMzlNWXNtTlg2WF9hYkRtcTkxb1Fxa0FELWpPcGdDWXptRHlDYi1R?oc=5"
    },
    {
     "tipo": "analise",
@@ -25991,6 +25795,13 @@
     "titulo": "Justiça encerra recuperação judicial da Light",
     "fonte": "O Cafezinho",
     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQS3JWd1FCdnhONWVKTHdPcDJ6aVUwVTVEOGJ4dzZkNEJTWEFhajVoc3RBcURobXZqLXpraGhWNFpmUXg3R29zcEJjU0dyVTdqcGVMaGxaRWdCNzlnWGxpTVhXMFBWd0JNM09uNlJyenBBeVJBY3I2SnY5SmkxRFZNZ0ZNYThwdm02QzhPStIBkgFBVV95cUxNWDdSSDRrX0puN0kzTXlUMGkxTnpiUG1HZHFacFBZcUFvcWxtbFEzZk9XQkxYVEJIejNMa1FZcVMyUVN4bkJnQW02cDhTbm82Q1pmU2poVzY2R2pVVmpvQnBvbGhLWmRPS3lBeG1KalZkRV83cG8wTWZfU0JETjZfM1lSVFlDb3FSWnpVNjd5bThmUQ?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-09-10",
+    "titulo": "Fato relevante Light (LIGT3): Justiça encerra recuperação judicial",
+    "fonte": "ativovirtual.com.br",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOU3dpdjlzbFJWQXBEM192VFJCZzlPZUNQVFZxYmY1VV84UmliaDZ4X3pkMng4ZDZGa3hyR1VEeGpfU3ZzVUFkNkVHb0o2MWVjc1JsNl9DSXFLdk1LTFltZWlSVi10ZmNxQU85R0ZXdVdLTkNKVDhFTUdZTjB5YVI0QTJRaWs2dDQwYlFLNDBqSWh0TWM4RS13RmphaDZsdlNvX0xTZ05udmNlNkoyeWJJ?oc=5"
    },
    {
     "tipo": "noticia",
@@ -26543,13 +26354,6 @@
    {
     "tipo": "noticia",
     "data": "2025-11-28",
-    "titulo": "Neoenergia (NEOE3) convoca debenturistas para votar renúncia a vencimento antecipado por conversão de registro",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNR3hxaDB5MXJnTnBLS3RZSDdJUmlha3ctOVdxX0lrUjYzcUU3b0V5Z20yVnhxNFJFeWVxVDNmSF9JYWV4d0F0SjJhMFFiZVVUYXdoc18yUzhGcVJzZGpDZlVUdy1BS3d6bFRNdVV3aDBzTFlzOHA1cjFuSHRiRm94Y21CNl9qMlpQVzFIWVNzWDlnTDFHaXVnMUJmNENvQlVQUmd1TkpZbmozb2hpY1cweEhleUhRM3VxY05VX2pCWW1XMHFBMGU2VFViVXRWU0ZFMjhtMXlnRjREVGZ0VWlB?oc=5"
-   },
-   {
-    "tipo": "noticia",
-    "data": "2025-11-28",
     "titulo": "Neoenergia busca \"waiver\" de debenturistas para OPA de fechamento de capital",
     "fonte": "Portal do Holanda",
     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVXN0aUtSa2hiYWN1XzJuejBZR2RNek8zaFlNYnRaRzdJT0l6NDZ0X1ByVk40dDZYM1g0WWliTEhhQ084alZtQnlaQWhRbXJ5b1hUUFdBX2d0N0FucVRrNGJSdUxzaGZUVGJvOHB5OERtNGc3QUJIU2JnQTNKenVSVGx1d3JPTnppaGl5el9iVTlZRFNSLV95LTFkN1NRUUhULVdONDN4OGU0SndtZHRlb2k5T0swZw?oc=5"
@@ -26748,7 +26552,7 @@
     "tipo": "noticia",
     "data": "2025-04-10",
     "titulo": "Análise (Crédito): Origem Energia S.A.",
-    "fonte": "XP Investimentos",
+    "fonte": "XP",
     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUVFYS3pBUE5QYklYRXNPZmlDOWUxVFc1ZmJqdEhFWUc3Wlo5MEpEZURFMUtqOFhtb0RNbjVGckdFVUtPUnVmb0NEQjNsY2hBUGd2S0lqMHpXUEIzT25pTkM4ZVliaGliei1sZHJtLWJaR0lHMjhkRVpfVkZxUVVneVQxLXM5QXNqZ3c?oc=5"
    },
    {
@@ -27219,6 +27023,20 @@
     "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595203&numSequencia=1119909&numVersao=1"
    },
    {
+    "tipo": "noticia",
+    "data": "2024-02-20",
+    "titulo": "AEGEA -Aprovação da 4ª Emissão de Debêntures da Águas do Rio",
+    "fonte": "FL Journal",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOT1VYdEhpTTZsd1R1eHlndWE0MFNZWVRtYmVacDN0VkUyUUhIbHl0YXN3d2EtZEtFc0REdFlNWGlZTUFzeG0zVm1GOXZIUnk5cE02Y2dlM04yekU5ZE8xTDlwWE9TUnRjVHo1MWFqN25xbW5wQi1xWU1jR3lJNW1UTW5FNWFzXzBWak5oZ0tjUGFTdw?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2023-06-23",
+    "titulo": "2ª emissão de debêntures e financiamentos Águas do Rio",
+    "fonte": "Terra",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOcHQzaGFUdU1FQlFlMmxNWjllUHdLcm1XZzFidTFQbXVkZWcybEFWREswUE45TUZweDJ2ZGlKTVUxc21jOEJVcm5JVHZUZk9hSnQ4OFVKLVVfQ0tuTUpBNFdfOWZUa3lmYkZHOEZPb3E3RGRMVnBFb1JfOXpWMzFaM2hyS3FJUkluMTlSWnVfcHBNZVZVYjRlY3gxZ1lkOEhCck5rdU9vMkRmSm9HVG5NSUxWOFNzSW5UUlBfdGNxMnQ1QUZibjVhT202TFYzZw?oc=5"
+   },
+   {
     "tipo": "analise",
     "data": "2023-08-09",
     "titulo": "Debêntures Águas do Rio S.A. (Aegea)",
@@ -27409,13 +27227,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-11-13",
-    "titulo": "Rumo (RAIL3) registra lucro de R$ 439 mi no 3T26, alta de 5,6%",
-    "fonte": "Visno Invest",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNlMxeV9mSG5xb3pldDM4Wl91b202SVdkUFJKYlZHcnYza1dxemFQR1N0dllWeXExWi0yQnZMMDRSV19wS2dOY3RkaWZpVkNjTWlzcEEwY2tRN0ljLVAzWjdGMkpaeU9ndjhnQjM0dWJMb0FrdDZPbFgtN1cxak5idXp0XzJ5aU9xbU1fcTlXb0tzU0tmd3pjaEVB?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-08-27",
     "titulo": "Rumo: Fitch reafirma ratings, mas deixa empresa sob perspectiva negativa; Cosan pesa na análise",
     "fonte": "Estadão",
@@ -27469,6 +27280,13 @@
     "titulo": "Precificação de debêntures da Rumo é adiada após crise da Raízen",
     "fonte": "Valor Econômico",
     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcHduYk1zVlNCbE9zWXA2Y2hnSE55N2ozOG56V3pGREdGZTZETXV6bEJMenAyYm44MGNXb1lHb1hfVjVJTDRsR3BVTGxmdS1Oc2F2WlZfN0tPTnIyS1Vma3BIbl82R0o1Q3k4MUI5MUhVcy1DZFd5UzZyRHlZbEZFZFR2dnNIdmR1NVpidU5JZkF3QWoxUktGNEpCMEV1dmZHTDN6dFN2R2d4Rlk0d1psVEpCZ3VNdUxRZ2lTdzU2c9IBzgFBVV95cUxNTmJ6d2xYOWc3N05FeFI3aVlCR1NsOE5ZbzFKZzZTNmM3ejBFVTdjYkpWT1dtS0tzLWxJWmdYTGhOY1VkQWF4bjBadF9mczFpcmZ5X2hoQlBsSUwwcjRZaHJpeWtwclFiN01kVDZORXJYaEpxcG5uMW9kVWVQNElpelEtSjVFWF9BMG93RlVPWUlybFNVbmtPMDh3ZHZzbWtWN1VKZ1M3d3ZnUmYyc3I4Z1E4MWxPanRTVEhyT3pfYlRpN3JFZEYtYWFTa1F2Zw?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-02-10",
+    "titulo": "Crise da Raízen respinga no grupo Cosan e Rumo adia emissão de R$ 1,5 bilhão",
+    "fonte": "InvestNews",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9wYnRUZWU1NUpGd0JOYmFlYVBweTdVZG9SQVIxaXVJdlZ3UHNMYjZ1Yi1fOEY2Q1ZSSlBGOThpUF8yWlFPV1JORnp5ZHVKd2VLb2NzQ09hNEZQcnhrWTdBcm91MG1JbnNlUTNId3BiVlpKa1o5MzVNeNIBfkFVX3lxTE5RaTh4cmFuXy1iS1l6Zi1tdmQ4Z01qNy1oZVJNRi1XZUJOVlhkbzdUc1FDVThIY2M3Z2lROFZ3Rm9Mank1cVUzdE5pRUlEMVNsS0ZkUktUbm5fMzBTNmVIR2xKVEZaN3dzc3NsV2l6ZXNLcTJRUDZvUVBCczYwQQ?oc=5"
    },
    {
     "tipo": "analise",
@@ -27674,13 +27492,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-05-25",
-    "titulo": "São Martinho encerra safra 2025/26 com lucro de R$ 836 milhões",
-    "fonte": "EuQueroInvestir",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPSGVWWThmUF9WNUFOY1prbDZzV3JaenZMU1l1TmN3aWxLTUtHZzctaWNvaFpGYTJvLTRid05qcTFYNWhwekVmXzk0YlNLV3Mtc0F6ZlpSZmdLQUVFWGs5MkF0VWg5XzgtM05wb0dqaFRuWEphSGFwS1ByNVh1OWQ4eWZWVnFRczIxUWlaV0JfZ181WFVlVU1fTVhxaw?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-05-06",
     "titulo": "São Martinho ajusta remuneração de debêntures de R$ 1,1 bilhão",
     "fonte": "CNN Brasil",
@@ -27713,6 +27524,13 @@
     "titulo": "São Martinho lucra menos, reduz guidance e alerta analistas… Mas agrada investidores",
     "fonte": "AgFeed",
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOU5LdUVoUWljeVQ3aC1KVF8tZ01aYk5YWnJTb2NiYklhM2M2eGNXcG1wLU5mSjRINlotejRGNmEzSU1ud3Z2ODlpMFJGYXhuQzdLNEVhRXVFU1U1UDRQaVd3SDI0YWVXR051VkkzajNpQS1LR0ZqT1FtM0ZCWS1rMUE4eG1sbi1DWWhJRmpQeFU3dWtJMkpKUFgyV21aNmFfeTFpUFNua1V6bEZFNk5ST0ZPc2M?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2025-05-20",
+    "titulo": "São Martinho busca R$ 1,25 bilhão em “CRAbêntures” para operação de cana",
+    "fonte": "AgFeed",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQaTVtb0J4V2hBeE8ycEVuczV5NlJOUHVnNTQzdDJLNnBpMlhPeTU2OU5NTWZwT2dSSl9LRC00MHpaTlFiNFc4UGRmMklfWk9VcmpYV1h5ckRfMkhzMjFreUVMcFdLbjVlTEVvZ204Si1aR3ZTWGRETFVSWXZkcGFvcTItMGhmTU94cHFnRU96a05rTWR2MWFOOHlfZ1NSZ1BrR0E?oc=5"
    },
    {
     "tipo": "analise",
@@ -28062,13 +27880,6 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-12-23",
-    "titulo": "TIMS3, LREN3 e CMIG4 anunciam novos proventos",
-    "fonte": "Acionista.com.br",
-    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSWdQLTBjSV9ET1dtLXhnV3MyeEYwQUxzLVhVbF81bEZTRGlacUF0ejA4UXRzN1lfeHJCYm1QNmwzVWVEZnF3YldIYW1UYTNuQlVRNVhfT0hvU2Z1Nk4wanVEeVlGWG5zTnVRU1EwZEEzTUpWOGpUdFZGajVnY21KdDNn?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-12-17",
     "titulo": "Governo Federal amplia possibilidades de financiamento de investimentos na Linha 7-Rubi e nos trens entre São Paulo, Jundiaí e Campinas",
     "fonte": "Diário do Transporte",
@@ -28097,17 +27908,17 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-11-12",
-    "titulo": "Trump defende Tim Cook para assumir Nvidia após renúncia de Jensen Huang - Portal IN",
-    "fonte": "Portal IN - Pompeu Vasconcelos",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPd1E4eVEtUGV0Yk5QMjJ0Ui1JOFYxZmZYdGVUWUhneHZidWtqcndUcmZ0Y3lQenhQR0psdjBXQWJkUzJrX3JtS3M0YmpuS0pWQ3p6dExoUG5KSWc0V2dfbGpVeVhqVGdIcUo2S1dnMlpBX2JQdVB3M21pemdEaVdBaUpuWnJFMlBxTk1KMVVZdVdOUGZqcUFnUHYyclpyc2ZRLWZwVURWbVM1Z01RaXB3?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-11-09",
     "titulo": "TIM (TIMS3) lucra R$ 990,7 milhões no terceiro trimestre de 2026, queda de 18% em um ano",
     "fonte": "TradeMap",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB0NThncWtmWkJEQ1VVM0JuTDYxU3FIZzlxV01sQzJKQWpjb0xITEU2SDYyWWlEYXBEdjZQVl9OdU16QnFMUDdoV1lKSU5VZi1SOWRPdmNrTzc?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-09-18",
+    "titulo": "TIMS3, LREN3 e CMIG4 anunciam novos proventos",
+    "fonte": "Acionista.com.br",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSWdQLTBjSV9ET1dtLXhnV3MyeEYwQUxzLVhVbF81bEZTRGlacUF0ejA4UXRzN1lfeHJCYm1QNmwzVWVEZnF3YldIYW1UYTNuQlVRNVhfT0hvU2Z1Nk4wanVEeVlGWG5zTnVRU1EwZEEzTUpWOGpUdFZGajVnY21KdDNn?oc=5"
    },
    {
     "tipo": "noticia",
@@ -28125,10 +27936,17 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-05-07",
-    "titulo": "TIM conclui aquisição da I-Systems por R$ 947 milhões",
-    "fonte": "Valor Econômico",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYWI1anBpeElidlhIXzhpRTBVaFZ5RFBkTWtNSE9vUEdZTHk4dzJUTmJocnNlUXV2WFJKaEJKMnRnTHE1YlhuVWZlMDdKeU5xaWpSWl9wa1M3MmxySjE5Y2NwMWllS2psc2NxOWpEZzhFckR0azZRVDZybXptUjdRU1BoT2NhS0RaSE1vVU1CTTlqUFRXR2pVQlVmQ3cyMmx2NjJQTG1qZ3pES2PSAboBQVVfeXFMTUhiQXl5bmU5SEpiUFpfYjNXOU5hX3hSOWlYdVBZTlZEcHhhOFphVmdaOUxKZWlGV1N0eFhNSm90VXZoZFBFSmZidm1iemhFM3I5YV9EUmMySEl4SGVNOUY0b0VBelh3ZTlLeWhhbWtqMl8wNjVqQ1pDZEhsSTd0bW9Nb3JCRkRnMzNtc2RpTnpHUkhjN3gwMmFLbU45eklWck43ODZ3d1M4bDlxZFY2ZHZzbjVUSTlVZ3VB?oc=5"
+    "data": "2025-12-12",
+    "titulo": "TIM aprova emissão de R$ 1,4 bilhão em debêntures de curto prazo",
+    "fonte": "TeleSíntese",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPRFlJeHVVUi1vSXl4eTJ2RW9JYXU4UE5jc0xJaUxYUERaM1B3Nm1OZGVYRE9VZUc0ZEJ5OFJGOVVPTDVYcUU4eXVEaDNtblNXMUN4WDIzYlZUZW1hdUg3RjU1bnpQN3ZTOHlNMVlkcDBBYVRLMkpTZ3JaSE0wYXNMdFpxX3RQX1lVM2s1YTRyU0t5OWNU?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2025-06-24",
+    "titulo": "TIM Brasil anuncia emissão de debêntures de R$ 5 bilhões",
+    "fonte": "TELETIME News",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOanZwUjNaTGNsdnRkN0RyUl8teUN5OWdDZS1CWmNNRWNmS1ZVeUQxZTIzRlh6M1k4dGxJVzNRY3lubXdOdmhvc3psWGJMemkzOS1sa3U3aE1YTHNFcjE1dXdmeC1tbzRPbDg3VkI5dFc3eDBRNnB6cjhNSEwwMU9CeUxSRk5fYzlDbzRJTXNEWGtUazNuM1E?oc=5"
    },
    {
     "tipo": "analise",
@@ -28540,17 +28358,17 @@
    },
    {
     "tipo": "noticia",
-    "data": "2026-10-06",
-    "titulo": "Debêntures de Petrobras e Vale avançam com queda de juros",
-    "fonte": "SpaceMoney",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQOHNSSmZ0T3JRWTNDVHlVclozMl9WbEFDeE94eDY1eG5FQnM1VFdhMmN6M1lVcWJvU3lyQlVfVGdSbFVnY205ajdBY0daUmtPdjVjeHBfekRDc0RnbExvc3Z5dzNWLXI5RFVhZElWR1F1ZFVfdW9KYjRVR3dVU2FlYUVLNjI1cHJOOEZnUzFKRFNlUmZtV3c?oc=5"
-   },
-   {
-    "tipo": "noticia",
     "data": "2026-09-24",
     "titulo": "OPA da Braskem (BRKM5) com data marcada: vale a pena trocar as ações pelo que o novo controlador oferece?",
     "fonte": "Seu Dinheiro",
     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxONTRlYkE0cExiT0J3N3FTMjJmOTNfaldVNmZEVk1aWUpnUFE2Y2wyT1Ruc2lONE0wSGZpOFFrQUVuU3UtcUNrcEdVcmJPY3hiMUV1TGhjWUNWMXFoSWs1bFpPTFBwZ2JzSkhxT2M5YzYwbFEzZUdkcE5JOGJfcTBITVUyZDBqbkJhcDh0R3kxZFp4aEZHTzBUUkw3VXJLQVJtTUFHLV83R21Ddy12R1FwNzBmSzdkNjZRYW1rQ1hCa0hSdjB1UGdWWXhFQVpzemRNblBjNGxnZlpYN1B5Z0NUcUEwQQ?oc=5"
+   },
+   {
+    "tipo": "noticia",
+    "data": "2026-09-23",
+    "titulo": "Vale anuncia pagamento de R$ 512 milhões em debêntures participativas",
+    "fonte": "ADVFN",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBjTzJGTTQwZ0dBb0pGOXZjNVVnMWpySFAyZVZFdTI0SkZUX1JMbDA5Q3F5ei1QcUhuQnNEc3NHZ1YwQkNOeDA1UVNnc203ejZqZkdFTkZfY2tHdGpid2RpY1RVNjA4dUtXTlE?oc=5"
    },
    {
     "tipo": "analise",

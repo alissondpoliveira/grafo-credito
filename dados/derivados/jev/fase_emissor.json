@@ -4342,5 +4342,29 @@
  "44067725000172|13|Processo Competitivo": {
   "fase": "operacional",
   "confianca": 0.82
+ },
+ "03237583000167|5|Do botijão à TV: donos da Copa Energia c": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "04370282000170|8|Desinvestimento na UHE Baixo Iguaçu Conc": {
+  "fase": "operacional",
+  "confianca": 0.98
+ },
+ "09257877000137|4|Renúncia de Diretor Presidente": {
+  "fase": "transicao",
+  "confianca": 0.38
+ },
+ "01637895000132|13|3T26 Global Call PORT": {
+  "fase": "operacional",
+  "confianca": 0.97
+ },
+ "07401436000212|5|Eldorado Brasil Celulose tem novo CEO e ": {
+  "fase": "operacional",
+  "confianca": 0.4
+ },
+ "23274194000119|1|Furnas Centrais Elétricas, controlada da": {
+  "fase": "operacional",
+  "confianca": 0.97
  }
 }
